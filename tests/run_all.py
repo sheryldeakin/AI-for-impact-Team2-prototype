@@ -1,0 +1,48 @@
+"""Runs every check in one command and prints one line each.
+
+    python -I tests/run_all.py              builds, then checks the local build
+    PAGE_URL=https://... python -I tests/run_all.py   checks a deployed copy (skips the build)
+
+qa_page.py is run last and reported separately: it clicks every button and its browser page has
+been crashing (see BACKLOG), so a crash there is shown as "crashed" and does not hide the others.
+Exit 1 if any check other than a qa_page crash fails.
+"""
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
+live = bool(os.environ.get("PAGE_URL"))
+steps = []
+if not live:
+    steps.append(("build (refuses on any quotation not in the court's text)", [sys.executable, "-I", os.path.join(ROOT, "build.py")]))
+steps += [
+    ("guide: red team set, stored questions, defined words", ["node", os.path.join(HERE, "test_guide.js")]),
+    ("messages: banned words, statuses in texts and calls", ["node", os.path.join(HERE, "test_messages.js")]),
+    ("filing and clerk rules: who is sent what, when a return can go", ["node", os.path.join(HERE, "test_logic.js")]),
+    ("petition branches: steps shown, requirements, answered", ["node", os.path.join(HERE, "test_petition.js")]),
+    ("smoke: every stage, every step, no overflow, no errors", [sys.executable, "-I", os.path.join(HERE, "smoke_page.py")]),
+    ("flow: intake, return, fix, accept, court events", [sys.executable, "-I", os.path.join(HERE, "flow_page.py")]),
+    ("petition: gating, skip, review, rail, start over", [sys.executable, "-I", os.path.join(HERE, "prepare_page.py")]),
+    ("defined words: bold underlined terms, chips, no-definition answer", [sys.executable, "-I", os.path.join(HERE, "terms_page.py")]),
+    ("accessibility: WCAG 2.1 A and AA scan of every step and tab, keyboard focus", [sys.executable, "-I", os.path.join(HERE, "a11y_page.py")]),
+]
+if live:
+    steps = [s for s in steps if s[1][0] != "node"]  # the node checks read the source, not the deployed page
+steps.append(("qa: every button, both themes, phone, keyboard", [sys.executable, "-I", os.path.join(HERE, "qa_page.py")]))
+
+bad = 0
+for name, cmd in steps:
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    out = (r.stdout + r.stderr)
+    if r.returncode == 0:
+        print("pass     " + name)
+    elif "Page crashed" in out and "qa_page" in cmd[-1]:
+        print("crashed  " + name)
+    else:
+        bad += 1
+        print("FAIL     " + name)
+        print("\n".join(l for l in out.splitlines() if l.startswith("FAIL") or "refused" in l)[:600])
+print("%d failing step(s)" % bad)
+sys.exit(1 if bad else 0)

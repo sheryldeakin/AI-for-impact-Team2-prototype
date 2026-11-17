@@ -1,0 +1,185 @@
+/* The petition's branching, tested without a browser.
+       node tests/test_petition.js
+   Which steps appear for which answers, what counts as answered, and which requirement is unmet
+   for which answers. Every branch is checked in both directions: the answers that trigger it and
+   the answers that do not. Exit 1 on any fault. */
+"use strict";
+var fs = require("fs"), path = require("path");
+var root = path.join(__dirname, "..");
+function load(p) { return fs.readFileSync(path.join(root, p), "utf8"); }
+
+global.window = global;
+new Function(load("src/petition-data.js"))();
+new Function(load("src/prepare.js"))();
+var P = global.PETITION3, PREP = global.PREPARE;
+
+var fails = 0, passed = 0;
+function check(ok, label) { if (ok) passed++; else { fails++; console.log("FAIL  " + label); } }
+function eq(a, b, label) { check(JSON.stringify(a) === JSON.stringify(b), label + " (got " + JSON.stringify(a) + ", want " + JSON.stringify(b) + ")"); }
+
+var STEP = {}; P.STEPS.forEach(function (s) { STEP[s.id] = s; });
+
+/* A petition with nothing missing. Each case below breaks one thing in it. */
+function base() {
+  return {
+    county: "Marion", facts: ["hurt", "repeat"], reason: "dv", pname: "Ann Doe", notify: "no", others: "no", nonProt: "no",
+    rname: "Bob Doe", rdob: "01/01/1980", raddr: "1 Main St", rel: ["spouse"], hasCases: "no", school: "no",
+    inc: [{ date: "1 Jan 2026", place: "home", what: "He hit me", present: "Me" }], relief: [], pubAddr: "PO Box 1", basis: "personal", signName: "Ann Doe", signDate: "01/02/2026"
+  };
+}
+function mod(fn) { var a = base(); fn(a); return a; }
+function fieldsOf(a) { var R = P.reqs(a); return Object.keys(R).sort(); }
+
+eq(P.reqs(base()), {}, "the baseline petition has no unmet requirement");
+
+/* ---- requirements: [name, answers, field, level, mentions] ---- */
+var CASES = [
+  ["no respondent name", mod(function (a) { a.rname = " "; }), "rname", "block"],
+  ["no county", mod(function (a) { a.county = "  "; }), "county", "block"],
+  ["stalking with no repeated conduct", mod(function (a) { a.reason = "stalking"; a.facts = ["hurt"]; }), "reason", undefined, "course of conduct", ["inc"]], // one incident also fails the two-incident rule
+  ["harassment with no repeated contact", mod(function (a) { a.reason = "harassment"; a.facts = ["hurt"]; }), "reason", undefined, "repeated or continuing"],
+  ["domestic violence with no listed act", mod(function (a) { a.facts = ["repeat"]; }), "reason", undefined, "listed acts"],
+  ["no petitioner name", mod(function (a) { a.pname = ""; }), "pname", "block"],
+  ["chose email notice, no private email", mod(function (a) { a.notify = "yes"; a.notifyMethod = "email"; a.privEmail = ""; }), "notifyMethod"],
+  ["chose text notice, no cell number", mod(function (a) { a.notify = "yes"; a.notifyMethod = "text"; a.pcell = ""; }), "notifyMethod"],
+  ["others to protect, none named", mod(function (a) { a.others = "yes"; a.hhPeople = [{}]; }), "hhPeople"],
+  ["more than nine others named", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 10; i++) a.hhPeople.push({ name: "P" + i }); }), "hhPeople"],
+  ["no respondent name", mod(function (a) { a.rname = ""; }), "rname", "block"],
+  ["no date of birth or Social Security number", mod(function (a) { a.rdob = ""; a.rssn = ""; }), "rssn", "narrow"],
+  ["no respondent address", mod(function (a) { a.raddr = ""; }), "raddr", "narrow"],
+  ["domestic violence, no qualifying relationship", mod(function (a) { a.rel = ["none"]; }), "rel"],
+  ["a conviction with no cause number", mod(function (a) { a.rel = ["spouse", "conviction"]; a.convDate = "2020"; }), "conv"],
+  ["other cases said to exist, none listed", mod(function (a) { a.hasCases = "yes"; a.caseRecords = [{}]; }), "caseRecords"],
+  ["same school, no school corporation", mod(function (a) { a.school = "yes"; a.schoolName = "Lincoln"; }), "schoolInfo"],
+  ["an incident with no date", mod(function (a) { a.inc = [{ date: "", place: "home", what: "x", present: "Me" }]; }), "inc"],
+  ["an incident with no one present", mod(function (a) { a.inc = [{ date: "d", place: "home", what: "x", present: "" }]; }), "inc"],
+  ["no incident described", mod(function (a) { a.inc = [{ date: "", place: "", what: "", present: "" }]; }), "inc"],
+  ["stalking with one incident", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; }), "inc"],
+  ["asked to evict, no respondent address", mod(function (a) { a.relief = ["evict"]; a.raddr = ""; }), "relief", "narrow", undefined, ["raddr"]], // the blank address is also its own requirement
+  ["asked for an indefinite order, no conviction", mod(function (a) { a.relief = ["indefinite"]; }), "relief"],
+  ["asked for repayment, no amounts", mod(function (a) { a.relief = ["reimburse"]; }), "expenses"],
+  ["asked for surrender of firearms, none listed", mod(function (a) { a.relief = ["firearmsSurrender"]; a.firearms = [{}]; }), "firearms"],
+  ["more than five places for the order", mod(function (a) { a.agencies = []; for (var i = 0; i < 6; i++) a.agencies.push({ place: "C" + i }); }), "agencies", "narrow"],
+  ["no public mailing address", mod(function (a) { a.pubAddr = ""; }), "pubAddr", "block"],
+  ["told by others, no affidavits", mod(function (a) { a.basis = "belief"; a.affiants = [{}]; }), "affiants", "block"],
+  ["not signed", mod(function (a) { a.signDate = ""; }), "signature", "block"]
+];
+CASES.forEach(function (c) {
+  var R = P.reqs(c[1]), got = R[c[2]];
+  check(!!got, c[0] + ": raises a requirement on " + c[2] + " (got " + JSON.stringify(Object.keys(R)) + ")");
+  if (got && c[3]) check(got.some(function (r) { return r.level === c[3]; }), c[0] + ": it is a '" + c[3] + "' requirement");
+  if (got && c[4]) check(got.some(function (r) { return r.text.indexOf(c[4]) >= 0; }), c[0] + ": its text mentions '" + c[4] + "'");
+  var extra = Object.keys(R).filter(function (k) { return k !== c[2] && (c[5] || []).indexOf(k) < 0; });
+  check(extra.length === 0, c[0] + ": breaks only its own requirement (also raised " + JSON.stringify(extra) + ")");
+});
+
+/* The same rules, the other way: answers that avoid each one. */
+function none(label, a, field) { check(!P.reqs(a)[field], label + ": no requirement on " + field); }
+none("notify yes by email with a private email", mod(function (a) { a.notify = "yes"; a.notifyMethod = "email"; a.privEmail = "x@example.com"; }), "notifyMethod");
+none("notify yes by text with a cell number", mod(function (a) { a.notify = "yes"; a.notifyMethod = "text"; a.pcell = "555"; }), "notifyMethod");
+none("notify no", mod(function (a) { a.notify = "no"; }), "notifyMethod");
+none("exactly nine others", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 9; i++) a.hhPeople.push({ name: "P" + i }); }), "hhPeople");
+none("stalking with repeated conduct", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.inc.push({ date: "d", place: "p", what: "again", present: "Me" }); }), "reason");
+none("stalking with two incidents", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.inc.push({ date: "d", place: "p", what: "again", present: "Me" }); }), "inc");
+none("a date of birth given in place of a Social Security number", mod(function (a) { a.rssn = ""; }), "rssn");
+none("a Social Security number given in place of a date of birth", mod(function (a) { a.rdob = ""; a.rssn = "123"; }), "rssn");
+none("exactly five places", mod(function (a) { a.agencies = []; for (var i = 0; i < 5; i++) a.agencies.push({ place: "C" + i }); }), "agencies");
+none("an indefinite order with a conviction", mod(function (a) { a.relief = ["indefinite"]; a.rel = ["spouse", "conviction"]; a.convCause = "49D01"; a.convDate = "2019"; }), "relief");
+none("harassment with repeated contact", mod(function (a) { a.reason = "harassment"; a.facts = ["repeat"]; }), "reason");
+none("domestic violence through a relationship that qualifies", mod(function (a) { a.rel = ["dating"]; }), "rel");
+none("a stalking petition needs no family relationship", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.rel = ["none"]; a.inc.push({ date: "d", place: "p", what: "x", present: "Me" }); }), "rel");
+
+/* A requirement may name only a step that exists, and only a quotation the page holds. */
+var stepIds = {}; P.STEPS.forEach(function (s) { stepIds[s.id] = 1; });
+var seenFields = {};
+CASES.forEach(function (c) { Object.keys(P.reqs(c[1])).forEach(function (k) { seenFields[k] = 1; }); });
+Object.keys(seenFields).forEach(function (k) { check(!!stepIds[k], "a requirement is attached to a step that exists: " + k); });
+var src = load("src/petition-data.js"), body = src.slice(src.indexOf("function reqs(a)"), src.indexOf("const REFUSAL"));
+(body.match(/quote: '(\w+)'/g) || []).forEach(function (m) { var k = /'(\w+)'/.exec(m)[1]; check(!!P.QUOTES[k], "requirement quotation " + k + " is in the quotation table"); });
+
+/* ---- which steps appear ---- */
+function shown(a) { return P.STEPS.filter(function (s) { return !s.show || s.show(a); }).map(function (s) { return s.id; }); }
+var SHOW = [
+  ["notifyMethod", { notify: "yes" }, { notify: "no" }],
+  ["hhPeople", { others: "yes" }, { others: "no" }],
+  ["npPeople", { nonProt: "yes" }, { nonProt: "no" }],
+  ["rage", { rdob: "" }, { rdob: "01/01/1980" }],
+  ["conv", { rel: ["conviction"] }, { rel: ["spouse"] }],
+  ["caseRecords", { hasCases: "yes" }, { hasCases: "no" }],
+  ["schoolInfo", { school: "yes" }, { school: "no" }],
+  ["stayPlace", { relief: ["stayaway"] }, { relief: ["nocontact"] }],
+  ["stayHH", { relief: ["stayawayHH"] }, { relief: ["stayaway"] }],
+  ["owners", { relief: ["nocontact"] }, { relief: [] }],
+  ["evictAddr", { relief: ["evict"] }, { relief: ["possess"] }],
+  ["possess", { relief: ["possess"] }, { relief: ["evict"] }],
+  ["animals", { relief: ["animalProtect"] }, { relief: ["evict"] }],
+  ["otherReliefText", { relief: ["otherRelief"] }, { relief: ["evict"] }],
+  ["parenting", { relief: ["parentSup"] }, { relief: ["parentDeny"] }],
+  ["expenses", { relief: ["reimburse"] }, { relief: ["rent"] }],
+  ["firearms", { relief: ["firearmsSurrender"] }, { relief: ["firearmsBan"] }],
+  ["phones", { relief: ["phone"] }, { relief: ["evict"] }],
+  ["affiants", { basis: "belief" }, { basis: "personal" }]
+];
+SHOW.forEach(function (c) {
+  check(shown(c[1]).indexOf(c[0]) >= 0, c[0] + " appears for " + JSON.stringify(c[1]));
+  check(shown(c[2]).indexOf(c[0]) < 0, c[0] + " is hidden for " + JSON.stringify(c[2]));
+});
+check(shown({ relief: ["animalCustody"] }).indexOf("animals") >= 0, "animals appears for the custody choice too");
+check(shown({ relief: ["parentArr"] }).indexOf("parenting") >= 0, "parenting appears for the arrangements choice too");
+var withShow = P.STEPS.filter(function (s) { return s.show; }).map(function (s) { return s.id; });
+SHOW.forEach(function (c) { var i = withShow.indexOf(c[0]); if (i >= 0) withShow.splice(i, 1); });
+eq(withShow, [], "every conditional step has a test above (untested: " + withShow.join(", ") + ")");
+eq(shown({}).length, P.STEPS.filter(function (s) { return !s.show || s.show({}); }).length, "an empty petition shows only the unconditional steps and the ones that hide on blank answers");
+
+/* ---- the shape of the step table ---- */
+var ids = P.STEPS.map(function (s) { return s.id; });
+eq(ids.filter(function (id, i) { return ids.indexOf(id) !== i; }), [], "step ids are unique");
+var last = -1;
+P.STEPS.forEach(function (s) { check(s.section >= last && s.section < P.SECTIONS.length, s.id + " sits in a real section, in order"); last = s.section; });
+eq(ids.slice(-3), ["review", "documents", "submitted"], "the last three steps are review, documents and submitted");
+P.STEPS.forEach(function (s) {
+  if (s.helpQuote) check(!!P.QUOTES[s.helpQuote], s.id + " helpQuote is a stored quotation");
+  (s.explain || []).forEach(function (k) { check(!!P.QUOTES[k], s.id + " explain quotation " + k + " exists"); });
+  if (s.notice) check(!!P.QUOTES[s.notice.quote], s.id + " notice quotation exists");
+  var opts = [];
+  if (s.field.options) opts = opts.concat(s.field.options);
+  (s.field.tiers || []).forEach(function (t) { check(!!P.QUOTES[t.quote], s.id + " tier quotation " + t.quote + " exists"); opts = opts.concat(t.options); });
+  opts.forEach(function (o) { if (o.cost) check(!!P.QUOTES[o.cost], s.id + " option " + o.v + " cost quotation exists"); });
+});
+
+/* Every "Explain" button asks a question the page actually stores, or the button silently disappears. */
+var asked = {}; P.PANELS.forEach(function (panel) { panel.forEach(function (x) { asked[x.q] = 1; }); });
+Object.keys(PREP.OPTION_HELP).forEach(function (fid) {
+  Object.keys(PREP.OPTION_HELP[fid]).forEach(function (v) {
+    check(!!asked[PREP.OPTION_HELP[fid][v]], "Explain on " + fid + ":" + v + " asks a stored question");
+    var step = STEP[fid], opts = [];
+    if (step) { opts = (step.field.options || []).slice(); (step.field.tiers || []).forEach(function (t) { opts = opts.concat(t.options); }); }
+    var known = !step || opts.some(function (o) { return o.v === v; });
+    check(known, "Explain on " + fid + ":" + v + " belongs to a real option");
+  });
+});
+eq(P.PANELS.length, P.SECTIONS.length, "there is one question panel per section");
+
+/* ---- what counts as answered ---- */
+function ans(type, value, extra) { var st = { id: "x", field: Object.assign({ type: type }, extra || {}) }; var a = {}; if (value !== undefined) a.x = value; return PREP.answeredIn(st, Object.assign(a, (extra && extra.answers) || {})); }
+check(!ans("text", ""), "text: empty is unanswered");
+check(!ans("text", "   "), "text: spaces are unanswered");
+check(ans("text", "Marion"), "text: a value is answered");
+check(!ans("textarea", undefined), "textarea: missing is unanswered");
+check(!ans("multi", []), "multi: none ticked is unanswered");
+check(ans("multi", ["a"]), "multi: one ticked is answered");
+check(!ans("tiers", []), "tiers: none ticked is unanswered");
+check(ans("tiers", ["a"]), "tiers: one ticked is answered");
+check(!ans("choice", ""), "choice: none chosen is unanswered");
+check(ans("choice", "yes"), "choice: one chosen is answered");
+check(!ans("group", undefined, { items: [{ id: "g1" }, { id: "g2" }] }), "group: nothing filled is unanswered");
+check(ans("group", undefined, { items: [{ id: "g1" }, { id: "g2" }], answers: { g2: "x" } }), "group: any item filled is answered");
+check(!ans("records", [{ name: "" }, {}]), "records: blank rows are unanswered");
+check(ans("records", [{}, { name: "x" }]), "records: any filled row is answered");
+check(!ans("incidents", [{ what: "" , date: "d"}]), "incidents: a date alone is unanswered");
+check(ans("incidents", [{ what: "He hit me" }]), "incidents: a description is answered");
+["review", "documents", "submitted"].forEach(function (t) { check(ans(t, undefined), t + " is always passable"); });
+check(ans("text", 0), "a zero value counts as an answer");
+
+console.log((fails ? "FAIL  " : "ok    ") + fails + " failing check(s), " + passed + " passing");
+process.exit(fails ? 1 : 0);

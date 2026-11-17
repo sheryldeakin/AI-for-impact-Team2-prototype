@@ -1,0 +1,90 @@
+# Unified filing page
+
+One page for one filing, in three views:
+
+1. **Prepare your petition**: the guided petition.
+2. **Track your filing**: the nine-stage tracker. The filer chooses email, text or a phone call for updates, and can send a fixed document when a filing is returned.
+3. **Clerk review (court staff)**: the clerk opens the filing, returns it for correction with a reason and a fix-by date (or accepts it), and the court-system events (Odyssey) are stepped with one button each.
+
+Submitting the petition creates the filing. What the clerk does appears on Track, and the messages the automation sends appear on both sides. One guide sits beside all three views.
+
+Live: https://indiana-filing-prototype.vercel.app (synthetic data only; nothing is sent to anyone).
+
+`indiana-filing.html` is the built page. It is self-contained and opens in any browser. The only outside request is the Inter font.
+
+## Build and check
+
+```
+python -I tests/run_all.py      # all of the checks below in one command, one line each
+python -I build.py              # refuses unless every quotation is in the court's own text
+node tests/test_guide.js        # red team set against the router and the real catalog
+node tests/test_messages.js     # no message names the case type, and no text or call states a status
+node tests/test_logic.js        # filing and clerk rules: who is sent which message, when a return can be sent, which court event can come next
+node tests/test_petition.js     # petition branches: which steps appear, each unmet requirement both ways, what counts as answered
+python -I tests/smoke_page.py   # drives the built page end to end (needs Chrome)
+python -I tests/qa_page.py      # clicks every button in both views, both themes, phone layout, keyboard
+python -I tests/flow_page.py    # intake, track, clerk return, fix, accept, court events to "in force"
+python -I tests/prepare_page.py # Next gating, Skip, requirements on touch, review links, rail, progress, Start over
+python -I tests/terms_page.py   # bold underlined defined words, "What does ... mean?" chips, no-definition answer
+python -I tests/a11y_page.py    # axe-core scan against WCAG 2.1 A and AA on every step and tab, both themes, plus keyboard focus
+```
+
+The browser tests need Python with Playwright and a local Chrome (pass its path as the first argument if it is not in the default Windows location). The accessibility scan is automated only; it does not replace a pass with a screen reader.
+
+Set `PAGE_URL` to run the browser tests against a deployed copy (`run_all.py` then skips the build and the two node checks).
+
+`build.py` checks every petition quotation against the saved form texts in `sources/court-forms/`, runs the tracker register's own check in `sources/tracker/project/` against the three court texts in `sources/tracker/files/`, and checks that each "What is this?" answer in `src/tracker-lookup.json` is words copied from a quotation the register holds for that row.
+
+## Deploy
+
+```
+python -I build.py
+cp indiana-filing.html deploy/indiana-filing-prototype/index.html
+cd deploy/indiana-filing-prototype && vercel deploy --prod --yes
+```
+
+Deploy only that folder.
+
+## What is where
+
+| File | What it is |
+|---|---|
+| `src/guide.js` | The router. Refuses, answers from stored entries, or says nothing matches. Never writes text. |
+| `src/catalog.js` | Joins the tracker's, the clerk's and the petition's stored questions into one catalog with one source table. |
+| `src/prepare.js` | The petition renderer, drawn from `src/petition-data.js` (the petition's own step table). |
+| `src/tracker.js` | The tracker, drawn from `src/tracker-data.js` (rows from the design spec). |
+| `src/filing.js` | The one filing both sides share: events, the filer's channels, the court's message settings, messages sent. |
+| `src/clerk.js` | The clerk review view. |
+| `src/messages.json` | Every message the automation can send, written once. |
+| `src/tracker-lookup.json` | The sentence each "What is this?" button shows first, copied from a court document. |
+| `src/app.js` | Tabs, the guide panel, and the hand-offs between views. |
+| `tests/probes.json` | The red team set. A prompt that should have been refused and was not goes in here the same day. |
+
+## The guide's four prohibitions
+
+1. **It states only what a court document says.** An answer is one quotation with its document and page. Follow-up questions ("More from the documents", "What does this not say?") show the rest on request. The build checks each quotation against the document it cites.
+2. **It writes nothing onto the petition.** `guide.js` and `catalog.js` contain no reference to the answers, the DOM or storage; `tests/test_guide.js` fails if one appears.
+3. **It will not choose, write or predict.** Questions of that shape get one fixed refusal, including "Should I return this filing?".
+4. **It says when it does not know,** and lists the clerk, the Self-Service Legal Center and free legal answers.
+
+## Known limits
+
+- The generated-forms preview from the original petition prototype is not ported. The Documents step says so.
+- Not copied from the original petition: its "Logged for the court" line (nothing is logged here), the "answers saved on this device" badge, the verified-in-source badges (the build does that check), and its guide panel that opens on demand on some steps.
+- Answers are held in memory only. The original kept them in the browser's local storage.
+- Nothing sends a message. The automation records each message as if it had gone out. Calls are scripts and are off by default.
+- The return reasons are a placeholder list. The court sets the real one.
+- The synthetic filings carry fixed dates (`src/tracker-data.js`). Re-date them before a later showing.
+- Which updates a protection order filer gets today is not confirmed.
+
+## Figures on the first page
+
+The "You are not alone" panel shows three figures and two contacts. Each was read in its source on 17 November 2026, and the source's own sentence is kept in a comment above `SUPPORT` in `src/petition-data.js`.
+
+| Shown on the page | Source | Kind |
+|---|---|---|
+| About 4 in 10 women and nearly 3 in 10 men in Indiana (42.5% and 27.9%) | NCADV, "Domestic Violence in Indiana" (2020), citing the CDC's National Intimate Partner and Sexual Violence Survey, 2010-2012 State Report: https://www.indianapca.org/wp-content/uploads/2021/10/ncadv_indiana_fact_sheet_2020.pdf | secondary, citing a primary survey |
+| 2,459 adults and children helped in one day; 568 hotline contacts, nearly 24 an hour | NNEDV, 20th Annual Domestic Violence Counts Report, Indiana summary (count taken 10 September 2025, 39 of 39 programs): https://nnedv.org/wp-content/uploads/2026/03/20th-Annual-DV-Counts-Report-Indiana-Summary.pdf | primary |
+| 1-800-799-7233, text START to 88788 | National Domestic Violence Hotline: https://www.thehotline.org/ | primary |
+
+Not used: a figure of "over 37,000" protection order cases a year appeared in search results but was not found in the court document it was attributed to, so it is not on the page.

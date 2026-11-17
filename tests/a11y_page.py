@@ -1,0 +1,146 @@
+"""Accessibility scan against WCAG 2.1 Level A and AA.
+
+    python -I tests/a11y_page.py [chrome path]
+
+Runs axe-core (tests/vendor/axe.min.js) on every step of the petition, on Track and on the
+clerk page, in the light and the dark theme, then walks the first page with the keyboard and
+checks that focus is visible and lands on something with a name. Prints one line per rule
+broken, with how many elements and an example. Exit 1 on any fault.
+"""
+import os
+import sys
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PAGE = os.environ.get("PAGE_URL") or ("file:///" + os.path.join(HERE, "..", "indiana-filing.html").replace("\\", "/"))
+PAGE += ("&" if "?" in PAGE else "?") + "controls=1"
+CHROME = sys.argv[1] if len(sys.argv) > 1 else "C:/Program Files/Google/Chrome/Application/chrome.exe"
+AXE = os.path.join(HERE, "vendor", "axe.min.js")
+TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]
+found = {}  # (theme, rule) -> [help, count, example, where]
+
+
+def scan(pg, theme, where):
+    res = pg.evaluate("(tags) => axe.run(document, {runOnly: {type: 'tag', values: tags}})", TAGS)
+    for v in res["violations"]:
+        key = (theme, v["id"])
+        n = v["nodes"]
+        ex = n[0]["target"][0] if n else ""
+        summary = (n[0].get("failureSummary") or "").replace("\n", " ")[:160] if n else ""
+        if key not in found:
+            found[key] = [v["help"], 0, ex, where, summary, set()]
+        for node in n:
+            t = str(node["target"][0])
+            if t not in found[key][5]:
+                found[key][5].add(t)
+                found[key][1] += 1
+
+
+def answer(pg):
+    r = pg.locator("#prep-root input[type=radio], #prep-root input[type=checkbox]")
+    if r.count():
+        r.first.check()
+        return
+    f = (pg.locator("#prep-root textarea") if pg.locator("#prep-root textarea").count() else pg.locator("#prep-root input[type=text], #prep-root input[type=date], #prep-root input:not([type])")).first
+    try:
+        f.fill("x")
+    except Exception:
+        f.fill("2026-01-01")
+
+
+def advance(pg):
+    nxt = pg.locator("#prep-root [data-nav='next']")
+    if nxt.count() and nxt.is_enabled():
+        nxt.click()
+        return True
+    sk = pg.locator("#prep-root [data-nav='skip']")
+    if sk.count():
+        sk.click()
+        return True
+    if not nxt.count():
+        return False
+    answer(pg)
+    nxt.click()
+    return True
+
+
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=CHROME)
+    steps = 0
+    for theme in ("light", "dark"):
+        ctx = b.new_context(viewport={"width": 1280, "height": 900}, color_scheme=theme)
+        pg = ctx.new_page()
+        pg.goto(PAGE)
+        pg.wait_for_timeout(400)
+        pg.add_script_tag(path=AXE)
+        seen = set()
+        for _ in range(80):
+            t = pg.locator("#st-t").inner_text() if pg.locator("#st-t").count() else "?"
+            if t in seen:
+                break
+            seen.add(t)
+            scan(pg, theme, "Prepare: " + t[:50])
+            # open the first help chip, if any, so the guide's answer is scanned too
+            chip = pg.locator("#prep-root .help").first
+            if chip.count() and len(seen) in (1, 4):
+                chip.click()
+                pg.wait_for_timeout(150)
+                scan(pg, theme, "Prepare with guide open: " + t[:40])
+            if not advance(pg):
+                break
+        steps = max(steps, len(seen))
+        for tab in pg.locator("[role=tab], .tabs button").all():
+            name = tab.inner_text().strip()
+            tab.click()
+            pg.wait_for_timeout(250)
+            scan(pg, theme, "Tab: " + name)
+        ctx.close()
+
+    # Keyboard: Tab through the first page; every stop must be visible, named and show focus
+    ctx = b.new_context(viewport={"width": 1280, "height": 900})
+    pg = ctx.new_page()
+    pg.goto(PAGE)
+    pg.wait_for_timeout(400)
+    kb = []
+    stops = 0
+    for _ in range(60):
+        pg.keyboard.press("Tab")
+        info = pg.evaluate("""() => {
+            const e = document.activeElement;
+            if (!e || e === document.body) return null;
+            const cs = getComputedStyle(e);
+            const r = e.getBoundingClientRect();
+            const name = (e.getAttribute('aria-label') || e.innerText || e.value || e.title || e.getAttribute('placeholder') || '').trim();
+            const lab = e.id ? document.querySelector('label[for="' + e.id + '"]') : null;
+            const on = (s) => (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none';
+            const ring = on(cs) || (e.parentElement && on(getComputedStyle(e.parentElement)));
+            return {tag: e.tagName, cls: e.className && e.className.toString().slice(0, 40), named: !!(name || lab || e.closest('label')), ring: ring, shown: r.width > 0 && r.height > 0};
+        }""")
+        if not info:
+            continue
+        stops += 1
+        d = "%s.%s" % (info["tag"], info["cls"])
+        if not info["named"]:
+            kb.append("keyboard stop with no name: " + d)
+        if not info["ring"]:
+            kb.append("keyboard stop with no visible focus: " + d)
+        if not info["shown"]:
+            kb.append("keyboard stop that is not visible: " + d)
+    ctx.close()
+    b.close()
+
+faults = 0
+print("scanned %d petition steps and the tabs, light and dark" % steps)
+for (theme, rule), (helptext, n, ex, where, summary, _) in sorted(found.items()):
+    faults += 1
+    print("FAIL  [%s] %s: %s (%d elements, e.g. %s on '%s') %s" % (theme, rule, helptext, n, ex, where, summary))
+for m in sorted(set(kb)):
+    faults += 1
+    print("FAIL  " + m)
+if stops < 5:
+    faults += 1
+    print("FAIL  the keyboard reached only %d controls on the first page" % stops)
+else:
+    print("ok    keyboard reached %d controls on the first page" % stops)
+print("%d fault(s)" % faults)
+sys.exit(1 if faults else 0)

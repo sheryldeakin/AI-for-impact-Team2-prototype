@@ -1,0 +1,471 @@
+{
+  "_about": "The source behind every stage and update on the filing tracker. Each entry: the document, where in it, the public link, the exact words (checked against the saved text by tracker_sources.py), and what the source does not say. rows lists the tracker rows it supports: T1 to T9 are the stages in order, U01 to U27 are the smaller updates in order. The 'What is this?' button on a row shows the entries listed against it and nothing else.",
+  "documents": {
+    "guide": {
+      "name": "Indiana E-Filing User Guide (page footer: last updated 1 September 2026)",
+      "file": "files/2026-10-05-indiana-efiling-user-guide.txt",
+      "url": "https://www.in.gov/courts/iocs/files/efiling-user-guide.pdf"
+    },
+    "rule88": {
+      "name": "Indiana Rules of Trial Procedure, Rule 88: Court and Clerk Electronic Filing Review (effective 1 January 2021)",
+      "file": "files/rules-trial-88.txt",
+      "url": "https://www.in.gov/courts/rules/trial_proc/"
+    },
+    "deskbook": {
+      "name": "Indiana Protection Order Deskbook",
+      "file": "files/2026-10-04-indiana-protection-order-deskbook.txt",
+      "url": "https://www.in.gov/courts/iocs/files/center-bb-po-deskbook.pdf"
+    }
+  },
+  "entries": [
+    {
+      "id": "S01",
+      "topic": "What \"Pending\" means",
+      "doc": "guide",
+      "where": "Knowing the status of your filing, page 15",
+      "quotes": [
+        "Your filing will be \"Pending\" until it is either accepted or rejected by the clerk.",
+        "Pending filings include filings that are submitted but not yet reviewed, under review by the court, and filings that are receipted by the court."
+      ],
+      "limits": "It does not say how long a filing stays pending.",
+      "rows": [
+        "T2",
+        "T3",
+        "U03",
+        "U04"
+      ]
+    },
+    {
+      "id": "S02",
+      "topic": "What \"Receipted\" means and what to do",
+      "doc": "guide",
+      "where": "Knowing the status of your filing, page 15",
+      "quotes": [
+        "If you notice that the status of your filing is \"Receipted,\" please contact the Court or Clerk to ensure the filing has been properly reviewed and appears appropriately on the official court record."
+      ],
+      "limits": "It does not say how long a filing should stay receipted before you contact the court.",
+      "rows": [
+        "U05"
+      ]
+    },
+    {
+      "id": "S03",
+      "topic": "Cancelling a filing",
+      "doc": "guide",
+      "where": "Cancelling a filing, page 15",
+      "quotes": [
+        "You can cancel a filing after you've submitted it, but only before the clerk opens it for review.",
+        "If you cancel your filing, you lose your original file date."
+      ],
+      "limits": "It does not say how to tell whether the clerk has opened a filing.",
+      "rows": [
+        "T2",
+        "U03"
+      ]
+    },
+    {
+      "id": "S04",
+      "topic": "The email that confirms a filing was sent",
+      "doc": "guide",
+      "where": "Knowing what emails to expect, page 16",
+      "quotes": [
+        "Notice of Electronic Filing"
+      ],
+      "limits": "The guide lists the subject line only. It does not describe what the email says.",
+      "rows": [
+        "T1",
+        "U01"
+      ]
+    },
+    {
+      "id": "S05",
+      "topic": "The email when a filing could not be sent",
+      "doc": "guide",
+      "where": "Knowing what emails to expect, page 16",
+      "quotes": [
+        "Submission Failed for Envelope Number"
+      ],
+      "limits": "The guide lists the subject line only. It does not say what causes a failed submission.",
+      "rows": [
+        "U02"
+      ]
+    },
+    {
+      "id": "S06",
+      "topic": "The email when a filing is sent back",
+      "doc": "guide",
+      "where": "Knowing what emails to expect, page 16",
+      "quotes": [
+        "Filing Returned for Envelope Number"
+      ],
+      "limits": "The guide lists the subject line only. The reasons and the fix-by date are in the notice itself, which we have not seen.",
+      "rows": [
+        "T4",
+        "U07",
+        "U08"
+      ]
+    },
+    {
+      "id": "S07",
+      "topic": "The email when the clerk files it",
+      "doc": "guide",
+      "where": "Knowing what emails to expect, page 16",
+      "quotes": [
+        "Filing Accepted for Case"
+      ],
+      "limits": "It does not say a judge has decided anything. A filer's reading of \"accepted\" as success is not addressed in the guide.",
+      "rows": [
+        "T5",
+        "U11"
+      ]
+    },
+    {
+      "id": "S08",
+      "topic": "Unstamped and stamped copies",
+      "doc": "guide",
+      "where": "Knowing what emails to expect, page 16",
+      "quotes": [
+        "The link will Initially point to an unstamped document, but later to a stamped document, once processed."
+      ],
+      "limits": "It does not say how long processing takes.",
+      "rows": [
+        "U11"
+      ]
+    },
+    {
+      "id": "S09",
+      "topic": "When a clerk may reject a filing",
+      "doc": "rule88",
+      "where": "Rule 88(A)(1)",
+      "quotes": [
+        "The clerk may reject an e-filed document only when: (a) the User did not pay the applicable filing fee; (b) the User selected an incorrect CMS; or (c) the User requested rejection."
+      ],
+      "limits": "It names three grounds. For a protection order the deskbook names two of them (see S31), because the fee ground does not apply.",
+      "rows": [
+        "T4",
+        "U07"
+      ]
+    },
+    {
+      "id": "S10",
+      "topic": "A filing that cannot be processed is sent back, with three business days to fix it",
+      "doc": "rule88",
+      "where": "Rule 88(A)(2)",
+      "quotes": [
+        "If an e-filed document cannot be electronically processed, the clerk shall return it to the User for correction through the IEFS. The User may cure the defect within three (3) business days of return as set out in the notice of return."
+      ],
+      "limits": "It does not say what happens when the three business days pass.",
+      "rows": [
+        "T4",
+        "U07",
+        "U08",
+        "U09"
+      ]
+    },
+    {
+      "id": "S11",
+      "topic": "Other filings that do not conform are processed and sent back",
+      "doc": "rule88",
+      "where": "Rule 88(A)(3)",
+      "quotes": [
+        "In all other cases where an e-filed document does not conform to the IEFS or other applicable rules, the clerk shall process the e-filed document and shall return it to the User through the IEFS for correction."
+      ],
+      "limits": "It does not say which gaps in a protection order petition count as not conforming.",
+      "rows": [
+        "T4",
+        "U07"
+      ]
+    },
+    {
+      "id": "S12",
+      "topic": "A judge can order a fix, with three business days",
+      "doc": "rule88",
+      "where": "Rule 88(B)(1)",
+      "quotes": [
+        "If a court determines that an e-filed document is non-conforming it shall issue an appropriate order allowing a User to cure the non-conforming document within three (3) business days."
+      ],
+      "limits": "It does not say how the filer is told, or what the order must contain.",
+      "rows": [
+        "T6",
+        "U14",
+        "U15"
+      ]
+    },
+    {
+      "id": "S13",
+      "topic": "A document fixed in time counts as filed on the original date",
+      "doc": "rule88",
+      "where": "Rule 88(B)(2)",
+      "quotes": [
+        "In the event a User submits a cured document within three (3) business days, the document is deemed filed as of the original filing date."
+      ],
+      "limits": "It speaks of a document fixed after a court's order. Whether the same date rule applies to a fix after a clerk's return is stated in Rule 88(A)(2) only as the three business days.",
+      "rows": [
+        "T4",
+        "T6",
+        "U09",
+        "U16"
+      ]
+    },
+    {
+      "id": "S14",
+      "topic": "The clerk moves an accepted filing to the judge's queue",
+      "doc": "deskbook",
+      "where": "Section K, E-filing Considerations for Odyssey Counties, page 59",
+      "quotes": [
+        "The Clerk's Office checks and accepts from INcite the E-filed Petition and moves it into the assigned Judge's queue."
+      ],
+      "limits": "It describes counties on Odyssey. It does not say how long the move takes.",
+      "rows": [
+        "T3",
+        "T5",
+        "U12"
+      ]
+    },
+    {
+      "id": "S15",
+      "topic": "Clerks are advised to check e-filings often",
+      "doc": "deskbook",
+      "where": "Section K, E-filing Considerations for Odyssey Counties, page 59",
+      "quotes": [
+        "It is recommended that the Clerk frequently checks their e-filings"
+      ],
+      "limits": "It is a recommendation, and it gives no time.",
+      "rows": [
+        "T3"
+      ]
+    },
+    {
+      "id": "S16",
+      "topic": "Contact details are entered into the case system",
+      "doc": "deskbook",
+      "where": "Chapter 3, Ex Parte Proceedings and Orders: VI. E-filing Considerations for Odyssey Counties, B. Clerk's Office, page 52",
+      "quotes": [
+        "The Clerk's Office should input the parties' addresses, telephone numbers, SSNs, DOBs, and e-mail addresses (if available) into Odyssey."
+      ],
+      "limits": "It is a recommendation, and it gives no time.",
+      "rows": [
+        "U06"
+      ]
+    },
+    {
+      "id": "S17",
+      "topic": "The judge's staff check the contact details",
+      "doc": "deskbook",
+      "where": "Section K, E-filing Considerations for Odyssey Counties, page 59",
+      "quotes": [
+        "It is recommended that the Judicial Staff review the Petition, Confidential Sheet, Appearance Form and Clerk's Office input to verify that the parties' addresses, telephone numbers, SSNs, DOBs, and e-mail addresses (if available) have been inputted into Odyssey."
+      ],
+      "limits": "It is a recommendation, and it gives no time.",
+      "rows": [
+        "U13"
+      ]
+    },
+    {
+      "id": "S18",
+      "topic": "The two kinds of protection order",
+      "doc": "deskbook",
+      "where": "Chapter 1: A. What is the Indiana Civil Protection Order Act, and what is a Protection Order?, page 19",
+      "quotes": [
+        "There are two (2) kinds of Protection Orders--an Ex Parte Protection Order, which is issued without a hearing, and a Protection Order Issued After a Hearing."
+      ],
+      "limits": "It does not say how long a judge takes to decide a petition.",
+      "rows": [
+        "T7",
+        "U18"
+      ]
+    },
+    {
+      "id": "S19",
+      "topic": "A petition that alleges only repeated harassment gets a hearing within 30 days",
+      "doc": "deskbook",
+      "where": "Chapter 3, Ex Parte Proceedings and Orders: E. Qualifying Acts, page 41, item 2",
+      "quotes": [
+        "If the Petition solely alleges repeated acts of harassment, no Ex Parte Order can be issued without notice to the Respondent and a hearing.",
+        "set a hearing no later than thirty (30) days after the Petition is filed."
+      ],
+      "limits": "It applies when the court finds the harassment allegation sufficient, and only to a petition that alleges nothing but repeated harassment. It sets no deadline for a decision on other petitions.",
+      "rows": [
+        "T7",
+        "U19"
+      ]
+    },
+    {
+      "id": "S20",
+      "topic": "A hearing notice is sent when a hearing is set",
+      "doc": "deskbook",
+      "where": "Section K, E-filing Considerations for Odyssey Counties, page 60",
+      "quotes": [
+        "If a hearing is scheduled by the Court, the same process would be utilized with the Notice to Appear (Form PO-0106)."
+      ],
+      "limits": "It describes the notice going out the way an order does. It does not say how soon.",
+      "rows": [
+        "U19",
+        "U26"
+      ]
+    },
+    {
+      "id": "S21",
+      "topic": "A judge may deny a petition",
+      "doc": "deskbook",
+      "where": "Chapter 3, Ex Parte Proceedings and Orders: E. Qualifying Acts, page 41, item 1",
+      "quotes": [
+        "the Court may deny the Petition."
+      ],
+      "limits": "The deskbook passage is about the court's discretion. It does not say how a denial is communicated to the filer or what the filer may do next.",
+      "rows": [
+        "U20"
+      ]
+    },
+    {
+      "id": "S22",
+      "topic": "A granted order is emailed to the petitioner within 24 hours",
+      "doc": "deskbook",
+      "where": "Section K, E-filing Considerations for Odyssey Counties, page 60",
+      "quotes": [
+        "If the ex parte Petition is granted by the Judicial Officer, the Order will be sent to the Petitioner through automated Odyssey within the next twenty-four (24) hours."
+      ],
+      "limits": "It describes the process in Odyssey counties. It is not a rule that sets a deadline.",
+      "rows": [
+        "T8",
+        "U21"
+      ]
+    },
+    {
+      "id": "S23",
+      "topic": "The state registry notifies law enforcement",
+      "doc": "deskbook",
+      "where": "D. Delivery of Protection Orders to Sheriff, page 40 (the second sentence is repeated in I. Delivery of Protection Orders to Sheriff, page 59)",
+      "quotes": [
+        "The POR takes care of notifications automatically to designated local law enforcement agencies.",
+        "Registration of the order occurs automatically as soon as the order is issued."
+      ],
+      "limits": "It does not say how soon law enforcement acts on the notice.",
+      "rows": [
+        "T8",
+        "U22"
+      ]
+    },
+    {
+      "id": "S24",
+      "topic": "The order goes into the clerk's queue so the sheriff can deliver it",
+      "doc": "deskbook",
+      "where": "Section K, E-filing Considerations for Odyssey Counties, page 60",
+      "quotes": [
+        "The ex parte Order will need to be placed into the Clerk's Office queue, so that the Sheriff's service of the Order on the Respondent may be effectuated."
+      ],
+      "limits": "It does not say how long the sheriff takes.",
+      "rows": [
+        "T8",
+        "U23"
+      ]
+    },
+    {
+      "id": "S25",
+      "topic": "Law enforcement delivers the order",
+      "doc": "deskbook",
+      "where": "D. Delivery of Protection Orders to Sheriff, page 40",
+      "quotes": [
+        "Law enforcement serves the Order on the Respondent."
+      ],
+      "limits": "It does not say how the filer is told that delivery happened.",
+      "rows": [
+        "T8",
+        "U24"
+      ]
+    },
+    {
+      "id": "S26",
+      "topic": "An order granted without delivery has no effect",
+      "doc": "deskbook",
+      "where": "Chapter 3, Ex Parte Proceedings and Orders: VI. E-filing Considerations for Odyssey Counties, B. Clerk's Office, page 52",
+      "quotes": [
+        "If the Ex Parte Protection Order is granted without service being made upon the Respondent, the Ex Parte Order will have no effect."
+      ],
+      "limits": "It does not say how long delivery takes or what the filer can do while waiting.",
+      "rows": [
+        "T8",
+        "U24"
+      ]
+    },
+    {
+      "id": "S27",
+      "topic": "How long an order lasts",
+      "doc": "deskbook",
+      "where": "Chapter 1: A. What is the Indiana Civil Protection Order Act, and what is a Protection Order?, page 19",
+      "quotes": [
+        "Protection Orders last for two (2) years, unless the Judge decides on a different duration."
+      ],
+      "limits": "The deskbook gives a different rule for an order protecting someone from a lifetime registrant. It does not give the end date for a particular order.",
+      "rows": [
+        "T9",
+        "U25",
+        "U27"
+      ]
+    },
+    {
+      "id": "S28",
+      "topic": "The clerk gives a referral to victim services",
+      "doc": "deskbook",
+      "where": "Chapter 2, Duties of Clerk: assistance the clerk provides under IC 34-26-5-3(d), page 31",
+      "quotes": [
+        "Referral to victim services, which may assist in completion of the forms or in representation of the Petitioner."
+      ],
+      "limits": "It does not name any service. The court chooses which to give.",
+      "rows": [
+        "P3"
+      ]
+    },
+    {
+      "id": "S29",
+      "topic": "Orders are emailed only where the county uses e-notices",
+      "doc": "guide",
+      "where": "Knowing what emails to expect, page 16",
+      "quotes": [
+        "Orders are issued from the county's case management system. Orders are emailed only to the attorneys of record and self-represented litigants on the case, and only if the county is using e-notices. Which types of orders are emailed varies by county."
+      ],
+      "limits": "It does not say which counties use e-notices.",
+      "rows": [
+        "P5"
+      ]
+    },
+    {
+      "id": "S30",
+      "topic": "Some counties use more than one case management system",
+      "doc": "guide",
+      "where": "Selecting a Case Management System, page 17",
+      "quotes": [
+        "Although most courts use only one Case Management System, some counties have elected to use more than one, requiring the filer to select which system to file into."
+      ],
+      "limits": "It does not say whether any of those systems is Odyssey.",
+      "rows": [
+        "P5"
+      ]
+    },
+    {
+      "id": "S31",
+      "topic": "For a protection order petition the clerk's grounds to reject are two, and a missing respondent address is not one",
+      "doc": "deskbook",
+      "where": "Chapter 2, Duties of Clerk, page 31",
+      "quotes": [
+        "The Clerk should not reject a Petition because it fails to provide Respondent's address, date of birth, or other identifying information.",
+        "The grounds for rejecting an electronically filed Petition are controlled by Indiana Rules of Trial Procedure 88(b) (filer selects an incorrect case management system or the filer requests rejection)."
+      ],
+      "limits": "It cites Rule 88(b), while the rule text we hold numbers the grounds under 88(A)(1). It does not say what a clerk does with a petition that has other gaps.",
+      "rows": [
+        "T4",
+        "U07"
+      ]
+    }
+  ],
+  "no_published_source": [
+    {
+      "row": "U10",
+      "note": "Rule 88 gives three business days to fix a returned filing and does not say what happens after that. This is a question for the client."
+    },
+    {
+      "row": "U17",
+      "note": "The label is ours. The deskbook describes the two kinds of order and the court's choices but not a single event called a decision."
+    }
+  ]
+}

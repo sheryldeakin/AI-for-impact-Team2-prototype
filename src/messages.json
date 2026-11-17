@@ -1,0 +1,46 @@
+{
+  "_note": "Every message the automation can send, written once. Nothing is generated. A filer may share a phone or an email account with the person they are filing against, so no message names the case type, the other person, or the word protection, and a text or call never states what happened. tests/test_messages.js fails the build if a banned word appears in any template.",
+  "channels": ["email", "text", "call"],
+  "kinds": {
+    "received": {
+      "label": "Filing received",
+      "email": { "subject": "An update on your court filing", "body": "We received your court filing {num}. Sign in to see where it is: {link}" },
+      "text": "Court update: there is news on your filing. Sign in to see it: {link}",
+      "call": "This is a message from the court about your filing. There is an update. Please sign in to the court website to see it, or call the clerk's office."
+    },
+    "returned": {
+      "label": "Sent back for a correction",
+      "email": { "subject": "An update on your court filing", "body": "Your court filing {num} needs a correction by {date}. Sign in to see what to fix: {link}. A filing fixed by that date keeps its original filing date." },
+      "text": "Court update: there is news on your filing. Sign in to see it: {link}",
+      "call": "This is a message from the court about your filing. There is an update. Please sign in to the court website to see it, or call the clerk's office."
+    },
+    "fixed": {
+      "label": "Fix received",
+      "email": { "subject": "An update on your court filing", "body": "We received the fix for your court filing {num}. Sign in to see where it is: {link}" },
+      "text": "Court update: there is news on your filing. Sign in to see it: {link}",
+      "call": "This is a message from the court about your filing. There is an update. Please sign in to the court website to see it, or call the clerk's office."
+    },
+    "filed": {
+      "label": "Filing accepted by the clerk",
+      "email": { "subject": "An update on your court filing", "body": "The clerk has accepted your court filing {num}. Sign in to see where it is: {link}" },
+      "text": "Court update: there is news on your filing. Sign in to see it: {link}",
+      "call": "This is a message from the court about your filing. There is an update. Please sign in to the court website to see it, or call the clerk's office."
+    },
+    "update": {
+      "label": "Any later update",
+      "email": { "subject": "An update on your court filing", "body": "There is a new update on your court filing {num}. Sign in to see it: {link}" },
+      "text": "Court update: there is news on your filing. Sign in to see it: {link}",
+      "call": "This is a message from the court about your filing. There is an update. Please sign in to the court website to see it, or call the clerk's office."
+    }
+  },
+  "triggers": {
+    "U01": "received",
+    "U08": "returned",
+    "U09": "fixed",
+    "U11": "filed",
+    "U18": "update",
+    "U20": "update",
+    "U21": "update",
+    "U25": "update"
+  }
+}

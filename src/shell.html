@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protection order e-filing</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<script>/* The demo controls show only when the address ends in ?controls=1. */
+if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.add("no-proto");</script>
+
+<div class="proto" role="region" aria-label="Demo controls">
+  <div class="proto-in">
+    <strong>Demo controls</strong>
+    <label>Synthetic filing
+      <select id="scenario">
+        <option value="returned">Sent back by the clerk</option>
+        <option value="judge">Fixed and with a judge</option>
+        <option value="inforce">Order in force</option>
+      </select>
+    </label>
+    <label>What the court can supply
+      <select id="level">
+        <option value="A">A: court staff click the stage</option>
+        <option value="B">A + B: e-filing system events</option>
+        <option value="C" selected>A + B + C: Odyssey events</option>
+      </select>
+    </label>
+    <span class="note">Answers in Prepare stay in this tab’s memory only and are gone when it closes. Every date in Track comes from a synthetic event; nothing is estimated. The stages follow the court's general e-filing guide; which updates a protection order filer gets today is not yet confirmed.</span>
+  </div>
+</div>
+
+<header class="bar">
+  <div class="seal" aria-hidden="true"></div>
+  <div><div class="t1">Indiana Judicial Branch</div><div class="t2">Protection order e-filing</div></div>
+  <div class="tabs" role="tablist" aria-label="Prepare or track">
+    <button type="button" role="tab" id="tab-prep" aria-selected="true" aria-controls="view-prep">1. Prepare your petition</button>
+    <button type="button" role="tab" id="tab-track" aria-selected="false" aria-controls="view-track">2. Track your filing</button>
+    <button type="button" role="tab" id="tab-clerk" aria-selected="false" aria-controls="view-clerk" class="staff">3. Clerk review (court staff)</button>
+  </div>
+  <div class="right">Signed in</div>
+</header>
+
+<div class="layout">
+  <main>
+    <div class="col">
+      <section class="view" id="view-prep" role="tabpanel" aria-labelledby="tab-prep">
+        <h1>Petition for an order for protection</h1>
+        <p class="sub lead">Take your time. Asking the court for protection is a big step, and you can do it one question at a time, at your own pace.</p>
+        <p class="sub">You do not have to do this alone. Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help. If you are in danger now, call 911.</p>
+        <div id="prep-root"></div>
+      </section>
+
+      <section class="view" id="view-track" role="tabpanel" aria-labelledby="tab-track" hidden>
+        <h1>Your court filing</h1>
+        <p class="sub">Filing <b id="fnum"></b>, sent <b id="fsent"></b></p>
+
+        <section class="tracker" aria-label="Where your filing is">
+          <div class="tk-top" aria-live="polite">
+            <p class="tk-step" id="tk-step"></p>
+            <p class="tk-name" id="tk-name"></p>
+            <p class="tk-plain" id="tk-plain"></p>
+            <span class="tk-fix" id="tk-fix" hidden></span>
+          </div>
+          <ol class="segs" id="segs"></ol>
+          <div class="groups" aria-hidden="true"><span>E-filing system</span><span>County case system</span></div>
+        </section>
+
+        <section class="detail" id="detail" aria-live="polite"></section>
+
+        <div id="filer-extras" class="stack" hidden></div>
+
+        <p class="foot">This tracker shows no estimated times. A time appears only where a rule or the court’s guidance sets one. Questions? Use <b>What is this?</b> on any line, ask the guide, or contact your county clerk’s office. Court staff cannot give legal advice.</p>
+      </section>
+
+      <section class="view" id="view-clerk" role="tabpanel" aria-labelledby="tab-clerk" hidden>
+        <h1>Clerk review</h1>
+        <p class="sub staff-note">Court staff view. It works on the same filing as Track your filing. Nothing here sends a real message: each message is shown as it would go out, from fixed wording.</p>
+        <div id="clerk-root" class="stack"></div>
+      </section>
+      <p class="demo-note">Demonstration with made-up data. Nothing you enter here is sent to a court.</p>
+    </div>
+  </main>
+
+  <aside class="guide" id="guide" aria-labelledby="g-title">
+    <div class="g-head">
+      <div class="ava" aria-hidden="true">?</div>
+      <div><span class="gt" id="g-title">Guide</span><span class="gs" id="g-sub"></span></div>
+      <button class="g-close" id="g-close" type="button">Hide</button>
+    </div>
+    <p class="g-hint">Words that are <u>bold and underlined</u> have a definition from the court’s own documents. Tap one to see it, or ask “What does … mean?”</p>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="g-foot">
+      <div class="sugg" id="sugg"></div>
+      <div class="send" id="send">
+        <input id="draft" type="text" autocomplete="off" placeholder="Message the guide" aria-label="Message the guide">
+        <button type="button" id="sendbtn" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </div>
+      <p class="fine">The guide only quotes documents the Indiana courts publish. It can’t see your case or change your filing.</p>
+    </div>
+  </aside>
+  <aside class="rail"><button type="button" id="rail">Questions about this page</button></aside>
+  <button class="fab" id="fab" type="button">Questions about this page</button>
+</div>
+
+<script id="register" type="application/json">__REG__</script>
+<script id="petition-urls" type="application/json">__PETURLS__</script>
+<script>
+__SCRIPTS__
+</script>
+</body>
+</html>
