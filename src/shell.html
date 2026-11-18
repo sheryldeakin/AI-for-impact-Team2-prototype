@@ -14,7 +14,7 @@ __STYLE__
 </head>
 <body>
 <script>/* The demo controls show only when the address ends in ?controls=1. */
-if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.add("no-proto");</script>
+if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.add("no-proto", "at-home");</script>
 
 <div class="proto" role="region" aria-label="Demo controls">
   <div class="proto-in">
@@ -41,12 +41,67 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
   <div class="seal" aria-hidden="true"></div>
   <div><div class="t1">Indiana Judicial Branch</div><div class="t2">Protection order e-filing</div></div>
   <div class="tabs" role="tablist" aria-label="Prepare or track">
-    <button type="button" role="tab" id="tab-prep" aria-selected="true" aria-controls="view-prep">1. Prepare your petition</button>
-    <button type="button" role="tab" id="tab-track" aria-selected="false" aria-controls="view-track">2. Track your filing</button>
-    <button type="button" role="tab" id="tab-clerk" aria-selected="false" aria-controls="view-clerk" class="staff">3. Clerk review (court staff)</button>
+    <button type="button" role="tab" id="tab-prep" aria-selected="true" aria-controls="view-prep">Prepare your petition</button>
+    <button type="button" role="tab" id="tab-track" aria-selected="false" aria-controls="view-track">Track your filing</button>
+    <button type="button" role="tab" id="tab-clerk" aria-selected="false" aria-controls="view-clerk" class="staff">Clerk review</button>
   </div>
-  <div class="right">Signed in</div>
+  <div class="acct"><span id="who"></span><button type="button" id="logout">Log out</button></div>
 </header>
+
+<main class="front" id="front">
+  <div class="col">
+    <section id="home" aria-labelledby="home-t">
+      <h1 id="home-t">Prepare and track a petition for an order for protection</h1>
+      <p class="sub lead">This site helps you get a petition ready, shows what is missing before you file, and tells you where your filing is afterward.</p>
+      <div class="roles">
+        <div class="card role">
+          <h2>I am asking for a protection order</h2>
+          <ul>
+            <li>Answer one question at a time, at your own pace.</li>
+            <li>See why the form asks each question, in the court’s own words.</li>
+            <li>See what is still missing before you file.</li>
+            <li>Follow your filing after you send it, and fix it if it is sent back.</li>
+          </ul>
+          <button type="button" class="btn" data-enter="filer">Sign in to start</button>
+        </div>
+        <div class="card role">
+          <h2>I work at a court</h2>
+          <ul>
+            <li>Open a filing and see what an automatic check found missing.</li>
+            <li>Choose what goes in the notice, and return the filing with a date to fix it by.</li>
+            <li>Record each step, so the filer can see where the filing is.</li>
+          </ul>
+          <button type="button" class="btn" data-enter="clerk">Court staff sign in</button>
+        </div>
+      </div>
+      <p class="sub help-now">If you are in danger now, call 911. Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help.</p>
+      <div class="card bg-entry">
+        <h2>Background</h2>
+        <p>How filing works in Indiana today, what this prototype adds, and what other states and vendors already offer.</p>
+        <nav class="bg-links" aria-label="Background pages">__BG_TABS__</nav>
+      </div>
+    </section>
+
+    <section id="bg" aria-label="Background" hidden>
+      <button type="button" class="link" id="bg-back">Back to the home page</button>
+      <nav class="bg-nav" id="bg-nav" aria-label="Background pages">__BG_TABS__</nav>
+      __BG_PAGES__
+    </section>
+
+    <section id="signin" class="signin" aria-labelledby="si-t" hidden>
+      <h1 id="si-t">Sign in</h1>
+      <p class="sub" id="si-sub"></p>
+      <div class="card">
+        <div class="fld"><label for="si-user">Email or phone number</label><input id="si-user" type="text" disabled></div>
+        <div class="fld"><label for="si-pass">Password</label><input id="si-pass" type="password" disabled></div>
+        <p class="si-note">Accounts are not set up in this demonstration, so these boxes are switched off. Nothing is checked or stored.</p>
+        <button type="button" class="btn" id="si-go">Continue</button>
+        <button type="button" class="link" id="si-back">Back to the home page</button>
+      </div>
+    </section>
+    <p class="demo-note">Demonstration with made-up data. Nothing you enter here is sent to a court.</p>
+  </div>
+</main>
 
 <div class="layout">
   <main>

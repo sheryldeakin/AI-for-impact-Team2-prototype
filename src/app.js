@@ -273,4 +273,58 @@
   });
   trk.reset();
   show("prep");
+
+  /* ---- home page, sign-in and log out. There are no real accounts: the button on the sign-in
+     page lets the demo in. Signing out returns to the home page and keeps the filing in memory,
+     so a filing sent as the petitioner can be opened as the clerk and followed again afterward. ---- */
+  var rootEl = document.documentElement, pendingRole = null;
+  var ROLES = {
+    filer: { who: "demo petitioner", title: "Sign in to your filing", sub: "Prepare a petition, or follow one you have sent.", go: "Continue as demo petitioner" },
+    clerk: { who: "demo clerk", title: "Court staff sign in", sub: "Review filings and return them for correction.", go: "Continue as demo clerk" }
+  };
+  function part(id, on) { document.getElementById(id).hidden = !on; }
+  function goHome() {
+    rootEl.classList.remove("role-filer", "role-clerk");
+    rootEl.classList.add("at-home");
+    part("home", true); part("signin", false); part("bg", false);
+    window.scrollTo(0, 0);
+  }
+  /* The Background pages are public: reached from the home page, with no sign-in. */
+  function showBackground(n) {
+    part("home", false); part("signin", false); part("bg", true);
+    Array.prototype.forEach.call(document.querySelectorAll(".bg-page"), function (p) { p.hidden = p.id !== "bg-" + n; });
+    Array.prototype.forEach.call(document.querySelectorAll("#bg-nav [data-bg]"), function (b) {
+      if (b.getAttribute("data-bg") === String(n)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+    var h = document.querySelector("#bg-" + n + " h1");
+    h.setAttribute("tabindex", "-1"); h.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-bg]"), function (b) {
+    b.addEventListener("click", function () { showBackground(b.getAttribute("data-bg")); });
+  });
+  document.getElementById("bg-back").addEventListener("click", goHome);
+  function askSignIn(r) {
+    pendingRole = r;
+    document.getElementById("si-t").textContent = ROLES[r].title;
+    document.getElementById("si-sub").textContent = ROLES[r].sub;
+    document.getElementById("si-go").textContent = ROLES[r].go;
+    part("home", false); part("signin", true);
+    window.scrollTo(0, 0);
+    document.getElementById("si-go").focus();
+  }
+  function enter(r) {
+    rootEl.classList.remove("at-home", "role-filer", "role-clerk");
+    rootEl.classList.add("role-" + r);
+    document.getElementById("who").textContent = "Signed in as " + ROLES[r].who;
+    show(r === "clerk" ? "clerk" : (wired ? "track" : "prep"));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-enter]"), function (b) {
+    b.addEventListener("click", function () { askSignIn(b.getAttribute("data-enter")); });
+  });
+  document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
+  document.getElementById("si-back").addEventListener("click", goHome);
+  document.getElementById("logout").addEventListener("click", goHome);
+  if (rootEl.classList.contains("at-home")) goHome();
+  else document.getElementById("who").textContent = "Demo controls on";
 })();

@@ -212,9 +212,66 @@ with sync_playwright() as p:
     plain.goto(PAGE_PLAIN)
     plain.wait_for_timeout(300)
     check(not plain.locator(".proto").is_visible(), "the plain page shows no demo controls", "the plain page still shows the demo controls")
-    check(plain.locator(".demo-note").is_visible(), "the plain page says it is a demonstration", "the plain page has no demonstration line")
+    check(plain.locator(".front .demo-note").is_visible(), "the plain page says it is a demonstration", "the plain page has no demonstration line")
+
+    # The plain page opens on the home page: two ways in, no tabs, nothing of the petition showing
+    shown = lambda sel: plain.locator(sel).is_visible()
+    check(shown("#home") and plain.locator("#home [data-enter]").count() == 2, "the plain page opens on a home page with two ways in", "the plain page does not open on the home page")
+    check(not shown("#tab-prep") and not shown("#prep-root") and not shown("#logout"), "the home page shows no tabs, no petition and no Log out", "the home page shows part of the signed-in page")
+
+    # Background: three public pages from the home page, no sign-in, and a way back
+    check(plain.locator("#home [data-bg]").count() == 3, "the home page links three Background pages", "the home page does not link three Background pages")
+    plain.locator("#home [data-bg='0']").click()
+    check(shown("#bg-0") and not shown("#home") and not shown("#bg-1") and not shown("#tab-prep"), "a Background page opens without signing in", "the first Background page did not open")
+    check("Indiana" in plain.locator("#bg-0 h1").inner_text() and plain.locator("#bg-0 .bg-sec").count() >= 4, "the first page has a section for each system", "the first Background page has too few sections")
+    plain.wait_for_timeout(300)
+    drawn = plain.evaluate("Array.from(document.querySelectorAll('#bg-0 .bg-shot img')).filter(i => i.complete && i.naturalWidth > 100 && i.alt.length > 10 && i.getBoundingClientRect().height > 50).length")
+    check(drawn == 4, "four system pictures are drawn, each with a description", "only %d of 4 system pictures are drawn with a description" % drawn)
+    plain.locator("#bg-nav [data-bg='1']").click()
+    check(plain.locator("#bg-1 .bg-quote").count() >= 3 and plain.locator("#bg-1 details.bg-more").count() == 1 and plain.locator("#bg-1 .bg-today li").count() >= 8, "the second page uses short points, pulled-out quotations and one part that opens", "the second Background page lost its points, quotations or the part that opens")
+    plain.locator("#bg-1 details.bg-more summary").click()
+    check("course of conduct" in plain.locator("#bg-1 details.bg-more").inner_text(), "the stalking example opens in full", "the stalking example did not open")
+    check(shown("#bg-1") and not shown("#bg-0") and plain.locator("#bg-1 .bg-pair").count() == 3, "the second page sets Today beside What this adds, three times", "the second Background page is not laid out in pairs")
+    check(plain.locator("#bg-nav [aria-current='page']").count() == 1, "the open Background page is marked in its menu", "the Background menu does not mark the open page")
+    plain.locator("#bg-nav [data-bg='2']").click()
+    check(shown("#bg-2") and plain.locator("#bg-2 table").count() == 2, "the third page has its two tables", "the third Background page lost a table")
+    bad = plain.evaluate("Array.from(document.querySelectorAll('#bg a')).filter(a => !/^https:\\/\\//.test(a.getAttribute('href')) || a.target !== '_blank').length")
+    n_links = plain.locator("#bg a").count()
+    check(bad == 0 and n_links >= 20, "every Background link is an https link that opens in a new tab (%d)" % n_links, "%d of %d Background links are not https links in a new tab" % (bad, n_links))
+    for w in (390, 1400):
+        plain.set_viewport_size({"width": w, "height": 1000})
+        for n in ("0", "1", "2"):
+            plain.locator("#bg-nav [data-bg='%s']" % n).click()
+            over = plain.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
+            check(not over, "Background page %s has no sideways scroll at %d px" % (n, w), "Background page %s scrolls sideways at %d px" % (n, w))
+    plain.locator("#bg-back").click()
+    check(shown("#home") and not shown("#bg"), "Back returns from Background to the home page", "Back did not return from Background")
+
+    # Petitioner: sign-in page, then Prepare and Track only
+    plain.locator("[data-enter='filer']").click()
+    check(shown("#signin") and not shown("#home") and plain.locator("#si-user").is_disabled() and plain.locator("#si-pass").is_disabled(), "the sign-in page shows, with its boxes switched off", "the petitioner sign-in page is wrong")
+    plain.locator("#si-back").click()
+    check(shown("#home"), "Back returns to the home page", "Back did not return to the home page")
+    plain.locator("[data-enter='filer']").click()
+    plain.locator("#si-go").click()
+    check(shown("#tab-prep") and shown("#tab-track") and not shown("#tab-clerk"), "a petitioner sees Prepare and Track, not Clerk review", "a petitioner sees the wrong tabs")
+    check("petitioner" in plain.locator("#who").inner_text() and shown("#prep-root"), "the bar says who is signed in and the petition shows", "the petitioner did not land on the petition")
     plain.locator("#tab-track").click()
-    check("Stage" in plain.locator("#tk-step").inner_text(), "Track still works without the controls showing", "Track broke without the controls")
+    check("Stage" in plain.locator("#tk-step").inner_text(), "Track works for a petitioner", "Track broke for a petitioner")
+
+    # Log out returns to the home page; the clerk then sees Clerk review only
+    plain.locator("#logout").click()
+    check(shown("#home") and not shown("#tab-track"), "Log out returns to the home page", "Log out did not return to the home page")
+    plain.locator("[data-enter='clerk']").click()
+    check("Court staff" in plain.locator("#si-t").inner_text(), "the clerk's sign-in page is titled for court staff", "the clerk's sign-in page has the wrong title")
+    plain.locator("#si-go").click()
+    check(shown("#tab-clerk") and not shown("#tab-prep") and not shown("#tab-track") and shown("#clerk-root"), "a clerk sees Clerk review only", "a clerk sees the wrong tabs")
+    plain.locator("#logout").click()
+    check(shown("#home"), "the clerk's Log out returns to the home page", "the clerk's Log out did not return home")
+    for w in (390, 820):
+        plain.set_viewport_size({"width": w, "height": 900})
+        over = plain.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
+        check(not over, "the home page has no sideways scroll at %d px" % w, "the home page scrolls sideways at %d px" % w)
     plain.close()
 
     if errors:

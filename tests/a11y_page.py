@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.environ.get("PAGE_URL") or ("file:///" + os.path.join(HERE, "..", "indiana-filing.html").replace("\\", "/"))
+PAGE_PLAIN = PAGE
 PAGE += ("&" if "?" in PAGE else "?") + "controls=1"
 CHROME = sys.argv[1] if len(sys.argv) > 1 else "C:/Program Files/Google/Chrome/Application/chrome.exe"
 AXE = os.path.join(HERE, "vendor", "axe.min.js")
@@ -94,6 +95,20 @@ with sync_playwright() as p:
             tab.click()
             pg.wait_for_timeout(250)
             scan(pg, theme, "Tab: " + name)
+        # The home page, the sign-in page and the signed-in bar, as a visitor sees them
+        pg.goto(PAGE_PLAIN)
+        pg.wait_for_timeout(300)
+        pg.add_script_tag(path=AXE)
+        scan(pg, theme, "Home page")
+        pg.locator("#home [data-bg='0']").click()
+        for n in ("0", "1", "2"):
+            pg.locator("#bg-nav [data-bg='%s']" % n).click()
+            scan(pg, theme, "Background page " + n)
+        pg.locator("#bg-back").click()
+        pg.locator("[data-enter='filer']").click()
+        scan(pg, theme, "Sign-in page")
+        pg.locator("#si-go").click()
+        scan(pg, theme, "Signed in as a petitioner")
         ctx.close()
 
     # Keyboard: Tab through the first page; every stop must be visible, named and show focus

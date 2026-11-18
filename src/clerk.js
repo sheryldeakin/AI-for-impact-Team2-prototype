@@ -148,7 +148,7 @@
     function render() {
       var ph = phase();
       if (ph === "none") {
-        el.innerHTML = '<section class="card"><h2>No filings in the queue</h2><p>Submit a petition under <b>1. Prepare your petition</b> and it appears here, or load a sample filing to try this page on its own.</p><button type="button" class="btn" data-act="sample">Load a sample filing</button></section>';
+        el.innerHTML = '<section class="card"><h2>No filings in the queue</h2><p>A petition appears here when a petitioner sends one. To try this page on its own, load a sample filing.</p><button type="button" class="btn" data-act="sample">Load a sample filing</button></section>';
         return;
       }
       var stage = filing.stage(), st = D.STAGES[stage - 1], pr = filing.prefs();

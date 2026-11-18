@@ -6,6 +6,8 @@ One page for one filing, in three views:
 2. **Track your filing**: the nine-stage tracker. The filer chooses email, text or a phone call for updates, and can send a fixed document when a filing is returned.
 3. **Clerk review (court staff)**: the clerk opens the filing, returns it for correction with a reason and a fix-by date (or accepts it), and the court-system events (Odyssey) are stepped with one button each.
 
+The page opens on a home page with two ways in, a petitioner and court staff. Each has a sign-in page with a demo button; there are no real accounts, so the sign-in protects nothing. A petitioner sees the first two views and court staff the third. Log out returns to the home page and keeps the filing in memory. Three public Background pages are linked from the home page. Adding `?controls=1` to the address skips the home page, shows all three views and the demo controls; the browser tests use it.
+
 Submitting the petition creates the filing. What the clerk does appears on Track, and the messages the automation sends appear on both sides. One guide sits beside all three views.
 
 Live: https://indiana-filing-prototype.vercel.app (synthetic data only; nothing is sent to anyone).
@@ -57,7 +59,9 @@ Deploy only that folder.
 | `src/clerk.js` | The clerk review view. |
 | `src/messages.json` | Every message the automation can send, written once. |
 | `src/tracker-lookup.json` | The sentence each "What is this?" button shows first, copied from a court document. |
-| `src/app.js` | Tabs, the guide panel, and the hand-offs between views. |
+| `src/app.js` | Tabs, the guide panel, the hand-offs between views, and the home page, sign-in and log out. |
+| `src/background.md` | The text of the three public Background pages. `build.py` turns it into the pages; its docstring lists the marks the file may use. |
+| `src/shots/` | Screenshots of each Indiana system's public opening page, taken 17 November 2026, shown on the first Background page. |
 | `tests/probes.json` | The red team set. A prompt that should have been refused and was not goes in here the same day. |
 
 ## The guide's four prohibitions

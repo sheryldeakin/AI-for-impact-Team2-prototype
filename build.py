@@ -145,6 +145,111 @@ def petition_icons():
     return out
 
 
+def background_pages():
+    """The Background pages, from src/background.md. Returns (tab buttons, pages) as HTML.
+
+    The file uses a small part of Markdown: '# ' starts a page, '## ' a section, then paragraphs,
+    '- ' lists, tables, **bold** and [text](https://...) links. Also:
+      ':: Name'             starts a column: the first in a section is the left one, the next the right
+      '> words'             a pulled-out quotation, with '>> who said it' on the line after
+      '+++ Title' ... '+++' a part the reader opens to see
+      '![alt](shots/x.jpg) caption'   a picture from src/shots, embedded in the page
+    """
+    import html
+
+    def inline(s):
+        s = html.escape(s, quote=False)
+        s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
+        s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+        if "](" in s or "**" in s or "[[" in s:
+            raise SystemExit("background.md: a link or bold mark could not be read: " + s[:80])
+        return s
+
+    def blocks(lines):
+        out, i, col = [], 0, None
+
+        def close():
+            nonlocal col
+            if col:
+                out.append("</div>" + ("</div>" if col == "adds" else ""))
+            col = None
+
+        while i < len(lines):
+            ln = lines[i]
+            if not ln.strip():
+                i += 1
+            elif ln.startswith("|"):
+                rows = []
+                while i < len(lines) and lines[i].startswith("|"):
+                    rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                    i += 1
+                head, body = rows[0], rows[2:]
+                t = '<div class="bg-table" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on a small screen"><table><thead><tr>' + "".join("<th scope=\"col\">%s</th>" % inline(c) for c in head) + "</tr></thead><tbody>"
+                for r in body:
+                    t += "<tr>" + "".join(("<th scope=\"row\">%s</th>" if k == 0 else "<td>%s</td>") % inline(c) for k, c in enumerate(r)) + "</tr>"
+                out.append(t + "</tbody></table></div>")
+            elif ln.startswith("- "):
+                items = []
+                while i < len(lines) and lines[i].startswith("- "):
+                    items.append("<li>%s</li>" % inline(lines[i][2:].strip()))
+                    i += 1
+                out.append("<ul>" + "".join(items) + "</ul>")
+            elif ln.startswith(":: "):
+                name = ln[3:].strip()
+                if col == "today":
+                    out.append('</div><div class="bg-adds">')
+                    col = "adds"
+                else:
+                    close()
+                    out.append('<div class="bg-pair"><div class="bg-today">')
+                    col = "today"
+                out.append('<h3 class="bg-col">%s</h3>' % inline(name))
+                i += 1
+            elif ln.startswith(">"):
+                quote, who = [], []
+                while i < len(lines) and lines[i].startswith(">"):
+                    (who if lines[i].startswith(">>") else quote).append(lines[i].lstrip(">").strip())
+                    i += 1
+                out.append('<figure class="bg-quote"><blockquote><p>“%s”</p></blockquote><figcaption>%s</figcaption></figure>' % (inline(" ".join(quote)), inline(" ".join(who))))
+            elif ln.startswith("+++ "):
+                inner, i = [], i + 1
+                while i < len(lines) and lines[i].strip() != "+++":
+                    inner.append(lines[i])
+                    i += 1
+                i += 1
+                out.append('<details class="bg-more"><summary>%s</summary>%s</details>' % (inline(ln[4:].strip()), blocks(inner)))
+            elif ln.startswith("!["):
+                m = re.match(r"!\[([^\]]+)\]\(([\w./-]+)\)\s*(.*)$", ln)
+                if not m:
+                    raise SystemExit("background.md: a picture line could not be read: " + ln[:80])
+                import base64
+                data = base64.b64encode(open(os.path.join(SRC, m.group(2).replace("/", os.sep)), "rb").read()).decode("ascii")
+                out.append('<figure class="bg-shot"><img src="data:image/jpeg;base64,%s" alt="%s" width="960" height="570"><figcaption>%s</figcaption></figure>'
+                           % (data, html.escape(m.group(1)), inline(m.group(3))))
+                i += 1
+            else:
+                out.append("<p>%s</p>" % inline(ln.strip()))
+                i += 1
+        close()
+        return "".join(out)
+
+    text = read(os.path.join(SRC, "background.md"))
+    pages, tabs = [], []
+    for n, chunk in enumerate(re.split(r"(?m)^# ", text)[1:]):
+        lines = chunk.splitlines()
+        title, rest = lines[0].strip(), "\n".join(lines[1:])
+        secs = re.split(r"(?m)^## ", rest)
+        body = blocks(secs[0].splitlines())
+        for sec in secs[1:]:
+            sl = sec.splitlines()
+            body += '<section class="card bg-sec"><h2>%s</h2>%s</section>' % (inline(sl[0].strip()), blocks(sl[1:]))
+        tabs.append('<button type="button" data-bg="%d">%s</button>' % (n, inline(title)))
+        pages.append('<article class="bg-page" id="bg-%d" hidden><h1>%s</h1>%s<p class="bg-date">Last checked 17 November 2026.</p></article>' % (n, inline(title), body))
+    if len(pages) != 3:
+        raise SystemExit("background.md: expected 3 pages, found %d" % len(pages))
+    return "".join(tabs), "".join(pages)
+
+
 def main():
     quotes, faults = check_petition()
     print("petition quotations: %d, %d not found" % (len(quotes), len(faults)))
@@ -179,6 +284,8 @@ def main():
     page = page.replace("__STYLE__", style).replace("__SCRIPTS__", "\n".join(parts).replace("</script", "<\\/script"))
     page = page.replace("__REG__", json.dumps(reg, ensure_ascii=False).replace("</", "<\\/"))
     page = page.replace("__PETURLS__", json.dumps(urls))
+    bg_tabs, bg_pages = background_pages()
+    page = page.replace("__BG_TABS__", bg_tabs).replace("__BG_PAGES__", bg_pages)
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(page)
     print("wrote", os.path.basename(OUT), len(page), "bytes")

@@ -122,7 +122,7 @@ with sync_playwright() as p:
         pg.evaluate("document.documentElement.setAttribute('data-theme','%s')" % theme)
         for tab in ("#tab-prep", "#tab-track"):
             pg.locator(tab).click()
-            if not pg.locator("main").inner_text().strip():
+            if not pg.locator(".layout main").inner_text().strip():  # the home page is a second main, hidden here
                 fault("blank page in %s theme on %s" % (theme, tab))
     print("ok    both themes draw both views")
 
