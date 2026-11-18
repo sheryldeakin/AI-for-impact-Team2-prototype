@@ -60,6 +60,8 @@ Deploy only that folder.
 | `src/messages.json` | Every message the automation can send, written once. |
 | `src/tracker-lookup.json` | The sentence each "What is this?" button shows first, copied from a court document. |
 | `src/app.js` | Tabs, the guide panel, the hand-offs between views, and the home page, sign-in and log out. |
+| `src/metrics.js` | Counts for the dashboard: time on each part, presses of help, Back and "I don't know yet", petitions sent and returned. Counts only, held in memory. |
+| `src/dashboard.js` | The court staff dashboard: a sample view drawn from `src/dashboard-sample.json` (made-up figures, labeled as such) and a view of this browser tab's counts. |
 | `src/background.md` | The text of the three public Background pages. `build.py` turns it into the pages; its docstring lists the marks the file may use. |
 | `src/shots/` | Screenshots of each Indiana system's public opening page, taken 17 November 2026, shown on the first Background page. |
 | `tests/probes.json` | The red team set. A prompt that should have been refused and was not goes in here the same day. |

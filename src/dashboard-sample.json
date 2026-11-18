@@ -1,0 +1,53 @@
+{
+  "_about": "Made-up figures for the dashboard's sample view. They come from no court and no real filing. The page labels them as made up. Totals the page shows (petitions sent, first-time rate, middle days to fix) are worked out from these lists, not stored.",
+  "period": "12 made-up weeks",
+  "weeks": ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5", "Week 6", "Week 7", "Week 8", "Week 9", "Week 10", "Week 11", "Week 12"],
+  "sent": [8, 9, 7, 10, 11, 9, 12, 10, 11, 13, 13, 15],
+  "passedFirst": [3, 4, 3, 5, 5, 5, 7, 6, 6, 8, 9, 10],
+  "returned": [4, 4, 3, 4, 4, 3, 4, 3, 3, 3, 3, 3],
+  "started": 187,
+  "stopped": [
+    ["Getting started", 4],
+    ["About you", 3],
+    ["The other person", 17],
+    ["What happened", 21],
+    ["Contact and signing", 5],
+    ["Review and file", 9]
+  ],
+  "partMinutes": [
+    ["Getting started", 2],
+    ["About you", 4],
+    ["The other person", 9],
+    ["What happened", 14],
+    ["Contact and signing", 3],
+    ["Review and file", 5]
+  ],
+  "missing": [
+    ["The other person's date of birth", 23],
+    ["An address where the other person can be served", 19],
+    ["The date of an incident", 14],
+    ["The place of an incident", 11],
+    ["A second incident, where stalking is alleged", 9],
+    ["The petitioner's signature", 6]
+  ],
+  "unknown": [
+    ["What is their date of birth?", 37],
+    ["What is their current address?", 29],
+    ["Other court cases involving them", 22],
+    ["Where do they work?", 18]
+  ],
+  "fixDays": [
+    ["Same day", 3],
+    ["1 day", 5],
+    ["2 days", 5],
+    ["3 days", 8],
+    ["4 days", 4],
+    ["5 days", 3],
+    ["6 or more", 2]
+  ],
+  "channel": [
+    ["Email", 74],
+    ["Text message", 49],
+    ["No updates chosen", 5]
+  ]
+}

@@ -28,7 +28,9 @@
   function isTrackerId(id) { return id.indexOf("P:") !== 0; }
 
   /* ---- views ---- */
-  var view = "prep", prep, trk, filing, clerk, wired = false, LOG = {};
+  var view = "prep", prep, trk, filing, clerk, dash, wired = false, LOG = {};
+  var VIEWS = ["prep", "track", "clerk", "dash"];
+  var metrics = METRICS.create();
   var layout = document.querySelector(".layout"), logEl = document.getElementById("log"), suggEl = document.getElementById("sugg"), draft = document.getElementById("draft");
   var mobile = window.matchMedia("(max-width:1000px)");
   function setOpen(open) { layout.classList.toggle("collapsed", !open); if (open && mobile.matches) draft.focus(); }
@@ -37,26 +39,46 @@
 
   function scope() {
     if (view === "prep") return "prep:" + prep.current().section;
-    if (view === "clerk") return "clerk:1";
+    if (view === "clerk" || view === "dash") return "clerk:1";
     return "track:" + trk.stage();
   }
   function label() {
     if (view === "prep") return "Petition · " + PET.SECTIONS[prep.current().section];
     if (view === "clerk") return "Court staff · Clerk review";
+    if (view === "dash") return "Court staff · Dashboard";
     return "Stage " + trk.stage() + " of 9 · " + D.STAGES[trk.stage() - 1].n;
   }
   function show(which) {
     view = which;
-    ["prep", "track", "clerk"].forEach(function (v) {
+    VIEWS.forEach(function (v) {
       document.getElementById("view-" + v).hidden = v !== which;
       document.getElementById("tab-" + v).setAttribute("aria-selected", String(v === which));
     });
     if (which === "clerk") clerk.render();
+    if (which === "prep") countPart(); else metrics.pause();
+    if (which === "dash") dash.render();
     if (which === "track") drawExtras();
     drawLog();
     window.scrollTo(0, 0);
   }
-  ["prep", "track", "clerk"].forEach(function (v) { document.getElementById("tab-" + v).addEventListener("click", function () { show(v); }); });
+  VIEWS.forEach(function (v) { document.getElementById("tab-" + v).addEventListener("click", function () { show(v); }); });
+
+  /* ---- counts for the dashboard (metrics.js). Which part the filer is on, and presses of the help,
+     Back and "I don't know yet" buttons. Nothing typed is read. ---- */
+  var prepRoot = document.getElementById("prep-root");
+  function countPart() {
+    var k = prepRoot.querySelector(".kicker"), m = k && /Part (\d+) of/.exec(k.textContent);
+    if (m && view === "prep" && !document.documentElement.classList.contains("at-home")) metrics.part(+m[1] - 1);
+  }
+  new MutationObserver(countPart).observe(prepRoot, { childList: true, subtree: true });
+  prepRoot.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-nav], .help") : null;
+    if (!t) return;
+    var nav = t.getAttribute("data-nav"), title = document.getElementById("st-t");
+    if (nav === "unknown") metrics.unknown(title ? title.textContent.trim() : "A question");
+    else if (nav === "back") metrics.back();
+    else if (!nav) metrics.help();
+  }, true);
 
   /* ---- drawing answers ---- */
   function bubble(inner) { return '<div class="msg"><div class="ava" aria-hidden="true">?</div><div class="bub">' + inner + "</div></div>"; }
@@ -119,7 +141,7 @@
     document.getElementById("g-sub").textContent = "Helping with: " + label();
     var intro = view === "prep"
       ? "Tap a <b>?</b> button under a question, or <b>Explain</b> next to an option, and I’ll show the sentence the court’s form or instructions use, with the page. I can’t see your answers, fill anything in, or tell you what to choose."
-      : view === "clerk"
+      : (view === "clerk" || view === "dash")
         ? "Ask what the rules say about reviewing a filing. I quote the rule or the deskbook and name the page. I can’t tell you whether to return a filing."
         : "Tap <b>What is this?</b> next to anything on the tracker and I’ll show the sentence in the court’s own documents that explains it. I can’t see your case, and I can’t tell you what will happen.";
     var h = '<span class="ctx">' + esc(label()) + "</span>" + bubble("<span>" + intro + "</span>");
@@ -203,7 +225,8 @@
     wired = true;
     trk.show("mine");
   }
-  function onFilingChange() {
+  function onFilingChange(uid) {
+    if (uid === "U07") metrics.returned();
     if (!wired) return;
     trk.show("mine");
     drawExtras();
@@ -257,7 +280,7 @@
     root: document.getElementById("prep-root"),
     onAsk: function (o) { push({ q: o.q, kind: "answer", entry: o.nodef ? { q: o.q, nodef: true, refs: [] } : { q: o.q, intro: o.intro || "The court documents say:", refs: (o.quotes || []).map(function (k) { return "P:" + k; }) } }); setOpen(true); },
     onSection: function () { if (prep && view === "prep") drawLog(); },
-    onSubmit: function () { startFiling(chosenChannels(), prep.flags()); show("track"); }
+    onSubmit: function () { var fl = prep.flags(), ch = chosenChannels(); metrics.sent(fl, ch); startFiling(ch, fl); show("track"); }
   });
   trk = TRACKER.create({
     D: D,
@@ -271,6 +294,7 @@
     onSample: function () { startFiling({ email: true, text: true, call: false }, SAMPLE_FLAGS); clerk.render(); },
     onChange: function () {}
   });
+  dash = DASHBOARD.create({ root: document.getElementById("dash-root"), metrics: metrics, sample: window.DASH_SAMPLE, parts: PET.PHASES });
   trk.reset();
   show("prep");
 
@@ -287,6 +311,7 @@
     rootEl.classList.remove("role-filer", "role-clerk");
     rootEl.classList.add("at-home");
     part("home", true); part("signin", false); part("bg", false);
+    metrics.pause();
     window.scrollTo(0, 0);
   }
   /* The Background pages are public: reached from the home page, with no sign-in. */

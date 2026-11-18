@@ -44,6 +44,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
     <button type="button" role="tab" id="tab-prep" aria-selected="true" aria-controls="view-prep">Prepare your petition</button>
     <button type="button" role="tab" id="tab-track" aria-selected="false" aria-controls="view-track">Track your filing</button>
     <button type="button" role="tab" id="tab-clerk" aria-selected="false" aria-controls="view-clerk" class="staff">Clerk review</button>
+    <button type="button" role="tab" id="tab-dash" aria-selected="false" aria-controls="view-dash" class="staff">Dashboard</button>
   </div>
   <div class="acct"><span id="who"></span><button type="button" id="logout">Log out</button></div>
 </header>
@@ -56,23 +57,34 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
       <div class="roles">
         <div class="card role">
           <h2>I am asking for a protection order</h2>
-          <ul>
-            <li>Answer one question at a time, at your own pace.</li>
-            <li>See why the form asks each question, in the court’s own words.</li>
-            <li>See what is still missing before you file.</li>
-            <li>Follow your filing after you send it, and fix it if it is sent back.</li>
-          </ul>
+          <p class="role-how">What you do here, in order:</p>
+          <ol>
+            <li><b>Get ready.</b> See what it helps to have with you before you start.</li>
+            <li><b>Answer the questions.</b> One at a time, in six parts, at your own pace. Each one can show why the form asks it, in the court’s own words.</li>
+            <li><b>Check what is missing.</b> Before you send, a review page lists anything the court needs that is not there yet.</li>
+            <li><b>Send it and follow it.</b> A tracker shows where your filing is. If the clerk sends it back, it lists what to fix and the date to fix it by.</li>
+          </ol>
           <button type="button" class="btn" data-enter="filer">Sign in to start</button>
         </div>
         <div class="card role">
           <h2>I work at a court</h2>
-          <ul>
-            <li>Open a filing and see what an automatic check found missing.</li>
-            <li>Choose what goes in the notice, and return the filing with a date to fix it by.</li>
-            <li>Record each step, so the filer can see where the filing is.</li>
-          </ul>
+          <p class="role-how">What you do here, in order:</p>
+          <ol>
+            <li><b>Open a filing.</b> See what an automatic check found missing.</li>
+            <li><b>Decide.</b> Accept it, or tick what goes in the notice and set a date to fix it by.</li>
+            <li><b>Record each step.</b> The filer’s tracker moves on as you do.</li>
+            <li><b>See the counts.</b> A dashboard shows what is most often missing and where filers stop.</li>
+          </ol>
           <button type="button" class="btn" data-enter="clerk">Court staff sign in</button>
         </div>
+      </div>
+      <div class="card about-site">
+        <h2>What this site is, and is not</h2>
+        <ul>
+          <li><b>It is a class demonstration.</b> The data is made up, and nothing you enter is sent to a court.</li>
+          <li><b>It does not give legal advice.</b> The guide beside each page only quotes documents the Indiana courts publish.</li>
+          <li><b>It does not keep your answers.</b> They stay in this browser tab and are gone when you close it.</li>
+        </ul>
       </div>
       <p class="sub help-now">If you are in danger now, call 911. Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help.</p>
       <div class="card bg-entry">
@@ -139,6 +151,12 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
         <h1>Clerk review</h1>
         <p class="sub staff-note">Court staff view. It works on the same filing as Track your filing. Nothing here sends a real message: each message is shown as it would go out, from fixed wording.</p>
         <div id="clerk-root" class="stack"></div>
+      </section>
+
+      <section class="view" id="view-dash" role="tabpanel" aria-labelledby="tab-dash" hidden>
+        <h1>Dashboard</h1>
+        <p class="sub staff-note">Court staff view. It shows counts only: how filings fare at the automatic check, what is most often missing, and where filers slow down or stop.</p>
+        <div id="dash-root"></div>
       </section>
       <p class="demo-note">Demonstration with made-up data. Nothing you enter here is sent to a court.</p>
     </div>

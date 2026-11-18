@@ -277,7 +277,8 @@ def main():
     parts.append("window.MESSAGES = " + json.dumps(messages, ensure_ascii=False) + ";")
     parts.append("window.ICONS = " + json.dumps(petition_icons()) + ";")
     parts.append(read(os.path.join(SRC, "clerk-asks.js")))
-    for name in ("guide.js", "terms.js", "catalog.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "app.js"):
+    parts.append("window.DASH_SAMPLE = " + json.dumps(json.loads(read(os.path.join(SRC, "dashboard-sample.json"))), ensure_ascii=False) + ";")
+    for name in ("guide.js", "terms.js", "catalog.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "app.js"):
         parts.append(read(os.path.join(SRC, name)))
     style = read(os.path.join(SRC, "style.css")) + "\n" + read(os.path.join(SRC, "prepare.css"))
     page = read(os.path.join(SRC, "shell.html"))

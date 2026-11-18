@@ -22,6 +22,7 @@ steps += [
     ("messages: banned words, statuses in texts and calls", ["node", os.path.join(HERE, "test_messages.js")]),
     ("filing and clerk rules: who is sent what, when a return can go", ["node", os.path.join(HERE, "test_logic.js")]),
     ("petition branches: steps shown, requirements, answered", ["node", os.path.join(HERE, "test_petition.js")]),
+    ("dashboard counts: time per part, button presses, nothing typed is kept", ["node", os.path.join(HERE, "test_metrics.js")]),
     ("smoke: every stage, every step, no overflow, no errors", [sys.executable, "-I", os.path.join(HERE, "smoke_page.py")]),
     ("flow: intake, return, fix, accept, court events", [sys.executable, "-I", os.path.join(HERE, "flow_page.py")]),
     ("petition: gating, skip, review, rail, start over", [sys.executable, "-I", os.path.join(HERE, "prepare_page.py")]),
