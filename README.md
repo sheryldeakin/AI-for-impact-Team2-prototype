@@ -29,6 +29,7 @@ python -I tests/flow_page.py    # intake, track, clerk return, fix, accept, cour
 python -I tests/prepare_page.py # Next gating, Skip, requirements on touch, review links, rail, progress, Start over
 python -I tests/terms_page.py   # bold underlined defined words, "What does ... mean?" chips, no-definition answer
 python -I tests/a11y_page.py    # axe-core scan against WCAG 2.1 A and AA on every step and tab, both themes, plus keyboard focus
+python -I tests/settings_page.py # accessibility settings: each setting, where it is kept, no sideways scroll at any text size, axe in high contrast, read aloud
 ```
 
 The browser tests need Python with Playwright and a local Chrome (pass its path as the first argument if it is not in the default Windows location). The accessibility scan is automated only; it does not replace a pass with a screen reader.
@@ -66,7 +67,20 @@ Deploy only that folder.
 | `src/dashboard.js` | The court staff dashboard: a sample view drawn from `src/dashboard-sample.json` (made-up figures, labeled as such) and a view of this browser tab's counts. |
 | `src/background.md` | The text of the three public Background pages. `build.py` turns it into the pages; its docstring lists the marks the file may use. |
 | `src/shots/` | Screenshots of each Indiana system's public opening page, taken 17 November 2026, shown on the first Background page. |
+| `src/a11y-prefs.js` | The accessibility settings: what is chosen, where it is kept, and the attributes it puts on `<html>`. Runs in `<head>` so a theme or text size shows from the first frame. |
+| `src/a11y.js` | The Accessibility panel and read aloud. |
+| `src/a11y.css` | The panel and the read-aloud bar, then what each setting does to the page. Loaded last. |
 | `tests/probes.json` | The red team set. A prompt that should have been refused and was not goes in here the same day. |
+
+## Accessibility settings
+
+An **Accessibility** button in the masthead (and a link in the footer) opens a panel. Every change shows at once.
+
+- **Read aloud.** "Read this page aloud" reads the page that is showing, one block at a time, and marks the block being read; a bar at the bottom has Back, Pause, Skip and Stop. With words selected first, it reads only those. "Read what I click or tab to" reads any words clicked and the name of each control reached with Tab. Speed and voice can be chosen. It uses the browser's own speech (Web Speech API). Voices that run on the device are listed first and used by default; a voice marked "online" sends the words to the company that runs it. It never reads what was typed into a box, so someone nearby cannot hear the answers. Speech stops at once on Quick exit.
+- **Colors.** Theme: match the device, light or dark (the site's existing themes). Contrast: standard or high (black, white and yellow, every line full strength), in light or dark. Color strength: full, softer or grayscale.
+- **Text.** Four text sizes, up to 165%. `build.py` multiplies every font size and line height given in px by `--ts`, so the source CSS stays in px. An easy-to-read font (Atkinson Hyperlegible, fetched from Google Fonts only when turned on), more space between lines and letters, and underlined links with a thick keyboard focus mark.
+- **Movement.** Reduce motion stops the tracker's moving shine and the progress bars' sliding.
+- **Keeping them.** By default settings last until the tab closes (sessionStorage), like the petition's answers. "Remember on this device" keeps them in localStorage; the panel says that someone else using the device could find them, and turning it off removes them.
 
 ## The guide's four prohibitions
 
