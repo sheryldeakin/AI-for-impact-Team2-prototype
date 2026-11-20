@@ -50,9 +50,19 @@
 
   function create(opts) {
     var P = opts.P, el = opts.root, urls = opts.urls || {}, icons = opts.icons || {}, ask = opts.onAsk, sectionHook = opts.onSection, submitHook = opts.onSubmit, openGuide = opts.onOpenGuide || function () {};
-    var a, stepId, attempted, touched, submitted, unknown;
-    function reset() { a = { inc: [{ date: "", place: "", what: "", present: "" }] }; stepId = P.STEPS[0].id; attempted = {}; touched = {}; unknown = {}; submitted = false; }
+    var a, stepId, attempted, touched, submitted, unknown, incAt, paused;
+    function reset() { a = { inc: [{ date: "", place: "", what: "", present: "" }] }; stepId = P.STEPS[0].id; attempted = {}; touched = {}; unknown = {}; submitted = false; incAt = { i: 0, j: 0 }; paused = false; }
     reset();
+
+    /* The incidents step asks about one incident at a time, in four short questions. The petition has one
+       blank for "Date of Incident", so the three ways of answering "when" are written into that one field. */
+    var SUBS = ["When", "Where", "What happened", "Who was there"];
+    var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    function incDate(r) {
+      if (r.mode === "unsure") return "";
+      if (r.mode === "about") { var my = [r.month, r.year].filter(filled).join(" "); return my ? "About " + my + (filled(r.dnote) ? " (" + String(r.dnote).trim() + ")" : "") : ""; }
+      return r.exact != null ? r.exact : (r.date || "");
+    }
 
     function visible() { return P.STEPS.filter(function (s) { return !s.show || s.show(a); }); }
     function idx() { var v = visible(); for (var i = 0; i < v.length; i++) if (v[i].id === stepId) return i; return 0; }
@@ -150,13 +160,7 @@
               (list.length > 1 ? '<button type="button" class="link" data-remove="' + s.id + '" data-i="' + i + '">Remove</button>' : "") + "</fieldset>";
           }).join("") + (!f.max || list.length < f.max ? '<button type="button" class="btn ghost" data-add="' + s.id + '">' + esc(f.addLabel) + "</button>" : "");
         }
-        case "incidents":
-          return (a.inc || []).map(function (r, i) {
-            return '<fieldset class="rec"><legend>Incident ' + (i + 1) + '</legend><div class="grid">' +
-              textInput("Date", r.date, { f: "inc.date", rec: i, k: "date", placeholder: "MM/DD/YYYY" }) + textInput("Place", r.place, { f: "inc.place", rec: i, k: "place" }) +
-              textInput("What happened", r.what, { f: "inc.what", rec: i, k: "what", wide: true }, true) + textInput("Who was there", r.present, { f: "inc.present", rec: i, k: "present", wide: true }) +
-              '</div><div data-increqs="' + i + '">' + reqList(stepReqs(s, i)) + "</div>" + (a.inc.length > 1 ? '<button type="button" class="link" data-remove="inc" data-i="' + i + '">Remove</button>' : "") + "</fieldset>";
-          }).join("") + '<button type="button" class="btn ghost" data-add="inc">Add another incident</button>';
+        case "incidents": return incidentsHtml(s);
         case "tiers":
           return f.tiers.map(function (t) {
             return '<div class="tier"><div class="tier-h"><b>' + esc(t.label) + "</b>" + chip("When can these be granted?", 'data-tier="' + esc(t.quote) + '" data-label="' + esc(t.label) + '"') + "</div>" +
@@ -172,6 +176,43 @@
       return "";
     }
 
+    /* One incident, one of its four questions. Each question names the blank on the petition it fills,
+       in the petition's own words, and gives no advice about what to put there. */
+    function incidentsHtml(s) {
+      incAt.i = Math.max(0, Math.min(incAt.i, a.inc.length - 1));
+      var i = incAt.i, j = incAt.j, r = a.inc[i], h;
+      function pick(v, label, more) {
+        var on = r.mode === v;
+        return '<div class="opt-box' + (on ? " on" : "") + '"><label class="opt-l"><input type="radio" name="incmode" data-f="inc.mode" data-rec="' + i + '" data-pick="' + v + '"' + (on ? " checked" : "") + "><b>" + label + "</b></label>" + (on && more ? '<div class="opt-more">' + more + "</div>" : "") + "</div>";
+      }
+      function sel(label, k, list) {
+        var id = "f" + Math.random().toString(36).slice(2, 8);
+        return '<div class="fld"><label for="' + id + '">' + label + '</label><select id="' + id + '" data-f="inc.' + k + '" data-rec="' + i + '" data-k="' + k + '"><option value="">Choose</option>' + list.map(function (o) { return '<option' + (String(r[k] || "") === String(o) ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select></div>";
+      }
+      var top = '<div class="inc-top"><p class="eyebrow">Incident ' + (i + 1) + " · " + (j + 1) + " of 4</p>" + (a.inc.length > 1 ? '<button type="button" class="link" data-remove="inc" data-i="' + i + '">Remove this incident</button>' : "") + "</div>" +
+        '<ol class="subs" aria-label="Questions about this incident">' + SUBS.map(function (n, k) {
+          return '<li class="' + (k < j ? "done" : k === j ? "now" : "") + '"' + (k === j ? ' aria-current="step"' : "") + '><span class="sb" aria-hidden="true"></span><span class="sb-n">' + (k < j ? "✓ " : "") + n + "</span></li>";
+        }).join("") + "</ol>";
+      if (j === 0) {
+        var years = [], y0 = new Date().getFullYear(); for (var y = y0; y > y0 - 30; y--) years.push(y);
+        h = '<div class="sub-h"><h3>When was it?</h3><p>The petition asks for the “Date of Incident”.</p></div><div class="opts" role="radiogroup" aria-label="When was it?">' +
+          pick("exact", "I know the exact date", textInput("Date", r.exact != null ? r.exact : (r.mode ? "" : r.date), { f: "inc.exact", rec: i, k: "exact", placeholder: "MM/DD/YYYY" })) +
+          pick("about", "I know about when", sel("Month", "month", MONTHS) + sel("Year", "year", years) + textInput("Anything else about when (optional)", r.dnote || "", { f: "inc.dnote", rec: i, k: "dnote" })) +
+          pick("unsure", "I’m not sure yet", "") + '</div><p class="sub-note">“I’m not sure yet” is listed on the review page so you can come back to it.</p>';
+      } else if (j === 1) {
+        h = '<div class="sub-h"><h3>Where did it happen?</h3><p>The petition asks for the “Place of Incident”.</p></div>' + textInput("Place", r.place, { f: "inc.place", rec: i, k: "place" });
+      } else if (j === 2) {
+        h = '<div class="sub-h"><h3>What happened?</h3><p>The petition asks for a “Description of Incident”.</p></div>' +
+          (s.notice ? '<div class="callout"><span class="ql-t">Before you write</span><span>' + esc(s.notice.text.replace(/^Before you attach anything: t/, "T")) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
+          textInput("What happened", r.what, { f: "inc.what", rec: i, k: "what", wide: true }, true) +
+          '<p class="sub-note">There is no length limit. You can stop here: “Take a break” keeps what you have written while this page stays open.</p>';
+      } else {
+        h = '<div class="sub-h"><h3>Who was there?</h3></div>' + qline("present", "The petition says") + textInput("Who was there", r.present, { f: "inc.present", rec: i, k: "present", wide: true }) +
+          (i === a.inc.length - 1 ? '<div class="inc-more"><b>Is there another incident to tell the court about?</b><span>Give each incident its own date, place, and the people who were there.</span><button type="button" class="btn ghost" data-add="inc">Add another incident</button></div>' : "");
+      }
+      return top + h + '<div data-increqs="' + i + '">' + reqList(stepReqs(s, i)) + "</div>";
+    }
+
     /* The review lists every unmet requirement, grouped by section, with a way back to the question. */
     function reviewHtml() {
       var R = P.reqs(a), steps = visible(), groups = [];
@@ -185,8 +226,10 @@
         if (items.length) groups.push({ name: name, items: items });
       });
       if (!groups.length) return dkHtml + '<p class="note">Every requirement this flow checks is met.</p>';
-      return dkHtml + groups.map(function (g) {
-        return '<div class="rv-g"><div class="rv-h"><b>' + esc(g.name) + "</b></div>" + g.items.map(function (it) {
+      var total = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
+      var sum = '<p class="rv-sum"><b>' + total + "</b><span>" + (total === 1 ? "requirement not met" : "requirements not met") + " in " + esc(groups.map(function (g) { return g.name; }).join(", ")) + ".</span></p>";
+      return sum + dkHtml + groups.map(function (g) {
+        return '<div class="rv-g"><div class="rv-h"><b>' + esc(g.name) + "</b><span>" + g.items.length + (g.items.length === 1 ? " item" : " items") + "</span></div>" + g.items.map(function (it) {
           return '<ul class="reqs"><li class="' + esc(it.r.level || "warn") + '"><span class="lv">' + esc(LEVEL[it.r.level] || "Not yet met") + "</span><b>" + esc(it.s.title) + "</b><span>" + esc(it.r.text) + "</span>" + (it.r.quote ? qline(it.r.quote) : "") +
             '<button type="button" class="link" data-go="' + esc(it.s.id) + '">Go to question</button></li></ul>';
         }).join("") + "</div>";
@@ -225,6 +268,12 @@
       var last = i === v.length - 1, special = SPECIAL.indexOf(s.field.type) >= 0, ok = answered(s) || i === 0 || !!unknown[s.id], nextId = v[i + 1] ? v[i + 1].id : "";
       var label = i === 0 ? "Start" : nextId === "review" ? "Review" : s.field.type === "review" ? "Continue to documents" : s.field.type === "documents" ? "Submit to the court" : "Next question";
       var canSkip = !last && i > 0 && !answered(s) && !special && !!s.optional;
+      if (s.field.type === "incidents") {
+        var j = incAt.j, r = a.inc[incAt.i] || {}, can = j < 2 || (j === 2 ? filled(r.what) || !!unknown[s.id] : ok);
+        return '<div class="nav"><button type="button" class="btn ghost" data-nav="back">Back</button><button type="button" class="link" data-pause="1">Take a break</button>' +
+          '<span class="nav-r">' + (j >= 2 && !answered(s) && !unknown[s.id] ? '<button type="button" class="link" data-nav="unknown">I don’t know yet</button>' : "") +
+          '<button type="button" class="btn" data-nav="next"' + (can ? "" : " disabled") + ">" + (j < 3 ? "Next: " + SUBS[j + 1] : "I’ve finished adding incidents") + "</button></span></div>";
+      }
       return '<div class="nav"><button type="button" class="btn ghost" data-nav="back"' + (i === 0 ? " disabled" : "") + ">Back</button>" +
         '<span class="nav-r">' + (canSkip ? '<button type="button" class="link" data-nav="skip">Skip for now</button>' : "") +
         (!s.optional && !last && i > 0 && !answered(s) && !special && !unknown[s.id] ? '<button type="button" class="link" data-nav="unknown">I don’t know yet</button>' : "") +
@@ -266,9 +315,8 @@
         var word = info.state === "done" ? "done" : info.state === "started" ? "in progress" : "not started";
         return '<li class="ph ' + info.state + (k === now ? " now" : "") + '"' + (k === now ? ' aria-current="step"' : "") + '><button type="button" data-phase="' + k + '" aria-label="Part ' + (k + 1) + ", " + esc(ph.name) + ", " + word + (check ? ", " + check + " to check" : "") + '">' +
           '<span class="mk" style="--p:' + info.pct + '" aria-hidden="true"></span>' +
-          '<span class="ph-num" aria-hidden="true">' + (info.state === "done" ? TICK : k + 1) + "</span>" +
-          '<span class="ph-n" aria-hidden="true">' + esc(ph.name) + "</span>" +
-          (check ? '<span class="unm" aria-hidden="true">' + check + " to check</span>" : "") + "</button></li>";
+          '<span class="ph-n" aria-hidden="true"><span class="ph-num">' + (info.state === "done" ? TICK : k + 1) + "</span> " + esc(ph.name) +
+          (check ? '<span class="unm"> · ' + check + "</span>" : "") + "</span></button></li>";
       }).join("");
     }
     /* The current part's counts, as short labels under the bar. */
@@ -281,43 +329,36 @@
       return out.join("");
     }
 
-    /* First page only: three Indiana figures and who to call, so a filer sees they are not the only one. */
-    var ST_IC = {
-      people: '<circle cx="24" cy="20" r="7"/><path d="M11 46c0-8 6-13 13-13s13 5 13 13"/><circle cx="43" cy="24" r="5.5"/><path d="M41 35c7 0 12 4 12 11"/>',
-      home: '<path d="M9 30L32 11l23 19"/><path d="M15 26v25h34V26"/><path class="acc" d="M32 45c-7-5-9.500-8-9.500-11a4.800 4.800 0 0 1 9.500-1 4.800 4.800 0 0 1 9.500 1c0 3-2.500 6-9.500 11z"/>',
-      phone: '<path d="M20 9h9l3 12-6 4c2.500 5.500 6.500 9.500 12 12l4-6 12 3v9c0 3-2 5-5 5C29 48 13 32 13 14c0-3 3-5 7-5z"/><path class="acc" d="M39 9c7 1 12 6 13 13M39 17c3 1 5 3 6 6"/>'
-    };
-    function supportHtml() {
-      var S = P.SUPPORT; if (!S) return "";
-      return '<section class="card alone" aria-labelledby="al-t"><h2 id="al-t">You are not alone</h2>' +
-        '<p class="al-sub">Many people in Indiana go through this, and many reach out for help.</p><ul class="stats">' + S.stats.map(function (x) {
-          return '<li><svg class="st-ic" viewBox="0 0 64 60" aria-hidden="true">' + ST_IC[x.icon] + '</svg><b class="st-n">' + esc(x.n) + "</b><span class=\"st-t\">" + esc(x.t) + '</span><a class="st-src" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.src) + "</a></li>";
-        }).join("") + "</ul>" +
-        '<p class="al-help"><b>If you want to talk to someone:</b> call the ' + esc(S.hotline.name) + ' at <a href="tel:' + esc(S.hotline.tel) + '">' + esc(S.hotline.phone) + "</a>, or " + esc(S.hotline.text) + '. To find a program near you in Indiana, see the <a href="' + esc(S.local.url) + '" target="_blank" rel="noopener">' + esc(S.local.name) + "</a>.</p></section>";
-    }
-
     function render() {
       ASKS = []; termSeen = {};
       var v = visible(), i = idx(), s = v[i], isIntro = s.id === "have";
       var secs = phaseBar(s.section), pk = phaseOf(s.section);
       var chips = questionChips(s, isIntro).map(function (q) { return chip(q.q, 'data-q="' + register(q) + '"'); }).join(" ");
+      var isInc = s.field.type === "incidents";
+      var top = '<div class="card parts prep-top"><div class="parts-h"><p class="kicker eyebrow">Part ' + (pk + 1) + " of " + P.PHASES.length + '</p><p class="parts-n">' + esc(P.PHASES[pk].name) + '</p><button type="button" class="link" data-restart="1">Start over</button></div>' +
+        '<ol class="phases" aria-label="Parts of the petition">' + secs + "</ol></div>";
+      if (paused) {
+        var H = P.SUPPORT.hotline;
+        el.innerHTML = top + '<section class="card step pause" aria-labelledby="st-t"><h2 id="st-t">Take a break</h2>' +
+          '<p class="help-t">Take the time you need. What you have written is kept while this page stays open. Closing the page clears it.</p>' +
+          '<div class="callout"><span>If you want to talk to someone: call the ' + esc(H.name) + ' at <a href="tel:' + esc(H.tel) + '">' + esc(H.phone) + "</a>, or " + esc(H.text) + ". If you are in danger now, call 911.</span></div>" +
+          '<div class="nav"><span></span><span class="nav-r"><button type="button" class="btn" data-resume="1">Continue where I stopped</button></span></div></section>';
+        return;
+      }
       var explain = s.explain ? '<div class="explain"><span class="ql-t">' + esc(s.explainTitle || "Read this before you answer") + "</span>" + s.explain.map(function (k) { return qline(k); }).join("") +
         (s.acp ? '<div class="acp"><span class="ql-t">Contacting the Address Confidentiality Program</span><div class="acp-g"><div><b>(317) 232-4747</b><span>Phone, from PO-0102, p. 9</span></div><div><b>confidential@atg.state.in.us</b><span>Email, from PO-0100, p. 3</span></div></div><span>The portal and the court’s tutorial also give two different mailing addresses. Waiting on the client to confirm one verified contact.</span></div>' : "") + "</div>" : "";
       var banner = s.id === "relief" && a.reason === "harassment" ? '<div class="banner"><span class="ql-t">You chose harassment as the basis for this petition</span><span>“' + esc(P.QUOTES.harassAlone.text) + "”</span><span class=\"ql-c\">" + cite("harassAlone") + "</span></div>" : "";
       var help = isIntro ? "This asks the court for an order for protection for you. It goes one question at a time. " + (s.help || "") : (s.help || "");
-      var big = !isIntro && !isShort(s.field) && s.icon ? icon("ic-step-" + s.icon, "step-ic") : "";
-      el.innerHTML =
-        '<div class="card parts prep-top"><div class="parts-h"><div><p class="kicker">Part ' + (pk + 1) + " of " + P.PHASES.length + '</p><p class="parts-n">' + esc(P.PHASES[pk].name) + '</p></div><button type="button" class="link" data-restart="1">Start over</button></div>' +
-        '<ol class="phases" aria-label="Parts of the petition">' + secs + '</ol><div class="st-chips" id="left-t">' + partChips(pk) + "</div></div>" +
-        (isIntro ? supportHtml() : "") +
-        '<section class="card step" aria-labelledby="st-t"><div class="step-head' + (big ? " has-ic" : "") + '">' + big + '<div class="step-hd">' +
-        (SPECIAL.indexOf(s.field.type) >= 0 || s.field.type === "ready" ? "" : '<p class="reqrow"><span class="req-tag ' + (s.optional ? "opt" : "req") + '">' + (s.optional ? "Optional" : "Required") + "</span><span>" + (s.optional ? "You can skip this one." : "Answer it, or choose “I don’t know yet”.") + "</span></p>") +
+      var big = !isShort(s.field) && s.icon ? icon("ic-step-" + s.icon, "step-ic") : "";
+      el.innerHTML = top +
+        '<section class="card step' + (isInc ? " inc" : "") + '" aria-labelledby="st-t"><div class="step-head' + (big ? " has-ic" : "") + '">' + (big ? '<span class="step-tile">' + big + "</span>" : "") + '<div class="step-hd">' +
+        (SPECIAL.indexOf(s.field.type) >= 0 || s.field.type === "ready" ? "" : '<p class="reqrow"><span class="req-tag ' + (s.optional ? "opt" : "req") + '">' + (s.optional ? "Optional" : "Required") + "</span><span>" + (isInc ? "Four short questions for each incident." : s.optional ? "You can skip this one." : "Answer it, or choose “I don’t know yet”.") + "</span></p>") +
         '<h2 id="st-t">' + esc(s.title) + "</h2>" +
-        (help ? '<p class="help-t">' + esc(help) + (s.helpQuote && !isIntro ? " " + cite(s.helpQuote) : "") + "</p>" : "") + "</div></div>" +
+        (help && !isInc ? '<p class="help-t">' + esc(help) + (s.helpQuote && !isIntro ? " " + cite(s.helpQuote) : "") + "</p>" : "") + "</div></div>" +
         (s.care ? '<div class="care" role="note">' + esc(s.care) + "</div>" : "") +
         (unknown[s.id] && !answered(s) ? '<p class="unk-note">You marked this as not known yet. You can answer it now, or leave it and find out before you file.</p>' : "") +
-        (chips ? '<p class="chips-hint">Tap a question to see what the court’s instructions say.</p><div class="row">' + chips + "</div>" : "") +
-        (s.notice ? '<div class="callout"><span>' + esc(s.notice.text) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
+        (chips ? '<div class="askrow"><span class="ask-l">Ask the guide:</span>' + chips + "</div>" : "") +
+        (s.notice && !isInc ? '<div class="callout"><span>' + esc(s.notice.text) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
         explain + banner +
         '<div class="body">' + field(s) + "</div>" + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
         '<div id="nav-slot">' + navHtml(s, i, v) + "</div>" +
@@ -342,7 +383,7 @@
     el.addEventListener("input", function (e) {
       var t = e.target; if (!t.dataset || !t.dataset.f || t.type === "radio" || t.type === "checkbox") return;
       var f = t.dataset.f;
-      if (f.indexOf("inc.") === 0) { a.inc[+t.dataset.rec][t.dataset.k] = t.value; }
+      if (f.indexOf("inc.") === 0) { var ir = a.inc[+t.dataset.rec]; ir[t.dataset.k] = t.value; if (/^(exact|month|year|dnote)$/.test(t.dataset.k)) ir.date = incDate(ir); }
       else if (t.dataset.rec != null && f.indexOf(".") > 0) { var sid = f.split(".")[0]; a[sid] = a[sid] || []; setRec(a[sid], +t.dataset.rec, t.dataset.k, t.value); }
       else a[f] = t.value;
       touch(); refreshDynamic();
@@ -350,7 +391,7 @@
     el.addEventListener("change", function (e) {
       var t = e.target; if (!t.dataset || !t.dataset.f || (t.type !== "radio" && t.type !== "checkbox")) return;
       var f = t.dataset.f, val = t.dataset.pick;
-      if (t.dataset.rec != null && f.indexOf(".") > 0) { var sid = f.split(".")[0], key = f.split(".")[1]; a[sid] = a[sid] || []; setRec(a[sid], +t.dataset.rec, key, val); }
+      if (t.dataset.rec != null && f.indexOf(".") > 0) { var sid = f.split(".")[0], key = f.split(".")[1]; a[sid] = a[sid] || []; setRec(a[sid], +t.dataset.rec, key, val); if (sid === "inc") a.inc[+t.dataset.rec].date = incDate(a.inc[+t.dataset.rec]); }
       else if (t.dataset.multi) { var list = a[f] || []; a[f] = t.checked ? list.concat(val) : list.filter(function (x) { return x !== val; }); }
       else a[f] = val;
       touch(); render();
@@ -369,10 +410,19 @@
       if (b.dataset.phase) { var pt = phaseTarget(+b.dataset.phase); if (pt) go(pt); return; }
       if (b.dataset.section) { var first = firstStepOf(+b.dataset.section); if (first) go(first); return; }
       if (b.dataset.go) { go(b.dataset.go); return; }
-      if (b.dataset.add) { var id = b.dataset.add; if (id === "inc") a.inc.push({ date: "", place: "", what: "", present: "" }); else { a[id] = a[id] && a[id].length ? a[id] : [{}]; a[id].push({}); } touch(); render(); return; }
-      if (b.dataset.remove) { var rid = b.dataset.remove; a[rid].splice(+b.dataset.i, 1); touch(); render(); return; }
+      if (b.dataset.add) { var id = b.dataset.add; if (id === "inc") { a.inc.push({ date: "", place: "", what: "", present: "" }); incAt = { i: a.inc.length - 1, j: 0 }; } else { a[id] = a[id] && a[id].length ? a[id] : [{}]; a[id].push({}); } touch(); render(); if (id === "inc") window.scrollTo(0, 0); return; }
+      if (b.dataset.remove) { var rid = b.dataset.remove; a[rid].splice(+b.dataset.i, 1); if (rid === "inc") incAt = { i: Math.max(0, Math.min(+b.dataset.i, a.inc.length - 1)), j: 0 }; touch(); render(); return; }
+      if (b.dataset.pause) { paused = true; render(); window.scrollTo(0, 0); return; }
+      if (b.dataset.resume) { paused = false; render(); window.scrollTo(0, 0); return; }
       var n = b.dataset.nav; if (!n || b.disabled) return;
       var v = visible(), i = idx();
+      /* Inside the incidents step, Back and Next move between its four questions and between incidents first. */
+      if (cur().field.type === "incidents" && (n === "back" || n === "next")) {
+        if (n === "next" && incAt.j < 3) { incAt.j++; touch(); render(); window.scrollTo(0, 0); return; }
+        if (n === "next" && incAt.i < a.inc.length - 1) { incAt = { i: incAt.i + 1, j: 0 }; render(); window.scrollTo(0, 0); return; }
+        if (n === "back" && incAt.j > 0) { incAt.j--; render(); window.scrollTo(0, 0); return; }
+        if (n === "back" && incAt.i > 0) { incAt = { i: incAt.i - 1, j: 3 }; render(); window.scrollTo(0, 0); return; }
+      }
       if (n === "back" && i > 0) go(v[i - 1].id);
       else if (n === "unknown") { unknown[stepId] = true; attempted[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
       else if (n === "next" || n === "skip") { attempted[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }

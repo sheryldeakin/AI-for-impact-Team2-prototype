@@ -15,6 +15,12 @@
     return day + ", " + ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " a.m." : " p.m.");
   }
 
+  /* The short form used down the left of the updates list: "Mon 9 Nov, 1:58 p.m." */
+  function fmtShort(iso) {
+    var d = new Date(iso), h = d.getHours(), m = d.getMinutes();
+    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "") + ", " + ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " a.m." : " p.m.");
+  }
+
   function create(opts) {
     var D = opts.D, onLookup = opts.onLookup, onStage = opts.onStage;
     var STAGES = D.STAGES, UP = D.UP, scen = D.SCEN;
@@ -43,17 +49,17 @@
       var s = data.s, c = s.current, cur = STAGES[c - 1];
       $("fnum").textContent = s.num;
       $("fsent").textContent = fmt(s.events[0][1]);
-      $("tk-step").textContent = "Stage " + c + " of 9";
+      $("tk-step").textContent = "Stage " + c + " of 9 · Now";
       $("tk-name").textContent = cur.n;
       $("tk-plain").textContent = cur.plain;
       var fix = (data.by[c] || []).filter(function (e) { return e.u.k === "U08"; })[0], fx = $("tk-fix");
-      if (fix) { fx.hidden = false; fx.textContent = fix.x.label + ", as the notice states"; } else fx.hidden = true;
+      if (fix) { fx.hidden = false; fx.innerHTML = '<span class="fx-l">Fix by</span><span class="fx-d">' + esc(String(fix.x.label).replace(/^Fix by\s+/, "")) + '</span><span class="fx-n">as the notice states</span>'; } else fx.hidden = true;
       var segs = $("segs"); segs.innerHTML = "";
       STAGES.forEach(function (st, i) {
         var n = i + 1, stt = stateOf(n), li = document.createElement("li");
         li.className = "seg " + stt + (n === sel ? " sel" : "");
         var word = { done: "done", skipped: "not needed", current: "now", future: "not yet" }[stt];
-        li.innerHTML = '<button type="button" data-seg="' + n + '" aria-pressed="' + (n === sel) + '" aria-label="Stage ' + n + ", " + esc(st.n) + ", " + word + '"><span class="pill"></span><span class="num">' + n + '</span><span class="lab">' + SHORT[i] + "</span></button>";
+        li.innerHTML = '<button type="button" data-seg="' + n + '" aria-pressed="' + (n === sel) + '" aria-label="Stage ' + n + ", " + esc(st.n) + ", " + word + '"><span class="pill"></span><span class="lab"><span class="num">' + n + "</span> <span class=\"lab-t\">" + SHORT[i] + "</span></span></button>";
         segs.appendChild(li);
       });
       detail();
@@ -61,14 +67,14 @@
     function detail() {
       var n = sel, st = STAGES[n - 1], stt = stateOf(n), ups = data.by[n] || [];
       var badge = { done: "Done", skipped: "Not needed", current: "Now", future: "Not yet" }[stt];
-      var h = '<div class="d-head"><h2>' + n + ". " + esc(st.n) + '</h2><span class="state' + (stt === "current" ? " now" : "") + '">' + badge + "</span>" + help(st.k, st.n) + "</div>" +
-        (n === data.s.current ? "" : '<p class="d-plain">' + esc(st.plain) + "</p>");
-      if (st.time) h += '<div class="rule"><span><span class="rl">Time a rule or the deskbook sets</span><span class="rt">' + st.time + "</span></span>" + help(st.k, st.n, true) + "</div>";
+      var h = '<div class="d-head"><h2>Updates in stage ' + n + '</h2><span class="state' + (stt === "current" ? " now" : "") + '">' + badge + "</span>" + help(st.k, st.n) + "</div>" +
+        (n === data.s.current ? "" : '<p class="d-plain"><b>' + esc(st.n) + ".</b> " + esc(st.plain) + "</p>");
+      if (st.time) h += '<div class="rule"><span class="rl">Time limit</span><span class="rt">' + st.time + "</span>" + help(st.k, st.n, true) + "</div>";
       if (ups.length) {
         h += '<ol class="ups">';
         ups.forEach(function (e) {
           var label = e.x.label || e.u.text;
-          h += '<li class="up"><div class="row"><div><time datetime="' + e.t + '">' + fmt(e.t) + '</time><span class="txt">' + esc(label) + "</span>" + (e.x.detail ? '<span class="more">' + e.x.detail + "</span>" : "") + "</div>" + help(e.u.k, label) + "</div></li>";
+          h += '<li class="up"><time datetime="' + e.t + '" title="' + esc(fmt(e.t)) + '">' + fmtShort(e.t) + '</time><div><span class="txt">' + esc(label) + "</span>" + (e.x.detail ? '<span class="more">' + e.x.detail + "</span>" : "") + "</div>" + help(e.u.k, label) + "</li>";
         });
         h += "</ol>";
       } else {

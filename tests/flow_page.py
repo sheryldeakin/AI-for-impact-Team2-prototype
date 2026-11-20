@@ -31,7 +31,8 @@ def ok(msg):
 
 
 def stage_text(pg):
-    return pg.locator("#tk-step").inner_text()
+    # text_content, not inner_text: the stage line is drawn in capitals by the stylesheet
+    return pg.locator("#tk-step").text_content()
 
 
 with sync_playwright() as p:
@@ -51,6 +52,10 @@ with sync_playwright() as p:
                 c.check()
         if pg.locator("#prep-root input[type=radio]").count():
             pg.locator("#prep-root input[type=radio]").first.check()
+            # choosing "I know the exact date" for an incident shows its date box, which also needs an answer
+            for t in pg.locator("#prep-root input[type=text]").all():
+                if not t.input_value():
+                    t.fill("x")
         if not pg.locator("#prep-root [data-nav='next']").count():
             break
         pg.locator("#prep-root [data-nav='next']").click()

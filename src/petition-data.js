@@ -144,12 +144,33 @@ window.PETITION3 = (function () {
      - thehotline.org: "800.799.SAFE (7233)" and "Text START to 88788". */
   const SUPPORT = {
     stats: [
-      { icon: 'people', n: 'About 4 in 10', t: 'women in Indiana, and nearly 3 in 10 men, experience violence or stalking by a partner in their lifetime.', src: 'CDC survey, 2010 to 2012 (42.5% and 27.9%)', url: 'https://www.indianapca.org/wp-content/uploads/2021/10/ncadv_indiana_fact_sheet_2020.pdf' },
-      { icon: 'home', n: '2,459', t: 'adults and children were helped by Indiana domestic violence programs in a single day.', src: 'NNEDV count, 10 September 2025', url: 'https://nnedv.org/wp-content/uploads/2026/03/20th-Annual-DV-Counts-Report-Indiana-Summary.pdf' },
-      { icon: 'phone', n: 'Nearly 24 an hour', t: 'calls and messages reached Indiana hotlines that same day, 568 in all.', src: 'NNEDV count, 10 September 2025', url: 'https://nnedv.org/wp-content/uploads/2026/03/20th-Annual-DV-Counts-Report-Indiana-Summary.pdf' }
+      { icon: 'people', pre: 'About', fig: '4 in 10', bold: 'experience violence or stalking by a partner', n: 'About 4 in 10', t: 'women in Indiana, and nearly 3 in 10 men, experience violence or stalking by a partner in their lifetime.', src: 'CDC survey, 2010 to 2012 (42.5% and 27.9%)', url: 'https://www.indianapca.org/wp-content/uploads/2021/10/ncadv_indiana_fact_sheet_2020.pdf' },
+      { icon: 'home', fig: '2,459', bold: 'helped by Indiana domestic violence programs', n: '2,459', t: 'adults and children were helped by Indiana domestic violence programs in a single day.', src: 'NNEDV count, 10 September 2025', url: 'https://nnedv.org/wp-content/uploads/2026/03/20th-Annual-DV-Counts-Report-Indiana-Summary.pdf' },
+      { icon: 'phone', pre: 'Nearly', fig: '24', unit: 'an hour', bold: 'calls and messages reached Indiana hotlines', n: 'Nearly 24 an hour', t: 'calls and messages reached Indiana hotlines that same day, 568 in all.', src: 'NNEDV count, 10 September 2025', url: 'https://nnedv.org/wp-content/uploads/2026/03/20th-Annual-DV-Counts-Report-Indiana-Summary.pdf' }
     ],
     hotline: { name: 'National Domestic Violence Hotline', phone: '1-800-799-7233', tel: '18007997233', text: 'text START to 88788', url: 'https://www.thehotline.org/' },
-    local: { name: 'Indiana Coalition Against Domestic Violence', url: 'https://icadvinc.org/' }
+    local: { name: 'Indiana Coalition Against Domestic Violence', url: 'https://icadvinc.org/' },
+    /* The landing page's help sections. Each line was read on the organization's own page on 18 November 2026:
+       - thehotline.org: "Free. Confidential. 24/7.", "1.800.799.SAFE (7233)", "Text START to 88788", "Chat with a Live Advocate".
+       - in.gov/courts/selfservice/protection-orders: heading "Find a Victim Advocate in Your Area"; "visit the Indiana
+         Coalition Against Domestic Violence (ICADV) website or call their 24-hour statewide hotline at 1.800.332.7385";
+         "The following organizations are users of Indiana's advocate access to file petitions for protection orders online."
+         ICADV's own page lists that number under another heading, so the page names the courts as the source.
+       - in.gov/fssa/indiana-211: "Dial 211 or 866-211-9966 for help". That page states no hours.
+       - icadvinc.org/find-help/dv-programs: "locate domestic violence programs located throughout Indiana", by region. */
+    talkSub: 'The National Domestic Violence Hotline is free, confidential and open 24/7.',
+    talk: [
+      { icon: 'call', label: 'Call', big: '1-800-799-7233', href: 'tel:18007997233', note: 'National Domestic Violence Hotline, 24/7' },
+      { icon: 'text', label: 'Text', big: 'START to 88788', href: 'sms:88788?body=START', note: 'National Domestic Violence Hotline' },
+      { icon: 'call', label: 'Call in Indiana', big: '1-800-332-7385', href: 'tel:18003327385', note: 'The 24-hour statewide hotline the Indiana courts list for the Indiana Coalition Against Domestic Violence' },
+      { icon: 'pin', label: 'Dial 2-1-1', big: 'or 1-866-211-9966', href: 'tel:18662119966', note: 'Indiana 211, for help finding local services' }
+    ],
+    nearSub: 'Advocates, local programs and live chat.',
+    near: [
+      { icon: 'pin', title: 'Find a victim advocate in your area', text: 'The Indiana courts list organizations whose advocates can file petitions for protection orders online.', src: 'Self-Service Legal Center', url: 'https://www.in.gov/courts/selfservice/protection-orders/' },
+      { icon: 'people', title: 'Find a local domestic violence program', text: 'Domestic violence programs throughout Indiana, listed by region.', src: 'ICADV', url: 'https://icadvinc.org/find-help/dv-programs' },
+      { icon: 'chat', title: 'Chat with an advocate online', text: 'Live chat with the National Domestic Violence Hotline, any time.', src: 'thehotline.org', url: 'https://www.thehotline.org/' }
+    ]
   };
 
   const ask = (qText, intro, quotes) => ({ q: qText, intro, quotes });

@@ -77,6 +77,10 @@ with sync_playwright() as p:
         seen = set()
         for _ in range(80):
             t = pg.locator("#st-t").inner_text() if pg.locator("#st-t").count() else "?"
+            # the incidents step keeps one title across its four questions, so its eyebrow tells them apart
+            sub = pg.locator("#prep-root .inc-top .eyebrow")
+            if sub.count():
+                t += " / " + sub.inner_text()
             if t in seen:
                 break
             seen.add(t)
@@ -95,17 +99,41 @@ with sync_playwright() as p:
             tab.click()
             pg.wait_for_timeout(250)
             scan(pg, theme, "Tab: " + name)
+        # each of the dashboard's own tabs, the view of this browser tab's counts, and the guide opened from there
+        for k in range(pg.locator("#dash-root .dz-tabs [role=tab]").count()):
+            dt = pg.locator("#dash-root .dz-tabs [role=tab]").nth(k)
+            name = dt.inner_text().strip()
+            dt.click()
+            pg.wait_for_timeout(150)
+            scan(pg, theme, "Dashboard: " + name)
+        pg.locator("#dash-switch [data-dz='session']").click()
+        scan(pg, theme, "Dashboard: This browser tab")
+        # the pause page a filer reaches with "Take a break"
+        pg.locator("#tab-prep").click()
+        pg.locator("[data-restart]").click()
+        for _ in range(60):
+            if pg.locator("#prep-root [data-pause]").count():
+                break
+            if not advance(pg):
+                break
+        if pg.locator("#prep-root [data-pause]").count():
+            pg.locator("#prep-root [data-pause]").click()
+            scan(pg, theme, "Prepare: Take a break")
+        else:
+            found[(theme, "no-pause-page")] = ("the Take a break page could not be reached", 1, "", "Prepare", "the scan never reached the incidents step", None)
         # The home page, the sign-in page and the signed-in bar, as a visitor sees them
         pg.goto(PAGE_PLAIN)
         pg.wait_for_timeout(300)
         pg.add_script_tag(path=AXE)
-        scan(pg, theme, "Home page")
-        pg.locator("#home [data-bg='0']").click()
+        scan(pg, theme, "Landing page")
+        pg.locator(".hero-link").click()
+        scan(pg, theme, "How this site works")
+        pg.locator("#info [data-bg='0']").click()
         for n in ("0", "1", "2"):
             pg.locator("#bg-nav [data-bg='%s']" % n).click()
             scan(pg, theme, "Background page " + n)
         pg.locator("#bg-back").click()
-        pg.locator("[data-enter='filer']").click()
+        pg.locator("#home [data-enter='filer']").click()
         scan(pg, theme, "Sign-in page")
         pg.locator("#si-go").click()
         scan(pg, theme, "Signed in as a petitioner")

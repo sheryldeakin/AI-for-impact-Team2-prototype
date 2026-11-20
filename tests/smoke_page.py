@@ -99,10 +99,10 @@ with sync_playwright() as p:
         _next(pg, pg.locator("#prep-root [data-nav='next']"))
     pg.locator("#prep-root [data-nav='submit']").click()
     pg.wait_for_timeout(500)
-    if pg.locator("#view-track").is_visible() and "Stage 2 of 9" in pg.inner_text("#tk-step"):
+    if pg.locator("#view-track").is_visible() and "Stage 2 of 9" in pg.text_content("#tk-step"):
         ok("submitting opened Track on stage 2 of 9 (waiting for the clerk)")
     else:
-        fault("after Submit, Track did not show stage 2: " + pg.inner_text("#tk-step"))
+        fault("after Submit, Track did not show stage 2: " + pg.text_content("#tk-step"))
     if pg.locator("#scenario").input_value() != "mine":
         fault("the new filing is not the selected one")
 

@@ -71,20 +71,20 @@
         : '<p class="note">Nothing ticked yet.</p>') + "</div>";
     }
     function checkHtml() {
-      var fl = filing.flags(), h = '<div class="chk"><h3>Automatic check</h3>';
+      var fl = filing.flags(), h = '<div class="chk"><div class="chk-h"><h3>Automatic check</h3>';
       if (fl.length) {
-        h += '<p class="note">' + fl.length + (fl.length === 1 ? " item is" : " items are") + " missing or not met in this filing. Tick the ones to put in the correction notice.</p><ul class=\"flags\">" + fl.map(function (f) {
+        h += '<p class="note">' + fl.length + (fl.length === 1 ? " item is" : " items are") + " missing or not met in this filing. Tick the ones to put in the correction notice.</p></div><ul class=\"flags\">" + fl.map(function (f) {
           var on = !form.off[f.id];
-          return '<li><label class="opt' + (on ? " on" : "") + '"><input type="checkbox" data-flag="' + esc(f.id) + '"' + (on ? " checked" : "") + "><span><b>" + esc(f.title) + "</b><small>" + esc(f.text) + "</small></span></label></li>";
+          return '<li><label class="opt hl' + (on ? " on" : "") + '"><input type="checkbox" data-flag="' + esc(f.id) + '"' + (on ? " checked" : "") + "><span><b>" + esc(f.title) + "</b><small>" + esc(f.text) + "</small></span></label></li>";
         }).join("") + "</ul>";
-      } else h += '<p class="note">The automatic check found nothing missing.</p>';
-      h += "<h3>Also check by eye</h3><div class=\"opts\">" + REASONS.slice(0, 3).map(function (r, i) {
+      } else h += '<p class="note">The automatic check found nothing missing.</p></div>';
+      h += "<div class=\"chk-h\"><h3>Also check by eye</h3></div><div class=\"opts eye\">" + REASONS.slice(0, 3).map(function (r, i) {
         return '<label class="opt' + (form.manual[i] ? " on" : "") + '"><input type="checkbox" data-manual="' + i + '"' + (form.manual[i] ? " checked" : "") + "><span><b>" + esc(r) + "</b></span></label>";
       }).join("") + '</div><p class="note">The by-eye list is a placeholder. The court sets the real one, and none may be about what the petition alleges.</p></div>';
       return h;
     }
 
-    function chip(ch, on) { return '<span class="ch' + (on ? " on" : "") + '">' + ch + "</span>"; }
+    function chip(ch, on) { return '<span class="ch' + (on ? " on" : "") + '">' + ch + (on ? "" : '<span class="sr"> (not chosen)</span>') + "</span>"; }
 
     function previewHtml(kind, extra) {
       return '<div class="pv">' + filing.preview(kind, extra).map(function (p) {
@@ -114,7 +114,7 @@
         if (!form.open) {
           h += '<div class="acts"><button type="button" class="btn" data-act="pass">Accept and pass to the judge</button>' +
             '<button type="button" class="btn ghost" data-act="return">Return for correction</button>' +
-            '<button type="button" class="btn ghost" disabled title="Rule 88(A)(1) and the deskbook limit rejection to a wrong case management system or the filer’s own request. Not part of this demonstration.">Reject (limited by Rule 88)</button></div>' +
+            '<button type="button" class="btn ghost rej" disabled title="Rule 88(A)(1) and the deskbook limit rejection to a wrong case management system or the filer’s own request. Not part of this demonstration.">Reject (limited by Rule 88)</button></div>' +
             '<label class="sw off"><input type="checkbox" disabled> Note for the judge <small>Off until the court says whether it wants this. A gap the clerk may not return goes to the judge as a note.</small></label>';
         } else h += returnForm();
       } else if (ph === "returned") {
@@ -153,8 +153,9 @@
       }
       var stage = filing.stage(), st = D.STAGES[stage - 1], pr = filing.prefs();
       el.innerHTML =
-        '<section class="card"><div class="q-head"><div><p class="kicker">Filing</p><h2>' + esc(filing.num()) + '</h2></div><span class="state now">' + esc(st.n) + "</span></div>" +
-        '<p class="note">Filer’s chosen updates: ' + chip("Email", pr.email) + chip("Text", pr.text) + chip("Phone call", pr.call) + chip("Tracker page", true) + "</p></section>" +
+        '<section class="card strip" aria-label="This filing"><div><span class="micro">Filing</span><b class="strip-n">' + esc(filing.num()) + '</b></div>' +
+        '<div><span class="micro">Stage</span><span class="strip-st"><i aria-hidden="true"></i>' + esc(st.n) + "</span></div>" +
+        '<div><span class="micro">Filer’s chosen updates</span><span class="strip-ch">' + chip("Email", pr.email) + chip("Text", pr.text) + chip("Phone call", pr.call) + chip("Tracker page", true) + "</span></div></section>" +
         '<section class="card"><h2>Review</h2>' + actions(ph) + "</section>" +
         '<section class="card"><h2>Sent to the filer</h2><p class="note">The filer chooses how to be told, on their Track page. Email and text say only that there is an update and where to see it. The list of what to fix appears on the tracker page after they sign in, because a filer may share a phone or email with the other person.</p>' + outboxHtml() + "</section>";
     }

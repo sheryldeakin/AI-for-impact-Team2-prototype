@@ -427,3 +427,24 @@ table.set td{text-align:center}
 .dz-chart>.dz-legend:not(.rows){margin-bottom:6px}
 .dz-csub{margin-bottom:14px}
 .dz-spark circle{display:none}
+
+/* Dashboard: the status of every petition */
+:root{--dz-4:#eda100}
+:root[data-theme="dark"]{--dz-4:#c98500}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dz-4:#c98500}}
+.dz-sw.s4{background:var(--dz-4)}
+.dz-chart.full{grid-column:1/-1}
+.dz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dz-chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.dz-chips button b{font-weight:700}
+.dz-chips button:hover{border-color:var(--ink-2)}
+.dz-chips button[aria-pressed="true"]{border-color:var(--ink);background:var(--dz-soft)}
+.dz-scroll{margin-top:14px;max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.dz-scroll:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dz-scroll table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:20px}
+.dz-scroll th,.dz-scroll td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:400;color:var(--ink)}
+.dz-scroll thead th{position:sticky;top:0;background:var(--card);font-size:13px;font-weight:700;color:var(--ink-2);box-shadow:0 1px 0 var(--line)}
+.dz-scroll tbody th{font-weight:600;font-variant-numeric:tabular-nums}
+.dz-scroll tbody tr:hover{background:var(--bg)}
+.dz-st{display:inline-flex;align-items:center;gap:8px}
+.dz-count{margin:10px 0 0;font-size:13.5px;color:var(--muted)}

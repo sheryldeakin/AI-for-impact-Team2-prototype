@@ -35,7 +35,7 @@
   var mobile = window.matchMedia("(max-width:1000px)");
   function setOpen(open) { layout.classList.toggle("collapsed", !open); if (open && mobile.matches) draft.focus(); }
   setOpen(!mobile.matches);
-  if (mobile.addEventListener) mobile.addEventListener("change", function () { setOpen(!mobile.matches); });
+  if (mobile.addEventListener) mobile.addEventListener("change", function () { setOpen(!mobile.matches && view !== "dash"); });
 
   function scope() {
     if (view === "prep") return "prep:" + prep.current().section;
@@ -49,6 +49,9 @@
     return "Stage " + trk.stage() + " of 9 · " + D.STAGES[trk.stage() - 1].n;
   }
   function show(which) {
+    /* The guide starts closed on the dashboard, so the charts get the full width; its own button opens it. */
+    if (which === "dash" && view !== "dash") setOpen(false);
+    else if (which !== "dash" && view === "dash" && !mobile.matches) setOpen(true);
     view = which;
     VIEWS.forEach(function (v) {
       document.getElementById("view-" + v).hidden = v !== which;
@@ -138,7 +141,7 @@
 
   function drawLog() {
     var sc = scope(), log = LOG[sc] || [], here = offered();
-    document.getElementById("g-sub").textContent = "Helping with: " + label();
+    document.getElementById("g-sub").textContent = label();
     var intro = view === "prep"
       ? "Tap a <b>?</b> button under a question, or <b>Explain</b> next to an option, and I’ll show the sentence the court’s form or instructions use, with the page. I can’t see your answers, fill anything in, or tell you what to choose."
       : (view === "clerk" || view === "dash")
@@ -242,17 +245,17 @@
     extras.hidden = !mine;
     if (!mine) { extras.innerHTML = ""; return; }
     var pr = filing.prefs(), u = filing.lastUid(), h = "";
-    h += '<section class="card" aria-labelledby="ex-ch"><h2 id="ex-ch">How you hear about updates</h2>' +
+    h += '<section class="tk-sec chans" aria-labelledby="ex-ch"><h2 id="ex-ch">How you hear about updates</h2>' +
       '<p class="note">The tracker page always shows every update. You can also be told by:</p><div class="opts">' +
       [["email", "Email", "to the private email you gave"], ["text", "Text message", "to the cell number you gave"], ["call", "Phone call", "an automated message to the cell number you gave"]].map(function (c) {
         return '<label class="opt' + (pr[c[0]] ? " on" : "") + '"><input type="checkbox" data-pref="' + c[0] + '"' + (pr[c[0]] ? " checked" : "") + "><span><b>" + c[1] + "</b><small>" + c[2] + "</small></span></label>";
       }).join("") + '</div><p class="note">Messages never say what your filing is about. A text or a call only says there is an update and where to see it.</p></section>';
     if (u === "U07" || u === "U08") {
-      h += '<section class="card" aria-labelledby="ex-fix"><h2 id="ex-fix">What you can do now</h2><p>Fix what the clerk listed, then send the filing again. A filing fixed by the date on the notice keeps its original filing date.</p>' +
+      h += '<section class="tk-sec hl" aria-labelledby="ex-fix"><h2 id="ex-fix">What you can do now</h2><p>Fix what the clerk listed, then send the filing again. A filing fixed by the date on the notice keeps its original filing date.</p>' +
         '<button type="button" class="btn" data-fix="1">Send the fixed document</button></section>';
     }
     var box = filing.outbox();
-    h += '<section class="card" aria-labelledby="ex-box"><h2 id="ex-box">Messages sent to you</h2>' + (box.length
+    h += '<section class="tk-sec" aria-labelledby="ex-box"><h2 id="ex-box">Messages sent to you</h2>' + (box.length
       ? '<ol class="ob">' + box.slice().reverse().map(function (m) {
         return '<li><span class="ob-h"><b>' + (m.channel === "call" ? "Phone call" : m.channel === "text" ? "Text" : "Email") + "</b> · " + fmtT(m.t) + "</span>" + (m.subject ? "<i>Subject: " + esc(m.subject) + "</i>" : "") + "<span>" + esc(m.body) + "</span></li>";
       }).join("") + "</ol>"
@@ -294,7 +297,7 @@
     onSample: function () { startFiling({ email: true, text: true, call: false }, SAMPLE_FLAGS); clerk.render(); },
     onChange: function () {}
   });
-  dash = DASHBOARD.create({ root: document.getElementById("dash-root"), metrics: metrics, sample: window.DASH_SAMPLE, parts: PET.PHASES });
+  dash = DASHBOARD.create({ root: document.getElementById("dash-root"), switchRoot: document.getElementById("dash-switch"), metrics: metrics, sample: window.DASH_SAMPLE, parts: PET.PHASES, onOpenGuide: function () { setOpen(true); draft.focus(); } });
   trk.reset();
   show("prep");
 
@@ -306,50 +309,103 @@
     filer: { who: "demo petitioner", title: "Sign in to your filing", sub: "Prepare a petition, or follow one you have sent.", go: "Continue as demo petitioner" },
     clerk: { who: "demo clerk", title: "Court staff sign in", sub: "Review filings and return them for correction.", go: "Continue as demo clerk" }
   };
-  function part(id, on) { document.getElementById(id).hidden = !on; }
-  function goHome() {
+  /* The public pages: landing (home), How this site works (info), Background (bg) and sign in.
+     One is shown at a time, and the page's name goes on the root as pg-<name> so the header and
+     the nav row can show the links that page has. */
+  var PUBLIC = ["home", "info", "bg", "signin"], bgPage = 0;
+  function publicPage(name) {
     rootEl.classList.remove("role-filer", "role-clerk");
     rootEl.classList.add("at-home");
-    part("home", true); part("signin", false); part("bg", false);
+    PUBLIC.forEach(function (p) {
+      document.getElementById(p).hidden = p !== name;
+      rootEl.classList.toggle("pg-" + p, p === name);
+    });
+    document.getElementById("it-info").toggleAttribute("aria-current", name === "info");
+    document.getElementById("it-bg").toggleAttribute("aria-current", name === "bg");
+    if (name === "info") document.getElementById("it-info").setAttribute("aria-current", "page");
+    if (name === "bg") document.getElementById("it-bg").setAttribute("aria-current", "page");
     metrics.pause();
     window.scrollTo(0, 0);
   }
-  /* The Background pages are public: reached from the home page, with no sign-in. */
+  function goHome() { publicPage("home"); }
+  /* The Background pages are public: reached from the information page, with no sign-in. */
   function showBackground(n) {
-    part("home", false); part("signin", false); part("bg", true);
+    bgPage = +n;
+    publicPage("bg");
     Array.prototype.forEach.call(document.querySelectorAll(".bg-page"), function (p) { p.hidden = p.id !== "bg-" + n; });
     Array.prototype.forEach.call(document.querySelectorAll("#bg-nav [data-bg]"), function (b) {
-      if (b.getAttribute("data-bg") === String(n)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      var on = b.getAttribute("data-bg") === String(n);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      b.parentNode.querySelector(".bg-subs").hidden = !on;
     });
-    window.scrollTo(0, 0);
     var h = document.querySelector("#bg-" + n + " h1");
+    document.getElementById("bg-crumb").textContent = h.textContent;
     h.setAttribute("tabindex", "-1"); h.focus();
   }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-bg]"), function (b) {
-    b.addEventListener("click", function () { showBackground(b.getAttribute("data-bg")); });
+  function go(where) {
+    if (where === "bg") showBackground(bgPage);
+    else if (where === "about") { publicPage("info"); document.getElementById("about-site").scrollIntoView(); }
+    else publicPage(where);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-page], [data-bg], [data-bgsec], [data-enter], [data-signin]") : null;
+    if (!t) return;
+    if (t.hasAttribute("data-page")) go(t.getAttribute("data-page"));
+    else if (t.hasAttribute("data-bg")) showBackground(t.getAttribute("data-bg"));
+    else if (t.hasAttribute("data-bgsec")) { var sec = document.getElementById(t.getAttribute("data-bgsec")); sec.scrollIntoView(); }
+    else askSignIn(t.getAttribute("data-enter") || t.getAttribute("data-signin"));
   });
-  document.getElementById("bg-back").addEventListener("click", goHome);
   function askSignIn(r) {
     pendingRole = r;
+    var other = r === "clerk" ? "filer" : "clerk";
     document.getElementById("si-t").textContent = ROLES[r].title;
     document.getElementById("si-sub").textContent = ROLES[r].sub;
     document.getElementById("si-go").textContent = ROLES[r].go;
-    part("home", false); part("signin", true);
-    window.scrollTo(0, 0);
+    document.getElementById("si-other-q").textContent = r === "clerk" ? "Asking for a protection order?" : "Work at a court?";
+    var o = document.getElementById("si-other");
+    o.textContent = r === "clerk" ? "Petitioner sign in" : "Court staff sign in";
+    o.setAttribute("data-signin", other);
+    publicPage("signin");
     document.getElementById("si-go").focus();
   }
   function enter(r) {
-    rootEl.classList.remove("at-home", "role-filer", "role-clerk");
+    rootEl.classList.remove("at-home", "role-filer", "role-clerk", "pg-home", "pg-info", "pg-bg", "pg-signin");
     rootEl.classList.add("role-" + r);
     document.getElementById("who").textContent = "Signed in as " + ROLES[r].who;
     show(r === "clerk" ? "clerk" : (wired ? "track" : "prep"));
   }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-enter]"), function (b) {
-    b.addEventListener("click", function () { askSignIn(b.getAttribute("data-enter")); });
-  });
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-back").addEventListener("click", goHome);
   document.getElementById("logout").addEventListener("click", goHome);
+  /* Quick exit puts a weather page in this page's place, so Back does not return here. */
+  document.getElementById("quick-exit").addEventListener("click", function () { window.location.replace("https://weather.com/"); });
+
+  /* The landing page's figures and help lines, from SUPPORT in petition-data.js. */
+  (function () {
+    var S = PET.SUPPORT, IC = {
+      people: '<circle cx="24" cy="20" r="7"/><path d="M11 46c0-8 6-13 13-13s13 5 13 13"/><circle cx="43" cy="24" r="5.5"/><path d="M41 35c7 0 12 4 12 11"/>',
+      home: '<path d="M9 30L32 11l23 19"/><path d="M15 26v25h34V26"/><path d="M32 45c-7-5-9.500-8-9.500-11a4.800 4.800 0 0 1 9.500-1 4.800 4.800 0 0 1 9.500 1c0 3-2.500 6-9.500 11z"/>',
+      phone: '<path d="M20 9h9l3 12-6 4c2.500 5.500 6.500 9.500 12 12l4-6 12 3v9c0 3-2 5-5 5C29 48 13 32 13 14c0-3 3-5 7-5z"/><path d="M39 9c7 1 12 6 13 13M39 17c3 1 5 3 6 6"/>',
+      call: '<path d="M20 9h9l3 12-6 4c2.500 5.500 6.500 9.500 12 12l4-6 12 3v9c0 3-2 5-5 5C29 48 13 32 13 14c0-3 3-5 7-5z"/>',
+      text: '<path d="M10 14h44v26H30l-12 10V40h-8z"/><path d="M20 24h24M20 31h16"/>',
+      pin: '<path d="M32 54s16-15 16-28a16 16 0 0 0-32 0c0 13 16 28 16 28z"/><circle cx="32" cy="26" r="6"/>',
+      chat: '<path d="M8 12h34v22H22l-10 8v-8H8z"/><path d="M46 22h10v20h-4v7l-8-7H30v-4"/>'
+    };
+    function ic(k, cls) { return '<svg class="' + cls + '" viewBox="0 0 64 60" aria-hidden="true">' + IC[k] + "</svg>"; }
+    function boldIn(t, b) { var e = esc(t), eb = esc(b || ""); return eb && e.indexOf(eb) >= 0 ? e.replace(eb, "<b>" + eb + "</b>") : e; }
+    document.getElementById("home-support").innerHTML =
+      '<section class="alone" aria-labelledby="al-t"><h2 id="al-t"><span>You are </span><b>not alone</b></h2><ul class="figs">' + S.stats.map(function (x) {
+        return "<li>" + ic(x.icon, "fig-ic") + '<span class="fig-n">' + (x.pre ? '<span class="fig-pre">' + esc(x.pre) + "</span>" : "") + '<span class="fig-v">' + esc(x.fig) + "</span>" + (x.unit ? '<span class="fig-u">' + esc(x.unit) + "</span>" : "") + "</span>" +
+          '<span class="fig-t">' + boldIn(x.t, x.bold) + '</span><a class="fig-src" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.src) + "</a></li>";
+      }).join("") + "</ul></section>" +
+      '<div class="helps"><section class="talk" aria-labelledby="tk-t"><div class="helps-h"><h2 id="tk-t">Talk to someone today</h2><p>' + esc(S.talkSub) + '</p></div><ul class="talk-g">' + S.talk.map(function (x) {
+        return "<li>" + ic(x.icon, "talk-ic") + '<span><span class="talk-l">' + esc(x.label) + '</span><a class="talk-n" href="' + esc(x.href) + '">' + esc(x.big) + '</a><span class="talk-d">' + esc(x.note) + "</span></span></li>";
+      }).join("") + "</ul></section>" +
+      '<section class="near" aria-labelledby="nr-t"><div class="helps-h"><h2 id="nr-t">Find help near you</h2><p>' + esc(S.nearSub) + '</p></div><ul class="near-g">' + S.near.map(function (x) {
+        return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="near-c">' + ic(x.icon, "near-ic") + "</span><b>" + esc(x.title) + "</b><span class=\"near-t\">" + esc(x.text) + '</span><span class="near-s">' + esc(x.src) + " <span aria-hidden=\"true\">→</span></span></a></li>";
+      }).join("") + "</ul></section></div>";
+  })();
+
   if (rootEl.classList.contains("at-home")) goHome();
   else document.getElementById("who").textContent = "Demo controls on";
 })();

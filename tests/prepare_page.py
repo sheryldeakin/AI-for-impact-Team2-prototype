@@ -132,7 +132,7 @@ with sync_playwright() as p:
         ok("the current part is marked")
     else:
         fault("the current part is not marked")
-    if "Step " not in pg.locator(".kicker").inner_text() and " of 6" in pg.locator(".kicker").inner_text():
+    if "step " not in pg.locator(".kicker").inner_text().lower() and " of 6" in pg.locator(".kicker").inner_text().lower():
         ok("the page shows the part, not a step count")
     else:
         fault("the page still shows a step count: " + pg.locator(".kicker").inner_text())
@@ -206,23 +206,73 @@ with sync_playwright() as p:
     else:
         fault("Start over left answers or the wrong step")
 
+    # The incidents step: one incident at a time, in four questions that use the petition's own words
+    pg.locator(nxt).click()
+    for _ in range(60):
+        if "Tell the court what happened" in title(pg):
+            break
+        advance(pg)
+    inc = lambda: pg.locator("#prep-root .card.step").inner_text()
+    eyebrow = lambda: pg.locator("#prep-root .inc-top .eyebrow").inner_text().lower()
+    check(pg.locator("#prep-root .subs li").count() == 4 and "incident 1 · 1 of 4" in eyebrow() and "Date of Incident" in inc(), "the incidents step opens on the first of four questions, named as the petition names it", "the incidents step does not open on its first question: " + inc()[:120])
+    check("approximate date is fine" not in inc() and "judge reads" not in inc(), "the date question gives no assurance about approximate dates", "the date question predicts the judge")
+    pg.locator("#prep-root input[data-pick='about']").check()
+    pg.locator("#prep-root select[data-k='month']").select_option("March")
+    pg.locator("#prep-root select[data-k='year']").select_option(index=1)
+    pg.locator(nxt).click()
+    check("2 of 4" in eyebrow() and "Place of Incident" in inc(), "the second question asks for the place, in the petition's words", "the place question is wrong: " + inc()[:120])
+    pg.locator("#prep-root input[data-k='place']").fill("somewhere")
+    pg.locator(nxt).click()
+    check("3 of 4" in eyebrow() and "Description of Incident" in inc() and pg.locator(nxt).is_disabled(), "the third question asks for the description and waits for an answer", "the description question is wrong or can be passed empty")
+    check("what they did or said" not in inc() and "needs to know" not in inc(), "the description question does not say what to write", "the description question tells the filer what to write")
+    pg.locator("#prep-root textarea[data-k='what']").fill("kept while on a break")
+    pg.locator("#prep-root [data-pause]").click()
+    check("Take a break" in title(pg) and "1-800-799-7233" in inc(), "Take a break shows a pause page with the hotline", "Take a break did not open the pause page")
+    pg.locator("#prep-root [data-resume]").click()
+    check(pg.locator("#prep-root textarea[data-k='what']").input_value() == "kept while on a break", "coming back from a break keeps what was written", "the break lost what was written")
+    pg.locator(nxt).click()
+    who = inc()
+    check("4 of 4" in eyebrow() and "You must include your own name if you were present" in who and "optional" not in who.lower() and "Leave it blank" not in who, "the fourth question shows the petition's sentence about who was present, and is not marked optional", "the who-was-there question is wrong: " + who[:200])
+    check("no date" not in who and "no place" not in who, "a month and year count as the incident's date", "an incident with a month and year is still flagged for its date: " + who[-200:])
+    pg.locator("#prep-root [data-add='inc']").click()
+    check("incident 2 · 1 of 4" in eyebrow(), "Add another incident starts a second one at its first question", "Add another incident did not start a second incident")
+    pg.locator("#prep-root [data-remove='inc']").click()
+    check("incident 1" in eyebrow() and pg.locator("#prep-root [data-remove='inc']").count() == 0, "a second incident can be removed", "removing the second incident failed")
+    pg.locator("[data-restart]").click()
+
     # The demo controls show only when the address asks for them
     check(pg.locator(".proto").is_visible(), "the demo controls show with ?controls=1", "the demo controls are missing with ?controls=1")
     plain = b.new_page(viewport={"width": 1400, "height": 1000})
     plain.goto(PAGE_PLAIN)
     plain.wait_for_timeout(300)
     check(not plain.locator(".proto").is_visible(), "the plain page shows no demo controls", "the plain page still shows the demo controls")
-    check(plain.locator(".front .demo-note").is_visible(), "the plain page says it is a demonstration", "the plain page has no demonstration line")
+    check(plain.locator(".site-foot .demo-note").is_visible() and "demonstration" in plain.locator(".site-foot .demo-note").inner_text(), "the plain page says it is a demonstration", "the plain page has no demonstration line")
 
-    # The plain page opens on the home page: two ways in, no tabs, nothing of the petition showing
+    # The plain page opens on the landing page: two ways in, no tabs, nothing of the petition showing
     shown = lambda sel: plain.locator(sel).is_visible()
-    check(shown("#home") and plain.locator("#home [data-enter]").count() == 2, "the plain page opens on a home page with two ways in", "the plain page does not open on the home page")
-    check(not shown("#tab-prep") and not shown("#prep-root") and not shown("#logout"), "the home page shows no tabs, no petition and no Log out", "the home page shows part of the signed-in page")
+    check(shown("#home") and plain.locator("#home [data-enter]").count() == 2, "the plain page opens on a landing page with two ways in", "the plain page does not open on the landing page")
+    check(not shown("#tab-prep") and not shown("#prep-root") and not shown("#logout") and not shown(".navrow"), "the landing page shows no tabs, no petition and no Log out", "the landing page shows part of the signed-in page")
 
-    # Background: three public pages from the home page, no sign-in, and a way back
-    check(plain.locator("#home [data-bg]").count() == 3, "the home page links three Background pages", "the home page does not link three Background pages")
-    plain.locator("#home [data-bg='0']").click()
-    check(shown("#bg-0") and not shown("#home") and not shown("#bg-1") and not shown("#tab-prep"), "a Background page opens without signing in", "the first Background page did not open")
+    # The landing page's figures and help lines come from SUPPORT, each with a working link
+    figs = plain.locator("#home .figs li").all_inner_texts()
+    check(len(figs) == 3 and "About" in figs[0] and "4 in 10" in figs[0] and "Nearly" in figs[2] and "568" in figs[2], "the three figures keep their qualifiers (About, Nearly)", "the landing figures lost a qualifier or a number: %s" % figs)
+    tel = plain.eval_on_selector_all("#home .talk-n", "els => els.map(e => e.getAttribute('href'))")
+    check(tel == ["tel:18007997233", "sms:88788?body=START", "tel:18003327385", "tel:18662119966"], "the four help lines dial or text the numbers shown", "the help lines link to: %s" % tel)
+    near = plain.eval_on_selector_all("#home .near-g a", "els => els.map(e => e.href)")
+    check(len(near) == 3 and all(u.startswith("https://") for u in near), "three find-help links, all https", "the find-help links are wrong: %s" % near)
+    foot = plain.eval_on_selector_all(".site-foot a", "els => els.filter(e => !/^https:\\/\\//.test(e.getAttribute('href')) || e.target !== '_blank').length")
+    check(foot == 0 and plain.locator("#quick-exit").is_visible(), "the footer's outside links are https in a new tab, and Quick exit is there", "%d footer links are not https in a new tab, or Quick exit is missing" % foot)
+
+    # How this site works: the full steps for each role, what the site is, and the Background list
+    plain.locator(".hero-link").click()
+    check(shown("#info") and not shown("#home") and plain.locator("#info .steps-n li").count() == 8 and plain.locator("#info [data-enter]").count() == 2, "How this site works shows four steps for each role and two ways in", "the information page is wrong")
+    check(shown(".navrow") and plain.locator(".info-tabs [aria-current='page']").inner_text() == "How this site works", "the nav row marks the information page", "the nav row does not mark the information page")
+
+    # Background: three public pages from the information page, no sign-in, and a way back
+    check(plain.locator("#info [data-bg]").count() == 3, "the information page links three Background pages", "the information page does not link three Background pages")
+    plain.locator("#info [data-bg='0']").click()
+    check(shown("#bg-0") and not shown("#home") and not shown("#info") and not shown("#bg-1") and not shown("#tab-prep"), "a Background page opens without signing in", "the first Background page did not open")
+    check(plain.locator("#bg-nav .bg-subs:not([hidden]) button").count() >= 4 and "1 of 3" in plain.locator("#bg-0 .eyebrow").inner_text().lower(), "the side menu lists the open page's sections", "the Background side menu does not list the sections")
     check("Indiana" in plain.locator("#bg-0 h1").inner_text() and plain.locator("#bg-0 .bg-sec").count() >= 4, "the first page has a section for each system", "the first Background page has too few sections")
     plain.wait_for_timeout(300)
     drawn = plain.evaluate("Array.from(document.querySelectorAll('#bg-0 .bg-shot img')).filter(i => i.complete && i.naturalWidth > 100 && i.alt.length > 10 && i.getBoundingClientRect().height > 50).length")
@@ -248,11 +298,11 @@ with sync_playwright() as p:
     check(shown("#home") and not shown("#bg"), "Back returns from Background to the home page", "Back did not return from Background")
 
     # Petitioner: sign-in page, then Prepare and Track only
-    plain.locator("[data-enter='filer']").click()
+    plain.locator("#home [data-enter='filer']").click()
     check(shown("#signin") and not shown("#home") and plain.locator("#si-user").is_disabled() and plain.locator("#si-pass").is_disabled(), "the sign-in page shows, with its boxes switched off", "the petitioner sign-in page is wrong")
     plain.locator("#si-back").click()
     check(shown("#home"), "Back returns to the home page", "Back did not return to the home page")
-    plain.locator("[data-enter='filer']").click()
+    plain.locator("#home [data-enter='filer']").click()
     plain.locator("#si-go").click()
     check(shown("#tab-prep") and shown("#tab-track") and not shown("#tab-clerk"), "a petitioner sees Prepare and Track, not Clerk review", "a petitioner sees the wrong tabs")
     check("petitioner" in plain.locator("#who").inner_text() and shown("#prep-root"), "the bar says who is signed in and the petition shows", "the petitioner did not land on the petition")
@@ -264,13 +314,17 @@ with sync_playwright() as p:
     plain.locator("#prep-root [data-nav='back']").click()
     plain.locator("#prep-root .help").first.click()
     plain.locator("#tab-track").click()
-    check("Stage" in plain.locator("#tk-step").inner_text(), "Track works for a petitioner", "Track broke for a petitioner")
+    check("Stage" in plain.locator("#tk-step").text_content(), "Track works for a petitioner", "Track broke for a petitioner")
 
     # Log out returns to the home page; the clerk then sees Clerk review only
     plain.locator("#logout").click()
     check(shown("#home") and not shown("#tab-track"), "Log out returns to the home page", "Log out did not return to the home page")
-    plain.locator("[data-enter='clerk']").click()
+    plain.locator("#home [data-enter='clerk']").click()
     check("Court staff" in plain.locator("#si-t").inner_text(), "the clerk's sign-in page is titled for court staff", "the clerk's sign-in page has the wrong title")
+    check(plain.locator("#si-other").inner_text() == "Petitioner sign in", "the clerk's sign-in page links to the petitioner's", "the clerk's sign-in page does not link to the petitioner's")
+    plain.locator("#si-other").click()
+    check("your filing" in plain.locator("#si-t").inner_text() and plain.locator("#si-other").inner_text() == "Court staff sign in", "the two sign-in pages link to each other", "the sign-in pages do not link to each other")
+    plain.locator("#si-other").click()
     plain.locator("#si-go").click()
     check(shown("#tab-clerk") and not shown("#tab-prep") and not shown("#tab-track") and shown("#clerk-root"), "a clerk sees Clerk review, not the petitioner's tabs", "a clerk sees the wrong tabs")
 
@@ -278,18 +332,59 @@ with sync_playwright() as p:
     plain.locator("#tab-dash").click()
     sample = plain.locator("#dash-root .dz-view").inner_text()
     check(plain.locator("#dash-root .dz-view").get_attribute("data-mode") == "sample" and "MADE UP" in sample.upper() and "no real filing" in sample, "the dashboard opens on sample figures and says they are made up", "the sample view is not labeled as made up")
-    check(plain.locator("#dash-root svg.dz-svg polyline.dz-line").count() == 2 and plain.locator("#dash-root .dz-spark").count() == 3, "it draws a two-line chart of the weeks and a small trend line on three tiles", "the line chart or the tile trend lines are missing")
-    check(plain.locator("#dash-root .dz-split").count() == 2 and plain.locator("#dash-root .dz-cols").count() == 2 and plain.locator("#dash-root .dz-steps li").count() == 7, "it draws two split bars, two column charts and the seven steps where filers stop", "a chart is missing from the sample view")
-    shown_total = plain.locator("#dash-root .dz-tile .dz-v").first.inner_text()
-    table_total = plain.evaluate("Array.from(document.querySelectorAll('#dash-root .dz-chart.wide .dz-nums tbody tr')).reduce((a, r) => a + Number(r.children[1].textContent), 0)")
-    check(shown_total == "128" and table_total == 128, "the headline count equals the sum of the weekly numbers in the table (128)", "the headline %s does not match the weekly table's sum %s" % (shown_total, table_total))
+    check(not plain.locator("#guide").is_visible() and plain.locator("#dash-root .dz-ask").is_visible(), "the guide starts closed on the dashboard, with a button that opens it", "the guide is open on the dashboard, or its button is missing")
+    tab_names = plain.locator("#dash-root .dz-tabs [role=tab]").all_inner_texts()
+    check(tab_names == ["Overview", "The automatic check", "Where filers stop", "Returns and fixes", "Updates sent"], "the dashboard has its five tabs", "the dashboard tabs are: %s" % tab_names)
+    over_no_scroll = lambda: not plain.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
+
+    # Overview: five headline numbers, each worked out from the weekly table under the chart
+    week = plain.evaluate("Array.from(document.querySelectorAll('#dash-root .dz-chart.wide .dz-nums tbody tr')).map(r => Array.from(r.children).slice(1, 5).map(c => Number(c.textContent)))")
+    sent, passed, returned = sum(r[0] for r in week), sum(r[1] for r in week), sum(r[2] for r in week)
+    tv = plain.locator("#dash-root .dz-tiles.five .dz-v").all_inner_texts()
+    tn = plain.locator("#dash-root .dz-tiles.five .dz-n").all_inner_texts()
+    check(len(week) == 12 and len(tv) == 5 and tv[0] == str(sent) == "128", "the headline count equals the sum of the weekly numbers in the table (128)", "the headline %s does not match the weekly table's sum %s" % (tv[:1], sent))
+    check(tv[1] == "%d%%" % round(100.0 * passed / sent) and tv[2] == "%d%%" % round(100.0 * returned / sent) and ("%d of %d" % (returned, sent)) in tn[2], "the first-time and returned rates are worked out from the same table (%s, %s)" % (tv[1], tv[2]), "a rate disagrees with the weekly table: %s, with %d passed and %d returned of %d" % (tv, passed, returned, sent))
+    check(all(r[0] == r[1] + r[2] + r[3] for r in week), "each week's bar adds up to the petitions sent that week", "a week's parts do not add up to its total")
+    check(plain.locator("#dash-root .dz-chart.wide rect.dz-b.a").count() == 12 and plain.locator("#dash-root .dz-chart.wide polyline.dz-line.rate").count() == 1 and plain.locator("#dash-root .dz-spark").count() == 3, "it draws twelve weekly bars with a rate line, and a trend line on three tiles", "the weekly chart or the tile trend lines are missing")
+    check(plain.locator("#dash-root .dz-chip .sr").count() >= 3 and plain.locator("#dash-root .dz-db li").count() == 3, "each change is marked in words as well as colour, and What changed compares three measures", "a change chip has no words, or What changed is missing rows")
     plain.locator("#dash-root .dz-hit").nth(5).hover()
     check("Week 6" in plain.locator("#dash-root .dz-tip").inner_text(), "hovering a week shows its numbers", "the hover label did not show the week")
-    over = plain.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
-    check(not over, "the sample view has no sideways scroll", "the sample view scrolls sideways")
-    plain.locator("#dash-root [data-dz='session']").click()
+    check(over_no_scroll(), "the overview has no sideways scroll", "the overview scrolls sideways")
+
+    # Where filers stop: reached from its panel on the overview; the funnel ends at the petitions sent
+    plain.locator("#dash-root .dz-chart [data-tab='stops']").click()
+    check(plain.locator("#dzt-stops").get_attribute("aria-selected") == "true" and plain.locator("#dash-root .dz-steps li").count() == 7, "an overview panel opens its tab, which draws the seven steps", "the Where filers stop tab did not open or lost its steps")
+    funnel = [int(x) for x in plain.locator("#dash-root .dz-steps .dz-num").all_inner_texts()]
+    parts = plain.evaluate("Array.from(document.querySelectorAll('#dash-root .dz-table tbody tr')).map(r => [r.className, Number(r.children[1].textContent), Number(r.children[2].textContent), parseInt(r.children[3].textContent, 10)])")
+    check(funnel[-1] == sent and funnel[0] - sum(p[2] for p in parts) == sent and len(parts) == 6, "the funnel starts at the petitions begun and ends at the 128 sent", "the funnel does not end at the petitions sent: %s" % funnel)
+    check(all((p[0] == "hl") == (p[3] >= 10) for p in parts) and any(p[0] == "hl" for p in parts), "the table highlights the parts where one in ten or more stopped, and only those", "the highlighted rows do not match the shares: %s" % parts)
+    check(over_no_scroll(), "the Where filers stop tab has no sideways scroll", "the Where filers stop tab scrolls sideways")
+
+    # Returns and fixes: the status of every petition, one row each, counts that add up, a filter per status
+    plain.locator("#dzt-fixes").click()
+    rows = lambda: plain.locator("#dash-root .dz-status tbody tr").count()
+    chip_counts = [int(c) for c in plain.locator("#dash-root .dz-chips button b").all_inner_texts()]
+    check(rows() == 128 and chip_counts[0] == 128 and sum(chip_counts[1:]) == 128 and len(chip_counts) == 5, "the status table has a row for each of the 128 petitions and its four status counts add up", "the status table or its counts are wrong: %d rows, %s" % (rows(), chip_counts))
+    check(chip_counts[2] + chip_counts[3] == returned and plain.locator("#dash-root .dz-cols li.mark").count() == 1, "the returned count agrees with the table (waiting plus fixed), and the middle column is marked", "the returned count %d disagrees with the table %s" % (returned, chip_counts))
+    plain.locator("#dash-root .dz-chips [data-st='1']").click()
+    only = set(plain.locator("#dash-root .dz-status tbody td:nth-child(3)").all_inner_texts())
+    check(rows() == chip_counts[2] and only == {"Returned, waiting on the filer"} and "Showing %d of 128" % chip_counts[2] in plain.locator("#dash-root .dz-count").inner_text(), "choosing a status shows only those petitions and says how many", "the status filter is wrong: %d rows, %s" % (rows(), only))
+    plain.locator("#dash-root .dz-chips [data-st='all']").click()
+
+    # The other two tabs, by keyboard: the automatic check's items and the updates filers chose
+    plain.locator("#dzt-fixes").press("ArrowRight")
+    chans = [int(v) for v in plain.locator("#dash-root .dz-tile .dz-v").all_inner_texts()]
+    check(plain.locator("#dzt-sent").get_attribute("aria-selected") == "true" and sum(chans) == sent and plain.locator("#dash-root .dz-split").count() == 1, "the arrow key moves to Updates sent, whose three choices add up to the petitions sent", "Updates sent is wrong: %s" % chans)
+    plain.locator("#dzt-check").click()
+    items = plain.evaluate("Array.from(document.querySelectorAll('#dash-root .dz-chart.full .dz-table tbody tr')).map(r => Number(r.children[1].textContent))")
+    check(items == sorted(items, reverse=True) and str(sum(items)) in plain.locator("#dash-root .dz-tiles").inner_text() and plain.locator("#dash-root .dz-bars li.mark").count() == 1, "the automatic check tab ranks what was missing and marks the top one", "the automatic check tab is wrong: %s" % items)
+    check(over_no_scroll(), "the automatic check tab has no sideways scroll", "the automatic check tab scrolls sideways")
+    plain.locator("#dash-root .dz-ask").click()
+    check(plain.locator("#guide").is_visible(), "Questions about this page opens the guide", "the dashboard's guide button did not open the guide")
+
+    plain.locator("#dash-switch [data-dz='session']").click()
     live = plain.locator("#dash-root .dz-view").inner_text()
-    tiles = dict((t.locator(".dz-l").inner_text(), t.locator(".dz-v").inner_text()) for t in plain.locator("#dash-root .dz-tile").all())
+    tiles = dict((t.locator(".dz-l").text_content(), t.locator(".dz-v").inner_text()) for t in plain.locator("#dash-root .dz-tile").all())
     check("COUNTED HERE" in live.upper() and "128" not in live, "This session shows only what was counted in this tab", "the session view is not labeled or shows sample figures")
     check(tiles.get("“I don’t know yet” answers") == "1" and tiles.get("times Back was pressed") == "1" and tiles.get("times a help button was opened") == "1", "the dashboard counted one I don't know yet, one Back and one help button", "the dashboard's counts are wrong: %s" % tiles)
     check(tiles.get("spent on the petition", "0 sec") != "0 sec" and tiles.get("petitions sent") == "0", "it counted time on the petition and no petition sent", "time or petitions sent are wrong: %s" % tiles)

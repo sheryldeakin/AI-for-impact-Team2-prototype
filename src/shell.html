@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
 __STYLE__
 </style>
@@ -38,47 +38,94 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
 </div>
 
 <header class="bar">
-  <div class="seal" aria-hidden="true"></div>
+  <svg class="bar-mark" viewBox="0 0 63.7 100" aria-hidden="true"><path d="__MARK__"/></svg>
   <div><div class="t1">Indiana Judicial Branch</div><div class="t2">Protection order e-filing</div></div>
-  <div class="tabs" role="tablist" aria-label="Prepare or track">
+  <nav class="bar-links" aria-label="Site">
+    <button type="button" class="bl bl-home" data-page="home">Home</button>
+    <button type="button" class="bl bl-info" data-page="info">How this site works</button>
+    <button type="button" class="bl bl-bg" data-page="bg">Background</button>
+    <button type="button" class="bl bl-sign" data-signin="filer">Sign in</button>
+  </nav>
+  <div class="acct"><span id="who"></span><button type="button" id="logout">Log out</button></div>
+</header>
+
+<nav class="navrow" aria-label="Sections">
+  <div class="tabs" role="tablist" aria-label="Pages for this sign-in">
     <button type="button" role="tab" id="tab-prep" aria-selected="true" aria-controls="view-prep">Prepare your petition</button>
     <button type="button" role="tab" id="tab-track" aria-selected="false" aria-controls="view-track">Track your filing</button>
     <button type="button" role="tab" id="tab-clerk" aria-selected="false" aria-controls="view-clerk" class="staff">Clerk review</button>
     <button type="button" role="tab" id="tab-dash" aria-selected="false" aria-controls="view-dash" class="staff">Dashboard</button>
   </div>
-  <div class="acct"><span id="who"></span><button type="button" id="logout">Log out</button></div>
-</header>
+  <div class="info-tabs">
+    <button type="button" id="it-info" data-page="info">How this site works</button>
+    <button type="button" id="it-bg" data-page="bg">Background</button>
+  </div>
+  <span class="staff-tag">Court staff view</span>
+</nav>
 
 <main class="front" id="front">
-  <div class="col">
-    <section id="home" aria-labelledby="home-t">
-      <h1 id="home-t">Prepare and track a petition for an order for protection</h1>
-      <p class="sub lead">This site helps you get a petition ready, shows what is missing before you file, and tells you where your filing is afterward.</p>
-      <div class="roles">
-        <div class="card role">
-          <h2>I am asking for a protection order</h2>
-          <p class="role-how">What you do here, in order:</p>
-          <ol>
-            <li><b>Get ready.</b> See what it helps to have with you before you start.</li>
-            <li><b>Answer the questions.</b> One at a time, in six parts, at your own pace. Each one can show why the form asks it, in the court’s own words.</li>
-            <li><b>Check what is missing.</b> Before you send, a review page lists anything the court needs that is not there yet.</li>
-            <li><b>Send it and follow it.</b> A tracker shows where your filing is. If the clerk sends it back, it lists what to fix and the date to fix it by.</li>
-          </ol>
+  <section id="home" aria-labelledby="home-t">
+    <div class="hero">
+      <div class="hero-l">
+        <span class="goldbar" aria-hidden="true"></span>
+        <h1 id="home-t" class="serif">Prepare and track a petition for an order for protection</h1>
+        <p class="hero-lead">This site helps you get a petition ready, shows what is missing before you file, and tells you where your filing is afterward.</p>
+        <button type="button" class="hero-link" data-page="info">How this site works →</button>
+      </div>
+      <div class="hero-r">
+        <p class="hero-pick">Choose how you are here</p>
+        <div class="pick pick-main">
+          <span><b>I am asking for a protection order</b><span>Get ready, answer the questions, check what is missing, then send and follow it.</span></span>
           <button type="button" class="btn" data-enter="filer">Sign in to start</button>
         </div>
-        <div class="card role">
-          <h2>I work at a court</h2>
-          <p class="role-how">What you do here, in order:</p>
-          <ol>
-            <li><b>Open a filing.</b> See what an automatic check found missing.</li>
-            <li><b>Decide.</b> Accept it, or tick what goes in the notice and set a date to fix it by.</li>
-            <li><b>Record each step.</b> The filer’s tracker moves on as you do.</li>
-            <li><b>See the counts.</b> A dashboard shows what is most often missing and where filers stop.</li>
-          </ol>
-          <button type="button" class="btn" data-enter="clerk">Court staff sign in</button>
+        <div class="pick">
+          <span><b>I work at a court</b><span>Open a filing, decide, record each step, and see the counts.</span></span>
+          <button type="button" class="btn ghost" data-enter="clerk">Court staff sign in</button>
         </div>
       </div>
-      <div class="card about-site">
+    </div>
+    <div id="home-support"></div>
+  </section>
+
+  <section id="info" aria-labelledby="info-t" hidden>
+    <p class="crumb"><button type="button" data-page="home">Home</button><span aria-hidden="true">›</span><span>How this site works</span></p>
+    <div class="info-top">
+      <div>
+        <p class="eyebrow">Orders for protection</p>
+        <h1 id="info-t">How this site works</h1>
+        <p class="lead">This site helps you get a petition ready, shows what is missing before you file, and tells you where your filing is afterward.</p>
+      </div>
+      <div class="box911">
+        <b>If you are in danger now, call 911.</b>
+        <span>Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help.</span>
+      </div>
+    </div>
+    <div class="roles">
+      <div class="card role">
+        <p class="eyebrow">Petitioner</p>
+        <h2>I am asking for a protection order</h2>
+        <ol class="steps-n">
+          <li><span><b>Get ready.</b> See what it helps to have with you before you start.</span></li>
+          <li><span><b>Answer the questions.</b> One at a time, in six parts, at your own pace. Each one can show why the form asks it, in the court’s own words.</span></li>
+          <li><span><b>Check what is missing.</b> Before you send, a review page lists anything the court needs that is not there yet.</span></li>
+          <li><span><b>Send it and follow it.</b> A tracker shows where your filing is. If the clerk sends it back, it lists what to fix and the date to fix it by.</span></li>
+        </ol>
+        <button type="button" class="btn" data-enter="filer">Sign in to start</button>
+      </div>
+      <div class="card role">
+        <p class="eyebrow">Court staff</p>
+        <h2>I work at a court</h2>
+        <ol class="steps-n out">
+          <li><span><b>Open a filing.</b> See what an automatic check found missing.</span></li>
+          <li><span><b>Decide.</b> Accept it, or tick what goes in the notice and set a date to fix it by.</span></li>
+          <li><span><b>Record each step.</b> The filer’s tracker moves on as you do.</span></li>
+          <li><span><b>See the counts.</b> A dashboard shows what is most often missing and where filers stop.</span></li>
+        </ol>
+        <button type="button" class="btn ghost" data-enter="clerk">Court staff sign in</button>
+      </div>
+    </div>
+    <div class="info-low">
+      <div class="about-site" id="about-site">
         <h2>What this site is, and is not</h2>
         <ul>
           <li><b>It is a class demonstration.</b> The data is made up, and nothing you enter is sent to a court.</li>
@@ -86,33 +133,44 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
           <li><b>It does not keep your answers.</b> They stay in this browser tab and are gone when you close it.</li>
         </ul>
       </div>
-      <p class="sub help-now">If you are in danger now, call 911. Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help.</p>
-      <div class="card bg-entry">
+      <div class="bg-entry">
         <h2>Background</h2>
         <p>How filing works in Indiana today, what this prototype adds, and what other states and vendors already offer.</p>
-        <nav class="bg-links" aria-label="Background pages">__BG_TABS__</nav>
+        <nav class="bg-links" aria-label="Background pages">__BG_LINKS__</nav>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="bg" aria-label="Background" hidden>
-      <button type="button" class="link" id="bg-back">Back to the home page</button>
-      <nav class="bg-nav" id="bg-nav" aria-label="Background pages">__BG_TABS__</nav>
-      __BG_PAGES__
-    </section>
+  <section id="bg" aria-label="Background" hidden>
+    <p class="crumb"><button type="button" id="bg-back" data-page="home">Home</button><span aria-hidden="true">›</span><span>Background</span><span aria-hidden="true">›</span><span id="bg-crumb"></span></p>
+    <div class="bg-grid">
+      <nav class="bg-nav" id="bg-nav" aria-label="Background pages">__BG_NAV__</nav>
+      <div class="bg-body">__BG_PAGES__</div>
+    </div>
+  </section>
 
-    <section id="signin" class="signin" aria-labelledby="si-t" hidden>
-      <h1 id="si-t">Sign in</h1>
-      <p class="sub" id="si-sub"></p>
-      <div class="card">
+  <section id="signin" class="signin" aria-labelledby="si-t" hidden>
+    <div class="si-title">
+      <span class="goldbar" aria-hidden="true"></span>
+      <h1 id="si-t" class="serif">Sign in</h1>
+      <p class="lead" id="si-sub"></p>
+    </div>
+    <div class="si-grid">
+      <div class="card si-card">
         <div class="fld"><label for="si-user">Email or phone number</label><input id="si-user" type="text" disabled></div>
         <div class="fld"><label for="si-pass">Password</label><input id="si-pass" type="password" disabled></div>
         <p class="si-note">Accounts are not set up in this demonstration, so these boxes are switched off. Nothing is checked or stored.</p>
-        <button type="button" class="btn" id="si-go">Continue</button>
-        <button type="button" class="link" id="si-back">Back to the home page</button>
+        <div class="si-acts"><button type="button" class="btn" id="si-go">Continue</button><button type="button" class="link" id="si-back">Back</button></div>
       </div>
-    </section>
-    <p class="demo-note">Demonstration with made-up data. Nothing you enter here is sent to a court.</p>
-  </div>
+      <div class="si-side">
+        <div class="box911">
+          <b>If you are in danger now, call 911.</b>
+          <span>Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help.</span>
+        </div>
+        <p class="si-other"><span id="si-other-q">Work at a court?</span> <button type="button" class="link" id="si-other"></button></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div class="layout">
@@ -127,17 +185,21 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
 
       <section class="view" id="view-track" role="tabpanel" aria-labelledby="tab-track" hidden>
         <h1>Your court filing</h1>
-        <p class="sub">Filing <b id="fnum"></b>, sent <b id="fsent"></b></p>
+        <p class="sub tk-meta"><span>Filing <b id="fnum"></b></span><span>Sent <b id="fsent"></b></span></p>
 
         <section class="tracker" aria-label="Where your filing is">
           <div class="tk-top" aria-live="polite">
-            <p class="tk-step" id="tk-step"></p>
-            <p class="tk-name" id="tk-name"></p>
-            <p class="tk-plain" id="tk-plain"></p>
-            <span class="tk-fix" id="tk-fix" hidden></span>
+            <div class="tk-now">
+              <p class="tk-step eyebrow" id="tk-step"></p>
+              <p class="tk-name" id="tk-name"></p>
+              <p class="tk-plain" id="tk-plain"></p>
+            </div>
+            <p class="tk-fix" id="tk-fix" hidden></p>
           </div>
-          <ol class="segs" id="segs"></ol>
-          <div class="groups" aria-hidden="true"><span>E-filing system</span><span>County case system</span></div>
+          <div class="tk-bar">
+            <div class="groups" aria-hidden="true"><span>E-filing system</span><span>County case system</span></div>
+            <ol class="segs" id="segs"></ol>
+          </div>
         </section>
 
         <section class="detail" id="detail" aria-live="polite"></section>
@@ -149,16 +211,20 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
 
       <section class="view" id="view-clerk" role="tabpanel" aria-labelledby="tab-clerk" hidden>
         <h1>Clerk review</h1>
-        <p class="sub staff-note">Court staff view. It works on the same filing as Track your filing. Nothing here sends a real message: each message is shown as it would go out, from fixed wording.</p>
+        <p class="sub lead">It works on the same filing as Track your filing. Nothing here sends a real message: each message is shown as it would go out, from fixed wording.</p>
         <div id="clerk-root" class="stack"></div>
       </section>
 
       <section class="view" id="view-dash" role="tabpanel" aria-labelledby="tab-dash" hidden>
-        <h1>Dashboard</h1>
-        <p class="sub staff-note">Court staff view. It shows counts only: how filings fare at the automatic check, what is most often missing, and where filers slow down or stop.</p>
+        <div class="dz-headrow">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="sub lead">Counts only: how filings fare at the automatic check, what is most often missing, and where filers slow down or stop.</p>
+          </div>
+          <div id="dash-switch"></div>
+        </div>
         <div id="dash-root"></div>
       </section>
-      <p class="demo-note">Demonstration with made-up data. Nothing you enter here is sent to a court.</p>
     </div>
   </main>
 
@@ -174,7 +240,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
       <div class="sugg" id="sugg"></div>
       <div class="send" id="send">
         <input id="draft" type="text" autocomplete="off" placeholder="Message the guide" aria-label="Message the guide">
-        <button type="button" id="sendbtn" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        <button type="button" id="sendbtn">Send</button>
       </div>
       <p class="fine">The guide only quotes documents the Indiana courts publish. It can’t see your case or change your filing.</p>
     </div>
@@ -182,6 +248,41 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
   <aside class="rail"><button type="button" id="rail">Questions about this page</button></aside>
   <button class="fab" id="fab" type="button">Questions about this page</button>
 </div>
+
+<footer class="site-foot">
+  <div class="sf-top">
+    <div class="sf-l">
+      <p class="sf-line serif">You deserve to feel safe. You do not have to do this alone.</p>
+      <p class="sf-911">If you are in danger now, <b>call 911</b>.</p>
+      <button type="button" class="sf-exit" id="quick-exit">Quick exit</button>
+      <p class="sf-exit-note">Quick exit opens a weather page in place of this one. It does not clear your browsing history.</p>
+    </div>
+    <div class="sf-r">
+      <div>
+        <h2>Talk to someone</h2>
+        <p><a href="https://www.thehotline.org/" target="_blank" rel="noopener">National Domestic Violence Hotline</a><span>1-800-799-7233 · text START to 88788</span></p>
+        <p><a href="https://icadvinc.org/find-help/dv-programs" target="_blank" rel="noopener">Indiana Coalition Against Domestic Violence</a><span>Find a program near you</span></p>
+      </div>
+      <div>
+        <h2>Help with filing</h2>
+        <p><b>Your county clerk’s office</b><span>Where and how to file</span></p>
+        <p><a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a><span>For people representing themselves in court</span></p>
+        <p><a href="https://www.thehotline.org/plan-for-safety/internet-safety/" target="_blank" rel="noopener">Browse more safely</a><span>Internet safety, from the national hotline</span></p>
+      </div>
+      <div>
+        <h2>This site</h2>
+        <p><button type="button" data-page="info">How this site works</button></p>
+        <p><button type="button" data-page="bg">Background</button></p>
+        <p class="sf-signin"><button type="button" data-signin="filer">Sign in</button></p>
+      </div>
+    </div>
+  </div>
+  <div class="sf-bot">
+    <b>Indiana Judicial Branch · Protection order e-filing</b>
+    <span class="demo-note">A class demonstration with made-up data. Nothing you enter is sent to a court.</span>
+    <span class="sf-links"><button type="button" data-page="about">Privacy</button></span>
+  </div>
+</footer>
 
 <script id="register" type="application/json">__REG__</script>
 <script id="petition-urls" type="application/json">__PETURLS__</script>

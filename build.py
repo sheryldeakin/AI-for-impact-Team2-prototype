@@ -228,26 +228,50 @@ def background_pages():
                            % (data, html.escape(m.group(1)), inline(m.group(3))))
                 i += 1
             else:
-                out.append("<p>%s</p>" % inline(ln.strip()))
+                raw = ln.strip()
+                who = re.match(r"\*\*Who uses it:\*\*\s*(.+)$", raw)
+                src = re.match(r"(.*?)\s*\(((?:\[[^\]]+\]\(https?://[^)\s]+\)[;,]?\s*(?:and\s+)?)+)\)$", raw)
+                if who:
+                    rest = who.group(1)
+                    out.append('<p class="bg-who"><span class="micro">Who uses it</span><span>%s</span></p>' % inline(rest[0].upper() + rest[1:]))
+                elif src and src.group(1):
+                    links = re.findall(r"\[[^\]]+\]\(https?://[^)\s]+\)", src.group(2))
+                    out.append("<p>%s</p>" % inline(src.group(1)))
+                    out.append('<p class="bg-src">%s</p>' % " · ".join(inline(l) for l in links))
+                else:
+                    out.append("<p>%s</p>" % inline(raw))
                 i += 1
         close()
         return "".join(out)
 
     text = read(os.path.join(SRC, "background.md"))
-    pages, tabs = [], []
-    for n, chunk in enumerate(re.split(r"(?m)^# ", text)[1:]):
+    pages, links, nav = [], [], []
+    chunks = re.split(r"(?m)^# ", text)[1:]
+    for n, chunk in enumerate(chunks):
         lines = chunk.splitlines()
         title, rest = lines[0].strip(), "\n".join(lines[1:])
         secs = re.split(r"(?m)^## ", rest)
-        body = blocks(secs[0].splitlines())
-        for sec in secs[1:]:
+        body = '<div class="bg-intro">%s</div>' % blocks(secs[0].splitlines())
+        subs = []
+        for k, sec in enumerate(secs[1:]):
             sl = sec.splitlines()
-            body += '<section class="card bg-sec"><h2>%s</h2>%s</section>' % (inline(sl[0].strip()), blocks(sl[1:]))
-        tabs.append('<button type="button" data-bg="%d">%s</button>' % (n, inline(title)))
-        pages.append('<article class="bg-page" id="bg-%d" hidden><h1>%s</h1>%s<p class="bg-date">Last checked 17 November 2026.</p></article>' % (n, inline(title), body))
+            inner = blocks(sl[1:])
+            # A section with a picture sets its text beside the picture.
+            shot = re.search(r'<figure class="bg-shot">.*?</figure>', inner, re.S)
+            head = "<h2>%s</h2>" % inline(sl[0].strip())
+            if shot:
+                inner = '<div class="bg-txt">%s%s</div>%s' % (head, inner.replace(shot.group(0), ""), shot.group(0))
+            else:
+                inner = head + inner
+            body += '<section class="bg-sec%s" id="bg-%d-s%d">%s</section>' % (" has-shot" if shot else "", n, k, inner)
+            subs.append('<li><button type="button" data-bgsec="bg-%d-s%d">%s</button></li>' % (n, k, inline(sl[0].strip())))
+        links.append('<button type="button" data-bg="%d"><span>%s</span><span aria-hidden="true">→</span></button>' % (n, inline(title)))
+        nav.append('<li><button type="button" data-bg="%d">%s</button><ul class="bg-subs" hidden>%s</ul></li>' % (n, inline(title), "".join(subs)))
+        pages.append('<article class="bg-page" id="bg-%d" hidden><p class="eyebrow">Background · %d of %d</p><h1>%s</h1>%s<p class="bg-date">Last checked 17 November 2026.</p></article>'
+                     % (n, n + 1, len(chunks), inline(title), body))
     if len(pages) != 3:
         raise SystemExit("background.md: expected 3 pages, found %d" % len(pages))
-    return "".join(tabs), "".join(pages)
+    return "".join(links), "<ul>" + "".join(nav) + "</ul>", "".join(pages)
 
 
 def main():
@@ -280,13 +304,20 @@ def main():
     parts.append("window.DASH_SAMPLE = " + json.dumps(json.loads(read(os.path.join(SRC, "dashboard-sample.json"))), ensure_ascii=False) + ";")
     for name in ("guide.js", "terms.js", "catalog.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "app.js"):
         parts.append(read(os.path.join(SRC, name)))
-    style = read(os.path.join(SRC, "style.css")) + "\n" + read(os.path.join(SRC, "prepare.css"))
+    style = "\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css"))
     page = read(os.path.join(SRC, "shell.html"))
     page = page.replace("__STYLE__", style).replace("__SCRIPTS__", "\n".join(parts).replace("</script", "<\\/script"))
     page = page.replace("__REG__", json.dumps(reg, ensure_ascii=False).replace("</", "<\\/"))
     page = page.replace("__PETURLS__", json.dumps(urls))
-    bg_tabs, bg_pages = background_pages()
-    page = page.replace("__BG_TABS__", bg_tabs).replace("__BG_PAGES__", bg_pages)
+    bg_links, bg_nav, bg_pages = background_pages()
+    page = page.replace("__BG_LINKS__", bg_links).replace("__BG_NAV__", bg_nav).replace("__BG_PAGES__", bg_pages)
+    mark = read(os.path.join(SRC, "indiana-mark.txt")).strip()
+    if not re.fullmatch(r"[MLZ0-9. \-]+", mark):
+        sys.exit("build refused: src/indiana-mark.txt is not a plain outline path")
+    page = page.replace("__MARK__", mark)
+    left = sorted(set(re.findall(r"__[A-Z_]{3,}__", page)))
+    if left:
+        sys.exit("build refused: unfilled placeholders " + ", ".join(left))
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(page)
     print("wrote", os.path.basename(OUT), len(page), "bytes")

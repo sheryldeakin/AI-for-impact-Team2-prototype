@@ -6,13 +6,13 @@ One page for one filing, in three views:
 2. **Track your filing**: the nine-stage tracker. The filer chooses email, text or a phone call for updates, and can send a fixed document when a filing is returned.
 3. **Clerk review (court staff)**: the clerk opens the filing, returns it for correction with a reason and a fix-by date (or accepts it), and the court-system events (Odyssey) are stepped with one button each.
 
-The page opens on a home page with two ways in, a petitioner and court staff. Each has a sign-in page with a demo button; there are no real accounts, so the sign-in protects nothing. A petitioner sees the first two views and court staff the third. Log out returns to the home page and keeps the filing in memory. Three public Background pages are linked from the home page. Adding `?controls=1` to the address skips the home page, shows all three views and the demo controls; the browser tests use it.
+The page opens on a landing page with two ways in, a petitioner and court staff, three Indiana figures and the help lines. "How this site works" lists each role's four steps and links three public Background pages. Each role has a sign-in page with a demo button; there are no real accounts, so the sign-in protects nothing. A petitioner sees the first two views and court staff the third, plus a dashboard. Log out returns to the landing page and keeps the filing in memory. One footer ends every page, with a Quick exit button that puts a weather page in this page's place. Adding `?controls=1` to the address skips the landing page, shows every view and the demo controls; the browser tests use it.
 
 Submitting the petition creates the filing. What the clerk does appears on Track, and the messages the automation sends appear on both sides. One guide sits beside all three views.
 
 Live: https://indiana-filing-prototype.vercel.app (synthetic data only; nothing is sent to anyone).
 
-`indiana-filing.html` is the built page. It is self-contained and opens in any browser. The only outside request is the Inter font.
+`indiana-filing.html` is the built page. It is self-contained and opens in any browser. The only outside request is for two fonts, Public Sans and Source Serif 4.
 
 ## Build and check
 
@@ -59,7 +59,9 @@ Deploy only that folder.
 | `src/clerk.js` | The clerk review view. |
 | `src/messages.json` | Every message the automation can send, written once. |
 | `src/tracker-lookup.json` | The sentence each "What is this?" button shows first, copied from a court document. |
-| `src/app.js` | Tabs, the guide panel, the hand-offs between views, and the home page, sign-in and log out. |
+| `src/app.js` | Tabs, the guide panel, the hand-offs between views, and the public pages (landing, How this site works, Background, sign in), log out and Quick exit. |
+| `src/system.css` | The design system, loaded after `style.css` and `prepare.css` so its rules win: tokens, type, buttons, masthead, nav row, footer, every page's layout and the chart library. Its first comment states the rules. |
+| `src/indiana-mark.txt` | The outline of Indiana drawn in the masthead, as one SVG path (US Census state boundary). The build refuses anything in it but path characters. |
 | `src/metrics.js` | Counts for the dashboard: time on each part, presses of help, Back and "I don't know yet", petitions sent and returned. Counts only, held in memory. |
 | `src/dashboard.js` | The court staff dashboard: a sample view drawn from `src/dashboard-sample.json` (made-up figures, labeled as such) and a view of this browser tab's counts. |
 | `src/background.md` | The text of the three public Background pages. `build.py` turns it into the pages; its docstring lists the marks the file may use. |
@@ -83,9 +85,9 @@ Deploy only that folder.
 - The synthetic filings carry fixed dates (`src/tracker-data.js`). Re-date them before a later showing.
 - Which updates a protection order filer gets today is not confirmed.
 
-## Figures on the first page
+## Figures and help lines on the landing page
 
-The "You are not alone" panel shows three figures and two contacts. Each was read in its source on 17 November 2026, and the source's own sentence is kept in a comment above `SUPPORT` in `src/petition-data.js`.
+The landing page shows three figures under "You are not alone", four numbers to call or text, and three places to find help. Each figure was read in its source on 17 November 2026 and each help line on the organization's own page on 18 November 2026. The source's own words are kept in the comments in and above `SUPPORT` in `src/petition-data.js`. One number, 1-800-332-7385, is labeled as the one the Indiana courts list, because the courts' page and the coalition's own page describe it differently.
 
 | Shown on the page | Source | Kind |
 |---|---|---|
