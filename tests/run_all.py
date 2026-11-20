@@ -28,6 +28,7 @@ steps += [
     ("petition: gating, skip, review, rail, start over", [sys.executable, "-I", os.path.join(HERE, "prepare_page.py")]),
     ("defined words: bold underlined terms, chips, no-definition answer", [sys.executable, "-I", os.path.join(HERE, "terms_page.py")]),
     ("accessibility: WCAG 2.1 A and AA scan of every step and tab, keyboard focus", [sys.executable, "-I", os.path.join(HERE, "a11y_page.py")]),
+    ("accessibility settings: panel, each setting, storage, read aloud", [sys.executable, "-I", os.path.join(HERE, "settings_page.py")]),
 ]
 if live:
     steps = [s for s in steps if s[1][0] != "node"]  # the node checks read the source, not the deployed page

@@ -11,6 +11,9 @@
 <style>
 __STYLE__
 </style>
+<script>
+__PREFS__
+</script>
 </head>
 <body>
 <script>/* The demo controls show only when the address ends in ?controls=1. */
@@ -47,6 +50,10 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
     <button type="button" class="bl bl-sign" data-signin="filer">Sign in</button>
   </nav>
   <div class="acct"><span id="who"></span><button type="button" id="logout">Log out</button></div>
+  <button type="button" class="a11y-open" id="a11y-open" aria-haspopup="dialog" aria-controls="a11y-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.1"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.6 6.6m3.6-6.6 3.6 6.6"/></svg>
+    <span>Accessibility</span>
+  </button>
 </header>
 
 <nav class="navrow" aria-label="Sections">
@@ -235,7 +242,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
       <button class="g-close" id="g-close" type="button">Hide</button>
     </div>
     <p class="g-hint">Words that are <u>bold and underlined</u> have a definition from the court’s own documents. Tap one to see it, or ask “What does … mean?”</p>
-    <div class="log" id="log" aria-live="polite"></div>
+    <div class="log" id="log" aria-live="polite" tabindex="0" role="region" aria-label="Conversation with the guide"></div>
     <div class="g-foot">
       <div class="sugg" id="sugg"></div>
       <div class="send" id="send">
@@ -274,6 +281,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
         <p><button type="button" data-page="info">How this site works</button></p>
         <p><button type="button" data-page="bg">Background</button></p>
         <p class="sf-signin"><button type="button" data-signin="filer">Sign in</button></p>
+        <p><button type="button" data-a11y="open">Accessibility settings</button></p>
       </div>
     </div>
   </div>
@@ -283,6 +291,94 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
     <span class="sf-links"><button type="button" data-page="about">Privacy</button></span>
   </div>
 </footer>
+
+<dialog class="a11y-panel" id="a11y-panel" aria-labelledby="a11y-title">
+  <div class="a11y-head">
+    <h2 id="a11y-title">Accessibility</h2>
+    <button type="button" class="a11y-close" id="a11y-close">Close</button>
+  </div>
+  <div class="a11y-body">
+    <p class="a11y-lead">Change how this site looks and sounds. Each change shows straight away.</p>
+
+    <section class="a11y-sec" aria-labelledby="a11y-h-read">
+      <h3 id="a11y-h-read">Read aloud</h3>
+      <button type="button" class="btn a11y-readbtn" id="a11y-read">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+        <span>Read this page aloud</span>
+      </button>
+      <p class="a11y-note" id="a11y-read-note">To hear only part of the page, select the words first, then press the button.</p>
+      <label class="a11y-sw"><input type="checkbox" data-pref="clickRead"><span><b>Read what I click or tab to</b><small>Click any words, or move to a button with the Tab key, to hear it. Leave this off if you use a screen reader.</small></span></label>
+      <fieldset class="a11y-seg">
+        <legend>Speed</legend>
+        <label><input type="radio" name="a11y-rate" value="0.75" data-pref="rate"><span>Slow</span></label>
+        <label><input type="radio" name="a11y-rate" value="1" data-pref="rate"><span>Normal</span></label>
+        <label><input type="radio" name="a11y-rate" value="1.25" data-pref="rate"><span>Fast</span></label>
+        <label><input type="radio" name="a11y-rate" value="1.5" data-pref="rate"><span>Faster</span></label>
+      </fieldset>
+      <div class="a11y-fld">
+        <label for="a11y-voice">Voice</label>
+        <select id="a11y-voice" data-pref="voice"><option value="">This device’s usual voice</option></select>
+      </div>
+    </section>
+
+    <section class="a11y-sec" aria-labelledby="a11y-h-color">
+      <h3 id="a11y-h-color">Colors</h3>
+      <fieldset class="a11y-seg">
+        <legend>Theme</legend>
+        <label><input type="radio" name="a11y-theme" value="auto" data-pref="theme"><span>Match my device</span></label>
+        <label><input type="radio" name="a11y-theme" value="light" data-pref="theme"><span>Light</span></label>
+        <label><input type="radio" name="a11y-theme" value="dark" data-pref="theme"><span>Dark</span></label>
+      </fieldset>
+      <fieldset class="a11y-seg">
+        <legend>Contrast</legend>
+        <label><input type="radio" name="a11y-contrast" value="standard" data-pref="contrast"><span>Standard</span></label>
+        <label><input type="radio" name="a11y-contrast" value="high" data-pref="contrast"><span>High</span></label>
+      </fieldset>
+      <fieldset class="a11y-seg">
+        <legend>Color strength</legend>
+        <label><input type="radio" name="a11y-color" value="full" data-pref="color"><span>Full color</span></label>
+        <label><input type="radio" name="a11y-color" value="soft" data-pref="color"><span>Softer</span></label>
+        <label><input type="radio" name="a11y-color" value="gray" data-pref="color"><span>Grayscale</span></label>
+      </fieldset>
+    </section>
+
+    <section class="a11y-sec" aria-labelledby="a11y-h-text">
+      <h3 id="a11y-h-text">Text</h3>
+      <fieldset class="a11y-seg a11y-sizes">
+        <legend>Text size</legend>
+        <label><input type="radio" name="a11y-text" value="0" data-pref="text"><span><i aria-hidden="true">Aa</i>Default</span></label>
+        <label><input type="radio" name="a11y-text" value="1" data-pref="text"><span><i aria-hidden="true">Aa</i>Large</span></label>
+        <label><input type="radio" name="a11y-text" value="2" data-pref="text"><span><i aria-hidden="true">Aa</i>Larger</span></label>
+        <label><input type="radio" name="a11y-text" value="3" data-pref="text"><span><i aria-hidden="true">Aa</i>Largest</span></label>
+      </fieldset>
+      <label class="a11y-sw"><input type="checkbox" data-pref="font"><span><b>Easy-to-read font</b><small>Atkinson Hyperlegible, a typeface made for readers with low vision. It is fetched from Google Fonts when you turn this on.</small></span></label>
+      <label class="a11y-sw"><input type="checkbox" data-pref="spacing"><span><b>More space between lines and letters</b><small>Can make long passages easier to follow.</small></span></label>
+      <label class="a11y-sw"><input type="checkbox" data-pref="links"><span><b>Underline links and mark keyboard focus</b><small>Every link is underlined, and a thick outline shows where you are when you use the Tab key.</small></span></label>
+    </section>
+
+    <section class="a11y-sec" aria-labelledby="a11y-h-move">
+      <h3 id="a11y-h-move">Movement</h3>
+      <label class="a11y-sw"><input type="checkbox" data-pref="motion"><span><b>Reduce motion</b><small>Stops the moving shine on the tracker and the sliding of progress bars.</small></span></label>
+    </section>
+
+    <section class="a11y-sec" aria-labelledby="a11y-h-keep">
+      <h3 id="a11y-h-keep">Keeping these settings</h3>
+      <label class="a11y-sw"><input type="checkbox" data-pref="remember"><span><b>Remember on this device</b><small>When this is off, your settings are gone when you close this tab. When it is on, they are saved in this browser, where someone else who uses this device could find them.</small></span></label>
+    </section>
+  </div>
+  <div class="a11y-foot">
+    <button type="button" class="link" id="a11y-reset">Reset to default</button>
+    <button type="button" class="btn" id="a11y-done">Done</button>
+  </div>
+</dialog>
+
+<div class="a11y-reader" id="a11y-reader" role="region" aria-label="Read aloud" hidden>
+  <span class="a11y-reader-t"><b>Reading aloud</b> <span id="a11y-reader-n"></span></span>
+  <button type="button" id="a11y-prev">Back</button>
+  <button type="button" id="a11y-pause">Pause</button>
+  <button type="button" id="a11y-next">Skip</button>
+  <button type="button" id="a11y-stop">Stop</button>
+</div>
 
 <script id="register" type="application/json">__REG__</script>
 <script id="petition-urls" type="application/json">__PETURLS__</script>
