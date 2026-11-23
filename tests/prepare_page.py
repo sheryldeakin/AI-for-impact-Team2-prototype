@@ -268,6 +268,48 @@ with sync_playwright() as p:
     check(shown("#info") and not shown("#home") and plain.locator("#info .steps-n li").count() == 8 and plain.locator("#info [data-enter]").count() == 2, "How this site works shows four steps for each role and two ways in", "the information page is wrong")
     check(shown(".navrow") and plain.locator(".info-tabs [aria-current='page']").inner_text() == "How this site works", "the nav row marks the information page", "the nav row does not mark the information page")
 
+    # Step by step: two guides with pictures, linked from How this site works
+    check(plain.locator("#info [data-doc='st']").count() == 2, "How this site works links a step-by-step guide for each role", "the step-by-step guides are not linked from the information page")
+    plain.locator("#info [data-doc='st'][data-n='0']").click()
+    plain.wait_for_timeout(300)
+    drawn = lambda sel: plain.evaluate("s => Array.from(document.querySelectorAll(s)).filter(i => i.complete && i.naturalWidth > 100 && i.alt.length > 20 && i.getBoundingClientRect().height > 80).length", sel)
+    check(shown("#st-0") and not shown("#info") and plain.locator("#st-0 .bg-sec").count() == 7 and drawn("#st-0 .bg-shot img") == 7, "the petitioner's guide has seven steps, each with its screen drawn and described", "the petitioner's step-by-step guide is wrong: %d steps, %d pictures" % (plain.locator("#st-0 .bg-sec").count(), drawn("#st-0 .bg-shot img")))
+    check(plain.locator(".info-tabs [aria-current='page']").inner_text() == "How this site works", "a step-by-step guide keeps How this site works marked in the nav row", "the nav row does not mark How this site works on a step-by-step guide")
+    plain.locator("#st-nav [data-doc='st'][data-n='1']").click()
+    check(shown("#st-1") and not shown("#st-0") and plain.locator("#st-1 .bg-sec").count() == 5 and drawn("#st-1 .bg-shot img") == 3, "the court staff guide has five steps and three screens", "the court staff step-by-step guide is wrong")
+
+    # The guide: how it works, and legal information against legal advice
+    plain.locator("#it-gd").click()
+    gd0 = plain.locator("#gd-0").inner_text()
+    check(plain.locator("#it-gd").inner_text() == "Court forms and the interactive guide" and plain.locator("#gd-nav > ul > li").count() == 3, "the tab is named for both its subjects and has three pages", "the tab name or its page count is wrong")
+    check(shown("#gd-0") and "PO-0100" in gd0 and "PO-0104" in gd0 and "PO-0102" in gd0 and plain.locator("#gd-0 a").count() == 3, "the first page says which three court forms the questions come from, with a link to each", "the first page is missing a form or its link")
+    plain.locator("#gd-nav [data-doc='gd'][data-n='1']").click()
+    gd0 = plain.locator("#gd-1").inner_text()
+    check(shown("#gd-1") and "interactive guide" in gd0 and "will not choose" in gd0, "the second page says what the interactive guide does and will not do", "the page on how the guide works is wrong")
+    import re as _re
+    said = _re.search(r"checked (\d+) quotations from the petition forms, (\d+) defined words and (\d+) passages", gd0)
+    check(bool(said) and all(int(x) > 0 for x in said.groups()), "it prints how many quotations the last build checked (%s)" % (", ".join(said.groups()) if said else ""), "the page does not print the build's counts")
+    plain.locator("#gd-nav [data-doc='gd'][data-n='2']").click()
+    gd1 = plain.locator("#gd-2").inner_text()
+    check("general factual information about the law and the legal process" in gd1 and "specific fact pattern" in gd1 and "I can’t tell you what to say to a court" in gd1.replace("'", "’"), "the second page quotes the court's own definitions and sample answer", "the legal information page lost a quotation from the court's guide")
+    check(plain.locator("#gd-2 table").count() == 1 and plain.locator("#gd-2 .bg-quote").count() == 3 and "chatbot" not in plain.content().lower(), "it has the table of what the site does and why it stops, and the word chatbot is nowhere on the site", "the legal information page lost its table or quotations, or the site says chatbot")
+    for w in (390, 1400):
+        plain.set_viewport_size({"width": w, "height": 1000})
+        for sel in ("#gd-nav [data-n='0']", "#gd-nav [data-n='1']", "#gd-nav [data-n='2']"):
+            plain.locator(sel).click()
+            check(not plain.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1"), "the guide page %s has no sideways scroll at %d px" % (sel[-3], w), "the guide page %s scrolls sideways at %d px" % (sel[-3], w))
+    # Resources: one page, the same numbers as the landing page, and every link an https link in a new tab
+    plain.locator("#it-rs").click()
+    rs = plain.locator("#rs-0").inner_text()
+    check(shown("#rs-0") and plain.locator("#rs-0 .bg-sec").count() == 6 and plain.locator(".info-tabs [aria-current='page']").inner_text() == "Resources", "Resources opens from the nav row with its six sections", "the Resources page did not open or lost a section")
+    check(all(n in rs for n in ("911", "1-800-799-7233", "START to 88788", "1-800-332-7385", "1-866-211-9966", "PO-0100", "PO-0102", "PO-0104")), "it carries the landing page's numbers and the court's forms", "the Resources page is missing a number or a form")
+    bad = plain.evaluate("Array.from(document.querySelectorAll('#rs a')).filter(a => !/^https:\\/\\//.test(a.getAttribute('href')) || a.target !== '_blank').length")
+    check(bad == 0 and plain.locator("#rs a").count() >= 12, "every Resources link is an https link that opens in a new tab (%d)" % plain.locator("#rs a").count(), "%d Resources links are not https links in a new tab" % bad)
+    plain.set_viewport_size({"width": 390, "height": 900})
+    check(not plain.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1"), "Resources has no sideways scroll at 390 px", "Resources scrolls sideways at 390 px")
+    plain.set_viewport_size({"width": 1400, "height": 1000})
+    plain.locator("#it-info").click()
+
     # Background: three public pages from the information page, no sign-in, and a way back
     check(plain.locator("#info [data-bg]").count() == 3, "the information page links three Background pages", "the information page does not link three Background pages")
     plain.locator("#info [data-bg='0']").click()
@@ -307,6 +349,27 @@ with sync_playwright() as p:
     check(shown("#tab-prep") and shown("#tab-track") and not shown("#tab-clerk"), "a petitioner sees Prepare and Track, not Clerk review", "a petitioner sees the wrong tabs")
     check("petitioner" in plain.locator("#who").inner_text() and shown("#prep-root"), "the bar says who is signed in and the petition shows", "the petitioner did not land on the petition")
     check(not shown("#tab-dash"), "a petitioner does not see the Dashboard", "a petitioner sees the Dashboard tab")
+    # The guide fits the window: at the top of the page its message box is on screen, and it grows as the masthead scrolls away
+    fits = lambda: plain.evaluate("(() => { const g = document.getElementById('guide').getBoundingClientRect(), d = document.getElementById('draft').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.bottom), Math.round(d.bottom), innerHeight]; })()")
+    g = fits()
+    check(g[0] > 60 and g[1] <= g[3] + 1 and g[2] <= g[3], "at the top of the page the whole guide, with its message box, is on screen", "the guide runs past the bottom of the window: top %d, bottom %d, box %d, window %d" % tuple(g))
+    plain.mouse.wheel(0, 400)
+    plain.wait_for_timeout(250)
+    g = fits()
+    check(g[0] <= 1 and abs(g[1] - g[3]) <= 1, "scrolled down, the guide fills the window from top to bottom", "after scrolling the guide does not fill the window: top %d, bottom %d, window %d" % (g[0], g[1], g[3]))
+    plain.evaluate("window.scrollTo(0, 0)")
+    plain.wait_for_timeout(200)
+    check("call 911" in plain.locator("#view-prep .box911").inner_text() and "do this alone" in plain.locator("#view-prep .box911").inner_text(), "the petition page carries the same highlighted help box as the sign-in page", "the petition page has no highlighted help box")
+    # The masthead is the same on every page: the logo goes to the first page, and the two information pages are one click away
+    logo = plain.evaluate("(() => { const i = document.querySelector('.brand img'); return [i.complete && i.naturalWidth > 50, Math.round(i.getBoundingClientRect().height)]; })()")
+    check(logo[0] and logo[1] >= 40 and shown(".bl-info") and shown(".bl-bg") and shown("#logout"), "signed in, the masthead shows the logo, both information links and Log out", "the signed-in masthead is missing its logo or links: %s" % logo)
+    plain.locator(".bl-bg").click()
+    check(shown("#bg") and not shown("#prep-root") and plain.locator(".bl-sign").inner_text() == "Back to your petition", "Background opens from the signed-in masthead, with a way straight back", "Background did not open from the signed-in masthead, or offers no way back")
+    plain.locator(".bl-sign").click()
+    check(shown("#prep-root") and "petitioner" in plain.locator("#who").inner_text(), "Back to your petition returns without signing in again", "the way back from a public page did not return to the petition")
+    plain.locator(".brand").click()
+    check(shown("#home") and not shown("#prep-root"), "the logo goes to the first page", "the logo did not go to the first page")
+    plain.locator(".bl-sign").click()
     # Something for the dashboard to count: Next, one "I don't know yet", one Back, one help button
     plain.locator("#prep-root [data-nav='next']").click()
     plain.wait_for_timeout(1100)

@@ -37,6 +37,19 @@
   setOpen(!mobile.matches);
   if (mobile.addEventListener) mobile.addEventListener("change", function () { setOpen(!mobile.matches && view !== "dash"); });
 
+  /* The guide sticks to the top of the window, but at the top of the page the masthead and the tab row
+     sit above it. Left at the full window height it ran past the bottom edge by their height, so the
+     message box was off screen. Its height is the window less what is above it on screen. */
+  var guideEl = document.getElementById("guide"), sizing = false;
+  function sizeGuide() {
+    sizing = false;
+    var top = Math.max(0, layout.getBoundingClientRect().top);
+    guideEl.style.setProperty("--guide-h", Math.max(320, window.innerHeight - top) + "px");
+  }
+  function queueSize() { if (!sizing) { sizing = true; window.requestAnimationFrame(sizeGuide); } }
+  window.addEventListener("scroll", queueSize, { passive: true });
+  window.addEventListener("resize", queueSize);
+
   function scope() {
     if (view === "prep") return "prep:" + prep.current().section;
     if (view === "clerk" || view === "dash") return "clerk:1";
@@ -63,6 +76,7 @@
     if (which === "track") drawExtras();
     drawLog();
     window.scrollTo(0, 0);
+    sizeGuide();
   }
   VIEWS.forEach(function (v) { document.getElementById("tab-" + v).addEventListener("click", function () { show(v); }); });
 
@@ -312,7 +326,11 @@
   /* The public pages: landing (home), How this site works (info), Background (bg) and sign in.
      One is shown at a time, and the page's name goes on the root as pg-<name> so the header and
      the nav row can show the links that page has. */
-  var PUBLIC = ["home", "info", "bg", "signin"], bgPage = 0;
+  /* Three of the public pages are sets of reading pages with a side menu, all built the same way:
+     Background (bg), The guide (gd) and the step-by-step guides (st). */
+  var PUBLIC = ["home", "info", "gd", "rs", "st", "bg", "signin"], docPage = { bg: 0, gd: 0, st: 0, rs: 0 }, signedRole = null;
+  /* Which nav-row tab and masthead link is marked for each page. The step-by-step guides belong to How this site works. */
+  var MARKS = { info: "info", st: "info", gd: "gd", rs: "rs", bg: "bg" }, TABBED = ["info", "gd", "rs", "bg"];
   function publicPage(name) {
     rootEl.classList.remove("role-filer", "role-clerk");
     rootEl.classList.add("at-home");
@@ -320,39 +338,45 @@
       document.getElementById(p).hidden = p !== name;
       rootEl.classList.toggle("pg-" + p, p === name);
     });
-    document.getElementById("it-info").toggleAttribute("aria-current", name === "info");
-    document.getElementById("it-bg").toggleAttribute("aria-current", name === "bg");
-    if (name === "info") document.getElementById("it-info").setAttribute("aria-current", "page");
-    if (name === "bg") document.getElementById("it-bg").setAttribute("aria-current", "page");
+    TABBED.forEach(function (k) {
+      [document.getElementById("it-" + k), document.querySelector(".bl-" + k)].forEach(function (b) {
+        if (MARKS[name] === k) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      });
+    });
+    /* Someone who is signed in and opens a public page from the masthead gets a way straight back. */
+    document.querySelector(".bl-sign").textContent = signedRole ? (signedRole === "clerk" ? "Back to court staff pages" : "Back to your petition") : "Sign in";
     metrics.pause();
     window.scrollTo(0, 0);
   }
   function goHome() { publicPage("home"); }
   /* The Background pages are public: reached from the information page, with no sign-in. */
-  function showBackground(n) {
-    bgPage = +n;
-    publicPage("bg");
-    Array.prototype.forEach.call(document.querySelectorAll(".bg-page"), function (p) { p.hidden = p.id !== "bg-" + n; });
-    Array.prototype.forEach.call(document.querySelectorAll("#bg-nav [data-bg]"), function (b) {
-      var on = b.getAttribute("data-bg") === String(n);
+  function showDoc(set, n) {
+    docPage[set] = +n;
+    publicPage(set);
+    Array.prototype.forEach.call(document.querySelectorAll("#" + set + " .bg-page"), function (p) { p.hidden = p.id !== set + "-" + n; });
+    Array.prototype.forEach.call(document.querySelectorAll("#" + set + "-nav > ul > li > button"), function (b, i) {
+      var on = i === +n;
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
       b.parentNode.querySelector(".bg-subs").hidden = !on;
     });
-    var h = document.querySelector("#bg-" + n + " h1");
-    document.getElementById("bg-crumb").textContent = h.textContent;
+    var h = document.querySelector("#" + set + "-" + n + " h1");
+    document.getElementById(set + "-crumb").textContent = h.textContent;
     h.setAttribute("tabindex", "-1"); h.focus();
   }
+  function showBackground(n) { showDoc("bg", n); }
   function go(where) {
-    if (where === "bg") showBackground(bgPage);
+    if (docPage.hasOwnProperty(where)) showDoc(where, docPage[where]);
     else if (where === "about") { publicPage("info"); document.getElementById("about-site").scrollIntoView(); }
     else publicPage(where);
   }
   document.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-page], [data-bg], [data-bgsec], [data-enter], [data-signin]") : null;
+    var t = e.target.closest ? e.target.closest("[data-page], [data-bg], [data-doc], [data-bgsec], [data-enter], [data-signin]") : null;
     if (!t) return;
     if (t.hasAttribute("data-page")) go(t.getAttribute("data-page"));
     else if (t.hasAttribute("data-bg")) showBackground(t.getAttribute("data-bg"));
+    else if (t.hasAttribute("data-doc")) showDoc(t.getAttribute("data-doc"), t.getAttribute("data-n"));
     else if (t.hasAttribute("data-bgsec")) { var sec = document.getElementById(t.getAttribute("data-bgsec")); sec.scrollIntoView(); }
+    else if (signedRole && t.classList.contains("bl-sign")) enter(signedRole);
     else askSignIn(t.getAttribute("data-enter") || t.getAttribute("data-signin"));
   });
   function askSignIn(r) {
@@ -369,14 +393,17 @@
     document.getElementById("si-go").focus();
   }
   function enter(r) {
-    rootEl.classList.remove("at-home", "role-filer", "role-clerk", "pg-home", "pg-info", "pg-bg", "pg-signin");
+    rootEl.classList.remove("at-home", "role-filer", "role-clerk");
+    PUBLIC.forEach(function (p) { rootEl.classList.remove("pg-" + p); });
     rootEl.classList.add("role-" + r);
+    signedRole = r;
+    TABBED.forEach(function (k) { document.querySelector(".bl-" + k).removeAttribute("aria-current"); });
     document.getElementById("who").textContent = "Signed in as " + ROLES[r].who;
     show(r === "clerk" ? "clerk" : (wired ? "track" : "prep"));
   }
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-back").addEventListener("click", goHome);
-  document.getElementById("logout").addEventListener("click", goHome);
+  document.getElementById("logout").addEventListener("click", function () { signedRole = null; goHome(); });
   /* Quick exit puts a weather page in this page's place, so Back does not return here. */
   document.getElementById("quick-exit").addEventListener("click", function () { window.location.replace("https://weather.com/"); });
 

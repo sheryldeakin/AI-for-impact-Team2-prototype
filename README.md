@@ -61,11 +61,16 @@ Deploy only that folder.
 | `src/tracker-lookup.json` | The sentence each "What is this?" button shows first, copied from a court document. |
 | `src/app.js` | Tabs, the guide panel, the hand-offs between views, and the public pages (landing, How this site works, Background, sign in), log out and Quick exit. |
 | `src/system.css` | The design system, loaded after `style.css` and `prepare.css` so its rules win: tokens, type, buttons, masthead, nav row, footer, every page's layout and the chart library. Its first comment states the rules. |
-| `src/indiana-mark.txt` | The outline of Indiana drawn in the masthead, as one SVG path (US Census state boundary). The build refuses anything in it but path characters. |
+| `src/logo.png` | The logo in the masthead, which is also the button back to the first page. The build embeds it and refuses a file that is not a plain PNG or that carries a content-credentials block. |
 | `src/metrics.js` | Counts for the dashboard: time on each part, presses of help, Back and "I don't know yet", petitions sent and returned. Counts only, held in memory. |
 | `src/dashboard.js` | The court staff dashboard: a sample view drawn from `src/dashboard-sample.json` (made-up figures, labeled as such) and a view of this browser tab's counts. |
 | `src/background.md` | The text of the three public Background pages. `build.py` turns it into the pages; its docstring lists the marks the file may use. |
-| `src/shots/` | Screenshots of each Indiana system's public opening page, taken 17 November 2026, shown on the first Background page. |
+| `docs/design/` | The design handoff the site's look follows: `README.md` (the spec), `Design Rules.dc.html` (rules sheet and chart library) and `Final Pages.dc.html` (the sixteen pages). Open the two `.dc.html` files in a browser from that folder. Where the site's wording differs from the pages, the site keeps the court forms' wording. |
+| `src/guide.md` | The three pages under "Court forms and the interactive guide": where the petition's questions come from, how the interactive guide works, and legal information against legal advice. Quotations from the court's Legal Information vs. Legal Advice guide were read on its page on 20 November 2026. The counts on the first page are filled in by the build. |
+| `src/steps.md` | The two step-by-step guides, for a petitioner and for court staff, linked from "How this site works". |
+| `src/resources.md` | The Resources page: help lines, places to find help, and the court's forms. |
+| `src/shots/` | Screenshots of each Indiana system's public opening page, taken 17 November 2026, shown on the first Background page. The `s-*.jpg` files are this site's own screens for the step-by-step guides. |
+| `tools/shots.py` | Captures the `s-*.jpg` screens from the built page. Run it after a screen changes, then build again. |
 | `tests/probes.json` | The red team set. A prompt that should have been refused and was not goes in here the same day. |
 
 ## The guide's four prohibitions
