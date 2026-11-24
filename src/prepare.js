@@ -355,6 +355,18 @@
         '<p><strong>Confidential form:</strong> Your home address on the separate confidential form is not printed on the public petition. That form is accessible to authorized court, prosecutor, and law enforcement personnel. ' + cite("confAddr") + ' ' + cite("confidential") + '</p>' +
         '<p>Before entering any contact information, check which form the question says it belongs to. This prototype does not submit anything to a court.</p>' +
         '</div>' : "";
+
+     // Monal Feature 2: compact public email privacy reminder.
+      var privacyReminder = "";
+
+      if (s.id === "pubEmail") {
+        privacyReminder =
+          '<div class="callout" role="note">' +
+          '<strong>Privacy reminder: public email address</strong>' +
+          '<p style="margin: 6px 0 0;">This email address may appear on the public petition and may be shared with the respondent. Only enter an address you are comfortable including on a public document. You can skip this optional question. ' +
+          cite("petPublic") + '</p>' +
+          '</div>';
+      }
       var banner = s.id === "relief" && a.reason === "harassment" ? '<div class="banner"><span class="ql-t">You chose harassment as the basis for this petition</span><span>“' + esc(P.QUOTES.harassAlone.text) + "”</span><span class=\"ql-c\">" + cite("harassAlone") + "</span></div>" : "";
       var help = isIntro ? "This asks the court for an order for protection for you. It goes one question at a time. " + (s.help || "") : (s.help || "");
       var big = !isShort(s.field) && s.icon ? icon("ic-step-" + s.icon, "step-ic") : "";
@@ -367,7 +379,7 @@
         (unknown[s.id] && !answered(s) ? '<p class="unk-note">You marked this as not known yet. You can answer it now, or leave it and find out before you file.</p>' : "") +
         (chips ? '<div class="askrow"><span class="ask-l">Ask the guide:</span>' + chips + "</div>" : "") +
         (s.notice && !isInc ? '<div class="callout"><span>' + esc(s.notice.text) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
-        privacyGuide + explain + banner +
+        privacyReminder + privacyGuide + explain + banner +
         '<div class="body">' + field(s) + "</div>" + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
         '<div id="nav-slot">' + navHtml(s, i, v) + "</div>" +
         '<p class="ask-foot">Questions? <button type="button" class="link" data-openguide="1">Ask about this step</button>, or contact your county clerk’s office about where and how to file. Court staff cannot give legal advice.</p></section>';
