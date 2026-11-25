@@ -156,6 +156,7 @@ def background_pages(fname="background.md", prefix="bg", label="Background", exp
       '> words'             a pulled-out quotation, with '>> who said it' on the line after
       '+++ Title' ... '+++' a part the reader opens to see
       '![alt](shots/x.jpg) caption'   a picture from src/shots, embedded in the page
+      '=> filer Words'      a button that opens the walkthrough (src/tour.js) for a petitioner; 'clerk' for court staff
     """
     import html
 
@@ -220,6 +221,12 @@ def background_pages(fname="background.md", prefix="bg", label="Background", exp
                     i += 1
                 i += 1
                 out.append('<details class="bg-more"><summary>%s</summary>%s</details>' % (inline(ln[4:].strip()), blocks(inner)))
+            elif ln.startswith("=> "):
+                m = re.match(r"=> (filer|clerk) (.+)$", ln)
+                if not m:
+                    raise SystemExit(fname + ": a walkthrough line could not be read: " + ln[:80])
+                out.append('<p class="bg-tour"><a class="btn" href="?tour=%s">%s</a></p>' % (m.group(1), inline(m.group(2).strip())))
+                i += 1
             elif ln.startswith("!["):
                 m = re.match(r"!\[([^\]]+)\]\(([\w./-]+)\)\s*(.*)$", ln)
                 if not m:
@@ -311,7 +318,7 @@ def main():
     parts.append("window.ICONS = " + json.dumps(petition_icons()) + ";")
     parts.append(read(os.path.join(SRC, "clerk-asks.js")))
     parts.append("window.DASH_SAMPLE = " + json.dumps(json.loads(read(os.path.join(SRC, "dashboard-sample.json"))), ensure_ascii=False) + ";")
-    for name in ("guide.js", "terms.js", "catalog.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "app.js"):
+    for name in ("guide.js", "terms.js", "catalog.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "app.js", "tour.js"):
         parts.append(read(os.path.join(SRC, name)))
     style = "\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css"))
     page = read(os.path.join(SRC, "shell.html"))

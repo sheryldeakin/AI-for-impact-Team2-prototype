@@ -97,6 +97,7 @@ def main():
 
         # ---- court staff ----
         pg.locator("#home [data-enter='clerk']").click()
+        shot("s-clerk-signin")
         pg.locator("#si-go").click()
         pg.locator("#clerk-root [data-act='open']").click()
         shot("s-clerk")
@@ -114,6 +115,17 @@ def main():
         pg.locator("#si-go").click()
         pg.wait_for_timeout(300)
         shot("s-returned")
+
+        # ---- the fixed document goes back, and court staff accept it ----
+        pg.locator("[data-fix]").first.click()
+        pg.locator("#logout").click()
+        pg.locator("#home [data-enter='clerk']").click()
+        pg.locator("#si-go").click()
+        pg.locator("#clerk-root [data-act='pass']").click()
+        pg.wait_for_timeout(300)
+        if not pg.locator("#clerk-root [data-next]").count():
+            raise SystemExit("s-events: no court event button on screen after the filing was accepted")
+        shot("s-events")
         b.close()
 
 

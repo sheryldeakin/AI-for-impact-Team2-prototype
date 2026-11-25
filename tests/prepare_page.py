@@ -276,7 +276,7 @@ with sync_playwright() as p:
     check(shown("#st-0") and not shown("#info") and plain.locator("#st-0 .bg-sec").count() == 7 and drawn("#st-0 .bg-shot img") == 7, "the petitioner's guide has seven steps, each with its screen drawn and described", "the petitioner's step-by-step guide is wrong: %d steps, %d pictures" % (plain.locator("#st-0 .bg-sec").count(), drawn("#st-0 .bg-shot img")))
     check(plain.locator(".info-tabs [aria-current='page']").inner_text() == "How this site works", "a step-by-step guide keeps How this site works marked in the nav row", "the nav row does not mark How this site works on a step-by-step guide")
     plain.locator("#st-nav [data-doc='st'][data-n='1']").click()
-    check(shown("#st-1") and not shown("#st-0") and plain.locator("#st-1 .bg-sec").count() == 5 and drawn("#st-1 .bg-shot img") == 3, "the court staff guide has five steps and three screens", "the court staff step-by-step guide is wrong")
+    check(shown("#st-1") and not shown("#st-0") and plain.locator("#st-1 .bg-sec").count() == 5 and drawn("#st-1 .bg-shot img") == 5, "the court staff guide has five steps, each with its screen drawn and described", "the court staff step-by-step guide is wrong: %d steps, %d pictures" % (plain.locator("#st-1 .bg-sec").count(), drawn("#st-1 .bg-shot img")))
 
     # The guide: how it works, and legal information against legal advice
     plain.locator("#it-gd").click()

@@ -2,6 +2,10 @@
 
 This page walks through the site as a person asking for a protection order uses it. Every screen shows made-up data. On this demonstration, nothing you enter is sent to a court.
 
+To see the same steps on the pages themselves, with each part highlighted in turn, take the interactive walkthrough.
+
+=> filer Take the interactive walkthrough for a petitioner
+
 ## 1. Sign in
 
 ![The sign-in page, with two switched-off boxes and a button that says Continue as demo petitioner](shots/s-signin.jpg) The sign-in page.
@@ -52,7 +56,13 @@ If the clerk returns the filing, the tracker shows what to fix and the date on t
 
 This page walks through the site as a clerk uses it. It works on the same made-up filing a demo petitioner sends. Nothing here sends a real message.
 
+To see the same steps on the pages themselves, with each part highlighted in turn, take the interactive walkthrough.
+
+=> clerk Take the interactive walkthrough for court staff
+
 ## 1. Sign in
+
+![The court staff sign-in page, with two switched-off boxes and a button that says Continue as demo clerk](shots/s-clerk-signin.jpg) The court staff sign-in page.
 
 From the first page, choose **Court staff sign in**, then **Continue as demo clerk**. Court staff see two tabs: **Clerk review** and **Dashboard**.
 
@@ -72,6 +82,8 @@ A petition appears in Clerk review when a petitioner sends one. If there is none
 The list of what to fix appears on the tracker page after the filer signs in. The email and the text do not carry it, because a filer may share a phone or an email with the other person.
 
 ## 4. Record each step
+
+![Clerk review after a filing is accepted, with the buttons that record the next court event](shots/s-events.jpg) Clerk review, after a filing is accepted.
 
 After a filing is accepted, one button records each court event in the order the court's deskbook describes. The filer's tracker moves on as you do.
 

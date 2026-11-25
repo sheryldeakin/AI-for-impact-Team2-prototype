@@ -29,6 +29,7 @@ python -I tests/flow_page.py    # intake, track, clerk return, fix, accept, cour
 python -I tests/prepare_page.py # Next gating, Skip, requirements on touch, review links, rail, progress, Start over
 python -I tests/terms_page.py   # bold underlined defined words, "What does ... mean?" chips, no-definition answer
 python -I tests/a11y_page.py    # axe-core scan against WCAG 2.1 A and AA on every step and tab, both themes, plus keyboard focus
+python -I tests/tour_page.py    # the walkthrough: every stop at three widths, Back, keyboard, accessibility scan
 ```
 
 The browser tests need Python with Playwright and a local Chrome (pass its path as the first argument if it is not in the default Windows location). The accessibility scan is automated only; it does not replace a pass with a screen reader.
@@ -68,6 +69,7 @@ Deploy only that folder.
 | `docs/design/` | The design handoff the site's look follows: `README.md` (the spec), `Design Rules.dc.html` (rules sheet and chart library) and `Final Pages.dc.html` (the sixteen pages). Open the two `.dc.html` files in a browser from that folder. Where the site's wording differs from the pages, the site keeps the court forms' wording. |
 | `src/guide.md` | The three pages under "Court forms and the interactive guide": where the petition's questions come from, how the interactive guide works, and legal information against legal advice. Quotations from the court's Legal Information vs. Legal Advice guide were read on its page on 20 November 2026. The counts on the first page are filled in by the build. |
 | `src/steps.md` | The two step-by-step guides, for a petitioner and for court staff, linked from "How this site works". |
+| `src/tour.js` | The walkthrough. Adding `?tour=filer` or `?tour=clerk` to the address dims the page, lights one part at a time and says what it is for. It presses the page's own buttons and gives made-up answers between stops, and ending it loads the site again so none of them stay. Its first comment says how a stop is written. Linked from the step-by-step guides and "How this site works". |
 | `src/resources.md` | The Resources page: help lines, places to find help, and the court's forms. |
 | `src/shots/` | Screenshots of each Indiana system's public opening page, taken 17 November 2026, shown on the first Background page. The `s-*.jpg` files are this site's own screens for the step-by-step guides. |
 | `tools/shots.py` | Captures the `s-*.jpg` screens from the built page. Run it after a screen changes, then build again. |
