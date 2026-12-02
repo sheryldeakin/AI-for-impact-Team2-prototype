@@ -56,6 +56,8 @@ Deploy only that folder.
 
 Every checkbox, radio button and dropdown is a row in `options` with a fixed numeric id (kept in `db/option-ids.json`, never reused). An answer is a `(filing, option)` row in `answer_choices`. Typed answers go in `answer_text`, or in `confidential_text` for fields on the confidential form (PO-0104). `form_quality` records per page whether it was answered, left blank or marked "I don't know", the time spent and word counts, with no answers. Statistics read the `option_counts` and `step_quality` views, never the answer tables.
 
+Hidden-name examples: `make_redacted_samples(filing_id)` copies a filing's free-text answers into `redacted_samples` with every name, address, phone, email, date and number replaced by a label (`[RESPONDENT] came to [ADDRESS] on [DATE]`). Examples carry no filing id and only the week, and stay unreadable until a person marks them `reviewed`, because a name that appears only in the story is not caught. Reviewers read the `redacted_for_review` view; each opening goes in `redacted_access_log`.
+
 ## What is where
 
 | File | What it is |

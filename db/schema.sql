@@ -35,6 +35,8 @@ create table questions (
   answer_type   text not null check (answer_type in ('single', 'multi', 'text')),
   repeatable    boolean not null default false, -- one answer per person / case / incident
   confidential  boolean not null default false, -- printed on PO-0104 only
+  free_text     boolean not null default false, -- a box for the filer's own words (incidents, other relief)
+  redact_as     text,                           -- identifies someone: the label that replaces it, e.g. 'RESPONDENT'
   sort          smallint not null
 );
 
@@ -121,6 +123,88 @@ create table abandoned_sessions (
   at            timestamptz not null default now()
 );
 
+-- ---------------------------------------------------------------- hidden-name examples (level 2)
+-- Free-text answers with every name, address, phone, email, date and number swapped for a label:
+-- "[RESPONDENT] came to [ADDRESS] on [DATE]". Used to see WHY a page goes wrong, by a few named staff.
+--   * No filing id and no exact time, so an example cannot be traced back to a filing.
+--   * Made automatically by make_redacted_samples(); a person must check each one before it can be
+--     read (reviewed = true), because a name typed only in the story ("my brother Mike") is not caught.
+--   * Every opening is recorded in redacted_access_log.
+
+create table redacted_samples (
+  id            uuid primary key default gen_random_uuid(),
+  question_id   text not null references questions(id),
+  route         text not null check (route in ('guided', 'pdf_upload')),
+  week          date not null,                   -- week the filing came in, not the day
+  value         text not null,                   -- the text with labels in place of identifying details
+  method        text not null default 'known_values+patterns',
+  reviewed      boolean not null default false,
+  reviewed_by   text,
+  reviewed_at   timestamptz
+);
+
+create table redacted_access_log (
+  id         bigserial primary key,
+  sample_id  uuid not null references redacted_samples(id) on delete cascade,
+  viewer     text not null,
+  at         timestamptz not null default now()
+);
+
+-- Replaces, in one piece of text, every identifying value this filing gave anywhere in the petition
+-- (whole value, and each word of a name), then anything shaped like an email, SSN, phone, date or
+-- street address.
+create function redact_text(f uuid, t text) returns text language plpgsql stable as $$
+declare
+  r record;
+  w text;
+begin
+  for r in
+    select a.value, q.redact_as from (
+      select question_id, value from answer_text where filing_id = f
+      union all
+      select question_id, value from confidential_text where filing_id = f
+    ) a join questions q on q.id = a.question_id
+    where q.redact_as is not null and length(trim(a.value)) > 1
+    order by length(a.value) desc
+  loop
+    t := regexp_replace(t, regexp_replace(trim(r.value), '([.\\+*?^$()\[\]{}|/-])', '\\\1', 'g'), '[' || r.redact_as || ']', 'gi');
+    if r.redact_as in ('PETITIONER', 'RESPONDENT', 'PERSON') then
+      foreach w in array regexp_split_to_array(trim(r.value), '[\s,]+') loop
+        if length(w) >= 3 then
+          t := regexp_replace(t, '\m' || regexp_replace(w, '([.\\+*?^$()\[\]{}|/-])', '\\\1', 'g') || '\M', '[' || r.redact_as || ']', 'gi');
+        end if;
+      end loop;
+    end if;
+  end loop;
+  t := regexp_replace(t, '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[EMAIL]', 'g');
+  t := regexp_replace(t, '\m\d{3}-\d{2}-\d{4}\M', '[SSN]', 'g');
+  t := regexp_replace(t, '\(?\m\d{3}\)?[-. ]?\d{3}[-. ]?\d{4}\M', '[PHONE]', 'g');
+  t := regexp_replace(t, '\m\d{1,2}/\d{1,2}/\d{2,4}\M', '[DATE]', 'g');
+  t := regexp_replace(t, '\m\d+\s+(\w+\s+){1,3}(street|st|avenue|ave|road|rd|drive|dr|lane|ln|boulevard|blvd|court|ct|way|place|pl)\M\.?', '[ADDRESS]', 'gi');
+  return t;
+end $$;
+
+-- Makes the hidden-name examples for one filing, from its free-text answers on the public petition.
+-- Returns how many were made. They wait for a person to check them.
+create function make_redacted_samples(f uuid) returns integer language plpgsql as $$
+declare n integer;
+begin
+  insert into redacted_samples (question_id, route, week, value)
+  select a.question_id, fl.route, date_trunc('week', coalesce(fl.submitted_at, now()))::date, redact_text(f, a.value)
+  from answer_text a
+  join questions q on q.id = a.question_id
+  join filings fl on fl.id = a.filing_id
+  where a.filing_id = f and q.free_text and q.redact_as is null and not q.confidential and length(trim(a.value)) > 0;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+-- What reviewers may read: checked examples only.
+create view redacted_for_review as
+select s.id, q.step_id, s.question_id, q.label, s.route, s.week, s.value
+from redacted_samples s join questions q on q.id = s.question_id
+where s.reviewed;
+
 -- ---------------------------------------------------------------- what happens to a filing
 
 create table events (
@@ -188,3 +272,5 @@ alter table abandoned_sessions enable row level security;
 alter table events             enable row level security;
 alter table documents          enable row level security;
 alter table access_log         enable row level security;
+alter table redacted_samples   enable row level security;
+alter table redacted_access_log enable row level security;
