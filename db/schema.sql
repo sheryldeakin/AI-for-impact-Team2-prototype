@@ -237,28 +237,46 @@ create table access_log (
 
 -- ---------------------------------------------------------------- views for the statistics
 -- Statistics read these, never answer_text or confidential_text.
+-- Fewer than 10: any count from 1 to 9 is shown as null with fewer_than_10 = true, and a page seen
+-- by fewer than 10 filings shows no figures at all, so nobody can be picked out in a small county
+-- or week. 0 is shown, because it says nothing about anyone.
 
 -- How many filings ticked each option.
 create view option_counts with (security_invoker = true) as
-select q.step_id, o.question_id, o.id as option_id, o.code, o.label, o.tier,
-       count(distinct c.filing_id) as filings
-from options o
-join questions q on q.id = o.question_id
-left join answer_choices c on c.option_id = o.id
-group by q.step_id, o.question_id, o.id, o.code, o.label, o.tier;
+select step_id, question_id, option_id, code, label, tier,
+       case when n between 1 and 9 then null else n end as filings,
+       n between 1 and 9                                  as fewer_than_10
+from (
+  select q.step_id, o.question_id, o.id as option_id, o.code, o.label, o.tier, o.sort,
+         count(distinct c.filing_id) as n
+  from options o
+  join questions q on q.id = o.question_id
+  left join answer_choices c on c.option_id = o.id
+  group by q.step_id, o.question_id, o.id, o.code, o.label, o.tier, o.sort
+) t;
 
 -- Per page: how often it is left blank, marked "I don't know", failed, and how long it takes.
 create view step_quality with (security_invoker = true) as
-select s.id as step_id, s.section_id, s.title,
-       count(*) filter (where f.result <> 'not_shown')               as shown,
-       count(*) filter (where f.result = 'blank')                    as blank,
-       count(*) filter (where f.result = 'dont_know')                as dont_know,
-       count(*) filter (where f.failed_check)                        as failed_check,
-       percentile_cont(0.5) within group (order by f.seconds_spent)  as median_seconds,
-       avg(f.word_count)                                             as avg_words
-from steps s
-left join form_quality f on f.step_id = s.id
-group by s.id, s.section_id, s.title;
+select step_id, section_id, title,
+       case when shown between 1 and 9 then null else shown end as shown,
+       shown between 1 and 9                                     as fewer_than_10,
+       case when shown >= 10 then blank end                      as blank,
+       case when shown >= 10 then dont_know end                  as dont_know,
+       case when shown >= 10 then failed_check end               as failed_check,
+       case when shown >= 10 then median_seconds end             as median_seconds,
+       case when shown >= 10 then avg_words end                  as avg_words
+from (
+  select s.id as step_id, s.section_id, s.title,
+         count(f.step_id) filter (where f.result <> 'not_shown')       as shown,
+         count(*) filter (where f.result = 'blank')                    as blank,
+         count(*) filter (where f.result = 'dont_know')                as dont_know,
+         count(*) filter (where f.failed_check)                        as failed_check,
+         percentile_cont(0.5) within group (order by f.seconds_spent)  as median_seconds,
+         round(avg(f.word_count))                                      as avg_words
+  from steps s
+  left join form_quality f on f.step_id = s.id
+  group by s.id, s.section_id, s.title
+) t;
 
 -- ---------------------------------------------------------------- access (turn on in Supabase)
 -- Row-level security is on for every table holding a filing. Policies are written once roles
