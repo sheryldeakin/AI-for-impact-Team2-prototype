@@ -200,7 +200,7 @@ begin
 end $$;
 
 -- What reviewers may read: checked examples only.
-create view redacted_for_review as
+create view redacted_for_review with (security_invoker = true) as
 select s.id, q.step_id, s.question_id, q.label, s.route, s.week, s.value
 from redacted_samples s join questions q on q.id = s.question_id
 where s.reviewed;
@@ -239,7 +239,7 @@ create table access_log (
 -- Statistics read these, never answer_text or confidential_text.
 
 -- How many filings ticked each option.
-create view option_counts as
+create view option_counts with (security_invoker = true) as
 select q.step_id, o.question_id, o.id as option_id, o.code, o.label, o.tier,
        count(distinct c.filing_id) as filings
 from options o
@@ -248,7 +248,7 @@ left join answer_choices c on c.option_id = o.id
 group by q.step_id, o.question_id, o.id, o.code, o.label, o.tier;
 
 -- Per page: how often it is left blank, marked "I don't know", failed, and how long it takes.
-create view step_quality as
+create view step_quality with (security_invoker = true) as
 select s.id as step_id, s.section_id, s.title,
        count(*) filter (where f.result <> 'not_shown')               as shown,
        count(*) filter (where f.result = 'blank')                    as blank,
@@ -274,3 +274,20 @@ alter table documents          enable row level security;
 alter table access_log         enable row level security;
 alter table redacted_samples   enable row level security;
 alter table redacted_access_log enable row level security;
+
+-- Views run as the person reading them (security_invoker above), so they obey the same locks as
+-- the tables. Without it a Postgres view reads as its owner and skips row-level security, and
+-- Supabase would serve it to anyone holding the website's public key.
+
+-- Functions: nobody may call them through the website until a rule says who. The service key
+-- (Supabase dashboard, server code) still can.
+revoke execute on function redact_text(uuid, text)     from public;
+revoke execute on function make_redacted_samples(uuid) from public;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    revoke execute on function redact_text(uuid, text)     from anon, authenticated;
+    revoke execute on function make_redacted_samples(uuid) from anon, authenticated;
+    revoke all on redacted_for_review, option_counts, step_quality from anon;
+  end if;
+end $$;
