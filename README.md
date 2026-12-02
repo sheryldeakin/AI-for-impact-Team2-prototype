@@ -47,6 +47,15 @@ cd deploy/indiana-filing-prototype && vercel deploy --prod --yes
 
 Deploy only that folder.
 
+## Database
+
+`db/` holds the PostgreSQL schema for filings, answers and statistics (runs as-is in Supabase's SQL editor). Synthetic data only.
+
+1. Run `db/schema.sql`, then `db/catalog.sql`.
+2. After changing a question or option in `src/petition-data.js`, run `node tools/make_db.js` to rewrite `db/catalog.sql`.
+
+Every checkbox, radio button and dropdown is a row in `options` with a fixed numeric id (kept in `db/option-ids.json`, never reused). An answer is a `(filing, option)` row in `answer_choices`. Typed answers go in `answer_text`, or in `confidential_text` for fields on the confidential form (PO-0104). `form_quality` records per page whether it was answered, left blank or marked "I don't know", the time spent and word counts, with no answers. Statistics read the `option_counts` and `step_quality` views, never the answer tables.
+
 ## What is where
 
 | File | What it is |
