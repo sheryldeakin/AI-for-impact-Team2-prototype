@@ -52,9 +52,11 @@ Deploy only that folder.
 `db/` holds the PostgreSQL schema for filings, answers and statistics (runs as-is in Supabase's SQL editor). Synthetic data only.
 
 1. Run `db/schema.sql`, then `db/catalog.sql`.
-2. After changing a question or option in `src/petition-data.js`, run `node tools/make_db.js` to rewrite `db/catalog.sql`.
+2. Run `db/storage.sql` for the private PDF bucket.
+3. After changing a question or option in `src/petition-data.js`, run `node tools/make_db.js` to rewrite `db/catalog.sql` and `db/codebook.csv`. `node tools/make_db.js --check` fails if they are out of date.
+4. `npm install` once, then `node tests/test_db.js` loads the schema into an in-memory Postgres and checks that nothing typed reaches the statistics views, that counts under 10 are hidden, and that hidden-name examples stay unreadable until reviewed. Both checks run in `tests/run_all.py`.
 
-Every checkbox, radio button and dropdown is a row in `options` with a fixed numeric id (kept in `db/option-ids.json`, never reused). An answer is a `(filing, option)` row in `answer_choices`. Typed answers go in `answer_text`, or in `confidential_text` for fields on the confidential form (PO-0104). `form_quality` records per page whether it was answered, left blank or marked "I don't know", the time spent and word counts, with no answers. Statistics read the `option_counts` and `step_quality` views, never the answer tables.
+Every checkbox, radio button and dropdown is a row in `options` with a fixed numeric id (kept in `db/option-ids.json`, never reused). An answer is a `(filing, option)` row in `answer_choices`. Typed answers go in `answer_text`, or in `confidential_text` for fields on the confidential form (PO-0104). `form_quality` records per page whether it was answered, left blank or marked "I don't know", the time spent and word counts, with no answers. Statistics read the `option_counts` and `step_quality` views, never the answer tables. Any count from 1 to 9 comes out empty with `fewer_than_10 = true`, and a page seen by fewer than 10 filings shows no figures.
 
 Hidden-name examples: `make_redacted_samples(filing_id)` copies a filing's free-text answers into `redacted_samples` with every name, address, phone, email, date and number replaced by a label (`[RESPONDENT] came to [ADDRESS] on [DATE]`). Examples carry no filing id and only the week, and stay unreadable until a person marks them `reviewed`, because a name that appears only in the story is not caught. Reviewers read the `redacted_for_review` view; each opening goes in `redacted_access_log`.
 

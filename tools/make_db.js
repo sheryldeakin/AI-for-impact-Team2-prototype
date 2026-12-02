@@ -5,7 +5,8 @@
    the next free number, and a removed option's id is never reused. That keeps every stored
    answer and every statistic pointing at the same choice.
 
-   Run: node tools/make_db.js */
+   Run: node tools/make_db.js          (rewrites the files)
+        node tools/make_db.js --check  (changes nothing; fails if the files are out of date) */
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -93,9 +94,7 @@ sql += "insert into questions (id, step_id, label, answer_type, repeatable, conf
 sql += "insert into options (id, question_id, code, label, tier, sort) values\n" +
   options.map((o) => "  (" + [o.id, q(o.question), q(o.code), q(o.label), o.tier == null ? "null" : o.tier, o.sort].join(", ") + ")").join(",\n") + ";\n";
 
-fs.mkdirSync(path.join(ROOT, "db"), { recursive: true });
-fs.writeFileSync(path.join(ROOT, "db/catalog.sql"), sql);
-fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + "\n");
+const out = { "db/catalog.sql": sql, "db/option-ids.json": JSON.stringify(lock, null, 2) + "\n" };
 /* One row per question, and one more per option, for whoever writes sample filings. */
 function c(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 const secOf = new Map(steps.map((s) => [s.id, s.section]));
@@ -106,5 +105,18 @@ questions.forEach((x) => {
   if (!os.length) csv += row.concat(["", "", "", ""]).map(c).join(",") + "\n";
   os.forEach((o) => { csv += row.concat([o.id, o.code, o.label, o.tier == null ? "" : o.tier]).map(c).join(",") + "\n"; });
 });
-fs.writeFileSync(path.join(ROOT, "db/codebook.csv"), csv);
+out["db/codebook.csv"] = csv;
+
+/* --check: change nothing, and fail if any file is not what the petition would generate now. */
+if (process.argv.includes("--check")) {
+  const stale = Object.keys(out).filter((f) => !fs.existsSync(path.join(ROOT, f)) || fs.readFileSync(path.join(ROOT, f), "utf8") !== out[f]);
+  if (stale.length) {
+    console.log("FAIL the database catalog does not match src/petition-data.js: " + stale.join(", ") + ". Run node tools/make_db.js and commit the result.");
+    process.exit(1);
+  }
+  console.log("ok   db/catalog.sql, db/codebook.csv and db/option-ids.json match src/petition-data.js");
+  process.exit(0);
+}
+fs.mkdirSync(path.join(ROOT, "db"), { recursive: true });
+Object.keys(out).forEach((f) => fs.writeFileSync(path.join(ROOT, f), out[f]));
 console.log("db/catalog.sql: " + P.SECTIONS.length + " sections, " + steps.length + " steps, " + questions.length + " questions, " + options.length + " options");
