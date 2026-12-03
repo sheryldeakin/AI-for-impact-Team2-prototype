@@ -23,7 +23,12 @@
   var OPTION_HELP = {
     reason: { dv: "What counts as domestic or family violence?", stalking: "What counts as stalking?", sex: "What counts as a sex offense?", harassment: "What counts as harassment?" },
     facts: { repeat: "What is impermissible contact?" },
-    acts: { fear: "What counts as domestic or family violence?", stalk: "What counts as stalking?", harass: "What counts as harassment?" },
+    acts: {
+      attempted: "What counts as attempting, threatening or causing physical harm?", threatened: "What counts as attempting, threatening or causing physical harm?",
+      caused: "What counts as attempting, threatening or causing physical harm?", fear: "What counts as domestic or family violence?",
+      sexual: "What counts as forced sexual activity?", stalk: "What counts as stalking?", sex: "What counts as a sex offense?",
+      animal: "What counts as harming an animal?", harass: "What counts as harassment?"
+    },
     rel: { spouse: "What counts as a family or household member?", dating: "What counts as a family or household member?", child: "What counts as a family or household member?", conviction: "What if they were convicted?", none: "Do they have to be family?" },
     basis: { belief: "What if I only know from someone else?" },
     relief: { nocontact: "What is impermissible contact?", reimburse: "Do I need receipts?", phone: "Can I keep my phone number?", indefinite: "What if they were convicted?" }
@@ -95,11 +100,7 @@
       var C = P.COMPARE, label = {};
       s.field.options.forEach(function (o) { label[o.v] = o.l; });
       function quotes(keys) { return (keys || []).map(function (k) { return '<span class="cmp-q">“' + esc(P.QUOTES[k].text) + '”<span class="ql-c">' + cite(k) + "</span></span>"; }).join(""); }
-      function crimes(keys) {
-        var pages = [];
-        keys.forEach(function (k) { if (pages.indexOf(k) < 0 && !pages.some(function (p) { return P.QUOTES[p].page === P.QUOTES[k].page; })) pages.push(k); });
-        return '<ul class="cmp-list">' + keys.map(function (k) { return "<li>" + esc(P.QUOTES[k].text) + "</li>"; }).join("") + '</ul><span class="ql-c">' + pages.map(function (k) { return cite(k); }).join(" · ") + "</span>";
-      }
+      function crimes(keys) { return quoteList(keys, "cmp-list"); }
       var head = '<tr><th scope="col"><span class="sr">Question</span></th>' + C.types.map(function (t) { return '<th scope="col">' + esc(label[t.v]) + "</th>"; }).join("") + "</tr>";
       var body = C.rows.map(function (r) {
         return '<tr><th scope="row">' + esc(r.l) + "</th>" + C.types.map(function (t) {
@@ -112,6 +113,22 @@
       return '<details class="compare"' + (cmpOpen ? " open" : "") + '><summary>Compare the four kinds side by side</summary>' +
         '<p class="cmp-note">Each cell quotes the court’s instructions, with the page. The site does not choose for you.</p>' +
         '<div class="cmp-wrap" tabindex="0" role="region" aria-label="The four kinds of order, side by side"><table class="cmp"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div></details>";
+    }
+    /* Quotations shown as a list (the crimes that count as a sex offense), cited once per page they come from. */
+    function quoteList(keys, cls) {
+      var pages = [];
+      keys.forEach(function (k) { if (!pages.some(function (p) { return P.QUOTES[p].page === P.QUOTES[k].page; })) pages.push(k); });
+      return '<ul class="' + cls + '">' + keys.map(function (k) { return "<li>" + esc(P.QUOTES[k].text) + "</li>"; }).join("") + '</ul><span class="ql-c">' + pages.map(function (k) { return cite(k); }).join(" · ") + "</span>";
+    }
+    /* "What this choice means" boxes under a ticked option (petition-data.js, an option's means): court text only,
+       each quotation with its page. Drawn after the option's label, not inside it, so tapping the text or a
+       citation does not untick the option. */
+    function meansHtml(list) {
+      return '<div class="means-set">' + list.map(function (b) {
+        return '<div class="cost means"><span class="ql-t">' + esc(b.t) + "</span>" + b.q.map(function (it) {
+          return (it.l ? '<span class="m-l">' + esc(it.l) + "</span>" : "") + '<span class="m-q">“' + TERMS.mark(P.QUOTES[it.k].text, esc, termSeen) + '”</span><span class="ql-c">' + cite(it.k) + "</span>";
+        }).join("") + (b.list ? quoteList(b.list, "m-list") : "") + "</div>";
+      }).join("") + "</div>";
     }
     /* A defined word gets its ? once per screen, however many quotations name it. render() clears this. */
     var termSeen = {};
@@ -127,7 +144,8 @@
       return '<label class="opt' + (selected ? " on" : "") + '"><input type="' + (onlyOne ? "radio" : "checkbox") + '" name="' + esc(fid) + '" data-pick="' + esc(o.v) + '"' + (selected ? " checked" : "") + tag + ">" + icon("ic-" + fid + "-" + o.v, "opt-ic") + "<span><b>" + esc(o.l) + "</b>" +
         (o.note ? "<small>" + esc(o.note) + "</small>" : "") +
         (o.cost && !o.__short ? '<span class="cost"><span class="ql-t">What this choice means</span><span>“' + esc(P.QUOTES[o.cost].text) + "”</span><span class=\"ql-c\">" + cite(o.cost) + "</span></span>" : "") +
-        "</span>" + (helpOk ? chip("Explain", 'data-explain="' + esc(fid + ":" + o.v) + '" aria-label="Explain ' + esc(o.l) + '"') : "") + "</label>";
+        "</span>" + (helpOk ? chip("Explain", 'data-explain="' + esc(fid + ":" + o.v) + '" aria-label="Explain ' + esc(o.l) + '"') : "") + "</label>" +
+        (selected && o.means ? meansHtml(o.means) : "");
     }
     function optionList(fid, options, val, onlyOne, tag) {
       return '<div class="opts" role="group">' + options.map(function (o) {
@@ -293,7 +311,7 @@
         if (s.helpQuote) list.push({ q: s.helpLabel || "Why does the form ask this?", intro: "The court documents say:", quotes: [s.helpQuote] });
         else if (s.explain) list.push({ q: "Why does this matter?", intro: "The court documents say:", quotes: s.explain });
         var first = panel.filter(function (x) { return !x.refuse && !list.some(function (h) { return h.quotes.join() === x.quotes.join(); }); })[0];
-        if (first) list.push(first);
+        if (first && !s.noPanelChip) list.push(first);
         list = list.slice(0, 2);
       }
       /* Words this step uses that the court defines: one chip each, up to two. */

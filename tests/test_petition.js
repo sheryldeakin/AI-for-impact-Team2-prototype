@@ -247,5 +247,50 @@ pg.go("others");
 check(/family or household members protected\?/.test(pg.text()), "the others question uses the court's term");
 check(/class="help"[^>]*>[\s\S]*?family or household member/.test(pg.html()), "the others question offers the court's definition of family or household member");
 
+/* ---- the acts step: an Explain on every option, and "What this choice means" boxes from court text ---- */
+/* Every quotation the page holds is in the saved court text, word for word (the same test build.py applies,
+   repeated here so this file fails on its own). Saved texts may be UTF-8 or Windows-1252. */
+function readDoc(p) { var raw = fs.readFileSync(path.join(root, p)); try { return new TextDecoder("utf-8", { fatal: true }).decode(raw); } catch (e) { return new TextDecoder("windows-1252").decode(raw); } }
+function normT(s) { return String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim(); }
+var SAVED = { po0100: "sources/court-forms/PO-0100-petition.txt", po0102: "sources/court-forms/PO-0102-instructions.txt", po0104: "sources/court-forms/PO-0104-confidential-form.txt", pnw0102: "sources/court-forms/PNW-0102.txt", glossary: "sources/indiana-glossary.txt" };
+var BODY = {}; Object.keys(SAVED).forEach(function (d) { BODY[d] = normT(readDoc(SAVED[d])); });
+Object.keys(P.QUOTES).forEach(function (k) { var q = P.QUOTES[k]; check(BODY[q.doc].indexOf(normT(q.text)) >= 0, "quotation " + k + " is word for word in the saved " + q.doc + " text"); });
+
+var ACTS = STEP.acts.field.options;
+eq(ACTS.length, 9, "the acts step has nine options");
+ACTS.forEach(function (o) {
+  var q = PREP.OPTION_HELP.acts[o.v];
+  check(!!q && !!asked[q], "acts: " + o.v + " has an Explain that asks a stored question");
+  check(Array.isArray(o.means) && o.means.length > 0, "acts: " + o.v + " has a What this choice means box");
+  (o.means || []).forEach(function (b) {
+    b.q.forEach(function (it) { check(!!P.QUOTES[it.k], "acts: " + o.v + " box quotes " + it.k + ", a stored quotation"); });
+    (b.list || []).forEach(function (k) { check(!!P.QUOTES[k], "acts: " + o.v + " box lists " + k + ", a stored quotation"); });
+  });
+});
+check(STEP.acts.field.options.filter(function (o) { return o.v === "harass"; })[0].cost === "harassAlone", "acts: the harassment hearing box is kept");
+var keysOf = function (v) { var o = ACTS.filter(function (x) { return x.v === v; })[0]; return [].concat.apply([], o.means.map(function (b) { return b.q.map(function (it) { return it.k; }).concat(b.list || []); })); };
+eq(keysOf("sex").slice(1), P.SEX_OFFENSES, "acts: the sex offense box lists the fourteen crimes");
+["stalk", "harass"].forEach(function (v) {
+  var ks = keysOf(v);
+  check(ks.indexOf("harassment") >= 0 && ks.indexOf("impermLead") < ks.indexOf("impermissible") && ks.indexOf("harassment") < ks.indexOf("impermLead"), "acts: " + v + " shows the harassment definition, then the impermissible-contact list with its lead line");
+});
+check(/includes \(but is not limited to\)/.test(P.QUOTES.impermLead.text) && /includes but is not limited to/.test(P.QUOTES.harassment.text), "both 'not limited to' wordings are in the quotations shown");
+
+var pa = page();
+pa.go("acts");
+check(!/class="cost means"/.test(pa.html()), "acts, nothing ticked: no definition boxes");
+check(/What this choice means/.test(pa.html()) && pa.text().indexOf(P.QUOTES.harassAlone.text) >= 0, "acts: the harassment hearing box still shows");
+var askrow = (/<div class="askrow">([\s\S]*?)<\/div>/.exec(pa.html()) || [])[1] || "";
+check(askrow.indexOf("What is impermissible contact?") < 0, "acts: the impermissible-contact question is not in the chip row");
+check(/stalking/i.test(askrow) && /sex offense/i.test(askrow), "acts: the chip row keeps the stalking and sex offense definition chips");
+check((pa.html().match(/data-explain="acts:/g) || []).length === 9, "acts: nine Explain buttons on the page");
+pa.a.acts = ["stalk", "harass", "sex"]; pa.go("acts");
+var boxes = pa.html().match(/class="cost means"/g) || [];
+eq(boxes.length, 5, "acts, three ticked: stalking (2), harassment (2) and sex offense (1) boxes");
+var at = pa.text();
+check(at.indexOf(normT(P.QUOTES.impermLead.text).replace(/"/g, "")) >= 0 || /Impermissible contact.? includes \(but is not limited to\):/.test(at), "acts: the impermissible-contact lead line is visible");
+check(at.indexOf("Serious sex offender entering school property") >= 0, "acts: the sex offense box shows the list of crimes");
+check(/<\/label><div class="means-set">/.test(pa.html()), "acts: boxes sit after the option's label, not inside it");
+
 console.log((fails ? "FAIL  " : "ok    ") + fails + " failing check(s), " + passed + " passing");
 process.exit(fails ? 1 : 0);

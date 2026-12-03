@@ -141,7 +141,11 @@ window.PETITION3 = (function () {
     sx11: q(4, 'Sex offender residency offense'),
     sx12: q(4, 'Sex offender Internet offense'),
     sx13: q(4, 'Inappropriate communication with child'),
-    sx14: q(4, 'Serious sex offender entering school property')
+    sx14: q(4, 'Serious sex offender entering school property'),
+    // Added 3 December 2026 for the acts step's "What this choice means" boxes. dvSexualFull runs on past dvSexual
+    // into the instructions' own plain wording; impermLead is the line that opens the impermissible-contact list.
+    dvSexualFull: q(2, 'causing a family or household member to involuntarily engage in sexual activity by force, threat of force, or duress--in other words, forcing someone to engage in a sexual act against the person\'s will'),
+    impermLead: q(3, '"Impermissible contact" includes (but is not limited to):')
   };
   const SEX_OFFENSES = ['sx1', 'sx2', 'sx3', 'sx4', 'sx5', 'sx6', 'sx7', 'sx8', 'sx9', 'sx10', 'sx11', 'sx12', 'sx13', 'sx14'];
 
@@ -209,7 +213,8 @@ window.PETITION3 = (function () {
     [ask('What if I don\'t know their date of birth?', 'The order still applies. The instructions say:', ['registry', 'indianaRegistry', 'stillValid']), ask('Why does their address matter?', says, ['service']), ask('What if they cannot be served?', says, ['noService']), ask('Who sees their description?', 'It goes on the confidential form, which is marked:', ['lawOnly']), ask('What if there is more than one person?', 'Each person is a separate case. The instructions say:', ['oneResp']), ask('What if they are under 18?', says, ['juvenile'])],
     [ask('What counts as a family or household member?', 'The instructions list several relationships, including:', ['spouse', 'dating', 'child']), ask('Do they have to be family?', 'Not for every kind of order. The instructions say:', ['notHousehold']), ask('What if they were convicted?', says, ['lifetime', 'convInfo'])],
     [ask('Which cases do I list?', says, ['cases']), ask('Why does the court ask about school?', 'So the school can be told. The instructions say:', ['cases'])],
-    [ask('What is impermissible contact?', 'The instructions list these examples:', ['impermissible', 'socialMedia']), ask('Does harassment mean a hearing?', 'If harassment is the only basis, yes. The instructions say:', ['harassAlone'])],
+    [ask('What counts as attempting, threatening or causing physical harm?', says, ['dvDef', 'dvActs']), ask('What counts as forced sexual activity?', says, ['dvDef', 'dvSexualFull']), ask('What counts as harming an animal?', says, ['dvDef', 'dvAnimal']),
+      ask('What is impermissible contact?', says, ['impermLead', 'impermissible', 'socialMedia']), ask('Does harassment mean a hearing?', 'If harassment is the only basis, yes. The instructions say:', ['harassAlone'])],
     [ask('How much detail does the judge need?', says, ['everyDetail', 'vague']), ask('Why are petitions denied?', 'The instructions list these common reasons:', ['denyFamily', 'denyResidency', 'denyDefs', 'vague', 'denyAffidavit']), ask('Who do I list as present?', 'The petition says:', ['present']), ask('Will they see what I write?', 'Yes, if an order is granted or a hearing is set. The instructions say:', ['public', 'sentToResp']), refuse('Is one incident enough?')],
     [ask('Can I ask for a hearing myself?', says, ['askHearing']), ask('Do I need receipts?', 'The petition says to', ['expenses']), ask('Can I keep my phone number?', 'A judge can order this once a hearing has been held. The instructions list:', ['keepNumber', 'wireless']), ask('How long does an order last?', says, ['duration']), refuse('Will the judge grant all of these?')],
     [ask('What notifications can I get?', 'The confidential form asks:', ['notifyQ']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees']), ask('What if my phone or email changes?', 'The confidential form says:', ['keepUpdated'])],
@@ -223,6 +228,9 @@ window.PETITION3 = (function () {
   const anyRelief = (a, ...v) => (a.relief || []).some(x => v.includes(x));
   const sexOpts = [{ v: 'male', l: 'Male' }, { v: 'female', l: 'Female' }];
   const yn = [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No' }];
+  /* An act the instructions list inside "Domestic or family violence" (PO-0102 p.2): the definition's opening
+     line, then the numbered item for that act. */
+  const DV_ACT = (k) => [{ t: 'The court’s definition', q: [{ k: 'dvDef', l: 'Domestic or family violence' }, { k }] }];
 
   const STEPS = [
     /* Nothing to fill in here: a list of what the petition will ask for, each with the court's reason. */
@@ -302,10 +310,26 @@ window.PETITION3 = (function () {
       field: { type: 'group', items: [{ id: 'schoolName', label: 'School' }, { id: 'schoolCorp', label: 'School corporation' }] } },
 
     { id: 'acts', section: 8, care: 'The next questions ask about what happened to you. You can stop and take a break at any point. Your answers stay on this page while it is open.', title: 'Which of these acts are you describing in this petition?', help: 'Some choices change what the court can grant today. That is shown next to the choice.', icon: 'acts',
+      /* Every option has an Explain button (prepare.js OPTION_HELP) and, once ticked, "What this choice means" boxes
+         (means): court text only, quoted word for word with its page. Each box: t = title, q = quotations in order
+         (l names the term a quotation defines), list = quotations shown as a list. The harassment hearing box (cost)
+         is unchanged. The panel's "What is impermissible contact?" is not offered in this step's chip row
+         (noPanelChip): its answer is in the stalking and harassment boxes instead. */
+      noPanelChip: true,
       field: { type: 'multi', options: [
-        { v: 'attempted', l: 'Attempted to cause physical harm to me' }, { v: 'threatened', l: 'Threatened to cause physical harm to me' }, { v: 'caused', l: 'Caused physical harm to me' }, { v: 'fear', l: 'Placed me in fear of physical harm' },
-        { v: 'sexual', l: 'Caused me to engage in sexual activity by force, threat of force, or duress' }, { v: 'stalk', l: 'Committed stalking against me' }, { v: 'sex', l: 'Committed a sex offense against me' },
-        { v: 'animal', l: 'Harmed or killed an animal to threaten or frighten a household member' }, { v: 'harass', l: 'Committed repeated acts of harassment against me', cost: 'harassAlone' }] } },
+        { v: 'attempted', l: 'Attempted to cause physical harm to me', means: DV_ACT('dvActs') },
+        { v: 'threatened', l: 'Threatened to cause physical harm to me', means: DV_ACT('dvActs') },
+        { v: 'caused', l: 'Caused physical harm to me', means: DV_ACT('dvActs') },
+        { v: 'fear', l: 'Placed me in fear of physical harm', means: DV_ACT('dvFear') },
+        { v: 'sexual', l: 'Caused me to engage in sexual activity by force, threat of force, or duress', means: DV_ACT('dvSexualFull') },
+        { v: 'stalk', l: 'Committed stalking against me', means: [
+          { t: 'The court’s definition', q: [{ k: 'stalking', l: 'Stalking' }, { k: 'course' }] },
+          { t: 'Impermissible contact', q: [{ k: 'harassment', l: 'Harassment' }, { k: 'impermLead', l: 'Impermissible contact' }, { k: 'impermissible' }, { k: 'socialMedia' }] }] },
+        { v: 'sex', l: 'Committed a sex offense against me', means: [{ t: 'The court’s definition', q: [{ k: 'defSexOffense' }], list: SEX_OFFENSES }] },
+        { v: 'animal', l: 'Harmed or killed an animal to threaten or frighten a household member', means: DV_ACT('dvAnimal') },
+        { v: 'harass', l: 'Committed repeated acts of harassment against me', cost: 'harassAlone', means: [
+          { t: 'The court’s definition', q: [{ k: 'harassment', l: 'Harassment' }] },
+          { t: 'Impermissible contact', q: [{ k: 'impermLead', l: 'Impermissible contact' }, { k: 'impermissible' }, { k: 'socialMedia' }] }] }] } },
 
     { id: 'inc', section: 9, title: 'Tell the court what happened, one incident at a time.', help: 'There is no length limit. Give each incident its own date, place, and the people who were there.', icon: 'incidents', field: { type: 'incidents' },
       notice: { text: 'Before you attach anything: the petition and its attachments are public, and the respondent receives a copy.', quote: 'sentToResp' } },
