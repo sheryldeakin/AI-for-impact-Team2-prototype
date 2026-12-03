@@ -128,6 +128,16 @@ with sync_playwright() as p:
         scan(pg, theme, "Landing page")
         pg.locator(".hero-link").click()
         scan(pg, theme, "How this site works")
+        for n in ("0", "1"):
+            pg.locator("#info [data-doc='st'][data-n='%s']" % n).click() if n == "0" else pg.locator("#st-nav [data-doc='st'][data-n='1']").click()
+            scan(pg, theme, "Step by step " + n)
+        pg.locator("#it-gd").click()
+        for n in ("0", "1", "2"):
+            pg.locator("#gd-nav [data-doc='gd'][data-n='%s']" % n).click()
+            scan(pg, theme, "Court forms and the interactive guide " + n)
+        pg.locator("#it-rs").click()
+        scan(pg, theme, "Resources")
+        pg.locator("#it-info").click()
         pg.locator("#info [data-bg='0']").click()
         for n in ("0", "1", "2"):
             pg.locator("#bg-nav [data-bg='%s']" % n).click()
