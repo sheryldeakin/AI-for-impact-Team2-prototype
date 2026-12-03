@@ -261,10 +261,15 @@ window.PETITION3 = (function () {
     { id: 'notifyMethod', section: 3, show: a => a.notify === 'yes', title: 'How should the court notify you?', help: 'The court uses the private email or cell number you gave.', helpQuote: 'notifyMatch', helpLabel: 'What does the form say?',
       field: { type: 'choice', options: [{ v: 'email', l: 'Email' }, { v: 'text', l: 'Text' }] } },
 
-    { id: 'others', section: 4, title: 'Do you want anyone else in your home protected?', help: 'Only the people you name can be covered by the order.',
+    /* "family or household members" is the court's term (PO-0102 p.4 and p.9); the page offers its court definition
+       as a chip (terms.js). No explanation of our own of who qualifies. */
+    { id: 'others', section: 4, title: 'Do you want any of your family or household members protected?', help: 'Only the people you name can be covered by the order.',
       field: { type: 'choice', options: [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No, only me', cost: 'onlyYou' }] } },
-    { id: 'hhPeople', section: 4, show: a => a.others === 'yes', title: 'Who else do you want protected?', help: 'Their names go on the petition. Date of birth, sex, and race go on the confidential form.', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'dob', label: 'Date of birth' }, { id: 'age', label: 'Age' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race' }] } },
+    /* Names go in Paragraph 9 of the petition and on the confidential form (PO-0102 p.9, onlyYou); the confidential
+       form's "Other protected parties" also asks age, date of birth, sex and race. At nine people the list stops
+       and shows the IDACS/NCIC limit and the second-petition rule (PO-0102 p.4) in place of "Add a person". */
+    { id: 'hhPeople', section: 4, show: a => a.others === 'yes', title: 'Who else do you want protected?', help: 'Their names go on both the petition and the confidential form. Date of birth, sex, and race go on the confidential form only.', helpQuote: 'onlyYou', explain: ['judgeDecides'], explainTitle: 'Who is protected', icon: 'hhNames',
+      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, maxNote: ['nine', 'secondPetition'], items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'dob', label: 'Date of birth' }, { id: 'age', label: 'Age' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race' }] } },
     { id: 'nonProt', section: 4, title: 'Does anyone else live with you who will not be protected?', help: 'The confidential form asks for everyone in your home.', helpQuote: 'nonProtected', field: { type: 'choice', options: yn } },
     { id: 'npPeople', section: 4, show: a => a.nonProt === 'yes', title: 'Who else lives with you?', help: 'Confidential form only.', icon: 'hhNames',
       field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'age', label: 'Age' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race' }] } },
@@ -370,7 +375,13 @@ window.PETITION3 = (function () {
     if (a.notify === 'yes' && a.notifyMethod === 'text' && !t('pcell')) add('notifyMethod', { text: 'You chose text, and no cell number is given.', quote: 'notifyMatch' });
     const hh = filledRecs('hhPeople');
     if (a.others === 'yes' && hh.length === 0) add('hhPeople', { text: 'You said others should be protected, but no one is named. Only named people can be covered.', quote: 'onlyYou' });
-    if (hh.length > 9) add('hhPeople', { text: 'More than nine people need a second petition.', quote: 'nine' });
+    /* The petition names the people to protect inside the relief line "against my family or household members,
+       whose names are:" (PO-0100, Paragraph 9), so the names and that choice have to go together. The nine-person
+       limit is not checked here: the list stops at nine and the step quotes the rule (hhPeople maxNote). */
+    const hhNamed = a.others === 'yes' && hh.some(r => String(r.name || '').trim());
+    const hhRelief = (a.relief || []).includes('noviolenceHH');
+    if (hhNamed && !hhRelief) add('relief', { text: 'You named people to protect, but didn\'t choose the option that protects them: “The same, for my household members”.', quote: 'onlyYou' });
+    if (hhRelief && !hhNamed) add('relief', { text: 'You chose “The same, for my household members”, but didn\'t name anyone to protect.', quote: 'onlyYou' });
     if (!t('rname')) add('rname', { level: 'block', text: 'The respondent\'s correct name is required to file.', quote: 'notice' });
     if (!t('rdob') && !t('rssn')) add('rssn', { level: 'narrow', text: 'Without their date of birth or Social Security number, the order cannot be entered into the national registry.', quote: 'registry' });
     if (!t('raddr')) add('raddr', { level: 'narrow', text: 'Without their current address they may not be served.', quote: 'service' });

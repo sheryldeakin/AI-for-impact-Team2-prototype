@@ -43,7 +43,9 @@ var CASES = [
   ["chose email notice, no private email", mod(function (a) { a.notify = "yes"; a.notifyMethod = "email"; a.privEmail = ""; }), "notifyMethod"],
   ["chose text notice, no cell number", mod(function (a) { a.notify = "yes"; a.notifyMethod = "text"; a.pcell = ""; }), "notifyMethod"],
   ["others to protect, none named", mod(function (a) { a.others = "yes"; a.hhPeople = [{}]; }), "hhPeople"],
-  ["more than nine others named", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 10; i++) a.hhPeople.push({ name: "P" + i }); }), "hhPeople"],
+  ["people named to protect, their relief option not chosen", mod(function (a) { a.others = "yes"; a.hhPeople = [{ name: "Kim Doe" }]; }), "relief", undefined, "didn't choose the option that protects them"],
+  ["relief chosen for household members, nobody named", mod(function (a) { a.relief = ["noviolenceHH"]; }), "relief", undefined, "didn't name anyone to protect"],
+  ["relief chosen for household members, said yes but left the names blank", mod(function (a) { a.others = "yes"; a.hhPeople = [{ name: " ", age: "6" }]; a.relief = ["noviolenceHH"]; }), "relief", undefined, "didn't name anyone to protect"],
   ["no respondent name", mod(function (a) { a.rname = ""; }), "rname", "block"],
   ["no date of birth or Social Security number", mod(function (a) { a.rdob = ""; a.rssn = ""; }), "rssn", "narrow"],
   ["no respondent address", mod(function (a) { a.raddr = ""; }), "raddr", "narrow"],
@@ -79,6 +81,12 @@ none("notify yes by email with a private email", mod(function (a) { a.notify = "
 none("notify yes by text with a cell number", mod(function (a) { a.notify = "yes"; a.notifyMethod = "text"; a.pcell = "555"; }), "notifyMethod");
 none("notify no", mod(function (a) { a.notify = "no"; }), "notifyMethod");
 none("exactly nine others", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 9; i++) a.hhPeople.push({ name: "P" + i }); }), "hhPeople");
+none("people named and their relief option chosen", mod(function (a) { a.others = "yes"; a.hhPeople = [{ name: "Kim Doe" }]; a.relief = ["noviolenceHH"]; }), "relief");
+none("nobody named and the option not chosen", base(), "relief");
+none("names left over from an earlier Yes, now No, option not chosen", mod(function (a) { a.others = "no"; a.hhPeople = [{ name: "Kim Doe" }]; }), "relief");
+check(load("src/petition-data.js").slice(src0(), src1()).indexOf("> 9") < 0, "no requirement counts past nine: the list itself stops at nine");
+function src0() { return load("src/petition-data.js").indexOf("function reqs(a)"); }
+function src1() { return load("src/petition-data.js").indexOf("const REFUSAL"); }
 none("stalking with repeated conduct", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.inc.push({ date: "d", place: "p", what: "again", present: "Me" }); }), "reason");
 none("stalking with two incidents", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.inc.push({ date: "d", place: "p", what: "again", present: "Me" }); }), "inc");
 none("a date of birth given in place of a Social Security number", mod(function (a) { a.rssn = ""; }), "rssn");
@@ -206,6 +214,38 @@ P.COMPARE.types.forEach(function (t) {
 });
 check(P.COMPARE.types.filter(function (t) { return t.crimes; }).map(function (t) { return t.v; }).join() === "sex", "only the sex offense column lists crimes");
 eq(P.SEX_OFFENSES.length, 14, "the fourteen crimes the instructions list");
+
+/* ---- the household-member steps, drawn in Node with a stand-in for the page element ---- */
+new Function(load("src/terms.js"))();
+global.scrollTo = function () {};
+function page() {
+  var handlers = {};
+  var root = { innerHTML: "", addEventListener: function (t, f) { (handlers[t] = handlers[t] || []).push(f); }, querySelector: function () { return null; }, querySelectorAll: function () { return []; } };
+  var prep = PREP.create({ P: P, root: root, urls: {}, icons: {}, onAsk: function () {} });
+  return {
+    a: prep.answers(),
+    go: function (id) { var btn = { dataset: { go: id } }; (handlers.click || []).forEach(function (f) { f({ target: { closest: function () { return btn; } }, preventDefault: function () {} }); }); },
+    text: function () { return root.innerHTML.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/\s+/g, " "); },
+    html: function () { return root.innerHTML; }
+  };
+}
+var pg = page();
+pg.a.others = "yes"; pg.a.hhPeople = [];
+for (var n = 0; n < 8; n++) pg.a.hhPeople.push({ name: "Person " + n });
+pg.go("hhPeople");
+check(/data-add="hhPeople"/.test(pg.html()) && !/max-note/.test(pg.html()), "eight people listed: Add a person is offered, no limit note");
+check(pg.text().indexOf(P.QUOTES.judgeDecides.text) >= 0, "the hhPeople step shows that the judicial officer decides who is protected");
+check(/go on both the petition and the confidential form/.test(pg.text()) && /confidential form only/.test(pg.text()), "the hhPeople help says names go on both forms, the details on the confidential form only");
+pg.a.hhPeople.push({ name: "Person 8" });
+pg.go("hhPeople");
+check(!/data-add="hhPeople"/.test(pg.html()), "nine people listed: Add a person is gone");
+check(/max-note/.test(pg.html()) && /You have listed 9 people/.test(pg.text()), "nine people listed: a note says why the list stops");
+check(pg.text().indexOf(P.QUOTES.nine.text) >= 0 && pg.text().indexOf(P.QUOTES.secondPetition.text) >= 0, "the note quotes the IDACS/NCIC limit and the second-petition sentence in full");
+pg.go("review");
+check(/didn't choose the option that protects them/.test(pg.text()) && /data-go="relief"/.test(pg.html()), "the review page lists the missing relief choice, with a way to the relief step");
+pg.go("others");
+check(/family or household members protected\?/.test(pg.text()), "the others question uses the court's term");
+check(/class="help"[^>]*>[\s\S]*?family or household member/.test(pg.html()), "the others question offers the court's definition of family or household member");
 
 console.log((fails ? "FAIL  " : "ok    ") + fails + " failing check(s), " + passed + " passing");
 process.exit(fails ? 1 : 0);

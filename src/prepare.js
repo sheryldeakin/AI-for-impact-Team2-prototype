@@ -197,7 +197,9 @@
           return list.map(function (r, i) {
             return '<fieldset class="rec"><legend>' + esc(f.itemLabel) + " " + (i + 1) + "</legend>" + groupItems(f.items, function (k) { return r[k]; }, s.id + ".", i) +
               (list.length > 1 ? '<button type="button" class="link" data-remove="' + s.id + '" data-i="' + i + '">Remove</button>' : "") + "</fieldset>";
-          }).join("") + (!f.max || list.length < f.max ? '<button type="button" class="btn ghost" data-add="' + s.id + '">' + esc(f.addLabel) + "</button>" : "");
+          }).join("") + (!f.max || list.length < f.max ? '<button type="button" class="btn ghost" data-add="' + s.id + '">' + esc(f.addLabel) + "</button>"
+            /* At the limit, say why the list stops, in the court's words (hhPeople: PO-0102 p.4). */
+            : f.maxNote ? '<div class="callout max-note" role="note"><span>You have listed ' + list.length + " people. The instructions say:</span>" + f.maxNote.map(function (k) { return qline(k); }).join("") + "</div>" : "");
         }
         case "incidents": return incidentsHtml(s);
         case "tiers":
