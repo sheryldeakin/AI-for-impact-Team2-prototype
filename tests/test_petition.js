@@ -181,5 +181,31 @@ check(ans("incidents", [{ what: "He hit me" }]), "incidents: a description is an
 ["review", "documents", "submitted"].forEach(function (t) { check(ans(t, undefined), t + " is always passable"); });
 check(ans("text", 0), "a zero value counts as an answer");
 
+/* ---- the help list, "What the judge looks for" and the four kinds of order side by side ---- */
+/* Every quotation these show is one the build has matched in the court's text, so each key must be in QUOTES. */
+function hasQuote(k, label) { check(!!P.QUOTES[k], label + ": quotation " + k + " is in QUOTES"); }
+eq(P.HELP.contacts.map(function (c) { return c.name.split(" ")[0]; }), ["Indiana", "Indiana", "Indiana", "Indiana"], "help list has four contacts");
+check(/ICADV/.test(P.HELP.contacts[0].name) && P.HELP.contacts[0].phone === "1-800-332-7385", "help list starts with the ICADV 24-hour line");
+check(/Legal Services/.test(P.HELP.contacts[1].name), "Indiana Legal Services is second");
+check(P.HELP.contacts[1].phone === "1-844-243-8570" && (P.HELP.contacts[1].links || []).some(function (l) { return l.url === "https://www.indianalegalservices.org/applyonline/"; }),
+  "Indiana Legal Services: intake number and ILS's own application page");
+check(/Getting Legal Help/.test(P.HELP.contacts[2].name), "the courts' Getting Legal Help page is third");
+check(/Free Legal Answers/.test(P.HELP.contacts[3].name) && /Not for emergencies/.test(P.HELP.contacts[3].text), "Free Legal Answers is last, marked not for emergencies");
+check(/legal-info-guide/.test(P.HELP.guide.url), "the Legal Information vs. Legal Advice guide is linked");
+P.HELP.contacts.forEach(function (c) {
+  (c.links || []).concat(c.src ? [{ url: c.src.url }] : []).forEach(function (l) { check(/^https:\/\//.test(l.url), c.name + ": link is https"); });
+});
+check(!/pending from client/i.test(load("src/petition-data.js")), "no placeholder contact is left");
+check(load("src/app.js").indexOf("CONTACTS") < 0, "app.js draws contacts only from HELP");
+P.LOOKFOR.quotes.forEach(function (k) { hasQuote(k, "looks for"); });
+P.LOOKFOR.items.forEach(function (it) { if (it.q) hasQuote(it.q, "looks for " + it.l); else check(/^https:\/\//.test(it.url) && !!it.src, "looks for " + it.l + ": names its source"); });
+eq(P.COMPARE.types.map(function (t) { return t.v; }), STEP.reason.field.options.map(function (o) { return o.v; }), "the comparison has one column per kind of order, in the question's order");
+P.COMPARE.types.forEach(function (t) {
+  P.COMPARE.rows.forEach(function (r) { var c = t[r.k]; if (c) (c.q || []).forEach(function (k) { hasQuote(k, "compare " + t.v + " " + r.k); }); });
+  ["def", "family", "count", "hearing"].forEach(function (k) { check(!!t[k], "compare " + t.v + " answers " + k); });
+});
+check(P.COMPARE.types.filter(function (t) { return t.crimes; }).map(function (t) { return t.v; }).join() === "sex", "only the sex offense column lists crimes");
+eq(P.SEX_OFFENSES.length, 14, "the fourteen crimes the instructions list");
+
 console.log((fails ? "FAIL  " : "ok    ") + fails + " failing check(s), " + passed + " passing");
 process.exit(fails ? 1 : 0);
