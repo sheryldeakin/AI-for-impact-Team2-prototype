@@ -5,6 +5,7 @@
 -- made-up data. It touches nothing else in the project: only the objects named below, and the
 -- schema "private" only if nothing else is left in it.
 -- The petitions storage bucket and any files in it are kept; storage.sql leaves an existing bucket as it is.
+-- Its access rules go with the helper functions they use, and storage.sql makes them again.
 
 begin;
 
@@ -24,7 +25,7 @@ drop table if exists
 drop function if exists
   private.staff_role(), private.is_court(), private.my_filing(uuid), private.my_open_filing(uuid),
   private.petitioner_filing_change(), private.answer_in_right_table(), private.re_escape(text),
-  private.kept_place(text, text)
+  private.kept_place(text, text), private.filing_of(text), private.is_upload(text)
   cascade;
 do $$
 begin
