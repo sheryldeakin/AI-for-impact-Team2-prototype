@@ -13,6 +13,7 @@
       figures but no answers, and every table has row-level security on.
    6. The sample filings (db/samples.sql) load into a fresh database, every answer lands in the
       right table, and their hidden-name examples keep none of the filing's own identifying values.
+   7. db/reset.sql clears it all, and everything loads again on top.
 
    Needs `npm install` once (PGlite, in package.json). */
 "use strict";
@@ -276,6 +277,18 @@ const SUPABASE = `
     check(gun.startsWith("[RESPONDENT] pulled") && gun.includes("argument and threatened") && gun.includes("responded and arrested"),
       "samples: a list of owners does not turn \"and\" into a name, and the respondent stays [RESPONDENT] (got: " + gun + ")");
     check(made > 0 && !kept.length, "samples: " + made + " hidden-name examples keep none of their filing's identifying values" + (kept.length ? " (kept: " + [...new Set(kept)].join(", ") + ")" : ""));
+  }
+
+  /* 7. Reset and load again, as on a Supabase project that already has the schema. */
+  if (loaded) {
+    await sdb.exec("reset role"); await sdb.query("select set_config('request.jwt.claims', '', false)");
+    await sdb.exec(fs.readFileSync(path.join(DB, "reset.sql"), "utf8"));
+    const left = (await sdb.query("select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public', 'private')")).rows.map((r) => r.relname);
+    check(!left.length, "reset.sql leaves no table, view or index behind" + (left.length ? " (left: " + left.join(", ") + ")" : ""));
+    let again = true;
+    try { for (const f of ["schema.sql", "catalog.sql", "words.sql", "samples.sql"]) await sdb.exec(fs.readFileSync(path.join(DB, f), "utf8")); }
+    catch (e) { again = false; check(false, "everything loads again after reset.sql (" + e.message + ")"); }
+    if (again) check(Number((await sdb.query("select count(*) from filings")).rows[0].count) === 10, "everything loads again after reset.sql");
   }
 
   console.log(fails ? fails + " database check(s) failed" : "all database checks pass");
