@@ -1,0 +1,1405 @@
+filing_id,question_id,record_no,value
+e31957a5-c78a-549e-9e97-c727e17289a8,pdob,0,1991-04-12
+e31957a5-c78a-549e-9e97-c727e17289a8,prace,0,Asian
+e31957a5-c78a-549e-9e97-c727e17289a8,phome,0,"1420 Maple Crest Ln, Fort Wayne, IN 46805"
+e31957a5-c78a-549e-9e97-c727e17289a8,privEmail,0,maya.private01@example.com
+e31957a5-c78a-549e-9e97-c727e17289a8,pcell,0,260-555-0114
+e31957a5-c78a-549e-9e97-c727e17289a8,preach,0,Weekdays 9:00 AM - 4:00 PM
+e31957a5-c78a-549e-9e97-c727e17289a8,hhPeople.dob,0,2020-06-18
+e31957a5-c78a-549e-9e97-c727e17289a8,hhPeople.age,0,6
+e31957a5-c78a-549e-9e97-c727e17289a8,hhPeople.race,0,Multiracial
+e31957a5-c78a-549e-9e97-c727e17289a8,raddr,0,"815 Birchwood Ct, Apt 3B, Fort Wayne, IN 46815"
+e31957a5-c78a-549e-9e97-c727e17289a8,rrace,0,White
+e31957a5-c78a-549e-9e97-c727e17289a8,rhair,0,Brown
+e31957a5-c78a-549e-9e97-c727e17289a8,reyes,0,Hazel
+e31957a5-c78a-549e-9e97-c727e17289a8,rheight,0,"5'11"""
+e31957a5-c78a-549e-9e97-c727e17289a8,rweight,0,190 lbs
+e31957a5-c78a-549e-9e97-c727e17289a8,rcell,0,260-555-0192
+e31957a5-c78a-549e-9e97-c727e17289a8,rplaces,0,"Midwest Logistics Warehouse, 4900 Industrial Rd, Fort Wayne, IN (2nd shift)"
+e31957a5-c78a-549e-9e97-c727e17289a8,agencies.place,0,Fort Wayne
+e31957a5-c78a-549e-9e97-c727e17289a8,agencies.place,1,Allen County
+ee98813e-a171-5ead-974f-de86b66abde0,pdob,0,1995-11-08
+ee98813e-a171-5ead-974f-de86b66abde0,prace,0,Hispanic/Latina
+ee98813e-a171-5ead-974f-de86b66abde0,phome,0,"412 Lindenwood Ave, Fort Wayne, IN 46807"
+ee98813e-a171-5ead-974f-de86b66abde0,privEmail,0,elena.m95@example.com
+ee98813e-a171-5ead-974f-de86b66abde0,pcell,0,260-555-0177
+ee98813e-a171-5ead-974f-de86b66abde0,preach,0,Afternoons after 2:00 PM
+ee98813e-a171-5ead-974f-de86b66abde0,rdob,0,1994-03-15
+ee98813e-a171-5ead-974f-de86b66abde0,rrace,0,Black
+ee98813e-a171-5ead-974f-de86b66abde0,rhair,0,Black
+ee98813e-a171-5ead-974f-de86b66abde0,reyes,0,Brown
+ee98813e-a171-5ead-974f-de86b66abde0,rheight,0,"6'0"""
+ee98813e-a171-5ead-974f-de86b66abde0,rweight,0,205 lbs
+ee98813e-a171-5ead-974f-de86b66abde0,rscars,0,Tribal tattoo on left forearm
+ee98813e-a171-5ead-974f-de86b66abde0,rcell,0,260-555-0131
+ee98813e-a171-5ead-974f-de86b66abde0,rplaces,0,Auto repair shops along Coldwater Rd; drives a silver Ford F-150
+ee98813e-a171-5ead-974f-de86b66abde0,agencies.place,0,Fort Wayne
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,prace,0,Hispanic/Latina
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,phome,0,"5410 N College Ave, Apt 2C, Indianapolis, IN 46220"
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,privEmail,0,rachel.d.priv@example.com
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,pcell,0,317-555-0162
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,preach,0,Anytime between 8:00 AM and 6:00 PM
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,rdob,0,1982-08-27
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,raddr,0,"7742 E Washington St, Apt 104, Indianapolis, IN 46219"
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,rrace,0,White
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,rhair,0,Graying brown
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,reyes,0,Blue
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,rheight,0,"5'10"""
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,rweight,0,215 lbs
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,rcell,0,317-555-0198
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,rworkPh,0,317-555-0109
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,rplaces,0,Frequent visitor at Eastside Fitness on Shadeland Ave
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,agencies.place,0,Indianapolis
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,agencies.place,1,Marion County
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,pdob,0,1988-01-30
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,prace,0,Asian
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,privEmail,0,priya.safe04@example.com
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,pcell,0,260-555-0183
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,preach,0,Mornings 8:30 AM - 12:00 PM
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,hhPeople.dob,0,2018-05-14
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,hhPeople.age,0,8
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,hhPeople.race,0,Asian
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,hhPeople.dob,1,2021-09-03
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,hhPeople.age,1,5
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,hhPeople.race,1,Asian
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rdob,0,1986-06-15
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rssn,0,900-14-4482
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,raddr,0,"5510 Oakridge Blvd, Fort Wayne, IN 46835"
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rrace,0,Asian
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rhair,0,Black
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,reyes,0,Brown
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rheight,0,"5'9"""
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rweight,0,175 lbs
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rcell,0,260-555-0144
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rworkPh,0,260-555-0190
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rplaces,0,"Summit Tech Solutions, 2100 Coliseum Blvd, Fort Wayne, IN"
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,agencies.place,0,Fort Wayne
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,agencies.place,1,Allen County
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,pdob,0,1975-03-22
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,prace,0,White
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,phome,0,"6814 Harrison St, Merrillville, IN 46410"
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,privEmail,0,kevin.brooks75@example.com
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,pcell,0,219-555-0126
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,npPeople.name,0,David Alan Miller
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,npPeople.age,0,49
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,npPeople.race,0,White
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,rdob,0,1979-05-10
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,raddr,0,"6818 Harrison St, Merrillville, IN 46410"
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,rrace,0,White
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,rhair,0,Blonde
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,reyes,0,Green
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,rheight,0,"6'1"""
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,rweight,0,220 lbs
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,rcell,0,219-555-0158
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,agencies.place,0,Merrillville
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,pdob,0,1993-07-19
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,prace,0,White
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,phome,0,"11805 Westfield Blvd, Carmel, IN 46032"
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,privEmail,0,claire.f93@example.com
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,pcell,0,317-555-0141
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,preach,0,Weekdays 10:00 AM - 5:00 PM
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,rdob,0,1975-10-04
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,rssn,0,900-22-7731
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,raddr,0,"9420 Allisonville Rd, Apt 210, Fishers, IN 46038"
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,rrace,0,White
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,rhair,0,Bald
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,reyes,0,Brown
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,rheight,0,"5'10"""
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,rweight,0,185 lbs
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,rplaces,0,"Registered parole residence in Fishers, IN"
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,agencies.place,0,Carmel
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,agencies.place,1,Hamilton County
+483521d0-997d-5f43-9b34-c3636605a221,pdob,0,2005-02-11
+483521d0-997d-5f43-9b34-c3636605a221,prace,0,Middle Eastern / White
+483521d0-997d-5f43-9b34-c3636605a221,phome,0,"315 W State St, Apt 408, West Lafayette, IN 47906"
+483521d0-997d-5f43-9b34-c3636605a221,privEmail,0,nadia.almansoor@example.com
+483521d0-997d-5f43-9b34-c3636605a221,pcell,0,765-555-0137
+483521d0-997d-5f43-9b34-c3636605a221,preach,0,Text anytime; calls after 5:00 PM
+483521d0-997d-5f43-9b34-c3636605a221,rdob,0,2005-09-28
+483521d0-997d-5f43-9b34-c3636605a221,raddr,0,"820 Salisbury St, Apt 12, West Lafayette, IN 47906"
+483521d0-997d-5f43-9b34-c3636605a221,rrace,0,White
+483521d0-997d-5f43-9b34-c3636605a221,rhair,0,Dark brown
+483521d0-997d-5f43-9b34-c3636605a221,reyes,0,Blue
+483521d0-997d-5f43-9b34-c3636605a221,rheight,0,"6'2"""
+483521d0-997d-5f43-9b34-c3636605a221,rweight,0,180 lbs
+483521d0-997d-5f43-9b34-c3636605a221,rcell,0,765-555-0188
+483521d0-997d-5f43-9b34-c3636605a221,remail,0,caleb.henderson05@example.com
+483521d0-997d-5f43-9b34-c3636605a221,rplaces,0,Mechanical Engineering Building; CoRec gym evenings
+483521d0-997d-5f43-9b34-c3636605a221,agencies.place,0,West Lafayette
+483521d0-997d-5f43-9b34-c3636605a221,agencies.place,1,Tippecanoe County
+b93ef0ef-acec-5f12-b152-583d46a9136b,pdob,0,1992-12-05
+b93ef0ef-acec-5f12-b152-583d46a9136b,prace,0,Black
+b93ef0ef-acec-5f12-b152-583d46a9136b,phome,0,"2415 S Rockport Rd, Apt 7, Bloomington, IN 47403"
+b93ef0ef-acec-5f12-b152-583d46a9136b,privEmail,0,tasha.w92@example.com
+b93ef0ef-acec-5f12-b152-583d46a9136b,pcell,0,812-555-0119
+b93ef0ef-acec-5f12-b152-583d46a9136b,pwork,0,812-555-0164
+b93ef0ef-acec-5f12-b152-583d46a9136b,preach,0,Weekdays 12:00 PM - 1:00 PM or after 5:30 PM
+b93ef0ef-acec-5f12-b152-583d46a9136b,hhPeople.dob,0,2022-04-10
+b93ef0ef-acec-5f12-b152-583d46a9136b,hhPeople.age,0,4
+b93ef0ef-acec-5f12-b152-583d46a9136b,hhPeople.race,0,Black
+b93ef0ef-acec-5f12-b152-583d46a9136b,hhPeople.dob,1,2024-01-19
+b93ef0ef-acec-5f12-b152-583d46a9136b,hhPeople.age,1,2
+b93ef0ef-acec-5f12-b152-583d46a9136b,hhPeople.race,1,Black
+b93ef0ef-acec-5f12-b152-583d46a9136b,rdob,0,1991-07-08
+b93ef0ef-acec-5f12-b152-583d46a9136b,raddr,0,"1120 W 6th St, Bloomington, IN 47404"
+b93ef0ef-acec-5f12-b152-583d46a9136b,rrace,0,Black
+b93ef0ef-acec-5f12-b152-583d46a9136b,rhair,0,Black
+b93ef0ef-acec-5f12-b152-583d46a9136b,reyes,0,Brown
+b93ef0ef-acec-5f12-b152-583d46a9136b,rheight,0,"5'11"""
+b93ef0ef-acec-5f12-b152-583d46a9136b,rweight,0,195 lbs
+b93ef0ef-acec-5f12-b152-583d46a9136b,rcell,0,812-555-0172
+b93ef0ef-acec-5f12-b152-583d46a9136b,rworkPh,0,812-555-0149
+b93ef0ef-acec-5f12-b152-583d46a9136b,rplaces,0,"Bloomington Distribution Center, Curry Pike"
+b93ef0ef-acec-5f12-b152-583d46a9136b,agencies.place,0,Bloomington
+b93ef0ef-acec-5f12-b152-583d46a9136b,agencies.place,1,Monroe County
+696e15c7-647f-530f-be83-ffd51f924188,pdob,0,1952-08-14
+696e15c7-647f-530f-be83-ffd51f924188,prace,0,White
+696e15c7-647f-530f-be83-ffd51f924188,phome,0,"1640 E Mishawaka Ave, South Bend, IN 46615"
+696e15c7-647f-530f-be83-ffd51f924188,privEmail,0,evelyn.k52@example.com
+696e15c7-647f-530f-be83-ffd51f924188,pcell,0,574-555-0155
+696e15c7-647f-530f-be83-ffd51f924188,preach,0,Mornings 9:00 AM - 11:30 AM
+696e15c7-647f-530f-be83-ffd51f924188,npPeople.name,0,Maria Elena Gomez
+696e15c7-647f-530f-be83-ffd51f924188,npPeople.age,0,56
+696e15c7-647f-530f-be83-ffd51f924188,npPeople.race,0,Hispanic/Latina
+696e15c7-647f-530f-be83-ffd51f924188,rdob,0,1988-11-02
+696e15c7-647f-530f-be83-ffd51f924188,raddr,0,"914 W LaSalle Ave, South Bend, IN 46601"
+696e15c7-647f-530f-be83-ffd51f924188,rrace,0,White
+696e15c7-647f-530f-be83-ffd51f924188,rhair,0,Light brown
+696e15c7-647f-530f-be83-ffd51f924188,reyes,0,Hazel
+696e15c7-647f-530f-be83-ffd51f924188,rheight,0,"5'8"""
+696e15c7-647f-530f-be83-ffd51f924188,rweight,0,165 lbs
+696e15c7-647f-530f-be83-ffd51f924188,rcell,0,574-555-0194
+696e15c7-647f-530f-be83-ffd51f924188,agencies.place,0,South Bend
+696e15c7-647f-530f-be83-ffd51f924188,agencies.place,1,St. Joseph County
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,pdob,0,1984-07-04
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,prace,0,White
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,phome,0,"2904 Cedarbrook Dr, New Haven, IN 46774"
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,privEmail,0,hannah.k84@example.com
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,pcell,0,260-555-0148
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,preach,0,Weekdays 8:00 AM - 6:00 PM
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,rdob,0,1980-02-19
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,raddr,0,"2908 Cedarbrook Dr, New Haven, IN 46774"
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,rrace,0,White
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,rhair,0,Brown
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,reyes,0,Brown
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,rheight,0,"5'11"""
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,rweight,0,200 lbs
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,rcell,0,260-555-0169
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,agencies.place,0,New Haven
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,agencies.place,1,Allen County
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,pdob,0,1990-09-17
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,prace,0,Black
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,phome,0,"1517 Lincoln Ave, Evansville, IN 47714"
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,pcell,0,812-555-0103
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,preach,0,after 3 when im off work
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,hhPeople.dob,0,2016-02-28
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,hhPeople.age,0,10
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,hhPeople.race,0,Black
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,rdob,0,1988-01-14
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,raddr,0,"1517 Lincoln Ave, Evansville, IN 47714"
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,rrace,0,Black
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,rhair,0,"black, short"
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,reyes,0,brown
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,rheight,0,"6'1"""
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,rweight,0,230
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,rscars,0,tattoo of MJs name on his neck
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,rcell,0,812-555-0188
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,rplaces,0,"Toyota plant in Princeton, 1st shift"
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,agencies.place,0,Evansville
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,agencies.place,1,Vanderburgh County
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,pdob,0,1949-04-02
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,prace,0,White
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,phome,0,"2210 N 9th St, Terre Haute, IN 47804"
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,privEmail,0,dwhitfield49@example.com
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,phomePh,0,812-555-0130
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,preach,0,"Home phone, mornings"
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,npPeople.name,0,Janet Lynn Whitfield
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,npPeople.age,0,51
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,npPeople.race,0,White
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,rdob,0,1977-10-30
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,rrace,0,White
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,rhair,0,"gray, long"
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,reyes,0,blue
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,rheight,0,"5'10"""
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,rweight,0,170
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,rcell,0,812-555-0161
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,rplaces,0,Hangs around the bars on Wabash Ave. No steady work.
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,agencies.place,0,Terre Haute
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,agencies.place,1,Vigo County
+39f366f7-e51c-5aba-84b8-3222ff58a282,pdob,0,2001-05-30
+39f366f7-e51c-5aba-84b8-3222ff58a282,prace,0,White
+39f366f7-e51c-5aba-84b8-3222ff58a282,phome,0,"900 W University Ave, Apt 3, Muncie, IN 47303"
+39f366f7-e51c-5aba-84b8-3222ff58a282,pcell,0,765-555-0121
+39f366f7-e51c-5aba-84b8-3222ff58a282,rrace,0,White
+39f366f7-e51c-5aba-84b8-3222ff58a282,rhair,0,brown
+39f366f7-e51c-5aba-84b8-3222ff58a282,rcell,0,765-555-0176
+39f366f7-e51c-5aba-84b8-3222ff58a282,agencies.place,0,Muncie
+39f366f7-e51c-5aba-84b8-3222ff58a282,raddr,0,"dont know exact, somewhere near Ball State campus"
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,pdob,0,1987-12-12
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,prace,0,Hispanic
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,phome,0,"2207 Holmans Ln, Jeffersonville, IN 47130"
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,pcell,0,812-555-0157
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,preach,0,mornings when he is at work
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,hhPeople.dob,0,2015-06-09
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,hhPeople.age,0,11
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,hhPeople.race,0,Hispanic
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,rdob,0,1987-03-21
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,raddr,0,"2207 Holmans Ln, Jeffersonville, IN 47130"
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,rrace,0,Hispanic
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,rhair,0,black
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,reyes,0,brown
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,rheight,0,"5'7"""
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,rweight,0,180
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,rplaces,0,"construction jobs, drives white Silverado"
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,agencies.place,0,Jeffersonville
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,agencies.place,1,Clark County
+905a2aa9-7439-5e24-8581-aa01fec5aa31,prace,0,Hispanic
+905a2aa9-7439-5e24-8581-aa01fec5aa31,phome,0,"417 S 7th St, Goshen, IN 46526"
+905a2aa9-7439-5e24-8581-aa01fec5aa31,privEmail,0,luis.castillo88@example.com
+905a2aa9-7439-5e24-8581-aa01fec5aa31,pcell,0,574-555-0112
+905a2aa9-7439-5e24-8581-aa01fec5aa31,preach,0,"Text is best, I work 2nd shift"
+905a2aa9-7439-5e24-8581-aa01fec5aa31,npPeople.name,0,Ana Castillo
+905a2aa9-7439-5e24-8581-aa01fec5aa31,npPeople.age,0,34
+905a2aa9-7439-5e24-8581-aa01fec5aa31,npPeople.race,0,Hispanic
+905a2aa9-7439-5e24-8581-aa01fec5aa31,rdob,0,1969-06-03
+905a2aa9-7439-5e24-8581-aa01fec5aa31,raddr,0,"Bristol, IN, exact address unknown"
+905a2aa9-7439-5e24-8581-aa01fec5aa31,rrace,0,White
+905a2aa9-7439-5e24-8581-aa01fec5aa31,rhair,0,red/gray beard
+905a2aa9-7439-5e24-8581-aa01fec5aa31,reyes,0,unknown
+905a2aa9-7439-5e24-8581-aa01fec5aa31,rheight,0,about 6 ft
+905a2aa9-7439-5e24-8581-aa01fec5aa31,rweight,0,"heavy, 250?"
+905a2aa9-7439-5e24-8581-aa01fec5aa31,rcell,0,574-555-0193
+905a2aa9-7439-5e24-8581-aa01fec5aa31,rplaces,0,"Works at the same RV plant, line 4. Smokes by the north lot."
+905a2aa9-7439-5e24-8581-aa01fec5aa31,agencies.place,0,Elkhart
+905a2aa9-7439-5e24-8581-aa01fec5aa31,agencies.place,1,Goshen
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,pdob,0,2005-08-19
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,prace,0,White
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,phome,0,"Wehrenberg Hall, Rm 214, Valparaiso, IN 46383"
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,pcell,0,219-555-0144
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,preach,0,text anytime
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,rdob,0,2006-01-07
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,raddr,0,"Scheele Hall, Valparaiso, IN 46383"
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,rrace,0,White
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,rhair,0,blonde
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,reyes,0,green
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,rheight,0,"5'5"""
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,rweight,0,130
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,rcell,0,219-555-0178
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,remail,0,bri.strand06@example.com
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,rplaces,0,"student union, the library, her sorority house"
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,agencies.place,0,Valparaiso
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,pdob,0,1983-02-25
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,prace,0,White
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,phome,0,"3302 Crystal St, Anderson, IN 46012"
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,privEmail,0,becca.hart83@example.com
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,pcell,0,765-555-0139
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,pwork,0,765-555-0100
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,preach,0,Email preferred. I work 7a-7p shifts.
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,rdob,0,1980-12-01
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,raddr,0,"814 W 8th St, Anderson, IN 46016"
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,rrace,0,White
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,rhair,0,"brown, buzzed"
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,reyes,0,brown
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,rheight,0,"5'11"""
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,rweight,0,200
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,rscars,0,scar on left eyebrow
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,rcell,0,765-555-0186
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,rplaces,0,"Works at a body shop on Scatterfield Rd, deer hunts on weekends"
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,agencies.place,0,Anderson
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,agencies.place,1,Madison County
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,pdob,0,1998-07-11
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,prace,0,White
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,phome,0,"1022 W Sycamore St, Apt B, Kokomo, IN 46901"
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,privEmail,0,megan.e.turner@example.com
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,pcell,0,765-555-0115
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,preach,0,Through advocate at Family Service Association
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,rdob,0,1996-03-04
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,raddr,0,"2400 S Washington St, Kokomo, IN 46902"
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,rrace,0,White
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,rhair,0,Dark blond
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,reyes,0,Blue
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,rheight,0,"6'0"""
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,rweight,0,185 lbs
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,rcell,0,765-555-0147
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,rplaces,0,Employed at a car dealership on US-31; frequents bars downtown
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,agencies.place,0,Kokomo
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,agencies.place,1,Howard County
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,pdob,0,1991-11-23
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,prace,0,White
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,phome,0,"staying with my brother, 650 Fry Rd, Greenwood, IN 46142"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,pcell,0,317-555-0182
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,preach,0,"text only, he checks my calls"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,rdob,0,1989-04-16
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,raddr,0,"1188 Sheek Rd, Greenwood, IN 46143"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,rrace,0,White
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,rhair,0,blond
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,reyes,0,hazel
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,rheight,0,"5'9"""
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,rweight,0,175
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,rcell,0,317-555-0129
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,rplaces,0,"Works from home, goes to the gym on Main St"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,agencies.place,0,Greenwood
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,agencies.place,1,Johnson County
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,prace,0,Black
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,pdob,0,1997-03-09
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,pcell,0,317-555-0166
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,rrace,0,Black
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,rhair,0,dreads
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,reyes,0,brown
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,rcell,0,317-555-0151
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,rplaces,0,Amazon warehouse in Plainfield
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,agencies.place,0,Plainfield
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,raddr,0,"4410 Stafford Rd, Apt 22, Plainfield, IN 46168"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,pdob,0,1947-02-20
+a9b9004a-4a93-5be5-8e18-57d6615a249d,prace,0,White
+a9b9004a-4a93-5be5-8e18-57d6615a249d,phome,0,"2210 N 9th St, Jeffersonville, IN 47104"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,privEmail,0,dwhitfield49@example.com
+a9b9004a-4a93-5be5-8e18-57d6615a249d,phomePh,0,812-555-5305
+a9b9004a-4a93-5be5-8e18-57d6615a249d,preach,0,"Home phone, mornings"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,npPeople.name,0,Sarah Jennifer Schneider
+a9b9004a-4a93-5be5-8e18-57d6615a249d,npPeople.age,0,51
+a9b9004a-4a93-5be5-8e18-57d6615a249d,npPeople.race,0,White
+a9b9004a-4a93-5be5-8e18-57d6615a249d,rdob,0,1972-09-19
+a9b9004a-4a93-5be5-8e18-57d6615a249d,rrace,0,White
+a9b9004a-4a93-5be5-8e18-57d6615a249d,rhair,0,"gray, long"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,reyes,0,blue
+a9b9004a-4a93-5be5-8e18-57d6615a249d,rheight,0,"5'10"""
+a9b9004a-4a93-5be5-8e18-57d6615a249d,rweight,0,170
+a9b9004a-4a93-5be5-8e18-57d6615a249d,rcell,0,812-555-7947
+a9b9004a-4a93-5be5-8e18-57d6615a249d,rplaces,0,Hangs around the bars on Wabash Ave. No steady work.
+a9b9004a-4a93-5be5-8e18-57d6615a249d,agencies.place,0,Jeffersonville
+a9b9004a-4a93-5be5-8e18-57d6615a249d,agencies.place,1,Clark County
+ff23bb35-b092-5170-8be9-b06d90ace1bc,pdob,0,1995-05-26
+ff23bb35-b092-5170-8be9-b06d90ace1bc,prace,0,White
+ff23bb35-b092-5170-8be9-b06d90ace1bc,phome,0,"1022 W Sycamore St, Apt B, Warsaw, IN 46501"
+ff23bb35-b092-5170-8be9-b06d90ace1bc,privEmail,0,jennifer.e.stroud@example.com
+ff23bb35-b092-5170-8be9-b06d90ace1bc,pcell,0,574-555-5726
+ff23bb35-b092-5170-8be9-b06d90ace1bc,preach,0,Through advocate at Family Service Association
+ff23bb35-b092-5170-8be9-b06d90ace1bc,rdob,0,1997-01-17
+ff23bb35-b092-5170-8be9-b06d90ace1bc,raddr,0,"2400 S Washington St, Warsaw, IN 46502"
+ff23bb35-b092-5170-8be9-b06d90ace1bc,rrace,0,White
+ff23bb35-b092-5170-8be9-b06d90ace1bc,rhair,0,Dark blond
+ff23bb35-b092-5170-8be9-b06d90ace1bc,reyes,0,Blue
+ff23bb35-b092-5170-8be9-b06d90ace1bc,rheight,0,"6'0"""
+ff23bb35-b092-5170-8be9-b06d90ace1bc,rweight,0,185 lbs
+ff23bb35-b092-5170-8be9-b06d90ace1bc,rcell,0,574-555-9601
+ff23bb35-b092-5170-8be9-b06d90ace1bc,rplaces,0,Employed at a car dealership on US-31; frequents bars downtown
+ff23bb35-b092-5170-8be9-b06d90ace1bc,agencies.place,0,Warsaw
+ff23bb35-b092-5170-8be9-b06d90ace1bc,agencies.place,1,Kosciusko County
+4677cdd2-2ffe-51d7-8334-80a5146380c7,prace,0,Hispanic
+4677cdd2-2ffe-51d7-8334-80a5146380c7,phome,0,"417 S 7th St, Elwood, IN 46026"
+4677cdd2-2ffe-51d7-8334-80a5146380c7,privEmail,0,andres.rios88@example.com
+4677cdd2-2ffe-51d7-8334-80a5146380c7,pcell,0,765-555-7170
+4677cdd2-2ffe-51d7-8334-80a5146380c7,preach,0,"Text is best, I work 2nd shift"
+4677cdd2-2ffe-51d7-8334-80a5146380c7,npPeople.name,0,Daniela Rios
+4677cdd2-2ffe-51d7-8334-80a5146380c7,npPeople.age,0,34
+4677cdd2-2ffe-51d7-8334-80a5146380c7,npPeople.race,0,Hispanic
+4677cdd2-2ffe-51d7-8334-80a5146380c7,rdob,0,1969-04-30
+4677cdd2-2ffe-51d7-8334-80a5146380c7,raddr,0,"Elwood, IN, exact address unknown"
+4677cdd2-2ffe-51d7-8334-80a5146380c7,rrace,0,White
+4677cdd2-2ffe-51d7-8334-80a5146380c7,rhair,0,red/gray beard
+4677cdd2-2ffe-51d7-8334-80a5146380c7,reyes,0,unknown
+4677cdd2-2ffe-51d7-8334-80a5146380c7,rheight,0,about 6 ft
+4677cdd2-2ffe-51d7-8334-80a5146380c7,rweight,0,"heavy, 250?"
+4677cdd2-2ffe-51d7-8334-80a5146380c7,rcell,0,765-555-9677
+4677cdd2-2ffe-51d7-8334-80a5146380c7,rplaces,0,"Works at the same RV plant, line 4. Smokes by the north lot."
+4677cdd2-2ffe-51d7-8334-80a5146380c7,agencies.place,0,Anderson
+4677cdd2-2ffe-51d7-8334-80a5146380c7,agencies.place,1,Elwood
+17526aab-b0ff-5920-8b1e-fd163e6e2202,pdob,0,1987-01-29
+17526aab-b0ff-5920-8b1e-fd163e6e2202,prace,0,Asian
+17526aab-b0ff-5920-8b1e-fd163e6e2202,phome,0,"6247 Maple Crest Ln, Decatur, IN 46705"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,privEmail,0,aiko.private01@example.com
+17526aab-b0ff-5920-8b1e-fd163e6e2202,pcell,0,260-555-0982
+17526aab-b0ff-5920-8b1e-fd163e6e2202,preach,0,Weekdays 9:00 AM - 4:00 PM
+17526aab-b0ff-5920-8b1e-fd163e6e2202,hhPeople.dob,0,2020-04-06
+17526aab-b0ff-5920-8b1e-fd163e6e2202,hhPeople.age,0,6
+17526aab-b0ff-5920-8b1e-fd163e6e2202,hhPeople.race,0,Multiracial
+17526aab-b0ff-5920-8b1e-fd163e6e2202,raddr,0,"4035 Birchwood Ct, Apt 3B, Decatur, IN 46715"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rrace,0,White
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rhair,0,Brown
+17526aab-b0ff-5920-8b1e-fd163e6e2202,reyes,0,Hazel
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rheight,0,"5'11"""
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rweight,0,190 lbs
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rcell,0,260-555-0408
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rplaces,0,"Midwest Logistics Warehouse, 9116 Industrial Rd, Decatur, IN (2nd shift)"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,agencies.place,0,Decatur
+17526aab-b0ff-5920-8b1e-fd163e6e2202,agencies.place,1,Adams County
+3976a6d1-0a73-58ac-8992-7ffafc632116,pdob,0,1997-10-12
+3976a6d1-0a73-58ac-8992-7ffafc632116,prace,0,Hispanic/Latina
+3976a6d1-0a73-58ac-8992-7ffafc632116,phome,0,"6050 Lindenwood Ave, Jeffersonville, IN 47107"
+3976a6d1-0a73-58ac-8992-7ffafc632116,privEmail,0,rosa.m95@example.com
+3976a6d1-0a73-58ac-8992-7ffafc632116,pcell,0,812-555-4654
+3976a6d1-0a73-58ac-8992-7ffafc632116,preach,0,Afternoons after 2:00 PM
+3976a6d1-0a73-58ac-8992-7ffafc632116,rdob,0,1990-02-16
+3976a6d1-0a73-58ac-8992-7ffafc632116,rrace,0,Black
+3976a6d1-0a73-58ac-8992-7ffafc632116,rhair,0,Black
+3976a6d1-0a73-58ac-8992-7ffafc632116,reyes,0,Brown
+3976a6d1-0a73-58ac-8992-7ffafc632116,rheight,0,"6'0"""
+3976a6d1-0a73-58ac-8992-7ffafc632116,rweight,0,205 lbs
+3976a6d1-0a73-58ac-8992-7ffafc632116,rscars,0,Tribal tattoo on left forearm
+3976a6d1-0a73-58ac-8992-7ffafc632116,rcell,0,812-555-6087
+3976a6d1-0a73-58ac-8992-7ffafc632116,rplaces,0,Auto repair shops along Coldwater Rd; drives a silver Ford F-150
+3976a6d1-0a73-58ac-8992-7ffafc632116,agencies.place,0,Jeffersonville
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,prace,0,Hispanic/Latina
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,phome,0,"5410 N College Ave, Apt 2C, Decatur, IN 46720"
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,privEmail,0,mariana.d.priv@example.com
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,pcell,0,260-555-6764
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,preach,0,Anytime between 8:00 AM and 6:00 PM
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rdob,0,1979-08-30
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,raddr,0,"7742 E Washington St, Apt 104, Decatur, IN 46719"
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rrace,0,White
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rhair,0,Graying brown
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,reyes,0,Blue
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rheight,0,"5'10"""
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rweight,0,215 lbs
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rcell,0,260-555-2825
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rworkPh,0,260-555-1963
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rplaces,0,Frequent visitor at Eastside Fitness on Shadeland Ave
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,agencies.place,0,Decatur
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,agencies.place,1,Adams County
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,pdob,0,2001-07-20
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,prace,0,White
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,phome,0,"Wehrenberg Hall, Rm 214, South Bend, IN 46683"
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,pcell,0,574-555-6817
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,preach,0,text anytime
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rdob,0,2003-12-08
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,raddr,0,"Scheele Hall, South Bend, IN 46683"
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rrace,0,White
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rhair,0,blonde
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,reyes,0,green
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rheight,0,"5'5"""
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rweight,0,130
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rcell,0,574-555-6855
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,remail,0,bri.donovan06@example.com
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rplaces,0,"student union, the library, her sorority house"
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,agencies.place,0,South Bend
+e15223e2-51af-5f4d-a97a-5aa09df40527,pdob,0,1989-11-24
+e15223e2-51af-5f4d-a97a-5aa09df40527,prace,0,Asian
+e15223e2-51af-5f4d-a97a-5aa09df40527,privEmail,0,lan.safe04@example.com
+e15223e2-51af-5f4d-a97a-5aa09df40527,pcell,0,574-555-0436
+e15223e2-51af-5f4d-a97a-5aa09df40527,preach,0,Mornings 8:30 AM - 12:00 PM
+e15223e2-51af-5f4d-a97a-5aa09df40527,hhPeople.dob,0,2018-03-08
+e15223e2-51af-5f4d-a97a-5aa09df40527,hhPeople.age,0,8
+e15223e2-51af-5f4d-a97a-5aa09df40527,hhPeople.race,0,Asian
+e15223e2-51af-5f4d-a97a-5aa09df40527,hhPeople.dob,1,2021-06-28
+e15223e2-51af-5f4d-a97a-5aa09df40527,hhPeople.age,1,5
+e15223e2-51af-5f4d-a97a-5aa09df40527,hhPeople.race,1,Asian
+e15223e2-51af-5f4d-a97a-5aa09df40527,rdob,0,1985-04-09
+e15223e2-51af-5f4d-a97a-5aa09df40527,rssn,0,954-70-7138
+e15223e2-51af-5f4d-a97a-5aa09df40527,raddr,0,"586 Oakridge Blvd, Elkhart, IN 46535"
+e15223e2-51af-5f4d-a97a-5aa09df40527,rrace,0,Asian
+e15223e2-51af-5f4d-a97a-5aa09df40527,rhair,0,Black
+e15223e2-51af-5f4d-a97a-5aa09df40527,reyes,0,Brown
+e15223e2-51af-5f4d-a97a-5aa09df40527,rheight,0,"5'9"""
+e15223e2-51af-5f4d-a97a-5aa09df40527,rweight,0,175 lbs
+e15223e2-51af-5f4d-a97a-5aa09df40527,rcell,0,574-555-1995
+e15223e2-51af-5f4d-a97a-5aa09df40527,rworkPh,0,574-555-2312
+e15223e2-51af-5f4d-a97a-5aa09df40527,rplaces,0,"Summit Tech Solutions, 4441 Coliseum Blvd, Elkhart, IN"
+e15223e2-51af-5f4d-a97a-5aa09df40527,agencies.place,0,Elkhart
+e15223e2-51af-5f4d-a97a-5aa09df40527,agencies.place,1,Elkhart County
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,pdob,0,1970-03-28
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,prace,0,White
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,phome,0,"5949 Harrison St, South Bend, IN 46610"
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,privEmail,0,connor.thornton75@example.com
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,pcell,0,574-555-1818
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,npPeople.name,0,Garrett Kyle Lindqvist
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,npPeople.age,0,49
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,npPeople.race,0,White
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,rdob,0,1983-05-16
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,raddr,0,"5548 Harrison St, South Bend, IN 46610"
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,rrace,0,White
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,rhair,0,Blonde
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,reyes,0,Green
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,rheight,0,"6'1"""
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,rweight,0,220 lbs
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,rcell,0,574-555-5899
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,agencies.place,0,South Bend
+334c5a79-78d1-5334-835e-913a93fea064,pdob,0,1997-04-28
+334c5a79-78d1-5334-835e-913a93fea064,prace,0,White
+334c5a79-78d1-5334-835e-913a93fea064,phome,0,"8717 Westfield Blvd, Jeffersonville, IN 47132"
+334c5a79-78d1-5334-835e-913a93fea064,privEmail,0,allison.f93@example.com
+334c5a79-78d1-5334-835e-913a93fea064,pcell,0,812-555-6012
+334c5a79-78d1-5334-835e-913a93fea064,preach,0,Weekdays 10:00 AM - 5:00 PM
+334c5a79-78d1-5334-835e-913a93fea064,rdob,0,1977-07-14
+334c5a79-78d1-5334-835e-913a93fea064,rssn,0,920-94-7513
+334c5a79-78d1-5334-835e-913a93fea064,raddr,0,"7270 Allisonville Rd, Apt 210, Clarksville, IN 47138"
+334c5a79-78d1-5334-835e-913a93fea064,rrace,0,White
+334c5a79-78d1-5334-835e-913a93fea064,rhair,0,Bald
+334c5a79-78d1-5334-835e-913a93fea064,reyes,0,Brown
+334c5a79-78d1-5334-835e-913a93fea064,rheight,0,"5'10"""
+334c5a79-78d1-5334-835e-913a93fea064,rweight,0,185 lbs
+334c5a79-78d1-5334-835e-913a93fea064,rplaces,0,"Registered parole residence in Clarksville, IN"
+334c5a79-78d1-5334-835e-913a93fea064,agencies.place,0,Jeffersonville
+334c5a79-78d1-5334-835e-913a93fea064,agencies.place,1,Clark County
+9bc9962b-4062-5577-b7ca-19196f12f4da,pdob,0,1982-12-21
+9bc9962b-4062-5577-b7ca-19196f12f4da,prace,0,White
+9bc9962b-4062-5577-b7ca-19196f12f4da,phome,0,"5659 Crystal St, Terre Haute, IN 47812"
+9bc9962b-4062-5577-b7ca-19196f12f4da,privEmail,0,becca.hargrove83@example.com
+9bc9962b-4062-5577-b7ca-19196f12f4da,pcell,0,812-555-6553
+9bc9962b-4062-5577-b7ca-19196f12f4da,pwork,0,812-555-2190
+9bc9962b-4062-5577-b7ca-19196f12f4da,preach,0,Email preferred. I work 7a-7p shifts.
+9bc9962b-4062-5577-b7ca-19196f12f4da,rdob,0,1978-09-26
+9bc9962b-4062-5577-b7ca-19196f12f4da,raddr,0,"814 W 8th St, Terre Haute, IN 47816"
+9bc9962b-4062-5577-b7ca-19196f12f4da,rrace,0,White
+9bc9962b-4062-5577-b7ca-19196f12f4da,rhair,0,"brown, buzzed"
+9bc9962b-4062-5577-b7ca-19196f12f4da,reyes,0,brown
+9bc9962b-4062-5577-b7ca-19196f12f4da,rheight,0,"5'11"""
+9bc9962b-4062-5577-b7ca-19196f12f4da,rweight,0,200
+9bc9962b-4062-5577-b7ca-19196f12f4da,rscars,0,scar on left eyebrow
+9bc9962b-4062-5577-b7ca-19196f12f4da,rcell,0,812-555-1790
+9bc9962b-4062-5577-b7ca-19196f12f4da,rplaces,0,"Works at a body shop on Scatterfield Rd, deer hunts on weekends"
+9bc9962b-4062-5577-b7ca-19196f12f4da,agencies.place,0,Terre Haute
+9bc9962b-4062-5577-b7ca-19196f12f4da,agencies.place,1,Vigo County
+0f08abcf-3b50-5ef1-8c24-515dec33f624,pdob,0,1993-10-22
+0f08abcf-3b50-5ef1-8c24-515dec33f624,prace,0,White
+0f08abcf-3b50-5ef1-8c24-515dec33f624,phome,0,"staying with my brother, 3297 Fry Rd, Kokomo, IN 46942"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,pcell,0,765-555-8807
+0f08abcf-3b50-5ef1-8c24-515dec33f624,preach,0,"text only, he checks my calls"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,rdob,0,1986-03-15
+0f08abcf-3b50-5ef1-8c24-515dec33f624,raddr,0,"5777 Sheek Rd, Kokomo, IN 46943"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,rrace,0,White
+0f08abcf-3b50-5ef1-8c24-515dec33f624,rhair,0,blond
+0f08abcf-3b50-5ef1-8c24-515dec33f624,reyes,0,hazel
+0f08abcf-3b50-5ef1-8c24-515dec33f624,rheight,0,"5'9"""
+0f08abcf-3b50-5ef1-8c24-515dec33f624,rweight,0,175
+0f08abcf-3b50-5ef1-8c24-515dec33f624,rcell,0,765-555-0643
+0f08abcf-3b50-5ef1-8c24-515dec33f624,rplaces,0,"Works from home, goes to the gym on Main St"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,agencies.place,0,Kokomo
+0f08abcf-3b50-5ef1-8c24-515dec33f624,agencies.place,1,Howard County
+72f14c29-3234-5b26-b4eb-b8f87fd35211,pdob,0,2004-12-02
+72f14c29-3234-5b26-b4eb-b8f87fd35211,prace,0,Middle Eastern / White
+72f14c29-3234-5b26-b4eb-b8f87fd35211,phome,0,"315 W State St, Apt 408, Ellettsville, IN 47406"
+72f14c29-3234-5b26-b4eb-b8f87fd35211,privEmail,0,fatima.almansoor@example.com
+72f14c29-3234-5b26-b4eb-b8f87fd35211,pcell,0,812-555-1837
+72f14c29-3234-5b26-b4eb-b8f87fd35211,preach,0,Text anytime; calls after 5:00 PM
+72f14c29-3234-5b26-b4eb-b8f87fd35211,rdob,0,2005-07-19
+72f14c29-3234-5b26-b4eb-b8f87fd35211,raddr,0,"4245 Salisbury St, Apt 12, Ellettsville, IN 47406"
+72f14c29-3234-5b26-b4eb-b8f87fd35211,rrace,0,White
+72f14c29-3234-5b26-b4eb-b8f87fd35211,rhair,0,Dark brown
+72f14c29-3234-5b26-b4eb-b8f87fd35211,reyes,0,Blue
+72f14c29-3234-5b26-b4eb-b8f87fd35211,rheight,0,"6'2"""
+72f14c29-3234-5b26-b4eb-b8f87fd35211,rweight,0,180 lbs
+72f14c29-3234-5b26-b4eb-b8f87fd35211,rcell,0,812-555-8589
+72f14c29-3234-5b26-b4eb-b8f87fd35211,remail,0,cody.schneider05@example.com
+72f14c29-3234-5b26-b4eb-b8f87fd35211,rplaces,0,Mechanical Engineering Building; CoRec gym evenings
+72f14c29-3234-5b26-b4eb-b8f87fd35211,agencies.place,0,Ellettsville
+72f14c29-3234-5b26-b4eb-b8f87fd35211,agencies.place,1,Monroe County
+458f194e-61d8-5e78-9255-24ecd7d11b66,prace,0,Black
+458f194e-61d8-5e78-9255-24ecd7d11b66,pdob,0,1996-12-14
+458f194e-61d8-5e78-9255-24ecd7d11b66,pcell,0,219-555-5266
+458f194e-61d8-5e78-9255-24ecd7d11b66,rrace,0,Black
+458f194e-61d8-5e78-9255-24ecd7d11b66,rhair,0,dreads
+458f194e-61d8-5e78-9255-24ecd7d11b66,reyes,0,brown
+458f194e-61d8-5e78-9255-24ecd7d11b66,rcell,0,219-555-9432
+458f194e-61d8-5e78-9255-24ecd7d11b66,rplaces,0,Amazon warehouse in Valparaiso
+458f194e-61d8-5e78-9255-24ecd7d11b66,agencies.place,0,Valparaiso
+458f194e-61d8-5e78-9255-24ecd7d11b66,raddr,0,"141 Stafford Rd, Apt 22, Valparaiso, IN 46368"
+ddeccf92-d68e-5193-ae43-85cf1b352230,pdob,0,1996-10-15
+ddeccf92-d68e-5193-ae43-85cf1b352230,prace,0,Black
+ddeccf92-d68e-5193-ae43-85cf1b352230,phome,0,"2415 S Rockport Rd, Apt 7, Greenwood, IN 46103"
+ddeccf92-d68e-5193-ae43-85cf1b352230,privEmail,0,jasmine.w92@example.com
+ddeccf92-d68e-5193-ae43-85cf1b352230,pcell,0,317-555-0553
+ddeccf92-d68e-5193-ae43-85cf1b352230,pwork,0,317-555-0672
+ddeccf92-d68e-5193-ae43-85cf1b352230,preach,0,Weekdays 12:00 PM - 1:00 PM or after 5:30 PM
+ddeccf92-d68e-5193-ae43-85cf1b352230,hhPeople.dob,0,2022-02-18
+ddeccf92-d68e-5193-ae43-85cf1b352230,hhPeople.age,0,4
+ddeccf92-d68e-5193-ae43-85cf1b352230,hhPeople.race,0,Black
+ddeccf92-d68e-5193-ae43-85cf1b352230,hhPeople.dob,1,2023-11-29
+ddeccf92-d68e-5193-ae43-85cf1b352230,hhPeople.age,1,2
+ddeccf92-d68e-5193-ae43-85cf1b352230,hhPeople.race,1,Black
+ddeccf92-d68e-5193-ae43-85cf1b352230,rdob,0,1993-05-18
+ddeccf92-d68e-5193-ae43-85cf1b352230,raddr,0,"1120 W 6th St, Greenwood, IN 46104"
+ddeccf92-d68e-5193-ae43-85cf1b352230,rrace,0,Black
+ddeccf92-d68e-5193-ae43-85cf1b352230,rhair,0,Black
+ddeccf92-d68e-5193-ae43-85cf1b352230,reyes,0,Brown
+ddeccf92-d68e-5193-ae43-85cf1b352230,rheight,0,"5'11"""
+ddeccf92-d68e-5193-ae43-85cf1b352230,rweight,0,195 lbs
+ddeccf92-d68e-5193-ae43-85cf1b352230,rcell,0,317-555-3915
+ddeccf92-d68e-5193-ae43-85cf1b352230,rworkPh,0,317-555-7665
+ddeccf92-d68e-5193-ae43-85cf1b352230,rplaces,0,"Greenwood Distribution Center, Curry Pike"
+ddeccf92-d68e-5193-ae43-85cf1b352230,agencies.place,0,Greenwood
+ddeccf92-d68e-5193-ae43-85cf1b352230,agencies.place,1,Johnson County
+92b710b6-19a5-5602-98bc-42c4e9f6b130,pdob,0,1956-05-26
+92b710b6-19a5-5602-98bc-42c4e9f6b130,prace,0,White
+92b710b6-19a5-5602-98bc-42c4e9f6b130,phome,0,"1640 E Avon Ave, Plainfield, IN 46115"
+92b710b6-19a5-5602-98bc-42c4e9f6b130,privEmail,0,emily.k52@example.com
+92b710b6-19a5-5602-98bc-42c4e9f6b130,pcell,0,317-555-6781
+92b710b6-19a5-5602-98bc-42c4e9f6b130,preach,0,Mornings 9:00 AM - 11:30 AM
+92b710b6-19a5-5602-98bc-42c4e9f6b130,npPeople.name,0,Lucia Guadalupe Castillo
+92b710b6-19a5-5602-98bc-42c4e9f6b130,npPeople.age,0,56
+92b710b6-19a5-5602-98bc-42c4e9f6b130,npPeople.race,0,Hispanic/Latina
+92b710b6-19a5-5602-98bc-42c4e9f6b130,rdob,0,1990-08-14
+92b710b6-19a5-5602-98bc-42c4e9f6b130,raddr,0,"914 W LaSalle Ave, Plainfield, IN 46101"
+92b710b6-19a5-5602-98bc-42c4e9f6b130,rrace,0,White
+92b710b6-19a5-5602-98bc-42c4e9f6b130,rhair,0,Light brown
+92b710b6-19a5-5602-98bc-42c4e9f6b130,reyes,0,Hazel
+92b710b6-19a5-5602-98bc-42c4e9f6b130,rheight,0,"5'8"""
+92b710b6-19a5-5602-98bc-42c4e9f6b130,rweight,0,165 lbs
+92b710b6-19a5-5602-98bc-42c4e9f6b130,rcell,0,317-555-8699
+92b710b6-19a5-5602-98bc-42c4e9f6b130,agencies.place,0,Plainfield
+92b710b6-19a5-5602-98bc-42c4e9f6b130,agencies.place,1,Hendricks County
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,pdob,0,1993-06-30
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,prace,0,Black
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,phome,0,"385 Lincoln Ave, Greenwood, IN 46114"
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,pcell,0,317-555-2511
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,preach,0,after 3 when im off work
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,hhPeople.dob,0,2015-12-11
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,hhPeople.age,0,10
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,hhPeople.race,0,Black
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,rdob,0,1985-10-27
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,raddr,0,"385 Lincoln Ave, Greenwood, IN 46114"
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,rrace,0,Black
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,rhair,0,"black, short"
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,reyes,0,brown
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,rheight,0,"6'1"""
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,rweight,0,230
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,rscars,0,tattoo of MJs name on his neck
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,rcell,0,317-555-7238
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,rplaces,0,"Toyota plant in Princeton, 1st shift"
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,agencies.place,0,Greenwood
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,agencies.place,1,Johnson County
+3b647516-34b2-5759-a6e4-286ab65bcea2,pdob,0,1996-03-15
+3b647516-34b2-5759-a6e4-286ab65bcea2,prace,0,White
+3b647516-34b2-5759-a6e4-286ab65bcea2,phome,0,"900 W University Ave, Apt 3, Greenwood, IN 46103"
+3b647516-34b2-5759-a6e4-286ab65bcea2,pcell,0,317-555-9496
+3b647516-34b2-5759-a6e4-286ab65bcea2,rrace,0,White
+3b647516-34b2-5759-a6e4-286ab65bcea2,rhair,0,brown
+3b647516-34b2-5759-a6e4-286ab65bcea2,rcell,0,317-555-6399
+3b647516-34b2-5759-a6e4-286ab65bcea2,agencies.place,0,Greenwood
+3b647516-34b2-5759-a6e4-286ab65bcea2,raddr,0,"dont know exact, somewhere near Ball State campus"
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,pdob,0,1982-06-10
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,prace,0,White
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,phome,0,"8530 Cedarbrook Dr, Portage, IN 46374"
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,privEmail,0,kristen.k84@example.com
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,pcell,0,219-555-3579
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,preach,0,Weekdays 8:00 AM - 6:00 PM
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,rdob,0,1974-01-26
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,raddr,0,"3531 Cedarbrook Dr, Portage, IN 46374"
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,rrace,0,White
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,rhair,0,Brown
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,reyes,0,Brown
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,rheight,0,"5'11"""
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,rweight,0,200 lbs
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,rcell,0,219-555-1634
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,agencies.place,0,Portage
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,agencies.place,1,Porter County
+2d5cc5d5-7922-5127-9542-d1aea45746bb,pdob,0,1985-12-06
+2d5cc5d5-7922-5127-9542-d1aea45746bb,prace,0,Hispanic
+2d5cc5d5-7922-5127-9542-d1aea45746bb,phome,0,"1613 Holmans Ln, Michigan City, IN 46330"
+2d5cc5d5-7922-5127-9542-d1aea45746bb,pcell,0,219-555-4024
+2d5cc5d5-7922-5127-9542-d1aea45746bb,preach,0,mornings when he is at work
+2d5cc5d5-7922-5127-9542-d1aea45746bb,hhPeople.dob,0,2015-06-03
+2d5cc5d5-7922-5127-9542-d1aea45746bb,hhPeople.age,0,11
+2d5cc5d5-7922-5127-9542-d1aea45746bb,hhPeople.race,0,Hispanic
+2d5cc5d5-7922-5127-9542-d1aea45746bb,rdob,0,1983-03-15
+2d5cc5d5-7922-5127-9542-d1aea45746bb,raddr,0,"1613 Holmans Ln, Michigan City, IN 46330"
+2d5cc5d5-7922-5127-9542-d1aea45746bb,rrace,0,Hispanic
+2d5cc5d5-7922-5127-9542-d1aea45746bb,rhair,0,black
+2d5cc5d5-7922-5127-9542-d1aea45746bb,reyes,0,brown
+2d5cc5d5-7922-5127-9542-d1aea45746bb,rheight,0,"5'7"""
+2d5cc5d5-7922-5127-9542-d1aea45746bb,rweight,0,180
+2d5cc5d5-7922-5127-9542-d1aea45746bb,rplaces,0,"construction jobs, drives white Silverado"
+2d5cc5d5-7922-5127-9542-d1aea45746bb,agencies.place,0,Michigan City
+2d5cc5d5-7922-5127-9542-d1aea45746bb,agencies.place,1,LaPorte County
+c883ad17-3747-51e7-aa93-eea45613912b,pdob,0,1953-03-29
+c883ad17-3747-51e7-aa93-eea45613912b,prace,0,White
+c883ad17-3747-51e7-aa93-eea45613912b,phome,0,"2210 N 9th St, Columbus, IN 47204"
+c883ad17-3747-51e7-aa93-eea45613912b,privEmail,0,dwhitfield49@example.com
+c883ad17-3747-51e7-aa93-eea45613912b,phomePh,0,812-555-1821
+c883ad17-3747-51e7-aa93-eea45613912b,preach,0,"Home phone, mornings"
+c883ad17-3747-51e7-aa93-eea45613912b,npPeople.name,0,Hannah Amanda Abbott
+c883ad17-3747-51e7-aa93-eea45613912b,npPeople.age,0,51
+c883ad17-3747-51e7-aa93-eea45613912b,npPeople.race,0,White
+c883ad17-3747-51e7-aa93-eea45613912b,rdob,0,1976-10-26
+c883ad17-3747-51e7-aa93-eea45613912b,rrace,0,White
+c883ad17-3747-51e7-aa93-eea45613912b,rhair,0,"gray, long"
+c883ad17-3747-51e7-aa93-eea45613912b,reyes,0,blue
+c883ad17-3747-51e7-aa93-eea45613912b,rheight,0,"5'10"""
+c883ad17-3747-51e7-aa93-eea45613912b,rweight,0,170
+c883ad17-3747-51e7-aa93-eea45613912b,rcell,0,812-555-1817
+c883ad17-3747-51e7-aa93-eea45613912b,rplaces,0,Hangs around the bars on Wabash Ave. No steady work.
+c883ad17-3747-51e7-aa93-eea45613912b,agencies.place,0,Columbus
+c883ad17-3747-51e7-aa93-eea45613912b,agencies.place,1,Bartholomew County
+a38bf693-e874-5718-8c9a-0ef51e4f1319,pdob,0,1998-05-17
+a38bf693-e874-5718-8c9a-0ef51e4f1319,prace,0,White
+a38bf693-e874-5718-8c9a-0ef51e4f1319,phome,0,"1022 W Sycamore St, Apt B, Decatur, IN 46701"
+a38bf693-e874-5718-8c9a-0ef51e4f1319,privEmail,0,brooke.e.hargrove@example.com
+a38bf693-e874-5718-8c9a-0ef51e4f1319,pcell,0,260-555-3488
+a38bf693-e874-5718-8c9a-0ef51e4f1319,preach,0,Through advocate at Family Service Association
+a38bf693-e874-5718-8c9a-0ef51e4f1319,rdob,0,1990-01-08
+a38bf693-e874-5718-8c9a-0ef51e4f1319,raddr,0,"2400 S Washington St, Decatur, IN 46702"
+a38bf693-e874-5718-8c9a-0ef51e4f1319,rrace,0,White
+a38bf693-e874-5718-8c9a-0ef51e4f1319,rhair,0,Dark blond
+a38bf693-e874-5718-8c9a-0ef51e4f1319,reyes,0,Blue
+a38bf693-e874-5718-8c9a-0ef51e4f1319,rheight,0,"6'0"""
+a38bf693-e874-5718-8c9a-0ef51e4f1319,rweight,0,185 lbs
+a38bf693-e874-5718-8c9a-0ef51e4f1319,rcell,0,260-555-5680
+a38bf693-e874-5718-8c9a-0ef51e4f1319,rplaces,0,Employed at a car dealership on US-31; frequents bars downtown
+a38bf693-e874-5718-8c9a-0ef51e4f1319,agencies.place,0,Decatur
+a38bf693-e874-5718-8c9a-0ef51e4f1319,agencies.place,1,Adams County
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,prace,0,Hispanic
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,phome,0,"417 S 7th St, Darmstadt, IN 47726"
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,privEmail,0,mateo.vasquez88@example.com
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,pcell,0,812-555-1878
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,preach,0,"Text is best, I work 2nd shift"
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,npPeople.name,0,Camila Vasquez
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,npPeople.age,0,34
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,npPeople.race,0,Hispanic
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,rdob,0,1967-03-31
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,raddr,0,"Darmstadt, IN, exact address unknown"
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,rrace,0,White
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,rhair,0,red/gray beard
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,reyes,0,unknown
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,rheight,0,about 6 ft
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,rweight,0,"heavy, 250?"
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,rcell,0,812-555-7074
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,rplaces,0,"Works at the same RV plant, line 4. Smokes by the north lot."
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,agencies.place,0,Evansville
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,agencies.place,1,Darmstadt
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,pdob,0,1986-03-09
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,prace,0,Asian
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,phome,0,"4734 Maple Crest Ln, New Albany, IN 47105"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,privEmail,0,yuna.private01@example.com
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,pcell,0,812-555-7450
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,preach,0,Weekdays 9:00 AM - 4:00 PM
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,hhPeople.dob,0,2020-05-15
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,hhPeople.age,0,6
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,hhPeople.race,0,Multiracial
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,raddr,0,"9213 Birchwood Ct, Apt 3B, New Albany, IN 47115"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rrace,0,White
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rhair,0,Brown
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,reyes,0,Hazel
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rheight,0,"5'11"""
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rweight,0,190 lbs
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rcell,0,812-555-8624
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rplaces,0,"Midwest Logistics Warehouse, 3015 Industrial Rd, New Albany, IN (2nd shift)"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,agencies.place,0,New Albany
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,agencies.place,1,Floyd County
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,pdob,0,1996-11-07
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,prace,0,Hispanic/Latina
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,phome,0,"5439 Lindenwood Ave, Plainfield, IN 46107"
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,privEmail,0,rosa.m95@example.com
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,pcell,0,317-555-5444
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,preach,0,Afternoons after 2:00 PM
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,rdob,0,1993-03-14
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,rrace,0,Black
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,rhair,0,Black
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,reyes,0,Brown
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,rheight,0,"6'0"""
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,rweight,0,205 lbs
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,rscars,0,Tribal tattoo on left forearm
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,rcell,0,317-555-9950
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,rplaces,0,Auto repair shops along Coldwater Rd; drives a silver Ford F-150
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,agencies.place,0,Plainfield
+502d1490-3791-5b66-bed6-b6496f359152,prace,0,Hispanic/Latina
+502d1490-3791-5b66-bed6-b6496f359152,phome,0,"5410 N College Ave, Apt 2C, Merrillville, IN 46420"
+502d1490-3791-5b66-bed6-b6496f359152,privEmail,0,alejandra.d.priv@example.com
+502d1490-3791-5b66-bed6-b6496f359152,pcell,0,219-555-5237
+502d1490-3791-5b66-bed6-b6496f359152,preach,0,Anytime between 8:00 AM and 6:00 PM
+502d1490-3791-5b66-bed6-b6496f359152,rdob,0,1979-08-07
+502d1490-3791-5b66-bed6-b6496f359152,raddr,0,"7742 E Washington St, Apt 104, Merrillville, IN 46419"
+502d1490-3791-5b66-bed6-b6496f359152,rrace,0,White
+502d1490-3791-5b66-bed6-b6496f359152,rhair,0,Graying brown
+502d1490-3791-5b66-bed6-b6496f359152,reyes,0,Blue
+502d1490-3791-5b66-bed6-b6496f359152,rheight,0,"5'10"""
+502d1490-3791-5b66-bed6-b6496f359152,rweight,0,215 lbs
+502d1490-3791-5b66-bed6-b6496f359152,rcell,0,219-555-1645
+502d1490-3791-5b66-bed6-b6496f359152,rworkPh,0,219-555-2170
+502d1490-3791-5b66-bed6-b6496f359152,rplaces,0,Frequent visitor at Eastside Fitness on Shadeland Ave
+502d1490-3791-5b66-bed6-b6496f359152,agencies.place,0,Merrillville
+502d1490-3791-5b66-bed6-b6496f359152,agencies.place,1,Lake County
+b5b1f374-466b-5775-95af-b84ae908e999,pdob,0,2000-06-05
+b5b1f374-466b-5775-95af-b84ae908e999,prace,0,White
+b5b1f374-466b-5775-95af-b84ae908e999,phome,0,"Wehrenberg Hall, Rm 214, Columbus, IN 47283"
+b5b1f374-466b-5775-95af-b84ae908e999,pcell,0,812-555-6233
+b5b1f374-466b-5775-95af-b84ae908e999,preach,0,text anytime
+b5b1f374-466b-5775-95af-b84ae908e999,rdob,0,1999-10-24
+b5b1f374-466b-5775-95af-b84ae908e999,raddr,0,"Scheele Hall, Columbus, IN 47283"
+b5b1f374-466b-5775-95af-b84ae908e999,rrace,0,White
+b5b1f374-466b-5775-95af-b84ae908e999,rhair,0,blonde
+b5b1f374-466b-5775-95af-b84ae908e999,reyes,0,green
+b5b1f374-466b-5775-95af-b84ae908e999,rheight,0,"5'5"""
+b5b1f374-466b-5775-95af-b84ae908e999,rweight,0,130
+b5b1f374-466b-5775-95af-b84ae908e999,rcell,0,812-555-9661
+b5b1f374-466b-5775-95af-b84ae908e999,remail,0,bri.bishop06@example.com
+b5b1f374-466b-5775-95af-b84ae908e999,rplaces,0,"student union, the library, her sorority house"
+b5b1f374-466b-5775-95af-b84ae908e999,agencies.place,0,Columbus
+e484647e-9ba2-536b-ac46-166c01fdc4fd,pdob,0,1986-11-08
+e484647e-9ba2-536b-ac46-166c01fdc4fd,prace,0,Asian
+e484647e-9ba2-536b-ac46-166c01fdc4fd,privEmail,0,mei.safe04@example.com
+e484647e-9ba2-536b-ac46-166c01fdc4fd,pcell,0,812-555-7169
+e484647e-9ba2-536b-ac46-166c01fdc4fd,preach,0,Mornings 8:30 AM - 12:00 PM
+e484647e-9ba2-536b-ac46-166c01fdc4fd,hhPeople.dob,0,2018-02-20
+e484647e-9ba2-536b-ac46-166c01fdc4fd,hhPeople.age,0,8
+e484647e-9ba2-536b-ac46-166c01fdc4fd,hhPeople.race,0,Asian
+e484647e-9ba2-536b-ac46-166c01fdc4fd,hhPeople.dob,1,2021-06-12
+e484647e-9ba2-536b-ac46-166c01fdc4fd,hhPeople.age,1,5
+e484647e-9ba2-536b-ac46-166c01fdc4fd,hhPeople.race,1,Asian
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rdob,0,1983-03-24
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rssn,0,906-22-6804
+e484647e-9ba2-536b-ac46-166c01fdc4fd,raddr,0,"2927 Oakridge Blvd, Evansville, IN 47735"
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rrace,0,Asian
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rhair,0,Black
+e484647e-9ba2-536b-ac46-166c01fdc4fd,reyes,0,Brown
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rheight,0,"5'9"""
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rweight,0,175 lbs
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rcell,0,812-555-6882
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rworkPh,0,812-555-1466
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rplaces,0,"Summit Tech Solutions, 8855 Coliseum Blvd, Evansville, IN"
+e484647e-9ba2-536b-ac46-166c01fdc4fd,agencies.place,0,Evansville
+e484647e-9ba2-536b-ac46-166c01fdc4fd,agencies.place,1,Vanderburgh County
+ae441759-e644-57b0-ab5f-aadb2eee82b4,pdob,0,1969-03-07
+ae441759-e644-57b0-ab5f-aadb2eee82b4,prace,0,White
+ae441759-e644-57b0-ab5f-aadb2eee82b4,phome,0,"5528 Harrison St, Lafayette, IN 47910"
+ae441759-e644-57b0-ab5f-aadb2eee82b4,privEmail,0,travis.donovan75@example.com
+ae441759-e644-57b0-ab5f-aadb2eee82b4,pcell,0,765-555-4158
+ae441759-e644-57b0-ab5f-aadb2eee82b4,npPeople.name,0,Matthew Cody Schneider
+ae441759-e644-57b0-ab5f-aadb2eee82b4,npPeople.age,0,49
+ae441759-e644-57b0-ab5f-aadb2eee82b4,npPeople.race,0,White
+ae441759-e644-57b0-ab5f-aadb2eee82b4,rdob,0,1975-04-25
+ae441759-e644-57b0-ab5f-aadb2eee82b4,raddr,0,"6894 Harrison St, Lafayette, IN 47910"
+ae441759-e644-57b0-ab5f-aadb2eee82b4,rrace,0,White
+ae441759-e644-57b0-ab5f-aadb2eee82b4,rhair,0,Blonde
+ae441759-e644-57b0-ab5f-aadb2eee82b4,reyes,0,Green
+ae441759-e644-57b0-ab5f-aadb2eee82b4,rheight,0,"6'1"""
+ae441759-e644-57b0-ab5f-aadb2eee82b4,rweight,0,220 lbs
+ae441759-e644-57b0-ab5f-aadb2eee82b4,rcell,0,765-555-2075
+ae441759-e644-57b0-ab5f-aadb2eee82b4,agencies.place,0,Lafayette
+f6478483-0721-55ad-981e-2b7cf5490623,pdob,0,1989-05-15
+f6478483-0721-55ad-981e-2b7cf5490623,prace,0,White
+f6478483-0721-55ad-981e-2b7cf5490623,phome,0,"8581 Westfield Blvd, Elkhart, IN 46532"
+f6478483-0721-55ad-981e-2b7cf5490623,privEmail,0,molly.f93@example.com
+f6478483-0721-55ad-981e-2b7cf5490623,pcell,0,574-555-5247
+f6478483-0721-55ad-981e-2b7cf5490623,preach,0,Weekdays 10:00 AM - 5:00 PM
+f6478483-0721-55ad-981e-2b7cf5490623,rdob,0,1975-07-31
+f6478483-0721-55ad-981e-2b7cf5490623,rssn,0,978-94-4706
+f6478483-0721-55ad-981e-2b7cf5490623,raddr,0,"9718 Allisonville Rd, Apt 210, Goshen, IN 46538"
+f6478483-0721-55ad-981e-2b7cf5490623,rrace,0,White
+f6478483-0721-55ad-981e-2b7cf5490623,rhair,0,Bald
+f6478483-0721-55ad-981e-2b7cf5490623,reyes,0,Brown
+f6478483-0721-55ad-981e-2b7cf5490623,rheight,0,"5'10"""
+f6478483-0721-55ad-981e-2b7cf5490623,rweight,0,185 lbs
+f6478483-0721-55ad-981e-2b7cf5490623,rplaces,0,"Registered parole residence in Goshen, IN"
+f6478483-0721-55ad-981e-2b7cf5490623,agencies.place,0,Elkhart
+f6478483-0721-55ad-981e-2b7cf5490623,agencies.place,1,Elkhart County
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,pdob,0,1985-12-03
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,prace,0,White
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,phome,0,"7334 Crystal St, South Bend, IN 46612"
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,privEmail,0,becca.galloway83@example.com
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,pcell,0,574-555-4323
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,pwork,0,574-555-4501
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,preach,0,Email preferred. I work 7a-7p shifts.
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,rdob,0,1976-09-08
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,raddr,0,"814 W 8th St, South Bend, IN 46616"
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,rrace,0,White
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,rhair,0,"brown, buzzed"
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,reyes,0,brown
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,rheight,0,"5'11"""
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,rweight,0,200
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,rscars,0,scar on left eyebrow
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,rcell,0,574-555-3921
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,rplaces,0,"Works at a body shop on Scatterfield Rd, deer hunts on weekends"
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,agencies.place,0,South Bend
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,agencies.place,1,St. Joseph County
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,pdob,0,1988-10-09
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,prace,0,White
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,phome,0,"staying with my brother, 3136 Fry Rd, New Albany, IN 47142"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,pcell,0,812-555-5775
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,preach,0,"text only, he checks my calls"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,rdob,0,1993-03-02
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,raddr,0,"1915 Sheek Rd, New Albany, IN 47143"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,rrace,0,White
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,rhair,0,blond
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,reyes,0,hazel
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,rheight,0,"5'9"""
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,rweight,0,175
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,rcell,0,812-555-8731
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,rplaces,0,"Works from home, goes to the gym on Main St"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,agencies.place,0,New Albany
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,agencies.place,1,Floyd County
+00318673-79b0-5ef1-9270-03c9789517b3,pdob,0,2007-12-30
+00318673-79b0-5ef1-9270-03c9789517b3,prace,0,Middle Eastern / White
+00318673-79b0-5ef1-9270-03c9789517b3,phome,0,"315 W State St, Apt 408, La Porte, IN 46306"
+00318673-79b0-5ef1-9270-03c9789517b3,privEmail,0,nour.almansoor@example.com
+00318673-79b0-5ef1-9270-03c9789517b3,pcell,0,219-555-1028
+00318673-79b0-5ef1-9270-03c9789517b3,preach,0,Text anytime; calls after 5:00 PM
+00318673-79b0-5ef1-9270-03c9789517b3,rdob,0,2008-08-16
+00318673-79b0-5ef1-9270-03c9789517b3,raddr,0,"260 Salisbury St, Apt 12, La Porte, IN 46306"
+00318673-79b0-5ef1-9270-03c9789517b3,rrace,0,White
+00318673-79b0-5ef1-9270-03c9789517b3,rhair,0,Dark brown
+00318673-79b0-5ef1-9270-03c9789517b3,reyes,0,Blue
+00318673-79b0-5ef1-9270-03c9789517b3,rheight,0,"6'2"""
+00318673-79b0-5ef1-9270-03c9789517b3,rweight,0,180 lbs
+00318673-79b0-5ef1-9270-03c9789517b3,rcell,0,219-555-0400
+00318673-79b0-5ef1-9270-03c9789517b3,remail,0,wyatt.whitaker05@example.com
+00318673-79b0-5ef1-9270-03c9789517b3,rplaces,0,Mechanical Engineering Building; CoRec gym evenings
+00318673-79b0-5ef1-9270-03c9789517b3,agencies.place,0,La Porte
+00318673-79b0-5ef1-9270-03c9789517b3,agencies.place,1,LaPorte County
+00bc784e-c210-5e98-b512-fd13f17c10f4,prace,0,Black
+00bc784e-c210-5e98-b512-fd13f17c10f4,pdob,0,1992-12-15
+00bc784e-c210-5e98-b512-fd13f17c10f4,pcell,0,219-555-8429
+00bc784e-c210-5e98-b512-fd13f17c10f4,rrace,0,Black
+00bc784e-c210-5e98-b512-fd13f17c10f4,rhair,0,dreads
+00bc784e-c210-5e98-b512-fd13f17c10f4,reyes,0,brown
+00bc784e-c210-5e98-b512-fd13f17c10f4,rcell,0,219-555-4013
+00bc784e-c210-5e98-b512-fd13f17c10f4,rplaces,0,Amazon warehouse in Merrillville
+00bc784e-c210-5e98-b512-fd13f17c10f4,agencies.place,0,Merrillville
+00bc784e-c210-5e98-b512-fd13f17c10f4,raddr,0,"3447 Stafford Rd, Apt 22, Merrillville, IN 46468"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,pdob,0,1995-12-01
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,prace,0,Black
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,phome,0,"2415 S Rockport Rd, Apt 7, New Albany, IN 47103"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,privEmail,0,ayanna.w92@example.com
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,pcell,0,812-555-0366
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,pwork,0,812-555-9696
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,preach,0,Weekdays 12:00 PM - 1:00 PM or after 5:30 PM
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,hhPeople.dob,0,2022-04-06
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,hhPeople.age,0,4
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,hhPeople.race,0,Black
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,hhPeople.dob,1,2024-01-15
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,hhPeople.age,1,2
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,hhPeople.race,1,Black
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,rdob,0,1993-07-04
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,raddr,0,"1120 W 6th St, New Albany, IN 47104"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,rrace,0,Black
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,rhair,0,Black
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,reyes,0,Brown
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,rheight,0,"5'11"""
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,rweight,0,195 lbs
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,rcell,0,812-555-1306
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,rworkPh,0,812-555-4944
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,rplaces,0,"New Albany Distribution Center, Curry Pike"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,agencies.place,0,New Albany
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,agencies.place,1,Floyd County
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,pdob,0,1954-07-25
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,prace,0,White
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,phome,0,"1640 E Yorktown Ave, Muncie, IN 47315"
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,privEmail,0,heather.k52@example.com
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,pcell,0,765-555-3220
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,preach,0,Mornings 9:00 AM - 11:30 AM
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,npPeople.name,0,Gabriela Guadalupe Zamora
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,npPeople.age,0,56
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,npPeople.race,0,Hispanic/Latina
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,rdob,0,1990-10-13
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,raddr,0,"914 W LaSalle Ave, Muncie, IN 47301"
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,rrace,0,White
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,rhair,0,Light brown
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,reyes,0,Hazel
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,rheight,0,"5'8"""
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,rweight,0,165 lbs
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,rcell,0,765-555-2227
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,agencies.place,0,Muncie
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,agencies.place,1,Delaware County
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,pdob,0,1987-07-06
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,prace,0,Black
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,phome,0,"2441 Lincoln Ave, Bloomington, IN 47414"
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,pcell,0,812-555-4156
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,preach,0,after 3 when im off work
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,hhPeople.dob,0,2015-12-17
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,hhPeople.age,0,10
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,hhPeople.race,0,Black
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,rdob,0,1988-11-02
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,raddr,0,"2441 Lincoln Ave, Bloomington, IN 47414"
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,rrace,0,Black
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,rhair,0,"black, short"
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,reyes,0,brown
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,rheight,0,"6'1"""
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,rweight,0,230
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,rscars,0,tattoo of MJs name on his neck
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,rcell,0,812-555-7051
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,rplaces,0,"Toyota plant in Princeton, 1st shift"
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,agencies.place,0,Bloomington
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,agencies.place,1,Monroe County
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,pdob,0,1997-05-26
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,prace,0,White
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,phome,0,"900 W University Ave, Apt 3, Lafayette, IN 47903"
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,pcell,0,765-555-9454
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,rrace,0,White
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,rhair,0,brown
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,rcell,0,765-555-4472
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,agencies.place,0,Lafayette
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,raddr,0,"dont know exact, somewhere near Ball State campus"
+f56abf45-cf58-5284-8ad4-3e94137adfd6,pdob,0,1980-04-06
+f56abf45-cf58-5284-8ad4-3e94137adfd6,prace,0,White
+f56abf45-cf58-5284-8ad4-3e94137adfd6,phome,0,"8736 Cedarbrook Dr, Portage, IN 46374"
+f56abf45-cf58-5284-8ad4-3e94137adfd6,privEmail,0,molly.k84@example.com
+f56abf45-cf58-5284-8ad4-3e94137adfd6,pcell,0,219-555-9929
+f56abf45-cf58-5284-8ad4-3e94137adfd6,preach,0,Weekdays 8:00 AM - 6:00 PM
+f56abf45-cf58-5284-8ad4-3e94137adfd6,rdob,0,1974-11-22
+f56abf45-cf58-5284-8ad4-3e94137adfd6,raddr,0,"2502 Cedarbrook Dr, Portage, IN 46374"
+f56abf45-cf58-5284-8ad4-3e94137adfd6,rrace,0,White
+f56abf45-cf58-5284-8ad4-3e94137adfd6,rhair,0,Brown
+f56abf45-cf58-5284-8ad4-3e94137adfd6,reyes,0,Brown
+f56abf45-cf58-5284-8ad4-3e94137adfd6,rheight,0,"5'11"""
+f56abf45-cf58-5284-8ad4-3e94137adfd6,rweight,0,200 lbs
+f56abf45-cf58-5284-8ad4-3e94137adfd6,rcell,0,219-555-7346
+f56abf45-cf58-5284-8ad4-3e94137adfd6,agencies.place,0,Portage
+f56abf45-cf58-5284-8ad4-3e94137adfd6,agencies.place,1,Porter County
+020e544e-1d50-54fd-8d62-10dc18a8527a,pdob,0,1985-12-06
+020e544e-1d50-54fd-8d62-10dc18a8527a,prace,0,Hispanic
+020e544e-1d50-54fd-8d62-10dc18a8527a,phome,0,"7424 Holmans Ln, Kokomo, IN 46930"
+020e544e-1d50-54fd-8d62-10dc18a8527a,pcell,0,765-555-6432
+020e544e-1d50-54fd-8d62-10dc18a8527a,preach,0,mornings when he is at work
+020e544e-1d50-54fd-8d62-10dc18a8527a,hhPeople.dob,0,2015-06-03
+020e544e-1d50-54fd-8d62-10dc18a8527a,hhPeople.age,0,11
+020e544e-1d50-54fd-8d62-10dc18a8527a,hhPeople.race,0,Hispanic
+020e544e-1d50-54fd-8d62-10dc18a8527a,rdob,0,1985-03-15
+020e544e-1d50-54fd-8d62-10dc18a8527a,raddr,0,"7424 Holmans Ln, Kokomo, IN 46930"
+020e544e-1d50-54fd-8d62-10dc18a8527a,rrace,0,Hispanic
+020e544e-1d50-54fd-8d62-10dc18a8527a,rhair,0,black
+020e544e-1d50-54fd-8d62-10dc18a8527a,reyes,0,brown
+020e544e-1d50-54fd-8d62-10dc18a8527a,rheight,0,"5'7"""
+020e544e-1d50-54fd-8d62-10dc18a8527a,rweight,0,180
+020e544e-1d50-54fd-8d62-10dc18a8527a,rplaces,0,"construction jobs, drives white Silverado"
+020e544e-1d50-54fd-8d62-10dc18a8527a,agencies.place,0,Kokomo
+020e544e-1d50-54fd-8d62-10dc18a8527a,agencies.place,1,Howard County
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,pdob,0,1946-04-02
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,prace,0,White
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,phome,0,"2210 N 9th St, Anderson, IN 46004"
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,privEmail,0,dwhitfield49@example.com
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,phomePh,0,765-555-8572
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,preach,0,"Home phone, mornings"
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,npPeople.name,0,Amanda Sarah Schneider
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,npPeople.age,0,51
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,npPeople.race,0,White
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,rdob,0,1977-10-30
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,rrace,0,White
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,rhair,0,"gray, long"
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,reyes,0,blue
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,rheight,0,"5'10"""
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,rweight,0,170
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,rcell,0,765-555-9208
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,rplaces,0,Hangs around the bars on Wabash Ave. No steady work.
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,agencies.place,0,Anderson
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,agencies.place,1,Madison County
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,pdob,0,1999-06-12
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,prace,0,White
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,phome,0,"1022 W Sycamore St, Apt B, Greenwood, IN 46101"
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,privEmail,0,brooke.e.underwood@example.com
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,pcell,0,317-555-2292
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,preach,0,Through advocate at Family Service Association
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,rdob,0,1992-02-04
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,raddr,0,"2400 S Washington St, Greenwood, IN 46102"
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,rrace,0,White
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,rhair,0,Dark blond
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,reyes,0,Blue
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,rheight,0,"6'0"""
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,rweight,0,185 lbs
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,rcell,0,317-555-0758
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,rplaces,0,Employed at a car dealership on US-31; frequents bars downtown
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,agencies.place,0,Greenwood
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,agencies.place,1,Johnson County
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,prace,0,Hispanic
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,phome,0,"417 S 7th St, Ellettsville, IN 47426"
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,privEmail,0,carlos.quintero88@example.com
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,pcell,0,812-555-0302
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,preach,0,"Text is best, I work 2nd shift"
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,npPeople.name,0,Marisol Quintero
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,npPeople.age,0,34
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,npPeople.race,0,Hispanic
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,rdob,0,1969-03-17
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,raddr,0,"Ellettsville, IN, exact address unknown"
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,rrace,0,White
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,rhair,0,red/gray beard
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,reyes,0,unknown
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,rheight,0,about 6 ft
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,rweight,0,"heavy, 250?"
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,rcell,0,812-555-7089
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,rplaces,0,"Works at the same RV plant, line 4. Smokes by the north lot."
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,agencies.place,0,Bloomington
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,agencies.place,1,Ellettsville
+3b0f8c95-5f68-5955-a29f-965666dd23c8,pdob,0,1985-03-31
+3b0f8c95-5f68-5955-a29f-965666dd23c8,prace,0,Asian
+3b0f8c95-5f68-5955-a29f-965666dd23c8,phome,0,"9597 Maple Crest Ln, Decatur, IN 46705"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,privEmail,0,lan.private01@example.com
+3b0f8c95-5f68-5955-a29f-965666dd23c8,pcell,0,260-555-7310
+3b0f8c95-5f68-5955-a29f-965666dd23c8,preach,0,Weekdays 9:00 AM - 4:00 PM
+3b0f8c95-5f68-5955-a29f-965666dd23c8,hhPeople.dob,0,2020-06-06
+3b0f8c95-5f68-5955-a29f-965666dd23c8,hhPeople.age,0,6
+3b0f8c95-5f68-5955-a29f-965666dd23c8,hhPeople.race,0,Multiracial
+3b0f8c95-5f68-5955-a29f-965666dd23c8,raddr,0,"2228 Birchwood Ct, Apt 3B, Decatur, IN 46715"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,rrace,0,White
+3b0f8c95-5f68-5955-a29f-965666dd23c8,rhair,0,Brown
+3b0f8c95-5f68-5955-a29f-965666dd23c8,reyes,0,Hazel
+3b0f8c95-5f68-5955-a29f-965666dd23c8,rheight,0,"5'11"""
+3b0f8c95-5f68-5955-a29f-965666dd23c8,rweight,0,190 lbs
+3b0f8c95-5f68-5955-a29f-965666dd23c8,rcell,0,260-555-4282
+3b0f8c95-5f68-5955-a29f-965666dd23c8,rplaces,0,"Midwest Logistics Warehouse, 2044 Industrial Rd, Decatur, IN (2nd shift)"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,agencies.place,0,Decatur
+3b0f8c95-5f68-5955-a29f-965666dd23c8,agencies.place,1,Adams County
+216543bc-0622-56a2-acca-f553b6203993,pdob,0,1999-11-04
+216543bc-0622-56a2-acca-f553b6203993,prace,0,Hispanic/Latina
+216543bc-0622-56a2-acca-f553b6203993,phome,0,"6464 Lindenwood Ave, Kokomo, IN 46907"
+216543bc-0622-56a2-acca-f553b6203993,privEmail,0,rosa.m95@example.com
+216543bc-0622-56a2-acca-f553b6203993,pcell,0,765-555-5544
+216543bc-0622-56a2-acca-f553b6203993,preach,0,Afternoons after 2:00 PM
+216543bc-0622-56a2-acca-f553b6203993,rdob,0,1990-03-11
+216543bc-0622-56a2-acca-f553b6203993,rrace,0,Black
+216543bc-0622-56a2-acca-f553b6203993,rhair,0,Black
+216543bc-0622-56a2-acca-f553b6203993,reyes,0,Brown
+216543bc-0622-56a2-acca-f553b6203993,rheight,0,"6'0"""
+216543bc-0622-56a2-acca-f553b6203993,rweight,0,205 lbs
+216543bc-0622-56a2-acca-f553b6203993,rscars,0,Tribal tattoo on left forearm
+216543bc-0622-56a2-acca-f553b6203993,rcell,0,765-555-9477
+216543bc-0622-56a2-acca-f553b6203993,rplaces,0,Auto repair shops along Coldwater Rd; drives a silver Ford F-150
+216543bc-0622-56a2-acca-f553b6203993,agencies.place,0,Kokomo
+464ffebc-52d7-59e9-876c-7e4f50386691,prace,0,Hispanic/Latina
+464ffebc-52d7-59e9-876c-7e4f50386691,phome,0,"5410 N College Ave, Apt 2C, Kokomo, IN 46920"
+464ffebc-52d7-59e9-876c-7e4f50386691,privEmail,0,mariana.d.priv@example.com
+464ffebc-52d7-59e9-876c-7e4f50386691,pcell,0,765-555-8253
+464ffebc-52d7-59e9-876c-7e4f50386691,preach,0,Anytime between 8:00 AM and 6:00 PM
+464ffebc-52d7-59e9-876c-7e4f50386691,rdob,0,1984-06-12
+464ffebc-52d7-59e9-876c-7e4f50386691,raddr,0,"7742 E Washington St, Apt 104, Kokomo, IN 46919"
+464ffebc-52d7-59e9-876c-7e4f50386691,rrace,0,White
+464ffebc-52d7-59e9-876c-7e4f50386691,rhair,0,Graying brown
+464ffebc-52d7-59e9-876c-7e4f50386691,reyes,0,Blue
+464ffebc-52d7-59e9-876c-7e4f50386691,rheight,0,"5'10"""
+464ffebc-52d7-59e9-876c-7e4f50386691,rweight,0,215 lbs
+464ffebc-52d7-59e9-876c-7e4f50386691,rcell,0,765-555-5658
+464ffebc-52d7-59e9-876c-7e4f50386691,rworkPh,0,765-555-1889
+464ffebc-52d7-59e9-876c-7e4f50386691,rplaces,0,Frequent visitor at Eastside Fitness on Shadeland Ave
+464ffebc-52d7-59e9-876c-7e4f50386691,agencies.place,0,Kokomo
+464ffebc-52d7-59e9-876c-7e4f50386691,agencies.place,1,Howard County
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,pdob,0,2006-07-27
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,prace,0,White
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,phome,0,"Wehrenberg Hall, Rm 214, Merrillville, IN 46483"
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,pcell,0,219-555-3090
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,preach,0,text anytime
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,rdob,0,1999-12-15
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,raddr,0,"Scheele Hall, Merrillville, IN 46483"
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,rrace,0,White
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,rhair,0,blonde
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,reyes,0,green
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,rheight,0,"5'5"""
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,rweight,0,130
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,rcell,0,219-555-9752
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,remail,0,bri.pemberton06@example.com
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,rplaces,0,"student union, the library, her sorority house"
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,agencies.place,0,Merrillville
+0d76f402-e722-5599-b0ec-18d668ebc665,pdob,0,1983-01-15
+0d76f402-e722-5599-b0ec-18d668ebc665,prace,0,Asian
+0d76f402-e722-5599-b0ec-18d668ebc665,privEmail,0,linh.safe04@example.com
+0d76f402-e722-5599-b0ec-18d668ebc665,pcell,0,219-555-8541
+0d76f402-e722-5599-b0ec-18d668ebc665,preach,0,Mornings 8:30 AM - 12:00 PM
+0d76f402-e722-5599-b0ec-18d668ebc665,hhPeople.dob,0,2018-04-29
+0d76f402-e722-5599-b0ec-18d668ebc665,hhPeople.age,0,8
+0d76f402-e722-5599-b0ec-18d668ebc665,hhPeople.race,0,Asian
+0d76f402-e722-5599-b0ec-18d668ebc665,hhPeople.dob,1,2021-08-19
+0d76f402-e722-5599-b0ec-18d668ebc665,hhPeople.age,1,5
+0d76f402-e722-5599-b0ec-18d668ebc665,hhPeople.race,1,Asian
+0d76f402-e722-5599-b0ec-18d668ebc665,rdob,0,1987-05-31
+0d76f402-e722-5599-b0ec-18d668ebc665,rssn,0,997-60-4804
+0d76f402-e722-5599-b0ec-18d668ebc665,raddr,0,"1890 Oakridge Blvd, Merrillville, IN 46435"
+0d76f402-e722-5599-b0ec-18d668ebc665,rrace,0,Asian
+0d76f402-e722-5599-b0ec-18d668ebc665,rhair,0,Black
+0d76f402-e722-5599-b0ec-18d668ebc665,reyes,0,Brown
+0d76f402-e722-5599-b0ec-18d668ebc665,rheight,0,"5'9"""
+0d76f402-e722-5599-b0ec-18d668ebc665,rweight,0,175 lbs
+0d76f402-e722-5599-b0ec-18d668ebc665,rcell,0,219-555-3519
+0d76f402-e722-5599-b0ec-18d668ebc665,rworkPh,0,219-555-8664
+0d76f402-e722-5599-b0ec-18d668ebc665,rplaces,0,"Summit Tech Solutions, 9158 Coliseum Blvd, Merrillville, IN"
+0d76f402-e722-5599-b0ec-18d668ebc665,agencies.place,0,Merrillville
+0d76f402-e722-5599-b0ec-18d668ebc665,agencies.place,1,Lake County
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,pdob,0,1972-02-20
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,prace,0,White
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,phome,0,"297 Harrison St, Warsaw, IN 46510"
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,privEmail,0,shawn.galloway75@example.com
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,pcell,0,574-555-4951
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,npPeople.name,0,Connor Bradley Lindqvist
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,npPeople.age,0,49
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,npPeople.race,0,White
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,rdob,0,1973-04-09
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,raddr,0,"9789 Harrison St, Warsaw, IN 46510"
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,rrace,0,White
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,rhair,0,Blonde
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,reyes,0,Green
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,rheight,0,"6'1"""
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,rweight,0,220 lbs
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,rcell,0,574-555-3785
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,agencies.place,0,Warsaw
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,pdob,0,1987-06-05
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,prace,0,White
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,phome,0,"4018 Westfield Blvd, Jeffersonville, IN 47132"
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,privEmail,0,amanda.f93@example.com
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,pcell,0,812-555-3825
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,preach,0,Weekdays 10:00 AM - 5:00 PM
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,rdob,0,1970-08-21
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,rssn,0,962-29-7579
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,raddr,0,"6850 Allisonville Rd, Apt 210, Clarksville, IN 47138"
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,rrace,0,White
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,rhair,0,Bald
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,reyes,0,Brown
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,rheight,0,"5'10"""
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,rweight,0,185 lbs
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,rplaces,0,"Registered parole residence in Clarksville, IN"
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,agencies.place,0,Jeffersonville
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,agencies.place,1,Clark County
+710e911f-3b9a-55d7-be5a-09856e8507f3,pdob,0,1979-12-08
+710e911f-3b9a-55d7-be5a-09856e8507f3,prace,0,White
+710e911f-3b9a-55d7-be5a-09856e8507f3,phome,0,"8582 Crystal St, New Albany, IN 47112"
+710e911f-3b9a-55d7-be5a-09856e8507f3,privEmail,0,becca.yoder83@example.com
+710e911f-3b9a-55d7-be5a-09856e8507f3,pcell,0,812-555-9910
+710e911f-3b9a-55d7-be5a-09856e8507f3,pwork,0,812-555-5200
+710e911f-3b9a-55d7-be5a-09856e8507f3,preach,0,Email preferred. I work 7a-7p shifts.
+710e911f-3b9a-55d7-be5a-09856e8507f3,rdob,0,1981-09-13
+710e911f-3b9a-55d7-be5a-09856e8507f3,raddr,0,"814 W 8th St, New Albany, IN 47116"
+710e911f-3b9a-55d7-be5a-09856e8507f3,rrace,0,White
+710e911f-3b9a-55d7-be5a-09856e8507f3,rhair,0,"brown, buzzed"
+710e911f-3b9a-55d7-be5a-09856e8507f3,reyes,0,brown
+710e911f-3b9a-55d7-be5a-09856e8507f3,rheight,0,"5'11"""
+710e911f-3b9a-55d7-be5a-09856e8507f3,rweight,0,200
+710e911f-3b9a-55d7-be5a-09856e8507f3,rscars,0,scar on left eyebrow
+710e911f-3b9a-55d7-be5a-09856e8507f3,rcell,0,812-555-2871
+710e911f-3b9a-55d7-be5a-09856e8507f3,rplaces,0,"Works at a body shop on Scatterfield Rd, deer hunts on weekends"
+710e911f-3b9a-55d7-be5a-09856e8507f3,agencies.place,0,New Albany
+710e911f-3b9a-55d7-be5a-09856e8507f3,agencies.place,1,Floyd County
+4b2eef85-b94a-5580-89a8-4df887003527,pdob,0,1988-11-03
+4b2eef85-b94a-5580-89a8-4df887003527,prace,0,White
+4b2eef85-b94a-5580-89a8-4df887003527,phome,0,"staying with my brother, 149 Fry Rd, Carmel, IN 46042"
+4b2eef85-b94a-5580-89a8-4df887003527,pcell,0,317-555-6865
+4b2eef85-b94a-5580-89a8-4df887003527,preach,0,"text only, he checks my calls"
+4b2eef85-b94a-5580-89a8-4df887003527,rdob,0,1993-03-27
+4b2eef85-b94a-5580-89a8-4df887003527,raddr,0,"2305 Sheek Rd, Carmel, IN 46043"
+4b2eef85-b94a-5580-89a8-4df887003527,rrace,0,White
+4b2eef85-b94a-5580-89a8-4df887003527,rhair,0,blond
+4b2eef85-b94a-5580-89a8-4df887003527,reyes,0,hazel
+4b2eef85-b94a-5580-89a8-4df887003527,rheight,0,"5'9"""
+4b2eef85-b94a-5580-89a8-4df887003527,rweight,0,175
+4b2eef85-b94a-5580-89a8-4df887003527,rcell,0,317-555-3409
+4b2eef85-b94a-5580-89a8-4df887003527,rplaces,0,"Works from home, goes to the gym on Main St"
+4b2eef85-b94a-5580-89a8-4df887003527,agencies.place,0,Carmel
+4b2eef85-b94a-5580-89a8-4df887003527,agencies.place,1,Hamilton County
+35a1f70c-850d-5a70-a400-a0010fe9844f,pdob,0,1999-01-18
+35a1f70c-850d-5a70-a400-a0010fe9844f,prace,0,Middle Eastern / White
+35a1f70c-850d-5a70-a400-a0010fe9844f,phome,0,"315 W State St, Apt 408, Georgetown, IN 47106"
+35a1f70c-850d-5a70-a400-a0010fe9844f,privEmail,0,amira.almansoor@example.com
+35a1f70c-850d-5a70-a400-a0010fe9844f,pcell,0,812-555-1140
+35a1f70c-850d-5a70-a400-a0010fe9844f,preach,0,Text anytime; calls after 5:00 PM
+35a1f70c-850d-5a70-a400-a0010fe9844f,rdob,0,2007-09-04
+35a1f70c-850d-5a70-a400-a0010fe9844f,raddr,0,"2397 Salisbury St, Apt 12, Georgetown, IN 47106"
+35a1f70c-850d-5a70-a400-a0010fe9844f,rrace,0,White
+35a1f70c-850d-5a70-a400-a0010fe9844f,rhair,0,Dark brown
+35a1f70c-850d-5a70-a400-a0010fe9844f,reyes,0,Blue
+35a1f70c-850d-5a70-a400-a0010fe9844f,rheight,0,"6'2"""
+35a1f70c-850d-5a70-a400-a0010fe9844f,rweight,0,180 lbs
+35a1f70c-850d-5a70-a400-a0010fe9844f,rcell,0,812-555-4175
+35a1f70c-850d-5a70-a400-a0010fe9844f,remail,0,shawn.galloway05@example.com
+35a1f70c-850d-5a70-a400-a0010fe9844f,rplaces,0,Mechanical Engineering Building; CoRec gym evenings
+35a1f70c-850d-5a70-a400-a0010fe9844f,agencies.place,0,Georgetown
+35a1f70c-850d-5a70-a400-a0010fe9844f,agencies.place,1,Floyd County
+486697ff-036c-5176-96cf-4571e292b540,prace,0,Black
+486697ff-036c-5176-96cf-4571e292b540,pdob,0,2001-01-07
+486697ff-036c-5176-96cf-4571e292b540,pcell,0,574-555-0908
+486697ff-036c-5176-96cf-4571e292b540,rrace,0,Black
+486697ff-036c-5176-96cf-4571e292b540,rhair,0,dreads
+486697ff-036c-5176-96cf-4571e292b540,reyes,0,brown
+486697ff-036c-5176-96cf-4571e292b540,rcell,0,574-555-4285
+486697ff-036c-5176-96cf-4571e292b540,rplaces,0,Amazon warehouse in South Bend
+486697ff-036c-5176-96cf-4571e292b540,agencies.place,0,South Bend
+486697ff-036c-5176-96cf-4571e292b540,raddr,0,"7885 Stafford Rd, Apt 22, South Bend, IN 46668"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,pdob,0,1990-12-02
+99ea9572-c89a-5eb4-a551-85796bfd2c43,prace,0,Black
+99ea9572-c89a-5eb4-a551-85796bfd2c43,phome,0,"2415 S Rockport Rd, Apt 7, Warsaw, IN 46503"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,privEmail,0,nia.w92@example.com
+99ea9572-c89a-5eb4-a551-85796bfd2c43,pcell,0,574-555-1647
+99ea9572-c89a-5eb4-a551-85796bfd2c43,pwork,0,574-555-4542
+99ea9572-c89a-5eb4-a551-85796bfd2c43,preach,0,Weekdays 12:00 PM - 1:00 PM or after 5:30 PM
+99ea9572-c89a-5eb4-a551-85796bfd2c43,hhPeople.dob,0,2022-04-07
+99ea9572-c89a-5eb4-a551-85796bfd2c43,hhPeople.age,0,4
+99ea9572-c89a-5eb4-a551-85796bfd2c43,hhPeople.race,0,Black
+99ea9572-c89a-5eb4-a551-85796bfd2c43,hhPeople.dob,1,2024-01-16
+99ea9572-c89a-5eb4-a551-85796bfd2c43,hhPeople.age,1,2
+99ea9572-c89a-5eb4-a551-85796bfd2c43,hhPeople.race,1,Black
+99ea9572-c89a-5eb4-a551-85796bfd2c43,rdob,0,1987-07-05
+99ea9572-c89a-5eb4-a551-85796bfd2c43,raddr,0,"1120 W 6th St, Warsaw, IN 46504"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,rrace,0,Black
+99ea9572-c89a-5eb4-a551-85796bfd2c43,rhair,0,Black
+99ea9572-c89a-5eb4-a551-85796bfd2c43,reyes,0,Brown
+99ea9572-c89a-5eb4-a551-85796bfd2c43,rheight,0,"5'11"""
+99ea9572-c89a-5eb4-a551-85796bfd2c43,rweight,0,195 lbs
+99ea9572-c89a-5eb4-a551-85796bfd2c43,rcell,0,574-555-6610
+99ea9572-c89a-5eb4-a551-85796bfd2c43,rworkPh,0,574-555-6624
+99ea9572-c89a-5eb4-a551-85796bfd2c43,rplaces,0,"Warsaw Distribution Center, Curry Pike"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,agencies.place,0,Warsaw
+99ea9572-c89a-5eb4-a551-85796bfd2c43,agencies.place,1,Kosciusko County
+93139557-4d25-59c9-aab1-7f367889c194,pdob,0,1948-07-21
+93139557-4d25-59c9-aab1-7f367889c194,prace,0,White
+93139557-4d25-59c9-aab1-7f367889c194,phome,0,"1640 E Portage Ave, Valparaiso, IN 46315"
+93139557-4d25-59c9-aab1-7f367889c194,privEmail,0,rebecca.k52@example.com
+93139557-4d25-59c9-aab1-7f367889c194,pcell,0,219-555-1497
+93139557-4d25-59c9-aab1-7f367889c194,preach,0,Mornings 9:00 AM - 11:30 AM
+93139557-4d25-59c9-aab1-7f367889c194,npPeople.name,0,Alejandra Camila Castillo
+93139557-4d25-59c9-aab1-7f367889c194,npPeople.age,0,56
+93139557-4d25-59c9-aab1-7f367889c194,npPeople.race,0,Hispanic/Latina
+93139557-4d25-59c9-aab1-7f367889c194,rdob,0,1983-10-09
+93139557-4d25-59c9-aab1-7f367889c194,raddr,0,"914 W LaSalle Ave, Valparaiso, IN 46301"
+93139557-4d25-59c9-aab1-7f367889c194,rrace,0,White
+93139557-4d25-59c9-aab1-7f367889c194,rhair,0,Light brown
+93139557-4d25-59c9-aab1-7f367889c194,reyes,0,Hazel
+93139557-4d25-59c9-aab1-7f367889c194,rheight,0,"5'8"""
+93139557-4d25-59c9-aab1-7f367889c194,rweight,0,165 lbs
+93139557-4d25-59c9-aab1-7f367889c194,rcell,0,219-555-3292
+93139557-4d25-59c9-aab1-7f367889c194,agencies.place,0,Valparaiso
+93139557-4d25-59c9-aab1-7f367889c194,agencies.place,1,Porter County
+a7f715c6-8725-51f0-87b9-d0aafa7634af,pdob,0,1994-08-25
+a7f715c6-8725-51f0-87b9-d0aafa7634af,prace,0,Black
+a7f715c6-8725-51f0-87b9-d0aafa7634af,phome,0,"4632 Lincoln Ave, Bloomington, IN 47414"
+a7f715c6-8725-51f0-87b9-d0aafa7634af,pcell,0,812-555-3705
+a7f715c6-8725-51f0-87b9-d0aafa7634af,preach,0,after 3 when im off work
+a7f715c6-8725-51f0-87b9-d0aafa7634af,hhPeople.dob,0,2016-02-05
+a7f715c6-8725-51f0-87b9-d0aafa7634af,hhPeople.age,0,10
+a7f715c6-8725-51f0-87b9-d0aafa7634af,hhPeople.race,0,Black
+a7f715c6-8725-51f0-87b9-d0aafa7634af,rdob,0,1985-12-22
+a7f715c6-8725-51f0-87b9-d0aafa7634af,raddr,0,"4632 Lincoln Ave, Bloomington, IN 47414"
+a7f715c6-8725-51f0-87b9-d0aafa7634af,rrace,0,Black
+a7f715c6-8725-51f0-87b9-d0aafa7634af,rhair,0,"black, short"
+a7f715c6-8725-51f0-87b9-d0aafa7634af,reyes,0,brown
+a7f715c6-8725-51f0-87b9-d0aafa7634af,rheight,0,"6'1"""
+a7f715c6-8725-51f0-87b9-d0aafa7634af,rweight,0,230
+a7f715c6-8725-51f0-87b9-d0aafa7634af,rscars,0,tattoo of MJs name on his neck
+a7f715c6-8725-51f0-87b9-d0aafa7634af,rcell,0,812-555-0625
+a7f715c6-8725-51f0-87b9-d0aafa7634af,rplaces,0,"Toyota plant in Princeton, 1st shift"
+a7f715c6-8725-51f0-87b9-d0aafa7634af,agencies.place,0,Bloomington
+a7f715c6-8725-51f0-87b9-d0aafa7634af,agencies.place,1,Monroe County
+d132aadf-5571-5a1c-94cc-2d81099a34ff,pdob,0,2000-05-18
+d132aadf-5571-5a1c-94cc-2d81099a34ff,prace,0,White
+d132aadf-5571-5a1c-94cc-2d81099a34ff,phome,0,"900 W University Ave, Apt 3, Elkhart, IN 46503"
+d132aadf-5571-5a1c-94cc-2d81099a34ff,pcell,0,574-555-5897
+d132aadf-5571-5a1c-94cc-2d81099a34ff,rrace,0,White
+d132aadf-5571-5a1c-94cc-2d81099a34ff,rhair,0,brown
+d132aadf-5571-5a1c-94cc-2d81099a34ff,rcell,0,574-555-8984
+d132aadf-5571-5a1c-94cc-2d81099a34ff,agencies.place,0,Elkhart
+d132aadf-5571-5a1c-94cc-2d81099a34ff,raddr,0,"dont know exact, somewhere near Ball State campus"
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,pdob,0,1985-05-16
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,prace,0,White
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,phome,0,"4124 Cedarbrook Dr, Russiaville, IN 46974"
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,privEmail,0,amanda.k84@example.com
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,pcell,0,765-555-9055
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,preach,0,Weekdays 8:00 AM - 6:00 PM
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,rdob,0,1983-01-01
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,raddr,0,"3341 Cedarbrook Dr, Russiaville, IN 46974"
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,rrace,0,White
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,rhair,0,Brown
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,reyes,0,Brown
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,rheight,0,"5'11"""
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,rweight,0,200 lbs
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,rcell,0,765-555-6684
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,agencies.place,0,Russiaville
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,agencies.place,1,Howard County
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,pdob,0,1988-10-04
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,prace,0,Hispanic
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,phome,0,"2153 Holmans Ln, Merrillville, IN 46430"
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,pcell,0,219-555-7135
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,preach,0,mornings when he is at work
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,hhPeople.dob,0,2015-04-01
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,hhPeople.age,0,11
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,hhPeople.race,0,Hispanic
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rdob,0,1986-01-11
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,raddr,0,"2153 Holmans Ln, Merrillville, IN 46430"
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rrace,0,Hispanic
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rhair,0,black
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,reyes,0,brown
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rheight,0,"5'7"""
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rweight,0,180
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rplaces,0,"construction jobs, drives white Silverado"
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,agencies.place,0,Merrillville
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,agencies.place,1,Lake County

@@ -1,0 +1,189 @@
+filing_id,question_id,row_index,value
+1,pdob,0,1991-04-12
+1,prace,0,Asian
+1,phome,0,"1420 Maple Crest Ln, Fort Wayne, IN 46805"
+1,privEmail,0,maya.private01@example.com
+1,pcell,0,260-555-0114
+1,preach,0,Weekdays 9:00 AM - 4:00 PM
+1,hhPeople.dob,0,2020-06-18
+1,hhPeople.age,0,6
+1,hhPeople.race,0,Multiracial
+1,raddr,0,"815 Birchwood Ct, Apt 3B, Fort Wayne, IN 46815"
+1,rrace,0,White
+1,rhair,0,Brown
+1,reyes,0,Hazel
+1,rheight,0,"5'11"""
+1,rweight,0,190 lbs
+1,rcell,0,260-555-0192
+1,rplaces,0,"Midwest Logistics Warehouse, 4900 Industrial Rd, Fort Wayne, IN (2nd shift)"
+1,agencies.place,0,Fort Wayne
+1,agencies.place,1,Allen County
+2,pdob,0,1995-11-08
+2,prace,0,Hispanic/Latina
+2,phome,0,"412 Lindenwood Ave, Fort Wayne, IN 46807"
+2,privEmail,0,elena.m95@example.com
+2,pcell,0,260-555-0177
+2,preach,0,Afternoons after 2:00 PM
+2,rdob,0,1994-03-15
+2,rrace,0,Black
+2,rhair,0,Black
+2,reyes,0,Brown
+2,rheight,0,"6'0"""
+2,rweight,0,205 lbs
+2,rscars,0,Tribal tattoo on left forearm
+2,rcell,0,260-555-0131
+2,rplaces,0,Auto repair shops along Coldwater Rd; drives a silver Ford F-150
+2,agencies.place,0,Fort Wayne
+3,prace,0,Hispanic/Latina
+3,phome,0,"5410 N College Ave, Apt 2C, Indianapolis, IN 46220"
+3,privEmail,0,rachel.d.priv@example.com
+3,pcell,0,317-555-0162
+3,preach,0,Anytime between 8:00 AM and 6:00 PM
+3,rdob,0,1982-08-27
+3,raddr,0,"7742 E Washington St, Apt 104, Indianapolis, IN 46219"
+3,rrace,0,White
+3,rhair,0,Graying brown
+3,reyes,0,Blue
+3,rheight,0,"5'10"""
+3,rweight,0,215 lbs
+3,rcell,0,317-555-0198
+3,rworkPh,0,317-555-0109
+3,rplaces,0,Frequent visitor at Eastside Fitness on Shadeland Ave
+3,agencies.place,0,Indianapolis
+3,agencies.place,1,Marion County
+4,pdob,0,1988-01-30
+4,prace,0,Asian
+4,privEmail,0,priya.safe04@example.com
+4,pcell,0,260-555-0183
+4,preach,0,Mornings 8:30 AM - 12:00 PM
+4,hhPeople.dob,0,2018-05-14
+4,hhPeople.age,0,8
+4,hhPeople.race,0,Asian
+4,hhPeople.dob,1,2021-09-03
+4,hhPeople.age,1,5
+4,hhPeople.race,1,Asian
+4,rdob,0,1986-06-15
+4,rssn,0,900-14-4482
+4,raddr,0,"5510 Oakridge Blvd, Fort Wayne, IN 46835"
+4,rrace,0,Asian
+4,rhair,0,Black
+4,reyes,0,Brown
+4,rheight,0,"5'9"""
+4,rweight,0,175 lbs
+4,rcell,0,260-555-0144
+4,rworkPh,0,260-555-0190
+4,rplaces,0,"Summit Tech Solutions, 2100 Coliseum Blvd, Fort Wayne, IN"
+4,agencies.place,0,Fort Wayne
+4,agencies.place,1,Allen County
+5,pdob,0,1975-03-22
+5,prace,0,White
+5,phome,0,"6814 Harrison St, Merrillville, IN 46410"
+5,privEmail,0,kevin.brooks75@example.com
+5,pcell,0,219-555-0126
+5,npPeople.name,0,David Alan Miller
+5,npPeople.age,0,49
+5,npPeople.race,0,White
+5,rdob,0,1979-05-10
+5,raddr,0,"6818 Harrison St, Merrillville, IN 46410"
+5,rrace,0,White
+5,rhair,0,Blonde
+5,reyes,0,Green
+5,rheight,0,"6'1"""
+5,rweight,0,220 lbs
+5,rcell,0,219-555-0158
+5,agencies.place,0,Merrillville
+6,pdob,0,1993-07-19
+6,prace,0,White
+6,phome,0,"11805 Westfield Blvd, Carmel, IN 46032"
+6,privEmail,0,claire.f93@example.com
+6,pcell,0,317-555-0141
+6,preach,0,Weekdays 10:00 AM - 5:00 PM
+6,rdob,0,1975-10-04
+6,rssn,0,900-22-7731
+6,raddr,0,"9420 Allisonville Rd, Apt 210, Fishers, IN 46038"
+6,rrace,0,White
+6,rhair,0,Bald
+6,reyes,0,Brown
+6,rheight,0,"5'10"""
+6,rweight,0,185 lbs
+6,rplaces,0,"Registered parole residence in Fishers, IN"
+6,agencies.place,0,Carmel
+6,agencies.place,1,Hamilton County
+7,pdob,0,2005-02-11
+7,prace,0,Middle Eastern / White
+7,phome,0,"315 W State St, Apt 408, West Lafayette, IN 47906"
+7,privEmail,0,nadia.almansoor@example.com
+7,pcell,0,765-555-0137
+7,preach,0,Text anytime; calls after 5:00 PM
+7,rdob,0,2005-09-28
+7,raddr,0,"820 Salisbury St, Apt 12, West Lafayette, IN 47906"
+7,rrace,0,White
+7,rhair,0,Dark brown
+7,reyes,0,Blue
+7,rheight,0,"6'2"""
+7,rweight,0,180 lbs
+7,rcell,0,765-555-0188
+7,remail,0,caleb.henderson05@example.com
+7,rplaces,0,Mechanical Engineering Building; CoRec gym evenings
+7,agencies.place,0,West Lafayette
+7,agencies.place,1,Tippecanoe County
+8,pdob,0,1992-12-05
+8,prace,0,Black
+8,phome,0,"2415 S Rockport Rd, Apt 7, Bloomington, IN 47403"
+8,privEmail,0,tasha.w92@example.com
+8,pcell,0,812-555-0119
+8,pwork,0,812-555-0164
+8,preach,0,Weekdays 12:00 PM - 1:00 PM or after 5:30 PM
+8,hhPeople.dob,0,2022-04-10
+8,hhPeople.age,0,4
+8,hhPeople.race,0,Black
+8,hhPeople.dob,1,2024-01-19
+8,hhPeople.age,1,2
+8,hhPeople.race,1,Black
+8,rdob,0,1991-07-08
+8,raddr,0,"1120 W 6th St, Bloomington, IN 47404"
+8,rrace,0,Black
+8,rhair,0,Black
+8,reyes,0,Brown
+8,rheight,0,"5'11"""
+8,rweight,0,195 lbs
+8,rcell,0,812-555-0172
+8,rworkPh,0,812-555-0149
+8,rplaces,0,"Bloomington Distribution Center, Curry Pike"
+8,agencies.place,0,Bloomington
+8,agencies.place,1,Monroe County
+9,pdob,0,1952-08-14
+9,prace,0,White
+9,phome,0,"1640 E Mishawaka Ave, South Bend, IN 46615"
+9,privEmail,0,evelyn.k52@example.com
+9,pcell,0,574-555-0155
+9,preach,0,Mornings 9:00 AM - 11:30 AM
+9,npPeople.name,0,Maria Elena Gomez
+9,npPeople.age,0,56
+9,npPeople.race,0,Hispanic/Latina
+9,rdob,0,1988-11-02
+9,raddr,0,"914 W LaSalle Ave, South Bend, IN 46601"
+9,rrace,0,White
+9,rhair,0,Light brown
+9,reyes,0,Hazel
+9,rheight,0,"5'8"""
+9,rweight,0,165 lbs
+9,rcell,0,574-555-0194
+9,agencies.place,0,South Bend
+9,agencies.place,1,St. Joseph County
+10,pdob,0,1984-07-04
+10,prace,0,White
+10,phome,0,"2904 Cedarbrook Dr, New Haven, IN 46774"
+10,privEmail,0,hannah.k84@example.com
+10,pcell,0,260-555-0148
+10,preach,0,Weekdays 8:00 AM - 6:00 PM
+10,rdob,0,1980-02-19
+10,raddr,0,"2908 Cedarbrook Dr, New Haven, IN 46774"
+10,rrace,0,White
+10,rhair,0,Brown
+10,reyes,0,Brown
+10,rheight,0,"5'11"""
+10,rweight,0,200 lbs
+10,rcell,0,260-555-0169
+10,agencies.place,0,New Haven
+10,agencies.place,1,Allen County

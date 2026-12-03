@@ -1,0 +1,1405 @@
+filing_id,question_id,record_no,value
+e31957a5-c78a-549e-9e97-c727e17289a8,county,0,Allen
+e31957a5-c78a-549e-9e97-c727e17289a8,pname,0,Maya Lin Carter
+e31957a5-c78a-549e-9e97-c727e17289a8,pubEmail,0,maya.carter.public@example.com
+e31957a5-c78a-549e-9e97-c727e17289a8,hhPeople.name,0,Leo Carter
+e31957a5-c78a-549e-9e97-c727e17289a8,rname,0,Marcus Daniel Vance
+e31957a5-c78a-549e-9e97-c727e17289a8,rage,0,37
+e31957a5-c78a-549e-9e97-c727e17289a8,caseRecords.name,0,In re Marriage of Carter and Vance
+e31957a5-c78a-549e-9e97-c727e17289a8,caseRecords.no,0,02D01-2408-DC-000912
+e31957a5-c78a-549e-9e97-c727e17289a8,caseRecords.where,0,"Allen County, IN"
+e31957a5-c78a-549e-9e97-c727e17289a8,inc.date,0,2026-11-12
+e31957a5-c78a-549e-9e97-c727e17289a8,inc.place,0,"1420 Maple Crest Ln, Fort Wayne, IN"
+e31957a5-c78a-549e-9e97-c727e17289a8,inc.what,0,"During custody exchange in the driveway, Marcus blocked my car with his truck, shouted that I would regret taking him to court, and slammed his fist into my driver-side window, cracking the glass."
+e31957a5-c78a-549e-9e97-c727e17289a8,inc.present,0,"Leo Carter (son, age 6)"
+e31957a5-c78a-549e-9e97-c727e17289a8,inc.date,1,2026-11-19
+e31957a5-c78a-549e-9e97-c727e17289a8,inc.place,1,"1420 Maple Crest Ln, Fort Wayne, IN"
+e31957a5-c78a-549e-9e97-c727e17289a8,inc.what,1,"Marcus came to my home unannounced at 10:30 PM, pounded on the front door for 15 minutes, and sent 14 text messages stating he would make sure I never feel safe in that house."
+e31957a5-c78a-549e-9e97-c727e17289a8,inc.present,1,"Leo Carter (son, age 6); neighbor saw him leave"
+e31957a5-c78a-549e-9e97-c727e17289a8,stayAddr,0,"1420 Maple Crest Ln, Fort Wayne, IN 46805"
+e31957a5-c78a-549e-9e97-c727e17289a8,stayHH,0,"Northcrest Elementary School, 5301 Archwood Ln, Fort Wayne, IN 46825"
+e31957a5-c78a-549e-9e97-c727e17289a8,parenting,0,Request supervised parenting time at a neutral exchange center until the family court reviews custody.
+e31957a5-c78a-549e-9e97-c727e17289a8,pubAddr,0,"PO Box 4021, Fort Wayne, IN 46801"
+e31957a5-c78a-549e-9e97-c727e17289a8,signName,0,Maya Lin Carter
+e31957a5-c78a-549e-9e97-c727e17289a8,signDate,0,2026-11-21
+ee98813e-a171-5ead-974f-de86b66abde0,county,0,Allen
+ee98813e-a171-5ead-974f-de86b66abde0,pname,0,Elena Sofia Morales
+ee98813e-a171-5ead-974f-de86b66abde0,rname,0,Trevor Ray Jenkins
+ee98813e-a171-5ead-974f-de86b66abde0,inc.date,0,2026-11-05
+ee98813e-a171-5ead-974f-de86b66abde0,inc.place,0,"Parking lot at 3820 Coldwater Rd, Fort Wayne, IN"
+ee98813e-a171-5ead-974f-de86b66abde0,inc.what,0,"After I ended our relationship, Trevor grabbed my wrist when I tried to walk to my car, leaving bruises, and took my keys until a coworker walked outside."
+ee98813e-a171-5ead-974f-de86b66abde0,inc.present,0,Coworker Denise Hall
+ee98813e-a171-5ead-974f-de86b66abde0,inc.date,1,2026-11-20
+ee98813e-a171-5ead-974f-de86b66abde0,inc.place,1,"412 Lindenwood Ave, Fort Wayne, IN"
+ee98813e-a171-5ead-974f-de86b66abde0,inc.what,1,Trevor followed my car home from work for 6 miles and left a note on my windshield saying he knows when I come and go.
+ee98813e-a171-5ead-974f-de86b66abde0,inc.present,1,No one else present
+ee98813e-a171-5ead-974f-de86b66abde0,stayAddr,0,"3820 Coldwater Rd, Fort Wayne, IN 46805"
+ee98813e-a171-5ead-974f-de86b66abde0,pubAddr,0,"c/o YWCA Northeast Indiana, 5920 Decatur Rd, Fort Wayne, IN 46816"
+ee98813e-a171-5ead-974f-de86b66abde0,signName,0,Elena Sofia Morales
+ee98813e-a171-5ead-974f-de86b66abde0,signDate,0,2026-11-22
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,county,0,Marion
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,pname,0,Rachel Anne Delgado
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,pubEmail,0,rachel.delgado.notices@example.com
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,rname,0,Gregory Paul Vancek
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.date,0,2026-11-02
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.place,0,"201 N Illinois St, Indianapolis, IN"
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.what,0,"After Gregory was terminated from our office, he waited by the parking garage exit and followed me three blocks while loudly demanding I speak with him."
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.present,0,Building security guard Sam Patel
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.date,1,2026-11-11
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.place,1,"5410 N College Ave, Indianapolis, IN"
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.what,1,I saw Gregory parked across the street from my apartment at 7:45 AM taking photos of my car. He drove off when I walked toward the front gate.
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.present,1,None
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.date,2,2026-11-21
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.place,2,"Broad Ripple Kroger, 6220 Guilford Ave, Indianapolis, IN"
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.what,2,Gregory approached me inside the grocery store and whispered that changing my phone number would not hide me from him.
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,inc.present,2,Store cashier and nearby shoppers
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,stayAddr,0,"201 N Illinois St, Suite 1100, Indianapolis, IN 46204"
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,pubAddr,0,"201 N Illinois St, Suite 1100, Indianapolis, IN 46204"
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,signName,0,Rachel Anne Delgado
+d2a9a269-3a2e-5bdb-b84e-fd00e6e2c0bb,signDate,0,2026-11-23
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,county,0,Allen
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,pname,0,Priya Sharma Mehta
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,hhPeople.name,0,Ananya Mehta
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,hhPeople.name,1,Diya Mehta
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,rname,0,Rohan Vikram Mehta
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,caseRecords.name,0,State of Indiana v. Rohan Mehta
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,caseRecords.no,0,02D05-2611-CM-004118
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,caseRecords.where,0,"Allen County, IN"
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,inc.date,0,2026-11-16
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,inc.place,0,"5510 Oakridge Blvd, Fort Wayne, IN"
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,inc.what,0,"Rohan threw a wooden dining chair across the living room toward me while our daughters were present, then kicked our family dog against the hallway wall to scare us into silence."
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,inc.present,0,Ananya Mehta (8) and Diya Mehta (5)
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,inc.date,1,2026-11-23
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,inc.place,1,"5510 Oakridge Blvd, Fort Wayne, IN"
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,inc.what,1,Rohan pulled his handgun out of the bedroom closet safe during an argument and threatened that nobody would leave the house alive if I filed for divorce. Police responded and arrested him.
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,inc.present,1,"Ananya Mehta (8), Diya Mehta (5), Fort Wayne Police officers"
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,owners,0,Priya Sharma Mehta and Rohan Vikram Mehta (joint mortgage)
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,evictAddr,0,"5510 Oakridge Blvd, Fort Wayne, IN 46835"
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,animals.name,0,Milo
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,animals.type,0,4-year-old dog
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,animals.breed,0,"Medium, Golden Retriever mix"
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,animals.color,0,Light tan with white chest
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,firearms.item,0,Black 9mm semi-automatic handgun kept in master bedroom closet safe
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,firearms.item,1,12-gauge pump shotgun stored in garage cabinet
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,phones.num,0,260-555-0183 (used by Priya Sharma Mehta)
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,phones.provider,0,Verizon Wireless
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,phones.holder,0,Rohan Vikram Mehta
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,pubAddr,0,"PO Box 8812, Fort Wayne, IN 46898"
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,signName,0,Priya Sharma Mehta
+ff46876e-ea09-5ede-9d56-c33ac8ebcff2,signDate,0,2026-11-24
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,county,0,Lake
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,pname,0,Kevin Thomas Brooks
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,rname,0,Jordan Michael Ellis
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,inc.date,0,2026-11-08
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,inc.place,0,"6814 Harrison St, Merrillville, IN"
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,inc.what,0,Jordan stood on the property line for 20 minutes shining a high-powered flashlight into my living room windows and yelling obscenities after I asked him to stop dumping yard waste on my lawn.
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,inc.present,0,Roommate David Miller
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,inc.date,1,2026-11-17
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,inc.place,1,"6814 Harrison St, Merrillville, IN"
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,inc.what,1,Jordan posted my home phone number and false accusations on three neighborhood Facebook groups and left 9 voicemails threatening to make my life miserable until I move.
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,inc.present,1,None
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,stayAddr,0,"6814 Harrison St, Merrillville, IN 46410"
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,signName,0,Kevin Thomas Brooks
+41a30d97-f0f1-5952-9dde-efdb59b5b3a3,signDate,0,2026-11-25
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,county,0,Hamilton
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,pname,0,Claire Elizabeth Foster
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,pubEmail,0,claire.foster.court@example.com
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,rname,0,Victor Owen Halstead
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,convCause,0,29D02-1904-F3-002841
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,convCourt,0,Hamilton Superior Court 2
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,convState,0,Indiana
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,convDate,0,2020-02-14
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,caseRecords.name,0,State of Indiana v. Victor Halstead
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,caseRecords.no,0,29D02-1904-F3-002841
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,caseRecords.where,0,"Hamilton County, IN"
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,inc.date,0,2019-03-29
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,inc.place,0,"Carmel, IN"
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,inc.what,0,Respondent was convicted of a sex offense against me in Cause No. 29D02-1904-F3-002841 and is required to register as a lifetime sex offender. He is scheduled for parole release next month and sent a letter to my parents asking for my current address.
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,inc.present,0,N/A (conviction on court record)
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,stayAddr,0,"11805 Westfield Blvd, Carmel, IN 46032"
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,otherReliefText,0,Prohibit respondent from contacting my parents or third parties to locate my address.
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,pubAddr,0,"PO Box 1924, Carmel, IN 46082"
+de956f1c-96e8-5c37-b01e-ae2b75d64bc1,signDate,0,2026-11-26
+483521d0-997d-5f43-9b34-c3636605a221,county,0,Tippecanoe
+483521d0-997d-5f43-9b34-c3636605a221,pname,0,Nadia Simone Al-Mansoor
+483521d0-997d-5f43-9b34-c3636605a221,rname,0,Caleb Reed Henderson
+483521d0-997d-5f43-9b34-c3636605a221,schoolName,0,Purdue University - West Lafayette
+483521d0-997d-5f43-9b34-c3636605a221,schoolCorp,0,Purdue University
+483521d0-997d-5f43-9b34-c3636605a221,inc.date,0,2026-11-10
+483521d0-997d-5f43-9b34-c3636605a221,inc.place,0,"Hicks Undergraduate Library, West Lafayette, IN"
+483521d0-997d-5f43-9b34-c3636605a221,inc.what,0,"Caleb waited outside my evening lab even though he is not in the class, followed me into the library basement, and blocked my study booth until I called campus security."
+483521d0-997d-5f43-9b34-c3636605a221,inc.present,0,Classmate Grace Kim
+483521d0-997d-5f43-9b34-c3636605a221,inc.date,1,2026-11-24
+483521d0-997d-5f43-9b34-c3636605a221,inc.place,1,"315 W State St, West Lafayette, IN"
+483521d0-997d-5f43-9b34-c3636605a221,inc.what,1,"My phone alerted me that an unknown AirTag had been moving with my backpack for two days. Police matched it to Caleb, and he emailed me from a new account saying he knew I was in my dorm."
+483521d0-997d-5f43-9b34-c3636605a221,inc.present,1,Purdue Police officer
+483521d0-997d-5f43-9b34-c3636605a221,stayAddr,0,"504 W State St, West Lafayette, IN 47907"
+483521d0-997d-5f43-9b34-c3636605a221,pubAddr,0,"101 N Grant St, Box 412, West Lafayette, IN 47906"
+483521d0-997d-5f43-9b34-c3636605a221,signName,0,Nadia Simone Al-Mansoor
+483521d0-997d-5f43-9b34-c3636605a221,signDate,0,2026-11-27
+b93ef0ef-acec-5f12-b152-583d46a9136b,county,0,Monroe
+b93ef0ef-acec-5f12-b152-583d46a9136b,pname,0,Tasha Renee Williams
+b93ef0ef-acec-5f12-b152-583d46a9136b,pubEmail,0,tasha.williams.court@example.com
+b93ef0ef-acec-5f12-b152-583d46a9136b,hhPeople.name,0,Jalen Williams
+b93ef0ef-acec-5f12-b152-583d46a9136b,hhPeople.name,1,Zoe Williams
+b93ef0ef-acec-5f12-b152-583d46a9136b,rname,0,Derrick Lamar Grant
+b93ef0ef-acec-5f12-b152-583d46a9136b,caseRecords.name,0,In re Paternity of Jalen Williams
+b93ef0ef-acec-5f12-b152-583d46a9136b,caseRecords.no,0,53C07-2206-JP-000314
+b93ef0ef-acec-5f12-b152-583d46a9136b,caseRecords.where,0,"Monroe County, IN"
+b93ef0ef-acec-5f12-b152-583d46a9136b,caseRecords.name,1,In re Paternity of Zoe Williams
+b93ef0ef-acec-5f12-b152-583d46a9136b,caseRecords.no,1,53C07-2401-JP-000088
+b93ef0ef-acec-5f12-b152-583d46a9136b,caseRecords.where,1,"Monroe County, IN"
+b93ef0ef-acec-5f12-b152-583d46a9136b,inc.date,0,2026-11-15
+b93ef0ef-acec-5f12-b152-583d46a9136b,inc.place,0,"2415 S Rockport Rd, Bloomington, IN"
+b93ef0ef-acec-5f12-b152-583d46a9136b,inc.what,0,"Derrick pushed me into the kitchen counter during an argument about rent, spraining my wrist, and smashed my laptop on the floor."
+b93ef0ef-acec-5f12-b152-583d46a9136b,inc.present,0,Jalen Williams (4) and Zoe Williams (2)
+b93ef0ef-acec-5f12-b152-583d46a9136b,inc.date,1,2026-11-27
+b93ef0ef-acec-5f12-b152-583d46a9136b,inc.place,1,"2415 S Rockport Rd, Bloomington, IN"
+b93ef0ef-acec-5f12-b152-583d46a9136b,inc.what,1,"Derrick returned to the apartment after moving out, kicked in the locked back door frame, and threatened to take the car if I did not let him stay."
+b93ef0ef-acec-5f12-b152-583d46a9136b,inc.present,1,"Jalen Williams (4), Zoe Williams (2)"
+b93ef0ef-acec-5f12-b152-583d46a9136b,stayAddr,0,"2415 S Rockport Rd, Apt 7, Bloomington, IN 47403"
+b93ef0ef-acec-5f12-b152-583d46a9136b,possHome,0,"2415 S Rockport Rd, Apt 7, Bloomington, IN 47403"
+b93ef0ef-acec-5f12-b152-583d46a9136b,possCar,0,"2019 Honda Civic, dark gray, Indiana plate 842KLM"
+b93ef0ef-acec-5f12-b152-583d46a9136b,possItems,0,"Children's car seats, birth certificates, and my work laptop"
+b93ef0ef-acec-5f12-b152-583d46a9136b,parenting,0,Temporary suspension of overnight visits; daytime exchanges at Bloomington Police lobby.
+b93ef0ef-acec-5f12-b152-583d46a9136b,exMedical,0,385.00
+b93ef0ef-acec-5f12-b152-583d46a9136b,exRepair,0,620.00
+b93ef0ef-acec-5f12-b152-583d46a9136b,pubAddr,0,"2415 S Rockport Rd, Apt 7, Bloomington, IN 47403"
+b93ef0ef-acec-5f12-b152-583d46a9136b,signName,0,Tasha Renee Williams
+696e15c7-647f-530f-be83-ffd51f924188,county,0,St. Joseph
+696e15c7-647f-530f-be83-ffd51f924188,pname,0,Evelyn Ruth Kowalczyk
+696e15c7-647f-530f-be83-ffd51f924188,rname,0,Brandon Scott Kowalczyk
+696e15c7-647f-530f-be83-ffd51f924188,inc.date,0,2026-11-18
+696e15c7-647f-530f-be83-ffd51f924188,inc.place,0,"1640 E Mishawaka Ave, South Bend, IN"
+696e15c7-647f-530f-be83-ffd51f924188,inc.what,0,"My nephew Brandon came to my house demanding money, shoved my home health aide into the hallway wall when she asked him to leave, and shouted that he would burn the porch down."
+696e15c7-647f-530f-be83-ffd51f924188,inc.present,0,Home health aide Maria Gomez
+696e15c7-647f-530f-be83-ffd51f924188,inc.date,1,2026-11-26
+696e15c7-647f-530f-be83-ffd51f924188,inc.place,1,"1640 E Mishawaka Ave, South Bend, IN"
+696e15c7-647f-530f-be83-ffd51f924188,inc.what,1,My neighbor told me she saw Brandon trying the side garage window at 2:00 AM and left a threatening note taped to my mailbox demanding cash by Friday.
+696e15c7-647f-530f-be83-ffd51f924188,inc.present,1,Neighbor Patricia O'Neill
+696e15c7-647f-530f-be83-ffd51f924188,stayAddr,0,"1640 E Mishawaka Ave, South Bend, IN 46615"
+696e15c7-647f-530f-be83-ffd51f924188,pubAddr,0,"1640 E Mishawaka Ave, South Bend, IN 46615"
+696e15c7-647f-530f-be83-ffd51f924188,affiants.name,0,Patricia O'Neill
+696e15c7-647f-530f-be83-ffd51f924188,signName,0,Evelyn Ruth Kowalczyk
+696e15c7-647f-530f-be83-ffd51f924188,signDate,0,2026-11-29
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,county,0,Allen
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,pname,0,Hannah Marie Kowalski
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,rname,0,Derek Wayne Holloway
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,inc.date,0,2026-11-22
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,inc.place,0,"2904 Cedarbrook Dr, New Haven, IN"
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,inc.what,0,"Derek followed me down the block while I walked my dog at dusk, shouting that he watches my back porch every night and knows when I am home alone."
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,inc.present,0,None
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,inc.date,1,2026-11-30
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,inc.place,1,"2904 Cedarbrook Dr, New Haven, IN"
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,inc.what,1,"Around 9:45 PM, Derek came onto my back porch, forced open my latched screen door, and stepped into my kitchen yelling at me until I dialed 911."
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,inc.present,1,None; New Haven Police arrived at 9:55 PM
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,stayAddr,0,"2904 Cedarbrook Dr, New Haven, IN 46774"
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,pubAddr,0,"2904 Cedarbrook Dr, New Haven, IN 46774"
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,signName,0,Hannah Marie Kowalski
+caff7f8a-1645-5517-b6f4-9ca7f0695b80,signDate,0,2026-12-01
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,county,0,Vanderburgh
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,pname,0,Shaniqua Dawn Porter
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,hhPeople.name,0,Marcus Porter Jr
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,rname,0,Marcus Anthony Porter
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,stayAddr,0,my house
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,evictAddr,0,"1517 Lincoln Ave, Evansville, IN 47714"
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,owners,0,"me, the lease is only in my name"
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,parenting,0,he can see MJ on saturdays at his moms house but not overnight
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,pubAddr,0,"PO Box 3381, Evansville, IN 47733"
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,signName,0,Shaniqua D Porter
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,inc.date,0,2026-11-29
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,inc.place,0,our house
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,inc.what,0,"Marcus came home drunk around midnight and started going through my phone. When I tried to take it back he choked me against the fridge until I couldnt breathe and said if I ever left he would find me. MJ woke up and came in the kitchen and he let go. I have marks on my neck, my sister took pictures the next morning. He has put his hands on me before but never like this."
+d4927ce1-8de0-5fa7-b3a2-2f68ef20cfae,inc.present,0,my son MJ (10)
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,county,0,Vigo
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,pname,0,Dolores Jean Whitfield
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,rname,0,Gary Lee Whitfield
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,caseRecords.name,0,State of Indiana v. Gary Whitfield
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,caseRecords.no,0,84D01-2609-CM-002271
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,caseRecords.where,0,"Vigo County, Indiana"
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,stayAddr,0,"2210 N 9th St, Terre Haute, IN 47804"
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,evictAddr,0,"2210 N 9th St, Terre Haute, IN 47804"
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,owners,0,"I own the house, it is paid off"
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,exRepair,0,450.00
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,pubAddr,0,"c/o Council on Domestic Abuse, PO Box 392, Terre Haute, IN 47808"
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,signName,0,Dolores Jean Whitfield
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,signDate,0,2026-11-18
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,inc.date,0,"September and again November 14, 2026"
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,inc.place,0,My home
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,inc.what,0,"My son Gary moved back in with me two years ago after he lost his job. He takes money from my purse and my checking account. In September he pushed me down when I would not give him my debit card and I broke my wrist, he was arrested for that but he came back after he got out. On November 14 he threw the TV off the stand and broke it and told me I better not testify against him or I will be sorry. My daughter Janet stays with me now some nights because I am afraid to be alone with him. I am 77 and I just want to live in my own house in peace."
+f96d10e3-3ce9-5113-8742-08d4ded21cfa,inc.present,0,My daughter Janet was there on November 14
+39f366f7-e51c-5aba-84b8-3222ff58a282,county,0,Delaware
+39f366f7-e51c-5aba-84b8-3222ff58a282,pname,0,Kayla Jo Simmons
+39f366f7-e51c-5aba-84b8-3222ff58a282,rname,0,Tyler (dont know last name)
+39f366f7-e51c-5aba-84b8-3222ff58a282,rage,0,mid 20s
+39f366f7-e51c-5aba-84b8-3222ff58a282,stayAddr,0,my apartment
+39f366f7-e51c-5aba-84b8-3222ff58a282,pubAddr,0,"PO Box 2210, Muncie, IN 47307"
+39f366f7-e51c-5aba-84b8-3222ff58a282,signName,0,Kayla Simmons
+39f366f7-e51c-5aba-84b8-3222ff58a282,signDate,0,12/1/2026
+39f366f7-e51c-5aba-84b8-3222ff58a282,inc.date,0,idk the last few weeks
+39f366f7-e51c-5aba-84b8-3222ff58a282,inc.place,0,muncie
+39f366f7-e51c-5aba-84b8-3222ff58a282,inc.what,0,he keeps texting me and showing up at my job and my apartment I told him stop
+39f366f7-e51c-5aba-84b8-3222ff58a282,inc.present,0,nobody
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,county,0,Clark
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,pname,0,Guadalupe Reyes Ortiz
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,hhPeople.name,0,Sofia Ortiz Reyes
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,rname,0,Javier Ortiz Medina
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,stayAddr,0,our house
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,evictAddr,0,"our house, Jeffersonville"
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,owners,0,"we rent, both names on lease"
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,signName,0,Guadalupe Reyes Ortiz
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,signDate,0,2026-12-02
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,inc.date,0,2026-11-28
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,inc.place,0,our house in Jeffersonville
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,inc.what,0,"My husband Javier he drink every weekend and when he drink he get very angry. Friday night 28 of November he come home late and the food was cold and he start to yell me. He take my arm very hard and push me to the wall and slap my face two times. My daughter Sofia she see everything and she cry and he tell her go to your room. He say if I call police he will take Sofia to Mexico and I will never see her again. Before this one, in the summer he hit me too but I dont call nobody because I was afraid. I dont work so I dont have money for to leave. I want he leave the house and I stay with my daughter. Sorry for my english."
+2d521ff5-a424-5b0e-9ee7-0f63ee050b07,inc.present,0,my daughter Sofia 11 years
+905a2aa9-7439-5e24-8581-aa01fec5aa31,county,0,Elkhart
+905a2aa9-7439-5e24-8581-aa01fec5aa31,pname,0,Luis Fernando Castillo
+905a2aa9-7439-5e24-8581-aa01fec5aa31,pubEmail,0,lcastillo.filings@example.com
+905a2aa9-7439-5e24-8581-aa01fec5aa31,rname,0,Dale Raymond Hostetler
+905a2aa9-7439-5e24-8581-aa01fec5aa31,stayAddr,0,"Forest River plant, County Rd 6, Elkhart, IN"
+905a2aa9-7439-5e24-8581-aa01fec5aa31,pubAddr,0,"PO Box 1188, Goshen, IN 46527"
+905a2aa9-7439-5e24-8581-aa01fec5aa31,signName,0,Luis F. Castillo
+905a2aa9-7439-5e24-8581-aa01fec5aa31,signDate,0,2026-11-20
+905a2aa9-7439-5e24-8581-aa01fec5aa31,inc.date,0,"Started in August, worst on Nov 3 and Nov 17"
+905a2aa9-7439-5e24-8581-aa01fec5aa31,inc.place,0,Work and online
+905a2aa9-7439-5e24-8581-aa01fec5aa31,inc.what,0,"Dale has made comments about me and my family since August, calling us illegals and saying we should go back. HR moved him to another line but it didnt stop. Nov 3 he waited at my car after shift and said he knows where I live and what my wife drives. Nov 17 he made a fake facebook page with my picture and posted that I steal from the company, my coworkers sent it to me. I reported to HR again and they said it is outside work so they cant do anything. I dont want to fight him, I just want him to leave me alone."
+905a2aa9-7439-5e24-8581-aa01fec5aa31,inc.present,0,Coworker Ray Mullins saw him at my car on Nov 3
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,county,0,Porter
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,pname,0,Ethan James Kowalski
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,rname,0,Brianna Nicole Strand
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,schoolName,0,Valparaiso University
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,schoolCorp,0,Valparaiso University
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,stayAddr,0,"Valparaiso University campus, 1700 Chapel Dr, Valparaiso, IN 46383"
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,pubAddr,0,"1509 Chapel Dr, Box 2290, Valparaiso, IN 46383"
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,signName,0,Ethan Kowalski
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,signDate,0,2026-11-24
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,inc.date,0,11/9
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,inc.place,0,her dorm
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,inc.what,0,we broke up and when I went to get my stuff she threw my laptop at my head and scratched my face. I didnt hit her back. her roommate saw
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,inc.present,0,her roommate
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,inc.date,1,nov 10 to now
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,inc.place,1,campus + insta
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,inc.what,1,she made like 6 fake instagram accounts to message me after I blocked her. she shows up outside my classes. she told my friends she would make sure I get kicked out of school. people dont take it serious because Im a guy but I dont feel safe
+6b23c5b3-10d0-57f9-970a-eded34cb5fb2,inc.present,1,friends have seen the messages
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,county,0,Madison
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,pname,0,Rebecca Lynn Hart
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,pubEmail,0,rhart.legal@example.com
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,rname,0,Steven Michael Hart
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,caseRecords.name,0,In re the Marriage of Hart
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,caseRecords.no,0,48C03-2503-DC-000417
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,caseRecords.where,0,"Madison County, IN"
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,stayAddr,0,"Community Hospital Anderson, 1515 N Madison Ave, Anderson, IN 46011"
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,firearms.item,0,"Several hunting rifles and at least one pistol, kept at his house"
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,pubAddr,0,"PO Box 911, Anderson, IN 46015"
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,signName,0,Rebecca L. Hart
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,signDate,0,2026-11-26
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,inc.date,0,2026-10-30
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,inc.place,0,Hospital parking garage
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,inc.what,0,Our divorce was final in June. Since then Steven has shown up places he has no reason to be. On October 30 I came out after my night shift and he was sitting on the hood of my car in the employee garage. He said he was just checking on me. He doesnt work there and the garage needs a badge.
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,inc.present,0,Security guard came over after
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,inc.date,1,"Around Nov 15, maybe the 16th"
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,inc.place,1,My house
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,inc.what,1,I found a GPS tracker under my rear bumper. My mechanic found it when I had my tires done. The only person who has been near my car is Steven. He has also texted me pictures of my house from the street at night with no words. He owns a lot of guns and he knows my schedule better than I do. I am scared he is building up to something.
+7a6fd9a1-8cac-59b0-b892-9f31d6521c49,inc.present,1,My mechanic found the tracker
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,county,0,Howard
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,pname,0,Megan Elise Turner
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,pubEmail,0,m.turner.notices@example.com
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,rname,0,Cody Allen Pruitt
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,caseRecords.name,0,State of Indiana v. Cody Pruitt
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,caseRecords.no,0,34D01-2611-F4-001902
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,caseRecords.where,0,"Howard County, Indiana"
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,stayAddr,0,Petitioner residence (address on confidential form)
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,exMedical,0,1240.00
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,exCounsel,0,600.00
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,pubAddr,0,"c/o Family Service Association, 527 W Jefferson St, Kokomo, IN 46901"
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,signName,0,Megan Elise Turner
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,signDate,0,2026-11-19
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,inc.date,0,2026-11-07
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,inc.place,0,"Respondent's residence, Kokomo, IN"
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,inc.what,0,"On the night of November 7, 2026, Respondent offered to drive me home from a friend's birthday gathering. Instead he drove to his residence. Inside, he forced me to engage in sexual intercourse despite my repeated refusals. I reported the assault to Kokomo Police the following morning and completed a forensic exam at the hospital. Respondent has since been charged. Since the charges were filed, mutual acquaintances have told me Respondent is saying I will regret going to the police. I am requesting protection from any further contact."
+326fafb3-85df-5b8d-9ce9-da6dbc026a5c,inc.present,0,No witnesses to the assault; friends present at the gathering beforehand
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,county,0,Johnson
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,pname,0,Amanda Rose Feld
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,rname,0,Bradley Scott Feld
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,stayAddr,0,"apartment I am moving to, address on confidential form"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,possCar,0,"2021 Subaru Outback, blue"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,possItems,0,"my clothes, my grandmothers ring, my work badge and laptop"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,animals.name,0,Pepper
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,animals.type,0,3 year old cat
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,animals.breed,0,"small, domestic shorthair"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,animals.color,0,black with white paws
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,phones.num,0,"my cell, used by me"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,phones.provider,0,T-Mobile
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,phones.holder,0,Bradley Feld (family plan)
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,pubAddr,0,"PO Box 77, Greenwood, IN 46142"
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,signDate,0,2026-11-27
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,inc.date,0,Nov 22 2026
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,inc.place,0,our house on Sheek Rd
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,inc.what,0,I told Brad I wanted a separation. He got really quiet and then picked up Pepper (my cat) by the neck and held her over the balcony and said this is how it feels to lose something. He put her down after I begged. Then he took my car keys and phone and told me I wasnt going anywhere. I left the next morning when he was in the shower and went to my brothers. Pepper is still there and I am scared what he will do to her. He also controls my phone on his plan and I think he is reading my texts.
+6b2e29d8-c2fb-5c6d-a2ae-d2d3f592d07d,inc.present,0,nobody
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,county,0,Hendricks
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,pname,0,Jasmine Imani Brooks
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,rname,0,Andre Lamont Wells
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,rage,0,29 or 30
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,stayAddr,0,my home and my job at Plainfield Walmart
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,pubAddr,0,"PO Box 405, Plainfield, IN 46168"
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,signName,0,Jasmine Brooks
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,signDate,0,11-28-2026
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,inc.date,0,this month
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,inc.place,0,texts + my job
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,inc.what,0,we only dated like 3 months. since I ended it he sends me 50+ texts a day saying he will kill himself or kill me. came to my job twice and the manager made him leave. I have screenshots of everything. I just want him to stop
+ca9b799d-4291-5a98-8569-6fc1e1c8d626,inc.present,0,my manager the 2nd time
+a9b9004a-4a93-5be5-8e18-57d6615a249d,county,0,Clark
+a9b9004a-4a93-5be5-8e18-57d6615a249d,pname,0,Hannah Molly Schneider
+a9b9004a-4a93-5be5-8e18-57d6615a249d,rname,0,Dustin Logan Schneider
+a9b9004a-4a93-5be5-8e18-57d6615a249d,caseRecords.name,0,State of Indiana v. Dustin Schneider
+a9b9004a-4a93-5be5-8e18-57d6615a249d,caseRecords.no,0,10D01-2608-CM-002271
+a9b9004a-4a93-5be5-8e18-57d6615a249d,caseRecords.where,0,"Clark County, Indiana"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,stayAddr,0,"2210 N 9th St, Jeffersonville, IN 47104"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,evictAddr,0,"2210 N 9th St, Jeffersonville, IN 47104"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,owners,0,"I own the house, it is paid off"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,exRepair,0,450.00
+a9b9004a-4a93-5be5-8e18-57d6615a249d,pubAddr,0,"c/o Council on Domestic Abuse, PO Box 392, Jeffersonville, IN 47108"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,signName,0,Hannah Molly Schneider
+a9b9004a-4a93-5be5-8e18-57d6615a249d,signDate,0,2026-10-08
+a9b9004a-4a93-5be5-8e18-57d6615a249d,inc.date,0,"August and again October 4, 2026"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,inc.place,0,My home
+a9b9004a-4a93-5be5-8e18-57d6615a249d,inc.what,0,"My son Dustin moved back in with me two years ago after he lost his job. He takes money from my purse and my checking account. In August he pushed me down when I would not give him my debit card and I broke my wrist, he was arrested for that but he came back after he got out. My daughter Sarah stays with me now some nights because I am scared to be alone with him. I am 77 and I just want to live in my own house in peace."
+a9b9004a-4a93-5be5-8e18-57d6615a249d,inc.present,0,My daughter Sarah was there on October 4
+ff23bb35-b092-5170-8be9-b06d90ace1bc,county,0,Kosciusko
+ff23bb35-b092-5170-8be9-b06d90ace1bc,pname,0,Jennifer Claire Stroud
+ff23bb35-b092-5170-8be9-b06d90ace1bc,pubEmail,0,m.stroud.notices@example.com
+ff23bb35-b092-5170-8be9-b06d90ace1bc,rname,0,Brett Shawn Schneider
+ff23bb35-b092-5170-8be9-b06d90ace1bc,caseRecords.name,0,State of Indiana v. Brett Schneider
+ff23bb35-b092-5170-8be9-b06d90ace1bc,caseRecords.no,0,43D01-2609-F4-001902
+ff23bb35-b092-5170-8be9-b06d90ace1bc,caseRecords.where,0,"Kosciusko County, Indiana"
+ff23bb35-b092-5170-8be9-b06d90ace1bc,stayAddr,0,Petitioner residence (address on confidential form)
+ff23bb35-b092-5170-8be9-b06d90ace1bc,exMedical,0,1240.00
+ff23bb35-b092-5170-8be9-b06d90ace1bc,exCounsel,0,600.00
+ff23bb35-b092-5170-8be9-b06d90ace1bc,pubAddr,0,"c/o Family Service Association, 527 W Jefferson St, Warsaw, IN 46501"
+ff23bb35-b092-5170-8be9-b06d90ace1bc,signName,0,Jennifer Claire Stroud
+ff23bb35-b092-5170-8be9-b06d90ace1bc,signDate,0,2026-10-04
+ff23bb35-b092-5170-8be9-b06d90ace1bc,inc.date,0,2026-09-22
+ff23bb35-b092-5170-8be9-b06d90ace1bc,inc.place,0,"Respondent's residence, Warsaw, IN"
+ff23bb35-b092-5170-8be9-b06d90ace1bc,inc.what,0,"On the night of September 22, 2026, Respondent offered to drive me home from a friend's birthday gathering. Instead he drove to his residence. Inside, he forced me to engage in sexual intercourse despite my repeated refusals. I reported the assault to Warsaw Police the following morning and completed a forensic exam at the hospital. Respondent has since been charged. Since the charges were filed, mutual acquaintances have told me Respondent is saying I will regret going to the police. I am requesting protection from any further contact."
+ff23bb35-b092-5170-8be9-b06d90ace1bc,inc.present,0,No witnesses to the assault; friends present at the gathering beforehand
+4677cdd2-2ffe-51d7-8334-80a5146380c7,county,0,Madison
+4677cdd2-2ffe-51d7-8334-80a5146380c7,pname,0,Andres Javier Rios
+4677cdd2-2ffe-51d7-8334-80a5146380c7,pubEmail,0,lcastillo.filings@example.com
+4677cdd2-2ffe-51d7-8334-80a5146380c7,rname,0,Ryan Connor Underwood
+4677cdd2-2ffe-51d7-8334-80a5146380c7,stayAddr,0,"Forest River plant, County Rd 6, Anderson, IN"
+4677cdd2-2ffe-51d7-8334-80a5146380c7,pubAddr,0,"PO Box 1188, Elwood, IN 46027"
+4677cdd2-2ffe-51d7-8334-80a5146380c7,signName,0,Andres F. Rios
+4677cdd2-2ffe-51d7-8334-80a5146380c7,signDate,0,2026-10-17
+4677cdd2-2ffe-51d7-8334-80a5146380c7,inc.date,0,"Started in July, worst on Sep 30 and Oct 14"
+4677cdd2-2ffe-51d7-8334-80a5146380c7,inc.place,0,Work and online
+4677cdd2-2ffe-51d7-8334-80a5146380c7,inc.what,0,"Ryan has made comments about me and my family since July, calling us illegals and saying we should go back. HR moved him to another line but it didnt stop. Sep 30 he waited at my car after shift and said he knows where I live and what my wife drives. Oct 14 he made a fake facebook page with my picture and posted that I steal from the company, my coworkers sent it to me. I reported to HR again and they said it is outside work so they cant do anything. I dont want to fight him, I just want him to leave me alone."
+4677cdd2-2ffe-51d7-8334-80a5146380c7,inc.present,0,Coworker Hector Pemberton saw him at my car on Sep 30
+17526aab-b0ff-5920-8b1e-fd163e6e2202,county,0,Adams
+17526aab-b0ff-5920-8b1e-fd163e6e2202,pname,0,Aiko Hana Iyer
+17526aab-b0ff-5920-8b1e-fd163e6e2202,pubEmail,0,aiko.iyer.public@example.com
+17526aab-b0ff-5920-8b1e-fd163e6e2202,hhPeople.name,0,Tuan Iyer
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rname,0,Logan Dustin Rasmussen
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rage,0,37
+17526aab-b0ff-5920-8b1e-fd163e6e2202,caseRecords.name,0,In re Marriage of Iyer and Rasmussen
+17526aab-b0ff-5920-8b1e-fd163e6e2202,caseRecords.no,0,01D01-2406-DC-000912
+17526aab-b0ff-5920-8b1e-fd163e6e2202,caseRecords.where,0,"Adams County, IN"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,inc.date,0,2026-08-31
+17526aab-b0ff-5920-8b1e-fd163e6e2202,inc.place,0,"6247 Maple Crest Ln, Decatur, IN"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,inc.what,0,"During custody exchange in the driveway, Logan blocked my vehicle with his truck, shouted that I would regret taking him to court, and slammed his fist into my driver-side window, cracking the glass."
+17526aab-b0ff-5920-8b1e-fd163e6e2202,inc.present,0,"Tuan Iyer (son, age 6)"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,inc.date,1,2026-09-07
+17526aab-b0ff-5920-8b1e-fd163e6e2202,inc.place,1,"6247 Maple Crest Ln, Decatur, IN"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,inc.what,1,"Logan came to my home unannounced at 10:30 PM, pounded on the front door for 15 minutes, and sent 14 text messages stating he would make sure I never feel safe in that house."
+17526aab-b0ff-5920-8b1e-fd163e6e2202,inc.present,1,"Tuan Iyer (son, age 6); neighbor saw him leave"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,stayAddr,0,"6247 Maple Crest Ln, Decatur, IN 46705"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,stayHH,0,"Northcrest Elementary School, 6420 Archwood Ln, Decatur, IN 46725"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,parenting,0,Request supervised parenting time at a neutral exchange center until the family court reviews custody.
+17526aab-b0ff-5920-8b1e-fd163e6e2202,pubAddr,0,"PO Box 4021, Decatur, IN 46701"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,signName,0,Aiko Hana Iyer
+17526aab-b0ff-5920-8b1e-fd163e6e2202,signDate,0,2026-09-09
+3976a6d1-0a73-58ac-8992-7ffafc632116,county,0,Clark
+3976a6d1-0a73-58ac-8992-7ffafc632116,pname,0,Rosa Valeria Flores
+3976a6d1-0a73-58ac-8992-7ffafc632116,rname,0,DeShawn Isaiah Dawson
+3976a6d1-0a73-58ac-8992-7ffafc632116,inc.date,0,2026-10-09
+3976a6d1-0a73-58ac-8992-7ffafc632116,inc.place,0,"Parking lot at 9440 Coldwater Rd, Jeffersonville, IN"
+3976a6d1-0a73-58ac-8992-7ffafc632116,inc.what,0,"I will try to explain. after I ended our relationship, DeShawn seized my wrist when I tried to walk to my vehicle, leaving bruises, and took my keys until a coworker walked outside. I still think about it every night."
+3976a6d1-0a73-58ac-8992-7ffafc632116,inc.present,0,Coworker Molly Hargrove
+3976a6d1-0a73-58ac-8992-7ffafc632116,inc.date,1,2026-10-24
+3976a6d1-0a73-58ac-8992-7ffafc632116,inc.place,1,"6050 Lindenwood Ave, Jeffersonville, IN"
+3976a6d1-0a73-58ac-8992-7ffafc632116,inc.what,1,I am writing this down the way I remember it. deShawn followed my vehicle home from work for 6 miles and left a note on my windshield saying he knows when I come and go. I did not feel safe in my own home.
+3976a6d1-0a73-58ac-8992-7ffafc632116,inc.present,1,No one else present
+3976a6d1-0a73-58ac-8992-7ffafc632116,stayAddr,0,"9440 Coldwater Rd, Jeffersonville, IN 47105"
+3976a6d1-0a73-58ac-8992-7ffafc632116,pubAddr,0,"c/o YWCA Northeast Indiana, 9424 Decatur Rd, Jeffersonville, IN 47116"
+3976a6d1-0a73-58ac-8992-7ffafc632116,signName,0,Rosa Valeria Flores
+3976a6d1-0a73-58ac-8992-7ffafc632116,signDate,0,2026-10-26
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,county,0,Adams
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,pname,0,Mariana Alejandra Quintero
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,pubEmail,0,mariana.quintero.notices@example.com
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rname,0,Kyle Shawn Schneider
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.date,0,2026-11-05
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.place,0,"201 N Illinois St, Decatur, IN"
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.what,0,"After Kyle was terminated from our office, he waited by the parking garage exit and was following me three blocks while loudly demanding I speak with him. I am scared it will happen again."
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.present,0,Building security guard Reggie Mansour
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.date,1,2026-11-14
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.place,1,"5410 N College Ave, Decatur, IN"
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.what,1,I saw Kyle parked across the street from my apartment at 7:45 AM taking photos of my car. He drove off when I walked toward the front gate.
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.present,1,None
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.date,2,2026-11-24
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.place,2,"Broad Ripple Kroger, 8984 Guilford Ave, Decatur, IN"
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.what,2,Kyle approached me inside the grocery store and whispered that changing my phone number would not hide me from him.
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,inc.present,2,Store cashier and nearby shoppers
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,stayAddr,0,"201 N Illinois St, Suite 1100, Decatur, IN 46704"
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,pubAddr,0,"201 N Illinois St, Suite 1100, Decatur, IN 46704"
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,signName,0,Mariana Alejandra Quintero
+c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,signDate,0,2026-11-26
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,county,0,St. Joseph
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,pname,0,Dustin Ryan Novak
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rname,0,Emily Sarah Donovan
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,schoolName,0,Ivy Tech South Bend
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,schoolCorp,0,Ivy Tech South Bend
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,stayAddr,0,"Ivy Tech South Bend campus, 8581 Chapel Dr, South Bend, IN 46683"
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,pubAddr,0,"5696 Chapel Dr, Box 2290, South Bend, IN 46683"
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,signName,0,Dustin Novak
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,signDate,0,2026-10-25
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,inc.date,0,10/10
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,inc.place,0,her dorm
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,inc.what,0,I will try to explain. we broke up and when I went to get my stuff she threw my laptop at my head and scratched my face. I didnt hit her back. her roommate saw
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,inc.present,0,her roommate
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,inc.date,1,nov 10 to now
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,inc.place,1,campus + insta
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,inc.what,1,she made like 6 fake instagram accounts to message me after I blocked her. she told my friends she would make sure I get kicked out of school. people dont take it serious because Im a guy but I dont feel safe
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,inc.present,1,friends have seen the messages
+e15223e2-51af-5f4d-a97a-5aa09df40527,county,0,Elkhart
+e15223e2-51af-5f4d-a97a-5aa09df40527,pname,0,Lan Thao Shah
+e15223e2-51af-5f4d-a97a-5aa09df40527,hhPeople.name,0,Yuna Shah
+e15223e2-51af-5f4d-a97a-5aa09df40527,hhPeople.name,1,Linh Shah
+e15223e2-51af-5f4d-a97a-5aa09df40527,rname,0,Hiroshi Minh Shah
+e15223e2-51af-5f4d-a97a-5aa09df40527,caseRecords.name,0,State of Indiana v. Hiroshi Shah
+e15223e2-51af-5f4d-a97a-5aa09df40527,caseRecords.no,0,20D05-2609-CM-004118
+e15223e2-51af-5f4d-a97a-5aa09df40527,caseRecords.where,0,"Elkhart County, IN"
+e15223e2-51af-5f4d-a97a-5aa09df40527,inc.date,0,2026-09-10
+e15223e2-51af-5f4d-a97a-5aa09df40527,inc.place,0,"586 Oakridge Blvd, Elkhart, IN"
+e15223e2-51af-5f4d-a97a-5aa09df40527,inc.what,0,"Hiroshi threw a wooden dining chair across the living room toward me while our daughters were present, then kicked our family dog against the hallway wall to scare us into silence. I am scared it will happen again."
+e15223e2-51af-5f4d-a97a-5aa09df40527,inc.present,0,Yuna Shah (8) and Linh Shah (5)
+e15223e2-51af-5f4d-a97a-5aa09df40527,inc.date,1,2026-09-17
+e15223e2-51af-5f4d-a97a-5aa09df40527,inc.place,1,"586 Oakridge Blvd, Elkhart, IN"
+e15223e2-51af-5f4d-a97a-5aa09df40527,inc.what,1,Hiroshi pulled his handgun out of the bedroom closet safe during an argument and threatened that nobody would leave the house alive if I filed for divorce. Police responded and arrested him.
+e15223e2-51af-5f4d-a97a-5aa09df40527,inc.present,1,"Yuna Shah (8), Linh Shah (5), Elkhart Police officers"
+e15223e2-51af-5f4d-a97a-5aa09df40527,owners,0,Lan Thao Shah and Hiroshi Minh Shah (joint mortgage)
+e15223e2-51af-5f4d-a97a-5aa09df40527,evictAddr,0,"586 Oakridge Blvd, Elkhart, IN 46535"
+e15223e2-51af-5f4d-a97a-5aa09df40527,animals.name,0,Bear
+e15223e2-51af-5f4d-a97a-5aa09df40527,animals.type,0,4-year-old dog
+e15223e2-51af-5f4d-a97a-5aa09df40527,animals.breed,0,"Medium, Golden Retriever mix"
+e15223e2-51af-5f4d-a97a-5aa09df40527,animals.color,0,Light tan with white chest
+e15223e2-51af-5f4d-a97a-5aa09df40527,firearms.item,0,Black 9mm semi-automatic handgun kept in master bedroom closet safe
+e15223e2-51af-5f4d-a97a-5aa09df40527,firearms.item,1,12-gauge pump shotgun stored in garage cabinet
+e15223e2-51af-5f4d-a97a-5aa09df40527,phones.num,0,574-555-0436 (used by Lan Thao Shah)
+e15223e2-51af-5f4d-a97a-5aa09df40527,phones.provider,0,Verizon Wireless
+e15223e2-51af-5f4d-a97a-5aa09df40527,phones.holder,0,Hiroshi Minh Shah
+e15223e2-51af-5f4d-a97a-5aa09df40527,pubAddr,0,"PO Box 8812, Elkhart, IN 46598"
+e15223e2-51af-5f4d-a97a-5aa09df40527,signName,0,Lan Thao Shah
+e15223e2-51af-5f4d-a97a-5aa09df40527,signDate,0,2026-09-18
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,county,0,St. Joseph
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,pname,0,Connor Travis Thornton
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,rname,0,Shawn Matthew Hargrove
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,inc.date,0,2026-11-14
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,inc.place,0,"5949 Harrison St, South Bend, IN"
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,inc.what,0,Shawn stood on the property line for 20 minutes shining a high-powered flashlight into my living room windows and yelling obscenities after I asked him to stop dumping yard waste on my lawn. I have not slept well since.
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,inc.present,0,Roommate Garrett Lindqvist
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,inc.date,1,2026-11-23
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,inc.place,1,"5949 Harrison St, South Bend, IN"
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,inc.what,1,I will try to explain. shawn posted my home phone number and false accusations on three neighborhood Facebook groups and left 9 voicemails threatening to make my life miserable until I move.
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,inc.present,1,None
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,stayAddr,0,"5949 Harrison St, South Bend, IN 46610"
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,signName,0,Connor Travis Thornton
+2eb61d32-5ec3-594b-9c2b-fd135b08cf0a,signDate,0,2026-12-01
+334c5a79-78d1-5334-835e-913a93fea064,county,0,Clark
+334c5a79-78d1-5334-835e-913a93fea064,pname,0,Allison Heather Fletcher
+334c5a79-78d1-5334-835e-913a93fea064,pubEmail,0,allison.fletcher.court@example.com
+334c5a79-78d1-5334-835e-913a93fea064,rname,0,Ryan Cody Rasmussen
+334c5a79-78d1-5334-835e-913a93fea064,convCause,0,10D02-1901-F3-002841
+334c5a79-78d1-5334-835e-913a93fea064,convCourt,0,Hamilton Superior Court 2
+334c5a79-78d1-5334-835e-913a93fea064,convState,0,Indiana
+334c5a79-78d1-5334-835e-913a93fea064,convDate,0,2019-11-24
+334c5a79-78d1-5334-835e-913a93fea064,caseRecords.name,0,State of Indiana v. Ryan Rasmussen
+334c5a79-78d1-5334-835e-913a93fea064,caseRecords.no,0,10D02-1901-F3-002841
+334c5a79-78d1-5334-835e-913a93fea064,caseRecords.where,0,"Clark County, IN"
+334c5a79-78d1-5334-835e-913a93fea064,inc.date,0,2019-01-06
+334c5a79-78d1-5334-835e-913a93fea064,inc.place,0,"Jeffersonville, IN"
+334c5a79-78d1-5334-835e-913a93fea064,inc.what,0,Respondent was convicted of a sex offense against me in Cause No. 10D02-1901-F3-002841 and is required to register as a lifetime sex offender. He is scheduled for parole release next month and sent a letter to my parents asking for my current address. I was shaking for hours after.
+334c5a79-78d1-5334-835e-913a93fea064,inc.present,0,N/A (conviction on court record)
+334c5a79-78d1-5334-835e-913a93fea064,stayAddr,0,"8717 Westfield Blvd, Jeffersonville, IN 47132"
+334c5a79-78d1-5334-835e-913a93fea064,otherReliefText,0,Prohibit respondent from contacting my parents or third parties to locate my address.
+334c5a79-78d1-5334-835e-913a93fea064,pubAddr,0,"PO Box 1924, Jeffersonville, IN 47182"
+334c5a79-78d1-5334-835e-913a93fea064,signDate,0,2026-09-05
+9bc9962b-4062-5577-b7ca-19196f12f4da,county,0,Vigo
+9bc9962b-4062-5577-b7ca-19196f12f4da,pname,0,Kristen Claire Hargrove
+9bc9962b-4062-5577-b7ca-19196f12f4da,pubEmail,0,rhart.legal@example.com
+9bc9962b-4062-5577-b7ca-19196f12f4da,rname,0,Matthew Shawn Hargrove
+9bc9962b-4062-5577-b7ca-19196f12f4da,caseRecords.name,0,In re the Marriage of Hargrove
+9bc9962b-4062-5577-b7ca-19196f12f4da,caseRecords.no,0,84C03-2501-DC-000417
+9bc9962b-4062-5577-b7ca-19196f12f4da,caseRecords.where,0,"Vigo County, IN"
+9bc9962b-4062-5577-b7ca-19196f12f4da,stayAddr,0,"Community Hospital Terre Haute, 1515 N Madison Ave, Terre Haute, IN 47811"
+9bc9962b-4062-5577-b7ca-19196f12f4da,firearms.item,0,"Several hunting rifles and at least one pistol, kept at his house"
+9bc9962b-4062-5577-b7ca-19196f12f4da,pubAddr,0,"PO Box 911, Terre Haute, IN 47815"
+9bc9962b-4062-5577-b7ca-19196f12f4da,signName,0,Kristen L. Hargrove
+9bc9962b-4062-5577-b7ca-19196f12f4da,signDate,0,2026-09-21
+9bc9962b-4062-5577-b7ca-19196f12f4da,inc.date,0,2026-08-25
+9bc9962b-4062-5577-b7ca-19196f12f4da,inc.place,0,Hospital parking garage
+9bc9962b-4062-5577-b7ca-19196f12f4da,inc.what,0,Our divorce was final in April. Since then Matthew has shown up places he has no reason to be. On August 25 I came out after my night shift and he was sitting on the hood of my car in the employee garage. He told me he was just checking on me. He doesnt work there and the garage needs a badge.
+9bc9962b-4062-5577-b7ca-19196f12f4da,inc.present,0,Security guard came over after
+9bc9962b-4062-5577-b7ca-19196f12f4da,inc.date,1,"Around Sep 10, maybe the 16th"
+9bc9962b-4062-5577-b7ca-19196f12f4da,inc.place,1,My house
+9bc9962b-4062-5577-b7ca-19196f12f4da,inc.what,1,This is what happened. I found a GPS tracker under my rear bumper. The only person who has been near my car is Matthew. He has also texted me pictures of my house from the street at night with no words. He owns a lot of guns and he knows my schedule better than I do. I am frightened he is building up to something. I was shaking for hours after.
+9bc9962b-4062-5577-b7ca-19196f12f4da,inc.present,1,My mechanic found the tracker
+0f08abcf-3b50-5ef1-8c24-515dec33f624,county,0,Howard
+0f08abcf-3b50-5ef1-8c24-515dec33f624,pname,0,Claire Hannah Galloway
+0f08abcf-3b50-5ef1-8c24-515dec33f624,rname,0,Derek Cody Galloway
+0f08abcf-3b50-5ef1-8c24-515dec33f624,stayAddr,0,"apartment I am moving to, address on confidential form"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,possCar,0,"2021 Subaru Outback, blue"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,possItems,0,"my clothes, my grandmothers ring, my work badge and laptop"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,animals.name,0,Rocky
+0f08abcf-3b50-5ef1-8c24-515dec33f624,animals.type,0,3 year old cat
+0f08abcf-3b50-5ef1-8c24-515dec33f624,animals.breed,0,"small, domestic shorthair"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,animals.color,0,black with white paws
+0f08abcf-3b50-5ef1-8c24-515dec33f624,phones.num,0,"my cell, used by me"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,phones.provider,0,T-Mobile
+0f08abcf-3b50-5ef1-8c24-515dec33f624,phones.holder,0,Derek Galloway (family plan)
+0f08abcf-3b50-5ef1-8c24-515dec33f624,pubAddr,0,"PO Box 77, Kokomo, IN 46942"
+0f08abcf-3b50-5ef1-8c24-515dec33f624,signDate,0,2026-10-26
+0f08abcf-3b50-5ef1-8c24-515dec33f624,inc.date,0,Oct 21 2026
+0f08abcf-3b50-5ef1-8c24-515dec33f624,inc.place,0,our house on Sheek Rd
+0f08abcf-3b50-5ef1-8c24-515dec33f624,inc.what,0,I told Brad I wanted a separation. He got really quiet and then picked up Rocky (my cat) by the neck and held her over the balcony and said this is how it feels to lose something. He put her down after I begged. Then he took my car keys and phone and said to me I wasnt going anywhere. I left the next morning when he was in the shower and went to my brothers. Rocky is still there and I am scared what he will do to her. He also controls my phone on his plan and I think he is reading my texts.
+0f08abcf-3b50-5ef1-8c24-515dec33f624,inc.present,0,nobody
+72f14c29-3234-5b26-b4eb-b8f87fd35211,county,0,Monroe
+72f14c29-3234-5b26-b4eb-b8f87fd35211,pname,0,Fatima Nour Farah
+72f14c29-3234-5b26-b4eb-b8f87fd35211,rname,0,Cody Garrett Schneider
+72f14c29-3234-5b26-b4eb-b8f87fd35211,schoolName,0,Ivy Tech Bloomington - Ellettsville
+72f14c29-3234-5b26-b4eb-b8f87fd35211,schoolCorp,0,Ivy Tech Bloomington
+72f14c29-3234-5b26-b4eb-b8f87fd35211,inc.date,0,2026-08-31
+72f14c29-3234-5b26-b4eb-b8f87fd35211,inc.place,0,"Hicks Undergraduate Library, Ellettsville, IN"
+72f14c29-3234-5b26-b4eb-b8f87fd35211,inc.what,0,"To the best of my memory, cody waited outside of my evening lab even though he is not in the class, was following me into the library basement, and blocked my study booth until I called campus security."
+72f14c29-3234-5b26-b4eb-b8f87fd35211,inc.present,0,Classmate Molly Booker
+72f14c29-3234-5b26-b4eb-b8f87fd35211,inc.date,1,2026-09-14
+72f14c29-3234-5b26-b4eb-b8f87fd35211,inc.place,1,"315 W State St, Ellettsville, IN"
+72f14c29-3234-5b26-b4eb-b8f87fd35211,inc.what,1,"My phone alerted me that an unknown AirTag had been moving with my backpack for two days. Police matched it to Cody, and he emailed me from a new account saying he knew I was in my dorm."
+72f14c29-3234-5b26-b4eb-b8f87fd35211,inc.present,1,Bloomington Police officer
+72f14c29-3234-5b26-b4eb-b8f87fd35211,stayAddr,0,"504 W State St, Ellettsville, IN 47407"
+72f14c29-3234-5b26-b4eb-b8f87fd35211,pubAddr,0,"101 N Grant St, Box 412, Ellettsville, IN 47406"
+72f14c29-3234-5b26-b4eb-b8f87fd35211,signName,0,Fatima Nour Farah
+72f14c29-3234-5b26-b4eb-b8f87fd35211,signDate,0,2026-09-17
+458f194e-61d8-5e78-9255-24ecd7d11b66,county,0,Porter
+458f194e-61d8-5e78-9255-24ecd7d11b66,pname,0,Nia Tasha Pryor
+458f194e-61d8-5e78-9255-24ecd7d11b66,rname,0,Jalen Darnell Bryant
+458f194e-61d8-5e78-9255-24ecd7d11b66,rage,0,29 or 30
+458f194e-61d8-5e78-9255-24ecd7d11b66,stayAddr,0,my home and my job at Valparaiso Walmart
+458f194e-61d8-5e78-9255-24ecd7d11b66,pubAddr,0,"PO Box 405, Valparaiso, IN 46368"
+458f194e-61d8-5e78-9255-24ecd7d11b66,signName,0,Nia Pryor
+458f194e-61d8-5e78-9255-24ecd7d11b66,signDate,0,11-28-2026
+458f194e-61d8-5e78-9255-24ecd7d11b66,inc.date,0,this month
+458f194e-61d8-5e78-9255-24ecd7d11b66,inc.place,0,texts + my job
+458f194e-61d8-5e78-9255-24ecd7d11b66,inc.what,0,we only dated like 3 months. since I ended it he sends me 50+ texts a day saying he will kill himself or kill me. came to my job twice and the manager made him leave. I have screenshots of everything. I just want him to stop
+458f194e-61d8-5e78-9255-24ecd7d11b66,inc.present,0,my manager the 2nd time
+ddeccf92-d68e-5193-ae43-85cf1b352230,county,0,Johnson
+ddeccf92-d68e-5193-ae43-85cf1b352230,pname,0,Jasmine Tamika Jackson
+ddeccf92-d68e-5193-ae43-85cf1b352230,pubEmail,0,jasmine.jackson.court@example.com
+ddeccf92-d68e-5193-ae43-85cf1b352230,hhPeople.name,0,Khalil Jackson
+ddeccf92-d68e-5193-ae43-85cf1b352230,hhPeople.name,1,Nia Jackson
+ddeccf92-d68e-5193-ae43-85cf1b352230,rname,0,Jamal Darius Dawson
+ddeccf92-d68e-5193-ae43-85cf1b352230,caseRecords.name,0,In re Paternity of Khalil Jackson
+ddeccf92-d68e-5193-ae43-85cf1b352230,caseRecords.no,0,41C07-2204-JP-000314
+ddeccf92-d68e-5193-ae43-85cf1b352230,caseRecords.where,0,"Johnson County, IN"
+ddeccf92-d68e-5193-ae43-85cf1b352230,caseRecords.name,1,In re Paternity of Nia Jackson
+ddeccf92-d68e-5193-ae43-85cf1b352230,caseRecords.no,1,41C07-2311-JP-000088
+ddeccf92-d68e-5193-ae43-85cf1b352230,caseRecords.where,1,"Johnson County, IN"
+ddeccf92-d68e-5193-ae43-85cf1b352230,inc.date,0,2026-09-25
+ddeccf92-d68e-5193-ae43-85cf1b352230,inc.place,0,"2415 S Rockport Rd, Greenwood, IN"
+ddeccf92-d68e-5193-ae43-85cf1b352230,inc.what,0,"Jamal shoved me into the kitchen counter during an argument about rent, spraining my wrist, and smashed my laptop on the floor. I did not feel safe in my own home."
+ddeccf92-d68e-5193-ae43-85cf1b352230,inc.present,0,Khalil Jackson (4) and Nia Jackson (2)
+ddeccf92-d68e-5193-ae43-85cf1b352230,inc.date,1,2026-10-07
+ddeccf92-d68e-5193-ae43-85cf1b352230,inc.place,1,"2415 S Rockport Rd, Greenwood, IN"
+ddeccf92-d68e-5193-ae43-85cf1b352230,inc.what,1,"Jamal returned to the apartment after moving out, kicked in the locked back door frame, and threatened to take the car if I did not let him stay."
+ddeccf92-d68e-5193-ae43-85cf1b352230,inc.present,1,"Khalil Jackson (4), Nia Jackson (2)"
+ddeccf92-d68e-5193-ae43-85cf1b352230,stayAddr,0,"2415 S Rockport Rd, Apt 7, Greenwood, IN 46103"
+ddeccf92-d68e-5193-ae43-85cf1b352230,possHome,0,"2415 S Rockport Rd, Apt 7, Greenwood, IN 46103"
+ddeccf92-d68e-5193-ae43-85cf1b352230,possCar,0,"2019 Honda Civic, dark gray, Indiana plate 842KLM"
+ddeccf92-d68e-5193-ae43-85cf1b352230,possItems,0,"Children's car seats, birth certificates, and my work laptop"
+ddeccf92-d68e-5193-ae43-85cf1b352230,parenting,0,Temporary suspension of overnight visits; daytime exchanges at Greenwood Police lobby.
+ddeccf92-d68e-5193-ae43-85cf1b352230,exMedical,0,385.00
+ddeccf92-d68e-5193-ae43-85cf1b352230,exRepair,0,620.00
+ddeccf92-d68e-5193-ae43-85cf1b352230,pubAddr,0,"2415 S Rockport Rd, Apt 7, Greenwood, IN 46103"
+ddeccf92-d68e-5193-ae43-85cf1b352230,signName,0,Jasmine Tamika Jackson
+92b710b6-19a5-5602-98bc-42c4e9f6b130,county,0,Hendricks
+92b710b6-19a5-5602-98bc-42c4e9f6b130,pname,0,Emily Erin Donovan
+92b710b6-19a5-5602-98bc-42c4e9f6b130,rname,0,Kyle Travis Donovan
+92b710b6-19a5-5602-98bc-42c4e9f6b130,inc.date,0,2026-08-30
+92b710b6-19a5-5602-98bc-42c4e9f6b130,inc.place,0,"1640 E Avon Ave, Plainfield, IN"
+92b710b6-19a5-5602-98bc-42c4e9f6b130,inc.what,0,"My nephew Kyle came to my house demanding money, pushed my home health aide into the hallway wall when she asked him to leave, and shouted that he would burn the porch down. I have not slept well since."
+92b710b6-19a5-5602-98bc-42c4e9f6b130,inc.present,0,Home health aide Lucia Castillo
+92b710b6-19a5-5602-98bc-42c4e9f6b130,inc.date,1,2026-09-07
+92b710b6-19a5-5602-98bc-42c4e9f6b130,inc.place,1,"1640 E Avon Ave, Plainfield, IN"
+92b710b6-19a5-5602-98bc-42c4e9f6b130,inc.what,1,My neighbor told me she saw Kyle trying the side garage window at 2:00 AM and left a threatening note taped to my mailbox demanding cash by Friday. I still think about it every night.
+92b710b6-19a5-5602-98bc-42c4e9f6b130,inc.present,1,Neighbor Yuna Pryor
+92b710b6-19a5-5602-98bc-42c4e9f6b130,stayAddr,0,"1640 E Avon Ave, Plainfield, IN 46115"
+92b710b6-19a5-5602-98bc-42c4e9f6b130,pubAddr,0,"1640 E Avon Ave, Plainfield, IN 46115"
+92b710b6-19a5-5602-98bc-42c4e9f6b130,affiants.name,0,Yuna Pryor
+92b710b6-19a5-5602-98bc-42c4e9f6b130,signName,0,Emily Erin Donovan
+92b710b6-19a5-5602-98bc-42c4e9f6b130,signDate,0,2026-09-10
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,county,0,Johnson
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,pname,0,Tasha Ebony Booker
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,hhPeople.name,0,Terrell Booker Jr
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,rname,0,Terrell Khalil Booker
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,stayAddr,0,my house
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,evictAddr,0,"385 Lincoln Ave, Greenwood, IN 46114"
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,owners,0,"me, the lease is only in my name"
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,parenting,0,he can see MJ on saturdays at his moms house but not overnight
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,pubAddr,0,"PO Box 3381, Greenwood, IN 46133"
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,signName,0,Tasha D Booker
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,inc.date,0,2026-09-11
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,inc.place,0,our house
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,inc.what,0,"To the best of my memory, terrell came home drunk around midnight and started going through my phone. When I tried to take it back he choked me against the fridge until I couldnt breathe and said if I ever left he would find me. MJ woke up and came in the kitchen and he let go. I have marks on my neck, my sister took pictures the next morning. He has put his hands on me before but never like this."
+ba1ded8f-5d51-5763-a4b0-9d749cdbf63c,inc.present,0,my son MJ (10)
+3b647516-34b2-5759-a6e4-286ab65bcea2,county,0,Johnson
+3b647516-34b2-5759-a6e4-286ab65bcea2,pname,0,Claire Emily Rasmussen
+3b647516-34b2-5759-a6e4-286ab65bcea2,rname,0,Matthew (dont know last name)
+3b647516-34b2-5759-a6e4-286ab65bcea2,rage,0,mid 20s
+3b647516-34b2-5759-a6e4-286ab65bcea2,stayAddr,0,my apartment
+3b647516-34b2-5759-a6e4-286ab65bcea2,pubAddr,0,"PO Box 2210, Greenwood, IN 46107"
+3b647516-34b2-5759-a6e4-286ab65bcea2,signName,0,Claire Rasmussen
+3b647516-34b2-5759-a6e4-286ab65bcea2,signDate,0,9/16/2026
+3b647516-34b2-5759-a6e4-286ab65bcea2,inc.date,0,idk the last few weeks
+3b647516-34b2-5759-a6e4-286ab65bcea2,inc.place,0,muncie
+3b647516-34b2-5759-a6e4-286ab65bcea2,inc.what,0,I will try to explain. he keeps texting me and showing up at my job and my apartment I told him stop
+3b647516-34b2-5759-a6e4-286ab65bcea2,inc.present,0,nobody
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,county,0,Porter
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,pname,0,Kristen Rebecca Lindqvist
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,rname,0,Kyle Wayne Hargrove
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,inc.date,0,2026-10-29
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,inc.place,0,"8530 Cedarbrook Dr, Portage, IN"
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,inc.what,0,"Kyle was following me down the block while I walked my dog at dusk, shouting that he watches my back porch every night and knows when I am home alone."
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,inc.present,0,None
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,inc.date,1,2026-11-06
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,inc.place,1,"8530 Cedarbrook Dr, Portage, IN"
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,inc.what,1,"I am writing this down the way I remember it. around 9:45 PM, Kyle came onto my back porch, forced open my latched screen door, and stepped into my kitchen yelling at me until I dialed 911."
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,inc.present,1,None; Portage Police arrived at 9:55 PM
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,stayAddr,0,"8530 Cedarbrook Dr, Portage, IN 46374"
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,pubAddr,0,"8530 Cedarbrook Dr, Portage, IN 46374"
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,signName,0,Kristen Rebecca Lindqvist
+fe102ba6-5e50-5e37-aeca-f8606a1bb14c,signDate,0,2026-11-07
+2d5cc5d5-7922-5127-9542-d1aea45746bb,county,0,LaPorte
+2d5cc5d5-7922-5127-9542-d1aea45746bb,pname,0,Lucia Navarro Quintero
+2d5cc5d5-7922-5127-9542-d1aea45746bb,hhPeople.name,0,Paola Quintero Navarro
+2d5cc5d5-7922-5127-9542-d1aea45746bb,rname,0,Diego Quintero Gutierrez
+2d5cc5d5-7922-5127-9542-d1aea45746bb,stayAddr,0,our house
+2d5cc5d5-7922-5127-9542-d1aea45746bb,evictAddr,0,"our house, Michigan City"
+2d5cc5d5-7922-5127-9542-d1aea45746bb,owners,0,"we rent, both names on lease"
+2d5cc5d5-7922-5127-9542-d1aea45746bb,signName,0,Lucia Navarro Quintero
+2d5cc5d5-7922-5127-9542-d1aea45746bb,signDate,0,2026-11-26
+2d5cc5d5-7922-5127-9542-d1aea45746bb,inc.date,0,2026-11-22
+2d5cc5d5-7922-5127-9542-d1aea45746bb,inc.place,0,our house in Michigan City
+2d5cc5d5-7922-5127-9542-d1aea45746bb,inc.what,0,"This is what happened. my husband Diego he drink every weekend and when he drink he get very angry. Friday night 28 of November he come home late and the food was cold and he start to yell me. He take my arm very hard and push me to the wall and slap my face two times. My daughter Paola she see everything and she cry and he tell her go to your room. He say if I call police he will take Paola to Mexico and I will never see her again. Before this one, in the summer he struck me too but I dont call nobody because I was afraid. I dont work so I dont have money for to leave. I want he leave the house and I stay with my daughter. Sorry for my english."
+2d5cc5d5-7922-5127-9542-d1aea45746bb,inc.present,0,my daughter Paola 11 years
+c883ad17-3747-51e7-aa93-eea45613912b,county,0,Bartholomew
+c883ad17-3747-51e7-aa93-eea45613912b,pname,0,Emily Brooke Abbott
+c883ad17-3747-51e7-aa93-eea45613912b,rname,0,Bradley Garrett Abbott
+c883ad17-3747-51e7-aa93-eea45613912b,caseRecords.name,0,State of Indiana v. Bradley Abbott
+c883ad17-3747-51e7-aa93-eea45613912b,caseRecords.no,0,03D01-2609-CM-002271
+c883ad17-3747-51e7-aa93-eea45613912b,caseRecords.where,0,"Bartholomew County, Indiana"
+c883ad17-3747-51e7-aa93-eea45613912b,stayAddr,0,"2210 N 9th St, Columbus, IN 47204"
+c883ad17-3747-51e7-aa93-eea45613912b,evictAddr,0,"2210 N 9th St, Columbus, IN 47204"
+c883ad17-3747-51e7-aa93-eea45613912b,owners,0,"I own the house, it is paid off"
+c883ad17-3747-51e7-aa93-eea45613912b,exRepair,0,450.00
+c883ad17-3747-51e7-aa93-eea45613912b,pubAddr,0,"c/o Council on Domestic Abuse, PO Box 392, Columbus, IN 47208"
+c883ad17-3747-51e7-aa93-eea45613912b,signName,0,Emily Brooke Abbott
+c883ad17-3747-51e7-aa93-eea45613912b,signDate,0,2026-11-14
+c883ad17-3747-51e7-aa93-eea45613912b,inc.date,0,"September and again November 10, 2026"
+c883ad17-3747-51e7-aa93-eea45613912b,inc.place,0,My home
+c883ad17-3747-51e7-aa93-eea45613912b,inc.what,0,"My son Bradley moved back in with me two years ago after he lost his job. He takes money from my purse and my checking account. In September he pushed me down when I would not give him my debit card and I broke my wrist, he was arrested for that but he came back after he got out. On November 10 he threw the TV off the stand and broke it and said to me I better not testify against him or I will be sorry. I am 77 and I just want to live in my own house in peace."
+c883ad17-3747-51e7-aa93-eea45613912b,inc.present,0,My daughter Hannah was there on November 10
+a38bf693-e874-5718-8c9a-0ef51e4f1319,county,0,Adams
+a38bf693-e874-5718-8c9a-0ef51e4f1319,pname,0,Brooke Sarah Hargrove
+a38bf693-e874-5718-8c9a-0ef51e4f1319,pubEmail,0,m.hargrove.notices@example.com
+a38bf693-e874-5718-8c9a-0ef51e4f1319,rname,0,Brett Derek Bishop
+a38bf693-e874-5718-8c9a-0ef51e4f1319,caseRecords.name,0,State of Indiana v. Brett Bishop
+a38bf693-e874-5718-8c9a-0ef51e4f1319,caseRecords.no,0,01D01-2609-F4-001902
+a38bf693-e874-5718-8c9a-0ef51e4f1319,caseRecords.where,0,"Adams County, Indiana"
+a38bf693-e874-5718-8c9a-0ef51e4f1319,stayAddr,0,Petitioner residence (address on confidential form)
+a38bf693-e874-5718-8c9a-0ef51e4f1319,exMedical,0,1240.00
+a38bf693-e874-5718-8c9a-0ef51e4f1319,exCounsel,0,600.00
+a38bf693-e874-5718-8c9a-0ef51e4f1319,pubAddr,0,"c/o Family Service Association, 527 W Jefferson St, Decatur, IN 46701"
+a38bf693-e874-5718-8c9a-0ef51e4f1319,signName,0,Brooke Sarah Hargrove
+a38bf693-e874-5718-8c9a-0ef51e4f1319,signDate,0,2026-09-25
+a38bf693-e874-5718-8c9a-0ef51e4f1319,inc.date,0,2026-09-13
+a38bf693-e874-5718-8c9a-0ef51e4f1319,inc.place,0,"Respondent's residence, Decatur, IN"
+a38bf693-e874-5718-8c9a-0ef51e4f1319,inc.what,0,"I will try to explain. on the night of September 13, 2026, Respondent offered to drive me home from a friend's birthday gathering. Instead he drove to his residence. Inside, he forced me to engage in sexual intercourse despite my repeated refusals. I reported the assault to Decatur Police the following morning and completed a forensic exam at the hospital. Respondent has since been charged. Since the charges were filed, mutual acquaintances have said to me Respondent is saying I will regret going to the police. I am requesting protection from any further contact. I was shaking for hours after."
+a38bf693-e874-5718-8c9a-0ef51e4f1319,inc.present,0,No witnesses to the assault; friends present at the gathering beforehand
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,county,0,Vanderburgh
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,pname,0,Mateo Eduardo Vasquez
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,pubEmail,0,lcastillo.filings@example.com
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,rname,0,Connor Ryan Pemberton
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,stayAddr,0,"Forest River plant, County Rd 6, Evansville, IN"
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,pubAddr,0,"PO Box 1188, Darmstadt, IN 47727"
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,signName,0,Mateo F. Vasquez
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,signDate,0,2026-09-17
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,inc.date,0,"Started in June, worst on Aug 31 and Sep 14"
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,inc.place,0,Work and online
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,inc.what,0,"Connor has made comments about me and my family since June, calling us illegals and saying we should go back. HR moved him to another line but it didnt stop. Aug 31 he waited at my car after shift and said he knows where I live and what my wife drives. Sep 14 he made a fake facebook page with my picture and posted that I steal from the company, my coworkers sent it to me. I reported to HR again and they said it is outside work so they cant do anything. I dont want to fight him, I just want him to leave me alone. I am scared it will happen again."
+a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,inc.present,0,Coworker Tyrone Mosley saw him at my car on Aug 31
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,county,0,Floyd
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,pname,0,Yuna Aiko Patel
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,pubEmail,0,yuna.patel.public@example.com
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,hhPeople.name,0,Tuan Patel
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rname,0,Nathan Bradley Abbott
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rage,0,37
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,caseRecords.name,0,In re Marriage of Patel and Abbott
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,caseRecords.no,0,22D01-2407-DC-000912
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,caseRecords.where,0,"Floyd County, IN"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,inc.date,0,2026-10-09
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,inc.place,0,"4734 Maple Crest Ln, New Albany, IN"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,inc.what,0,"This is what happened. during custody exchange in the driveway, Nathan blocked my vehicle with his truck, shouted that I would regret taking him to court, and slammed his fist into my driver-side window, cracking the glass."
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,inc.present,0,"Tuan Patel (son, age 6)"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,inc.date,1,2026-10-16
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,inc.place,1,"4734 Maple Crest Ln, New Albany, IN"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,inc.what,1,"Nathan came to my home unannounced at 10:30 PM, pounded on the front door for 15 minutes, and sent 14 text messages stating he would make sure I never feel safe in that house. I did not feel safe in my own home."
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,inc.present,1,"Tuan Patel (son, age 6); neighbor saw him leave"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,stayAddr,0,"4734 Maple Crest Ln, New Albany, IN 47105"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,stayHH,0,"Northcrest Elementary School, 3715 Archwood Ln, New Albany, IN 47125"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,parenting,0,Request supervised parenting time at a neutral exchange center until the family court reviews custody.
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,pubAddr,0,"PO Box 4021, New Albany, IN 47101"
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,signName,0,Yuna Aiko Patel
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,signDate,0,2026-10-18
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,county,0,Hendricks
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,pname,0,Rosa Marisol Rios
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,rname,0,Jamal Isaiah Freeman
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,inc.date,0,2026-11-04
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,inc.place,0,"Parking lot at 2462 Coldwater Rd, Plainfield, IN"
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,inc.what,0,"After I ended our relationship, Jamal seized my wrist when I tried to walk to my vehicle, leaving bruises, and took my keys until a coworker walked outside."
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,inc.present,0,Coworker Yesenia Abbott
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,inc.date,1,2026-11-19
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,inc.place,1,"5439 Lindenwood Ave, Plainfield, IN"
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,inc.what,1,Jamal followed my vehicle home from work for 6 miles and left a note on my windshield saying he knows when I come and go.
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,inc.present,1,No one else present
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,stayAddr,0,"2462 Coldwater Rd, Plainfield, IN 46105"
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,pubAddr,0,"c/o YWCA Northeast Indiana, 8432 Decatur Rd, Plainfield, IN 46116"
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,signName,0,Rosa Marisol Rios
+34bf7d2d-068b-5ab0-8624-98ffbaa5507e,signDate,0,2026-11-21
+502d1490-3791-5b66-bed6-b6496f359152,county,0,Lake
+502d1490-3791-5b66-bed6-b6496f359152,pname,0,Alejandra Rosa Espinoza
+502d1490-3791-5b66-bed6-b6496f359152,pubEmail,0,alejandra.espinoza.notices@example.com
+502d1490-3791-5b66-bed6-b6496f359152,rname,0,Bradley Garrett Prescott
+502d1490-3791-5b66-bed6-b6496f359152,inc.date,0,2026-10-13
+502d1490-3791-5b66-bed6-b6496f359152,inc.place,0,"201 N Illinois St, Merrillville, IN"
+502d1490-3791-5b66-bed6-b6496f359152,inc.what,0,"This is what happened. after Bradley was terminated from our office, he waited by the parking garage exit and followed me three blocks while loudly demanding I speak with him. I was shaking for hours after."
+502d1490-3791-5b66-bed6-b6496f359152,inc.present,0,Building security guard Kavya Rasmussen
+502d1490-3791-5b66-bed6-b6496f359152,inc.date,1,2026-10-22
+502d1490-3791-5b66-bed6-b6496f359152,inc.place,1,"5410 N College Ave, Merrillville, IN"
+502d1490-3791-5b66-bed6-b6496f359152,inc.what,1,I saw Bradley parked across the street from my apartment at 7:45 AM taking photos of my car. He drove off when I walked toward the front gate. I am scared it will happen again.
+502d1490-3791-5b66-bed6-b6496f359152,inc.present,1,None
+502d1490-3791-5b66-bed6-b6496f359152,inc.date,2,2026-11-01
+502d1490-3791-5b66-bed6-b6496f359152,inc.place,2,"Broad Ripple Kroger, 190 Guilford Ave, Merrillville, IN"
+502d1490-3791-5b66-bed6-b6496f359152,inc.what,2,Bradley approached me inside the grocery store and whispered that changing my phone number would not hide me from him. I was shaking for hours after.
+502d1490-3791-5b66-bed6-b6496f359152,inc.present,2,Store cashier and nearby shoppers
+502d1490-3791-5b66-bed6-b6496f359152,stayAddr,0,"201 N Illinois St, Suite 1100, Merrillville, IN 46404"
+502d1490-3791-5b66-bed6-b6496f359152,pubAddr,0,"201 N Illinois St, Suite 1100, Merrillville, IN 46404"
+502d1490-3791-5b66-bed6-b6496f359152,signName,0,Alejandra Rosa Espinoza
+502d1490-3791-5b66-bed6-b6496f359152,signDate,0,2026-11-03
+b5b1f374-466b-5775-95af-b84ae908e999,county,0,Bartholomew
+b5b1f374-466b-5775-95af-b84ae908e999,pname,0,Dustin Logan Lindqvist
+b5b1f374-466b-5775-95af-b84ae908e999,rname,0,Katie Brooke Bishop
+b5b1f374-466b-5775-95af-b84ae908e999,schoolName,0,Ivy Tech Columbus
+b5b1f374-466b-5775-95af-b84ae908e999,schoolCorp,0,Ivy Tech Columbus
+b5b1f374-466b-5775-95af-b84ae908e999,stayAddr,0,"Ivy Tech Columbus campus, 5087 Chapel Dr, Columbus, IN 47283"
+b5b1f374-466b-5775-95af-b84ae908e999,pubAddr,0,"6225 Chapel Dr, Box 2290, Columbus, IN 47283"
+b5b1f374-466b-5775-95af-b84ae908e999,signName,0,Dustin Lindqvist
+b5b1f374-466b-5775-95af-b84ae908e999,signDate,0,2026-09-10
+b5b1f374-466b-5775-95af-b84ae908e999,inc.date,0,8/26
+b5b1f374-466b-5775-95af-b84ae908e999,inc.place,0,her dorm
+b5b1f374-466b-5775-95af-b84ae908e999,inc.what,0,we broke up and when I went to get my stuff she hurled my laptop at my head and scratched my face. I didnt hit her back. her roommate saw. I am scared it will happen again.
+b5b1f374-466b-5775-95af-b84ae908e999,inc.present,0,her roommate
+b5b1f374-466b-5775-95af-b84ae908e999,inc.date,1,nov 10 to now
+b5b1f374-466b-5775-95af-b84ae908e999,inc.place,1,campus + insta
+b5b1f374-466b-5775-95af-b84ae908e999,inc.what,1,she made like 6 fake instagram accounts to message me after I blocked her. she shows up outside my classes. she told my friends she would make sure I get kicked out of school. people dont take it serious because Im a guy but I dont feel safe
+b5b1f374-466b-5775-95af-b84ae908e999,inc.present,1,friends have seen the messages
+e484647e-9ba2-536b-ac46-166c01fdc4fd,county,0,Vanderburgh
+e484647e-9ba2-536b-ac46-166c01fdc4fd,pname,0,Mei Yuna Shah
+e484647e-9ba2-536b-ac46-166c01fdc4fd,hhPeople.name,0,Sunita Shah
+e484647e-9ba2-536b-ac46-166c01fdc4fd,hhPeople.name,1,Lan Shah
+e484647e-9ba2-536b-ac46-166c01fdc4fd,rname,0,Jin Sanjay Shah
+e484647e-9ba2-536b-ac46-166c01fdc4fd,caseRecords.name,0,State of Indiana v. Jin Shah
+e484647e-9ba2-536b-ac46-166c01fdc4fd,caseRecords.no,0,82D05-2608-CM-004118
+e484647e-9ba2-536b-ac46-166c01fdc4fd,caseRecords.where,0,"Vanderburgh County, IN"
+e484647e-9ba2-536b-ac46-166c01fdc4fd,inc.date,0,2026-08-25
+e484647e-9ba2-536b-ac46-166c01fdc4fd,inc.place,0,"2927 Oakridge Blvd, Evansville, IN"
+e484647e-9ba2-536b-ac46-166c01fdc4fd,inc.what,0,"Jin hurled a wooden dining chair across the living room toward me while our daughters were present, then kicked our family dog against the hallway wall to scare us into silence. I was shaking for hours after."
+e484647e-9ba2-536b-ac46-166c01fdc4fd,inc.present,0,Sunita Shah (8) and Lan Shah (5)
+e484647e-9ba2-536b-ac46-166c01fdc4fd,inc.date,1,2026-09-01
+e484647e-9ba2-536b-ac46-166c01fdc4fd,inc.place,1,"2927 Oakridge Blvd, Evansville, IN"
+e484647e-9ba2-536b-ac46-166c01fdc4fd,inc.what,1,I will try to explain. jin pulled his handgun out of the bedroom closet safe during an argument and threatened that nobody would leave the house alive if I filed for divorce. Police responded and arrested him. I was shaking for hours after.
+e484647e-9ba2-536b-ac46-166c01fdc4fd,inc.present,1,"Sunita Shah (8), Lan Shah (5), Evansville Police officers"
+e484647e-9ba2-536b-ac46-166c01fdc4fd,owners,0,Mei Yuna Shah and Jin Sanjay Shah (joint mortgage)
+e484647e-9ba2-536b-ac46-166c01fdc4fd,evictAddr,0,"2927 Oakridge Blvd, Evansville, IN 47735"
+e484647e-9ba2-536b-ac46-166c01fdc4fd,animals.name,0,Pepper
+e484647e-9ba2-536b-ac46-166c01fdc4fd,animals.type,0,4-year-old dog
+e484647e-9ba2-536b-ac46-166c01fdc4fd,animals.breed,0,"Medium, Golden Retriever mix"
+e484647e-9ba2-536b-ac46-166c01fdc4fd,animals.color,0,Light tan with white chest
+e484647e-9ba2-536b-ac46-166c01fdc4fd,firearms.item,0,Black 9mm semi-automatic handgun kept in master bedroom closet safe
+e484647e-9ba2-536b-ac46-166c01fdc4fd,firearms.item,1,12-gauge pump shotgun stored in garage cabinet
+e484647e-9ba2-536b-ac46-166c01fdc4fd,phones.num,0,812-555-7169 (used by Mei Yuna Shah)
+e484647e-9ba2-536b-ac46-166c01fdc4fd,phones.provider,0,Verizon Wireless
+e484647e-9ba2-536b-ac46-166c01fdc4fd,phones.holder,0,Jin Sanjay Shah
+e484647e-9ba2-536b-ac46-166c01fdc4fd,pubAddr,0,"PO Box 8812, Evansville, IN 47798"
+e484647e-9ba2-536b-ac46-166c01fdc4fd,signName,0,Mei Yuna Shah
+e484647e-9ba2-536b-ac46-166c01fdc4fd,signDate,0,2026-09-02
+ae441759-e644-57b0-ab5f-aadb2eee82b4,county,0,Tippecanoe
+ae441759-e644-57b0-ab5f-aadb2eee82b4,pname,0,Travis Bradley Donovan
+ae441759-e644-57b0-ab5f-aadb2eee82b4,rname,0,Ethan Connor Fletcher
+ae441759-e644-57b0-ab5f-aadb2eee82b4,inc.date,0,2026-10-24
+ae441759-e644-57b0-ab5f-aadb2eee82b4,inc.place,0,"5528 Harrison St, Lafayette, IN"
+ae441759-e644-57b0-ab5f-aadb2eee82b4,inc.what,0,I am writing this down the way I remember it. ethan stood on the property line for 20 minutes shining a high-powered flashlight into my living room windows and yelling obscenities after I asked him to stop dumping yard waste on my lawn.
+ae441759-e644-57b0-ab5f-aadb2eee82b4,inc.present,0,Roommate Matthew Schneider
+ae441759-e644-57b0-ab5f-aadb2eee82b4,inc.date,1,2026-11-02
+ae441759-e644-57b0-ab5f-aadb2eee82b4,inc.place,1,"5528 Harrison St, Lafayette, IN"
+ae441759-e644-57b0-ab5f-aadb2eee82b4,inc.what,1,Ethan posted my home phone number and false accusations on three neighborhood Facebook groups and left 9 voicemails threatening to make my life miserable until I move. I did not feel safe in my own home.
+ae441759-e644-57b0-ab5f-aadb2eee82b4,inc.present,1,None
+ae441759-e644-57b0-ab5f-aadb2eee82b4,stayAddr,0,"5528 Harrison St, Lafayette, IN 47910"
+ae441759-e644-57b0-ab5f-aadb2eee82b4,signName,0,Travis Bradley Donovan
+ae441759-e644-57b0-ab5f-aadb2eee82b4,signDate,0,2026-11-10
+f6478483-0721-55ad-981e-2b7cf5490623,county,0,Elkhart
+f6478483-0721-55ad-981e-2b7cf5490623,pname,0,Molly Amanda Ellison
+f6478483-0721-55ad-981e-2b7cf5490623,pubEmail,0,molly.ellison.court@example.com
+f6478483-0721-55ad-981e-2b7cf5490623,rname,0,Kyle Brett Prescott
+f6478483-0721-55ad-981e-2b7cf5490623,convCause,0,20D02-1902-F3-002841
+f6478483-0721-55ad-981e-2b7cf5490623,convCourt,0,Hamilton Superior Court 2
+f6478483-0721-55ad-981e-2b7cf5490623,convState,0,Indiana
+f6478483-0721-55ad-981e-2b7cf5490623,convDate,0,2019-12-11
+f6478483-0721-55ad-981e-2b7cf5490623,caseRecords.name,0,State of Indiana v. Kyle Prescott
+f6478483-0721-55ad-981e-2b7cf5490623,caseRecords.no,0,20D02-1902-F3-002841
+f6478483-0721-55ad-981e-2b7cf5490623,caseRecords.where,0,"Elkhart County, IN"
+f6478483-0721-55ad-981e-2b7cf5490623,inc.date,0,2019-01-23
+f6478483-0721-55ad-981e-2b7cf5490623,inc.place,0,"Elkhart, IN"
+f6478483-0721-55ad-981e-2b7cf5490623,inc.what,0,Respondent was convicted of a sex offense against me in Cause No. 20D02-1902-F3-002841 and is required to register as a lifetime sex offender. He is scheduled for parole release next month and sent a letter to my parents asking for my current address. I was shaking for hours after.
+f6478483-0721-55ad-981e-2b7cf5490623,inc.present,0,N/A (conviction on court record)
+f6478483-0721-55ad-981e-2b7cf5490623,stayAddr,0,"8581 Westfield Blvd, Elkhart, IN 46532"
+f6478483-0721-55ad-981e-2b7cf5490623,otherReliefText,0,Prohibit respondent from contacting my parents or third parties to locate my address.
+f6478483-0721-55ad-981e-2b7cf5490623,pubAddr,0,"PO Box 1924, Elkhart, IN 46582"
+f6478483-0721-55ad-981e-2b7cf5490623,signDate,0,2026-09-22
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,county,0,St. Joseph
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,pname,0,Claire Allison Galloway
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,pubEmail,0,rhart.legal@example.com
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,rname,0,Connor Nathan Galloway
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,caseRecords.name,0,In re the Marriage of Galloway
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,caseRecords.no,0,71C03-2412-DC-000417
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,caseRecords.where,0,"St. Joseph County, IN"
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,stayAddr,0,"Community Hospital South Bend, 1515 N Madison Ave, South Bend, IN 46611"
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,firearms.item,0,"Several hunting rifles and at least one pistol, kept at his house"
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,pubAddr,0,"PO Box 911, South Bend, IN 46615"
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,signName,0,Claire L. Galloway
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,signDate,0,2026-09-03
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,inc.date,0,2026-08-07
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,inc.place,0,Hospital parking garage
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,inc.what,0,Our divorce was final in March. Since then Connor has shown up places he has no reason to be. He told me he was just checking on me. He doesnt work there and the garage needs a badge. I am scared it will happen again.
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,inc.present,0,Security guard came over after
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,inc.date,1,"Around Aug 23, maybe the 16th"
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,inc.place,1,My house
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,inc.what,1,I found a GPS tracker under my rear bumper. My mechanic found it when I had my tires done. The only person who has been near my vehicle is Connor. He has also messaged me pictures of my house from the street at night with no words. He owns a lot of guns and he knows my schedule better than I do. I am scared he is building up to something.
+9f2bffc9-e7a7-59b9-9f8f-db688bc659d9,inc.present,1,My mechanic found the tracker
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,county,0,Floyd
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,pname,0,Brooke Hannah Yoder
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,rname,0,Ryan Wyatt Yoder
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,stayAddr,0,"apartment I am moving to, address on confidential form"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,possCar,0,"2021 Subaru Outback, blue"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,possItems,0,"my clothes, my grandmothers ring, my work badge and laptop"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,animals.name,0,Bear
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,animals.type,0,3 year old cat
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,animals.breed,0,"small, domestic shorthair"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,animals.color,0,black with white paws
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,phones.num,0,"my cell, used by me"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,phones.provider,0,T-Mobile
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,phones.holder,0,Ryan Yoder (family plan)
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,pubAddr,0,"PO Box 77, New Albany, IN 47142"
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,signDate,0,2026-10-13
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,inc.date,0,Oct 8 2026
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,inc.place,0,our house on Sheek Rd
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,inc.what,0,I told Brad I wanted a separation. He got really quiet and then picked up Bear (my cat) by the neck and held her over the balcony and said this is how it feels to lose something. He put her down after I begged. Then he took my car keys and phone and said to me I wasnt going anywhere. I left the next morning when he was in the shower and went to my brothers. Bear is still there and I am frightened what he will do to her. He also controls my phone on his plan and I think he is reading my texts.
+a9c41dcb-1571-5ddf-acc4-21ad9e5310b7,inc.present,0,nobody
+00318673-79b0-5ef1-9270-03c9789517b3,county,0,LaPorte
+00318673-79b0-5ef1-9270-03c9789517b3,pname,0,Nour Leila Farah
+00318673-79b0-5ef1-9270-03c9789517b3,rname,0,Wyatt Kyle Whitaker
+00318673-79b0-5ef1-9270-03c9789517b3,schoolName,0,Ivy Tech Michigan City - La Porte
+00318673-79b0-5ef1-9270-03c9789517b3,schoolCorp,0,Ivy Tech Michigan City
+00318673-79b0-5ef1-9270-03c9789517b3,inc.date,0,2026-09-28
+00318673-79b0-5ef1-9270-03c9789517b3,inc.place,0,"Hicks Undergraduate Library, La Porte, IN"
+00318673-79b0-5ef1-9270-03c9789517b3,inc.what,0,"This is what happened. wyatt waited outside my evening lab even though he is not in the class, followed me into the library basement, and blocked my study booth until I called campus security. I still think about it every night."
+00318673-79b0-5ef1-9270-03c9789517b3,inc.present,0,Classmate Paola Castillo
+00318673-79b0-5ef1-9270-03c9789517b3,inc.date,1,2026-10-12
+00318673-79b0-5ef1-9270-03c9789517b3,inc.place,1,"315 W State St, La Porte, IN"
+00318673-79b0-5ef1-9270-03c9789517b3,inc.what,1,"My phone alerted me that an unknown AirTag had been moving with my backpack for two days. Police matched it to Wyatt, and he emailed me from a new account saying he knew I was in my dorm."
+00318673-79b0-5ef1-9270-03c9789517b3,inc.present,1,Michigan City Police officer
+00318673-79b0-5ef1-9270-03c9789517b3,stayAddr,0,"504 W State St, La Porte, IN 46307"
+00318673-79b0-5ef1-9270-03c9789517b3,pubAddr,0,"101 N Grant St, Box 412, La Porte, IN 46306"
+00318673-79b0-5ef1-9270-03c9789517b3,signName,0,Nour Leila Farah
+00318673-79b0-5ef1-9270-03c9789517b3,signDate,0,2026-10-15
+00bc784e-c210-5e98-b512-fd13f17c10f4,county,0,Lake
+00bc784e-c210-5e98-b512-fd13f17c10f4,pname,0,Tamika Ayanna Robinson
+00bc784e-c210-5e98-b512-fd13f17c10f4,rname,0,Jalen Isaiah Pryor
+00bc784e-c210-5e98-b512-fd13f17c10f4,rage,0,29 or 30
+00bc784e-c210-5e98-b512-fd13f17c10f4,stayAddr,0,my home and my job at Merrillville Walmart
+00bc784e-c210-5e98-b512-fd13f17c10f4,pubAddr,0,"PO Box 405, Merrillville, IN 46468"
+00bc784e-c210-5e98-b512-fd13f17c10f4,signName,0,Tamika Robinson
+00bc784e-c210-5e98-b512-fd13f17c10f4,signDate,0,11-28-2026
+00bc784e-c210-5e98-b512-fd13f17c10f4,inc.date,0,this month
+00bc784e-c210-5e98-b512-fd13f17c10f4,inc.place,0,texts + my job
+00bc784e-c210-5e98-b512-fd13f17c10f4,inc.what,0,I will try to explain. we only dated like 3 months. showed up at my job twice and the manager made him leave. I have screenshots of everything. I just want him to stop. I did not feel safe in my own home.
+00bc784e-c210-5e98-b512-fd13f17c10f4,inc.present,0,my manager the 2nd time
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,county,0,Floyd
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,pname,0,Ayanna Ebony Gaines
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,pubEmail,0,ayanna.gaines.court@example.com
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,hhPeople.name,0,Khalil Gaines
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,hhPeople.name,1,Latoya Gaines
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,rname,0,Isaiah Darius Banks
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,caseRecords.name,0,In re Paternity of Khalil Gaines
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,caseRecords.no,0,22C07-2206-JP-000314
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,caseRecords.where,0,"Floyd County, IN"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,caseRecords.name,1,In re Paternity of Latoya Gaines
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,caseRecords.no,1,22C07-2401-JP-000088
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,caseRecords.where,1,"Floyd County, IN"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,inc.date,0,2026-11-11
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,inc.place,0,"2415 S Rockport Rd, New Albany, IN"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,inc.what,0,"Isaiah pushed me into the kitchen counter during an argument about rent, spraining my wrist, and smashed my laptop on the floor."
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,inc.present,0,Khalil Gaines (4) and Latoya Gaines (2)
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,inc.date,1,2026-11-23
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,inc.place,1,"2415 S Rockport Rd, New Albany, IN"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,inc.what,1,"To the best of my memory, isaiah returned to the apartment after moving out, kicked in the locked back door frame, and threatened to take the car if I did not let him stay. I am scared it will happen again."
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,inc.present,1,"Khalil Gaines (4), Latoya Gaines (2)"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,stayAddr,0,"2415 S Rockport Rd, Apt 7, New Albany, IN 47103"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,possHome,0,"2415 S Rockport Rd, Apt 7, New Albany, IN 47103"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,possCar,0,"2019 Honda Civic, dark gray, Indiana plate 842KLM"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,possItems,0,"Children's car seats, birth certificates, and my work laptop"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,parenting,0,Temporary suspension of overnight visits; daytime exchanges at New Albany Police lobby.
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,exMedical,0,385.00
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,exRepair,0,620.00
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,pubAddr,0,"2415 S Rockport Rd, Apt 7, New Albany, IN 47103"
+8fb0ce3f-256d-561a-bc70-a69619d9a73f,signName,0,Ayanna Ebony Gaines
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,county,0,Delaware
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,pname,0,Heather Rebecca Novak
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,rname,0,Ethan Ryan Novak
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,inc.date,0,2026-10-29
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,inc.place,0,"1640 E Yorktown Ave, Muncie, IN"
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,inc.what,0,"My nephew Ethan showed up at my house demanding money, pushed my home health aide into the hallway wall when she asked him to leave, and shouted that he would burn the porch down. I did not feel safe in my own home."
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,inc.present,0,Home health aide Gabriela Zamora
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,inc.date,1,2026-11-06
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,inc.place,1,"1640 E Yorktown Ave, Muncie, IN"
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,inc.what,1,My neighbor told me she saw Ethan trying the side garage window at 2:00 AM and left a threatening note taped to my mailbox demanding cash by Friday.
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,inc.present,1,Neighbor Mai Mendoza
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,stayAddr,0,"1640 E Yorktown Ave, Muncie, IN 47315"
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,pubAddr,0,"1640 E Yorktown Ave, Muncie, IN 47315"
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,affiants.name,0,Mai Mendoza
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,signName,0,Heather Rebecca Novak
+b2f3f958-17d0-5d30-9d0a-ced2a64de492,signDate,0,2026-11-09
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,county,0,Monroe
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,pname,0,Jasmine Imani Banks
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,hhPeople.name,0,Darnell Banks Jr
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,rname,0,Darnell Isaiah Banks
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,stayAddr,0,my house
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,evictAddr,0,"2441 Lincoln Ave, Bloomington, IN 47414"
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,owners,0,"me, the lease is only in my name"
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,parenting,0,he can see MJ on saturdays at his moms house but not overnight
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,pubAddr,0,"PO Box 3381, Bloomington, IN 47433"
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,signName,0,Jasmine D Banks
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,inc.date,0,2026-09-17
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,inc.place,0,our house
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,inc.what,0,"Darnell came home drunk around midnight and began going through my phone. When I tried to take it back he choked me against the fridge until I couldnt breathe and said if I ever left he would find me. MJ woke up and came in the kitchen and he let go. I have marks on my neck, my sister took pictures the next morning. He has put his hands on me before but never like this."
+62d965f9-1d96-5110-96d5-1ac16fa59fa3,inc.present,0,my son MJ (10)
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,county,0,Tippecanoe
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,pname,0,Jennifer Heather Bishop
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,rname,0,Nathan (dont know last name)
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,rage,0,mid 20s
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,stayAddr,0,my apartment
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,pubAddr,0,"PO Box 2210, Lafayette, IN 47907"
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,signName,0,Jennifer Bishop
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,signDate,0,11/27/2026
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,inc.date,0,idk the last few weeks
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,inc.place,0,muncie
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,inc.what,0,he keeps texting me and showing up at my job and my apartment I told him stop
+8c7c03c0-0aca-5d34-9f6e-4d5400ecc09b,inc.present,0,nobody
+f56abf45-cf58-5284-8ad4-3e94137adfd6,county,0,Porter
+f56abf45-cf58-5284-8ad4-3e94137adfd6,pname,0,Molly Lauren Yoder
+f56abf45-cf58-5284-8ad4-3e94137adfd6,rname,0,Brett Wayne Rasmussen
+f56abf45-cf58-5284-8ad4-3e94137adfd6,inc.date,0,2026-08-25
+f56abf45-cf58-5284-8ad4-3e94137adfd6,inc.place,0,"8736 Cedarbrook Dr, Portage, IN"
+f56abf45-cf58-5284-8ad4-3e94137adfd6,inc.what,0,"I am writing this down the way I remember it. brett followed me down the block while I walked my dog at dusk, shouting that he watches my back porch every night and knows when I am home alone."
+f56abf45-cf58-5284-8ad4-3e94137adfd6,inc.present,0,None
+f56abf45-cf58-5284-8ad4-3e94137adfd6,inc.date,1,2026-09-02
+f56abf45-cf58-5284-8ad4-3e94137adfd6,inc.place,1,"8736 Cedarbrook Dr, Portage, IN"
+f56abf45-cf58-5284-8ad4-3e94137adfd6,inc.what,1,"This is what happened. around 9:45 PM, Brett came onto my back porch, forced open my latched screen door, and stepped into my kitchen yelling at me until I dialed 911. I have not slept well since."
+f56abf45-cf58-5284-8ad4-3e94137adfd6,inc.present,1,None; Portage Police arrived at 9:55 PM
+f56abf45-cf58-5284-8ad4-3e94137adfd6,stayAddr,0,"8736 Cedarbrook Dr, Portage, IN 46374"
+f56abf45-cf58-5284-8ad4-3e94137adfd6,pubAddr,0,"8736 Cedarbrook Dr, Portage, IN 46374"
+f56abf45-cf58-5284-8ad4-3e94137adfd6,signName,0,Molly Lauren Yoder
+f56abf45-cf58-5284-8ad4-3e94137adfd6,signDate,0,2026-09-03
+020e544e-1d50-54fd-8d62-10dc18a8527a,county,0,Howard
+020e544e-1d50-54fd-8d62-10dc18a8527a,pname,0,Rosa Ramirez Quintero
+020e544e-1d50-54fd-8d62-10dc18a8527a,hhPeople.name,0,Alejandra Quintero Ramirez
+020e544e-1d50-54fd-8d62-10dc18a8527a,rname,0,Rafael Quintero Herrera
+020e544e-1d50-54fd-8d62-10dc18a8527a,stayAddr,0,our house
+020e544e-1d50-54fd-8d62-10dc18a8527a,evictAddr,0,"our house, Kokomo"
+020e544e-1d50-54fd-8d62-10dc18a8527a,owners,0,"we rent, both names on lease"
+020e544e-1d50-54fd-8d62-10dc18a8527a,signName,0,Rosa Ramirez Quintero
+020e544e-1d50-54fd-8d62-10dc18a8527a,signDate,0,2026-11-26
+020e544e-1d50-54fd-8d62-10dc18a8527a,inc.date,0,2026-11-22
+020e544e-1d50-54fd-8d62-10dc18a8527a,inc.place,0,our house in Kokomo
+020e544e-1d50-54fd-8d62-10dc18a8527a,inc.what,0,"My husband Rafael he drink every weekend and when he drink he get very angry. Friday night 28 of November he come home late and the food was cold and he start to yell me. He take my arm very hard and push me to the wall and slap my face two times. My daughter Alejandra she see everything and she cry and he tell her go to your room. He say if I call police he will take Alejandra to Mexico and I will never see her again. Before this one, in the summer he hit me too but I dont call nobody because I was scared. I dont work so I dont have money for to leave. I want he leave the house and I stay with my daughter. Sorry for my english."
+020e544e-1d50-54fd-8d62-10dc18a8527a,inc.present,0,my daughter Alejandra 11 years
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,county,0,Madison
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,pname,0,Erin Heather Schneider
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,rname,0,Matthew Bradley Schneider
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,caseRecords.name,0,State of Indiana v. Matthew Schneider
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,caseRecords.no,0,48D01-2609-CM-002271
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,caseRecords.where,0,"Madison County, Indiana"
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,stayAddr,0,"2210 N 9th St, Anderson, IN 46004"
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,evictAddr,0,"2210 N 9th St, Anderson, IN 46004"
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,owners,0,"I own the house, it is paid off"
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,exRepair,0,450.00
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,pubAddr,0,"c/o Council on Domestic Abuse, PO Box 392, Anderson, IN 46008"
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,signName,0,Erin Heather Schneider
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,signDate,0,2026-11-18
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,inc.date,0,"September and again November 14, 2026"
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,inc.place,0,My home
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,inc.what,0,"My son Matthew moved back in with me two years ago after he lost his job. He takes money from my purse and my checking account. In September he shoved me down when I would not give him my debit card and I broke my wrist, he was arrested for that but he came back after he got out. On November 14 he hurled the TV off the stand and broke it and said to me I better not testify against him or I will be sorry. My daughter Amanda stays with me now some nights because I am afraid to be alone with him. I am 77 and I just want to live in my own house in peace."
+a9f9d4b9-9e5d-5c51-8892-07d8b9f1736e,inc.present,0,My daughter Amanda was there on November 14
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,county,0,Johnson
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,pname,0,Brooke Molly Underwood
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,pubEmail,0,m.underwood.notices@example.com
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,rname,0,Connor Wyatt Lindqvist
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,caseRecords.name,0,State of Indiana v. Connor Lindqvist
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,caseRecords.no,0,41D01-2610-F4-001902
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,caseRecords.where,0,"Johnson County, Indiana"
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,stayAddr,0,Petitioner residence (address on confidential form)
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,exMedical,0,1240.00
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,exCounsel,0,600.00
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,pubAddr,0,"c/o Family Service Association, 527 W Jefferson St, Greenwood, IN 46101"
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,signName,0,Brooke Molly Underwood
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,signDate,0,2026-10-21
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,inc.date,0,2026-10-09
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,inc.place,0,"Respondent's residence, Greenwood, IN"
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,inc.what,0,"On the night of October 9, 2026, Respondent offered to drive me home from a friend's birthday gathering. Instead he drove to his residence. Inside, he forced me to engage in sexual intercourse despite my repeated refusals. I reported the assault to Greenwood Police the following morning and completed a forensic exam at the hospital. Respondent has since been charged. Since the charges were filed, mutual acquaintances have told me Respondent is saying I will regret going to the police. I am requesting protection from any further contact."
+382f23cd-90c8-557c-9f82-c7c3eaa7439b,inc.present,0,No witnesses to the assault; friends present at the gathering beforehand
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,county,0,Monroe
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,pname,0,Carlos Hector Quintero
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,pubEmail,0,lcastillo.filings@example.com
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,rname,0,Ryan Travis Abbott
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,stayAddr,0,"Forest River plant, County Rd 6, Bloomington, IN"
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,pubAddr,0,"PO Box 1188, Ellettsville, IN 47427"
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,signName,0,Carlos F. Quintero
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,signDate,0,2026-09-03
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,inc.date,0,"Started in May, worst on Aug 17 and Aug 31"
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,inc.place,0,Work and online
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,inc.what,0,"Ryan has made comments about me and my family since May, calling us illegals and saying we should go back. HR moved him to another line but it didnt stop. Aug 17 he waited at my car after shift and said he knows where I live and what my wife drives. Aug 31 he made a fake facebook page with my picture and posted that I steal from the company, my coworkers sent it to me. I reported to HR again and they said it is outside work so they cant do anything. I dont want to fight him, I just want him to leave me alone."
+7dc7bd6b-a1d7-5b1f-8bed-4aef6687d462,inc.present,0,Coworker Darnell Hayes saw him at my car on Aug 17
+3b0f8c95-5f68-5955-a29f-965666dd23c8,county,0,Adams
+3b0f8c95-5f68-5955-a29f-965666dd23c8,pname,0,Lan Kavya Reddy
+3b0f8c95-5f68-5955-a29f-965666dd23c8,pubEmail,0,lan.reddy.public@example.com
+3b0f8c95-5f68-5955-a29f-965666dd23c8,hhPeople.name,0,Tuan Reddy
+3b0f8c95-5f68-5955-a29f-965666dd23c8,rname,0,Garrett Dustin Schneider
+3b0f8c95-5f68-5955-a29f-965666dd23c8,rage,0,37
+3b0f8c95-5f68-5955-a29f-965666dd23c8,caseRecords.name,0,In re Marriage of Reddy and Schneider
+3b0f8c95-5f68-5955-a29f-965666dd23c8,caseRecords.no,0,01D01-2408-DC-000912
+3b0f8c95-5f68-5955-a29f-965666dd23c8,caseRecords.where,0,"Adams County, IN"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,inc.date,0,2026-10-31
+3b0f8c95-5f68-5955-a29f-965666dd23c8,inc.place,0,"9597 Maple Crest Ln, Decatur, IN"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,inc.what,0,"To the best of my memory, during custody exchange in the driveway, Garrett blocked my car with his truck, shouted that I would regret taking him to court, and slammed his fist into my driver-side window, cracking the glass. I was shaking for hours after."
+3b0f8c95-5f68-5955-a29f-965666dd23c8,inc.present,0,"Tuan Reddy (son, age 6)"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,inc.date,1,2026-11-07
+3b0f8c95-5f68-5955-a29f-965666dd23c8,inc.place,1,"9597 Maple Crest Ln, Decatur, IN"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,inc.what,1,"Garrett came to my home unannounced at 10:30 PM, pounded on the front door for 15 minutes, and sent 14 text messages stating he would make sure I never feel safe in that house. I am scared it will happen again."
+3b0f8c95-5f68-5955-a29f-965666dd23c8,inc.present,1,"Tuan Reddy (son, age 6); neighbor saw him leave"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,stayAddr,0,"9597 Maple Crest Ln, Decatur, IN 46705"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,stayHH,0,"Northcrest Elementary School, 3282 Archwood Ln, Decatur, IN 46725"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,parenting,0,Request supervised parenting time at a neutral exchange center until the family court reviews custody.
+3b0f8c95-5f68-5955-a29f-965666dd23c8,pubAddr,0,"PO Box 4021, Decatur, IN 46701"
+3b0f8c95-5f68-5955-a29f-965666dd23c8,signName,0,Lan Kavya Reddy
+3b0f8c95-5f68-5955-a29f-965666dd23c8,signDate,0,2026-11-09
+216543bc-0622-56a2-acca-f553b6203993,county,0,Howard
+216543bc-0622-56a2-acca-f553b6203993,pname,0,Rosa Marisol Ibarra
+216543bc-0622-56a2-acca-f553b6203993,rname,0,Tyrone Terrell Okafor
+216543bc-0622-56a2-acca-f553b6203993,inc.date,0,2026-11-01
+216543bc-0622-56a2-acca-f553b6203993,inc.place,0,"Parking lot at 2509 Coldwater Rd, Kokomo, IN"
+216543bc-0622-56a2-acca-f553b6203993,inc.what,0,"I will try to explain. after I ended our relationship, Tyrone grabbed my wrist when I tried to walk to my car, leaving bruises, and took my keys until a coworker walked outside. I was shaking for hours after."
+216543bc-0622-56a2-acca-f553b6203993,inc.present,0,Coworker Fatima Reddy
+216543bc-0622-56a2-acca-f553b6203993,inc.date,1,2026-11-16
+216543bc-0622-56a2-acca-f553b6203993,inc.place,1,"6464 Lindenwood Ave, Kokomo, IN"
+216543bc-0622-56a2-acca-f553b6203993,inc.what,1,Tyrone followed my car home from work for 6 miles and left a note on my windshield saying he knows when I come and go.
+216543bc-0622-56a2-acca-f553b6203993,inc.present,1,No one else present
+216543bc-0622-56a2-acca-f553b6203993,stayAddr,0,"2509 Coldwater Rd, Kokomo, IN 46905"
+216543bc-0622-56a2-acca-f553b6203993,pubAddr,0,"c/o YWCA Northeast Indiana, 7645 Decatur Rd, Kokomo, IN 46916"
+216543bc-0622-56a2-acca-f553b6203993,signName,0,Rosa Marisol Ibarra
+216543bc-0622-56a2-acca-f553b6203993,signDate,0,2026-11-18
+464ffebc-52d7-59e9-876c-7e4f50386691,county,0,Howard
+464ffebc-52d7-59e9-876c-7e4f50386691,pname,0,Mariana Itzel Vasquez
+464ffebc-52d7-59e9-876c-7e4f50386691,pubEmail,0,mariana.vasquez.notices@example.com
+464ffebc-52d7-59e9-876c-7e4f50386691,rname,0,Dustin Shawn Bishop
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.date,0,2026-08-18
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.place,0,"201 N Illinois St, Kokomo, IN"
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.what,0,"After Dustin was terminated from our office, he waited by the parking garage exit and was following me three blocks while loudly demanding I speak with him."
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.present,0,Building security guard Amanda Chen
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.date,1,2026-08-27
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.place,1,"5410 N College Ave, Kokomo, IN"
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.what,1,I saw Dustin parked across the street from my apartment at 7:45 AM taking photos of my vehicle. He drove off when I walked toward the front gate. I was shaking for hours after.
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.present,1,None
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.date,2,2026-09-06
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.place,2,"Broad Ripple Kroger, 4488 Guilford Ave, Kokomo, IN"
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.what,2,"To the best of my memory, dustin approached me inside the grocery store and whispered that changing my phone number would not hide me from him. I did not feel safe in my own home."
+464ffebc-52d7-59e9-876c-7e4f50386691,inc.present,2,Store cashier and nearby shoppers
+464ffebc-52d7-59e9-876c-7e4f50386691,stayAddr,0,"201 N Illinois St, Suite 1100, Kokomo, IN 46904"
+464ffebc-52d7-59e9-876c-7e4f50386691,pubAddr,0,"201 N Illinois St, Suite 1100, Kokomo, IN 46904"
+464ffebc-52d7-59e9-876c-7e4f50386691,signName,0,Mariana Itzel Vasquez
+464ffebc-52d7-59e9-876c-7e4f50386691,signDate,0,2026-09-08
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,county,0,Lake
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,pname,0,Bradley Derek Rasmussen
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,rname,0,Lauren Emily Pemberton
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,schoolName,0,Ivy Tech Merrillville
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,schoolCorp,0,Ivy Tech Merrillville
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,stayAddr,0,"Ivy Tech Merrillville campus, 2314 Chapel Dr, Merrillville, IN 46483"
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,pubAddr,0,"8651 Chapel Dr, Box 2290, Merrillville, IN 46483"
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,signName,0,Bradley Rasmussen
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,signDate,0,2026-11-01
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,inc.date,0,10/17
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,inc.place,0,her dorm
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,inc.what,0,we broke up and when I went to get my stuff she threw my laptop at my head and scratched my face. I didnt hit her back. her roommate saw
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,inc.present,0,her roommate
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,inc.date,1,nov 10 to now
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,inc.place,1,campus + insta
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,inc.what,1,she made like 6 fake instagram accounts to message me after I blocked her. she shows up outside my classes. people dont take it serious because Im a guy but I dont feel safe
+6eab1ccd-dafa-570b-b676-bcb6a05610b8,inc.present,1,friends have seen the messages
+0d76f402-e722-5599-b0ec-18d668ebc665,county,0,Lake
+0d76f402-e722-5599-b0ec-18d668ebc665,pname,0,Linh Thao Iyer
+0d76f402-e722-5599-b0ec-18d668ebc665,hhPeople.name,0,Aiko Iyer
+0d76f402-e722-5599-b0ec-18d668ebc665,hhPeople.name,1,Yuna Iyer
+0d76f402-e722-5599-b0ec-18d668ebc665,rname,0,Arjun Rahul Iyer
+0d76f402-e722-5599-b0ec-18d668ebc665,caseRecords.name,0,State of Indiana v. Arjun Iyer
+0d76f402-e722-5599-b0ec-18d668ebc665,caseRecords.no,0,45D05-2610-CM-004118
+0d76f402-e722-5599-b0ec-18d668ebc665,caseRecords.where,0,"Lake County, IN"
+0d76f402-e722-5599-b0ec-18d668ebc665,inc.date,0,2026-11-01
+0d76f402-e722-5599-b0ec-18d668ebc665,inc.place,0,"1890 Oakridge Blvd, Merrillville, IN"
+0d76f402-e722-5599-b0ec-18d668ebc665,inc.what,0,"Arjun threw a wooden dining chair across the living room toward me while our daughters were present, then kicked our family dog against the hallway wall to scare us into silence. I have not slept well since."
+0d76f402-e722-5599-b0ec-18d668ebc665,inc.present,0,Aiko Iyer (8) and Yuna Iyer (5)
+0d76f402-e722-5599-b0ec-18d668ebc665,inc.date,1,2026-11-08
+0d76f402-e722-5599-b0ec-18d668ebc665,inc.place,1,"1890 Oakridge Blvd, Merrillville, IN"
+0d76f402-e722-5599-b0ec-18d668ebc665,inc.what,1,Arjun pulled his handgun out of the bedroom closet safe during an argument and threatened that nobody would leave the house alive if I filed for divorce. Police responded and arrested him.
+0d76f402-e722-5599-b0ec-18d668ebc665,inc.present,1,"Aiko Iyer (8), Yuna Iyer (5), Merrillville Police officers"
+0d76f402-e722-5599-b0ec-18d668ebc665,owners,0,Linh Thao Iyer and Arjun Rahul Iyer (joint mortgage)
+0d76f402-e722-5599-b0ec-18d668ebc665,evictAddr,0,"1890 Oakridge Blvd, Merrillville, IN 46435"
+0d76f402-e722-5599-b0ec-18d668ebc665,animals.name,0,Bandit
+0d76f402-e722-5599-b0ec-18d668ebc665,animals.type,0,4-year-old dog
+0d76f402-e722-5599-b0ec-18d668ebc665,animals.breed,0,"Medium, Golden Retriever mix"
+0d76f402-e722-5599-b0ec-18d668ebc665,animals.color,0,Light tan with white chest
+0d76f402-e722-5599-b0ec-18d668ebc665,firearms.item,0,Black 9mm semi-automatic handgun kept in master bedroom closet safe
+0d76f402-e722-5599-b0ec-18d668ebc665,firearms.item,1,12-gauge pump shotgun stored in garage cabinet
+0d76f402-e722-5599-b0ec-18d668ebc665,phones.num,0,219-555-8541 (used by Linh Thao Iyer)
+0d76f402-e722-5599-b0ec-18d668ebc665,phones.provider,0,Verizon Wireless
+0d76f402-e722-5599-b0ec-18d668ebc665,phones.holder,0,Arjun Rahul Iyer
+0d76f402-e722-5599-b0ec-18d668ebc665,pubAddr,0,"PO Box 8812, Merrillville, IN 46498"
+0d76f402-e722-5599-b0ec-18d668ebc665,signName,0,Linh Thao Iyer
+0d76f402-e722-5599-b0ec-18d668ebc665,signDate,0,2026-11-09
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,county,0,Kosciusko
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,pname,0,Shawn Travis Galloway
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,rname,0,Garrett Kyle Thornton
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,inc.date,0,2026-10-08
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,inc.place,0,"297 Harrison St, Warsaw, IN"
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,inc.what,0,Garrett stood on the property line for 20 minutes shining a high-powered flashlight into my living room windows and yelling obscenities after I asked him to stop dumping yard waste on my lawn.
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,inc.present,0,Roommate Connor Lindqvist
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,inc.date,1,2026-10-17
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,inc.place,1,"297 Harrison St, Warsaw, IN"
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,inc.what,1,Garrett posted my home phone number and false accusations on three neighborhood Facebook groups and left 9 voicemails threatening to make my life miserable until I move.
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,inc.present,1,None
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,stayAddr,0,"297 Harrison St, Warsaw, IN 46510"
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,signName,0,Shawn Travis Galloway
+ef243230-3fcb-57a6-9d66-379fcfcc54ee,signDate,0,2026-10-25
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,county,0,Clark
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,pname,0,Amanda Kristen Hargrove
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,pubEmail,0,amanda.hargrove.court@example.com
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,rname,0,Ryan Shawn Stroud
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,convCause,0,10D02-1903-F3-002841
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,convCourt,0,Hamilton Superior Court 2
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,convState,0,Indiana
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,convDate,0,2020-01-01
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,caseRecords.name,0,State of Indiana v. Ryan Stroud
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,caseRecords.no,0,10D02-1903-F3-002841
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,caseRecords.where,0,"Clark County, IN"
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,inc.date,0,2019-02-13
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,inc.place,0,"Jeffersonville, IN"
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,inc.what,0,Respondent was convicted of a sex offense against me in Cause No. 10D02-1903-F3-002841 and is required to register as a lifetime sex offender. He is scheduled for parole release next month and sent a letter to my parents asking for my current address. I am scared it will happen again.
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,inc.present,0,N/A (conviction on court record)
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,stayAddr,0,"4018 Westfield Blvd, Jeffersonville, IN 47132"
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,otherReliefText,0,Prohibit respondent from contacting my parents or third parties to locate my address.
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,pubAddr,0,"PO Box 1924, Jeffersonville, IN 47182"
+0cf261b9-65e0-54d6-a156-5eb2f80cb396,signDate,0,2026-10-13
+710e911f-3b9a-55d7-be5a-09856e8507f3,county,0,Floyd
+710e911f-3b9a-55d7-be5a-09856e8507f3,pname,0,Heather Emily Yoder
+710e911f-3b9a-55d7-be5a-09856e8507f3,pubEmail,0,rhart.legal@example.com
+710e911f-3b9a-55d7-be5a-09856e8507f3,rname,0,Cody Dustin Yoder
+710e911f-3b9a-55d7-be5a-09856e8507f3,caseRecords.name,0,In re the Marriage of Yoder
+710e911f-3b9a-55d7-be5a-09856e8507f3,caseRecords.no,0,22C03-2412-DC-000417
+710e911f-3b9a-55d7-be5a-09856e8507f3,caseRecords.where,0,"Floyd County, IN"
+710e911f-3b9a-55d7-be5a-09856e8507f3,stayAddr,0,"Community Hospital New Albany, 1515 N Madison Ave, New Albany, IN 47111"
+710e911f-3b9a-55d7-be5a-09856e8507f3,firearms.item,0,"Several hunting rifles and at least one pistol, kept at his house"
+710e911f-3b9a-55d7-be5a-09856e8507f3,pubAddr,0,"PO Box 911, New Albany, IN 47115"
+710e911f-3b9a-55d7-be5a-09856e8507f3,signName,0,Heather L. Yoder
+710e911f-3b9a-55d7-be5a-09856e8507f3,signDate,0,2026-09-08
+710e911f-3b9a-55d7-be5a-09856e8507f3,inc.date,0,2026-08-12
+710e911f-3b9a-55d7-be5a-09856e8507f3,inc.place,0,Hospital parking garage
+710e911f-3b9a-55d7-be5a-09856e8507f3,inc.what,0,Our divorce was final in March. Since then Cody has shown up places he has no reason to be. On August 12 I came out after my night shift and he was sitting on the hood of my vehicle in the employee garage. He told me he was just checking on me. He doesnt work there and the garage needs a badge. I did not feel safe in my own home.
+710e911f-3b9a-55d7-be5a-09856e8507f3,inc.present,0,Security guard came over after
+710e911f-3b9a-55d7-be5a-09856e8507f3,inc.date,1,"Around Aug 28, maybe the 16th"
+710e911f-3b9a-55d7-be5a-09856e8507f3,inc.place,1,My house
+710e911f-3b9a-55d7-be5a-09856e8507f3,inc.what,1,I found a GPS tracker under my rear bumper. My mechanic found it when I had my tires done. The only person who has been near my vehicle is Cody. He has also messaged me pictures of my house from the street at night with no words. He owns a lot of guns and he knows my schedule better than I do. I am scared he is building up to something. I did not feel safe in my own home.
+710e911f-3b9a-55d7-be5a-09856e8507f3,inc.present,1,My mechanic found the tracker
+4b2eef85-b94a-5580-89a8-4df887003527,county,0,Hamilton
+4b2eef85-b94a-5580-89a8-4df887003527,pname,0,Sarah Heather Donovan
+4b2eef85-b94a-5580-89a8-4df887003527,rname,0,Ryan Travis Donovan
+4b2eef85-b94a-5580-89a8-4df887003527,stayAddr,0,"apartment I am moving to, address on confidential form"
+4b2eef85-b94a-5580-89a8-4df887003527,possCar,0,"2021 Subaru Outback, blue"
+4b2eef85-b94a-5580-89a8-4df887003527,possItems,0,"my clothes, my grandmothers ring, my work badge and laptop"
+4b2eef85-b94a-5580-89a8-4df887003527,animals.name,0,Bear
+4b2eef85-b94a-5580-89a8-4df887003527,animals.type,0,3 year old cat
+4b2eef85-b94a-5580-89a8-4df887003527,animals.breed,0,"small, domestic shorthair"
+4b2eef85-b94a-5580-89a8-4df887003527,animals.color,0,black with white paws
+4b2eef85-b94a-5580-89a8-4df887003527,phones.num,0,"my cell, used by me"
+4b2eef85-b94a-5580-89a8-4df887003527,phones.provider,0,T-Mobile
+4b2eef85-b94a-5580-89a8-4df887003527,phones.holder,0,Ryan Donovan (family plan)
+4b2eef85-b94a-5580-89a8-4df887003527,pubAddr,0,"PO Box 77, Carmel, IN 46042"
+4b2eef85-b94a-5580-89a8-4df887003527,signDate,0,2026-11-07
+4b2eef85-b94a-5580-89a8-4df887003527,inc.date,0,Nov 2 2026
+4b2eef85-b94a-5580-89a8-4df887003527,inc.place,0,our house on Sheek Rd
+4b2eef85-b94a-5580-89a8-4df887003527,inc.what,0,I told Brad I wanted a separation. He got really quiet and then picked up Bear (my cat) by the neck and held her over the balcony and said this is how it feels to lose something. He put her down after I begged. Then he took my vehicle keys and phone and told me I wasnt going anywhere. I left the next morning when he was in the shower and went to my brothers. Bear is still there and I am scared what he will do to her. He also controls my phone on his plan and I think he is reading my texts.
+4b2eef85-b94a-5580-89a8-4df887003527,inc.present,0,nobody
+35a1f70c-850d-5a70-a400-a0010fe9844f,county,0,Floyd
+35a1f70c-850d-5a70-a400-a0010fe9844f,pname,0,Amira Layla Farah
+35a1f70c-850d-5a70-a400-a0010fe9844f,rname,0,Shawn Logan Galloway
+35a1f70c-850d-5a70-a400-a0010fe9844f,schoolName,0,Ivy Tech New Albany - Georgetown
+35a1f70c-850d-5a70-a400-a0010fe9844f,schoolCorp,0,Ivy Tech New Albany
+35a1f70c-850d-5a70-a400-a0010fe9844f,inc.date,0,2026-10-17
+35a1f70c-850d-5a70-a400-a0010fe9844f,inc.place,0,"Hicks Undergraduate Library, Georgetown, IN"
+35a1f70c-850d-5a70-a400-a0010fe9844f,inc.what,0,"I will try to explain. shawn waited outside of my evening lab even though he is not in the class, followed me into the library basement, and blocked my study booth until I called campus security."
+35a1f70c-850d-5a70-a400-a0010fe9844f,inc.present,0,Classmate Linh Coleman
+35a1f70c-850d-5a70-a400-a0010fe9844f,inc.date,1,2026-10-31
+35a1f70c-850d-5a70-a400-a0010fe9844f,inc.place,1,"315 W State St, Georgetown, IN"
+35a1f70c-850d-5a70-a400-a0010fe9844f,inc.what,1,"My phone alerted me that an unknown AirTag had been moving with my backpack for two days. Police matched it to Shawn, and he emailed me from a new account saying he knew I was in my dorm. I was shaking for hours after."
+35a1f70c-850d-5a70-a400-a0010fe9844f,inc.present,1,New Albany Police officer
+35a1f70c-850d-5a70-a400-a0010fe9844f,stayAddr,0,"504 W State St, Georgetown, IN 47107"
+35a1f70c-850d-5a70-a400-a0010fe9844f,pubAddr,0,"101 N Grant St, Box 412, Georgetown, IN 47106"
+35a1f70c-850d-5a70-a400-a0010fe9844f,signName,0,Amira Layla Farah
+35a1f70c-850d-5a70-a400-a0010fe9844f,signDate,0,2026-11-03
+486697ff-036c-5176-96cf-4571e292b540,county,0,St. Joseph
+486697ff-036c-5176-96cf-4571e292b540,pname,0,Kiara Ebony Mosley
+486697ff-036c-5176-96cf-4571e292b540,rname,0,Isaiah Malik Pryor
+486697ff-036c-5176-96cf-4571e292b540,rage,0,29 or 30
+486697ff-036c-5176-96cf-4571e292b540,stayAddr,0,my home and my job at South Bend Walmart
+486697ff-036c-5176-96cf-4571e292b540,pubAddr,0,"PO Box 405, South Bend, IN 46668"
+486697ff-036c-5176-96cf-4571e292b540,signName,0,Kiara Mosley
+486697ff-036c-5176-96cf-4571e292b540,signDate,0,11-28-2026
+486697ff-036c-5176-96cf-4571e292b540,inc.date,0,this month
+486697ff-036c-5176-96cf-4571e292b540,inc.place,0,texts + my job
+486697ff-036c-5176-96cf-4571e292b540,inc.what,0,I will try to explain. we only dated like 3 months. since I ended it he sends me 50+ texts a day saying he will kill himself or kill me. came to my job twice and the manager made him leave. I have screenshots of everything. I just want him to stop. I did not feel safe in my own home.
+486697ff-036c-5176-96cf-4571e292b540,inc.present,0,my manager the 2nd time
+99ea9572-c89a-5eb4-a551-85796bfd2c43,county,0,Kosciusko
+99ea9572-c89a-5eb4-a551-85796bfd2c43,pname,0,Nia Keisha Okafor
+99ea9572-c89a-5eb4-a551-85796bfd2c43,pubEmail,0,nia.okafor.court@example.com
+99ea9572-c89a-5eb4-a551-85796bfd2c43,hhPeople.name,0,Andre Okafor
+99ea9572-c89a-5eb4-a551-85796bfd2c43,hhPeople.name,1,Kiara Okafor
+99ea9572-c89a-5eb4-a551-85796bfd2c43,rname,0,Malik Terrell Booker
+99ea9572-c89a-5eb4-a551-85796bfd2c43,caseRecords.name,0,In re Paternity of Andre Okafor
+99ea9572-c89a-5eb4-a551-85796bfd2c43,caseRecords.no,0,43C07-2206-JP-000314
+99ea9572-c89a-5eb4-a551-85796bfd2c43,caseRecords.where,0,"Kosciusko County, IN"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,caseRecords.name,1,In re Paternity of Kiara Okafor
+99ea9572-c89a-5eb4-a551-85796bfd2c43,caseRecords.no,1,43C07-2401-JP-000088
+99ea9572-c89a-5eb4-a551-85796bfd2c43,caseRecords.where,1,"Kosciusko County, IN"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,inc.date,0,2026-11-12
+99ea9572-c89a-5eb4-a551-85796bfd2c43,inc.place,0,"2415 S Rockport Rd, Warsaw, IN"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,inc.what,0,"Malik shoved me into the kitchen counter during an argument about rent, spraining my wrist, and smashed my laptop on the floor. I am scared it will happen again."
+99ea9572-c89a-5eb4-a551-85796bfd2c43,inc.present,0,Andre Okafor (4) and Kiara Okafor (2)
+99ea9572-c89a-5eb4-a551-85796bfd2c43,inc.date,1,2026-11-24
+99ea9572-c89a-5eb4-a551-85796bfd2c43,inc.place,1,"2415 S Rockport Rd, Warsaw, IN"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,inc.what,1,"Malik returned to the apartment after moving out, kicked in the locked back door frame, and threatened to take the car if I did not let him stay."
+99ea9572-c89a-5eb4-a551-85796bfd2c43,inc.present,1,"Andre Okafor (4), Kiara Okafor (2)"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,stayAddr,0,"2415 S Rockport Rd, Apt 7, Warsaw, IN 46503"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,possHome,0,"2415 S Rockport Rd, Apt 7, Warsaw, IN 46503"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,possCar,0,"2019 Honda Civic, dark gray, Indiana plate 842KLM"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,possItems,0,"Children's car seats, birth certificates, and my work laptop"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,parenting,0,Temporary suspension of overnight visits; daytime exchanges at Warsaw Police lobby.
+99ea9572-c89a-5eb4-a551-85796bfd2c43,exMedical,0,385.00
+99ea9572-c89a-5eb4-a551-85796bfd2c43,exRepair,0,620.00
+99ea9572-c89a-5eb4-a551-85796bfd2c43,pubAddr,0,"2415 S Rockport Rd, Apt 7, Warsaw, IN 46503"
+99ea9572-c89a-5eb4-a551-85796bfd2c43,signName,0,Nia Keisha Okafor
+93139557-4d25-59c9-aab1-7f367889c194,county,0,Porter
+93139557-4d25-59c9-aab1-7f367889c194,pname,0,Rebecca Heather Abbott
+93139557-4d25-59c9-aab1-7f367889c194,rname,0,Shawn Ethan Abbott
+93139557-4d25-59c9-aab1-7f367889c194,inc.date,0,2026-10-25
+93139557-4d25-59c9-aab1-7f367889c194,inc.place,0,"1640 E Portage Ave, Valparaiso, IN"
+93139557-4d25-59c9-aab1-7f367889c194,inc.what,0,"I am writing this down the way I remember it. my nephew Shawn came to my house demanding money, shoved my home health aide into the hallway wall when she asked him to leave, and shouted that he would burn the porch down."
+93139557-4d25-59c9-aab1-7f367889c194,inc.present,0,Home health aide Alejandra Castillo
+93139557-4d25-59c9-aab1-7f367889c194,inc.date,1,2026-11-02
+93139557-4d25-59c9-aab1-7f367889c194,inc.place,1,"1640 E Portage Ave, Valparaiso, IN"
+93139557-4d25-59c9-aab1-7f367889c194,inc.what,1,My neighbor told me she saw Shawn trying the side garage window at 2:00 AM and left a threatening note taped to my mailbox demanding cash by Friday.
+93139557-4d25-59c9-aab1-7f367889c194,inc.present,1,Neighbor Marisol Freeman
+93139557-4d25-59c9-aab1-7f367889c194,stayAddr,0,"1640 E Portage Ave, Valparaiso, IN 46315"
+93139557-4d25-59c9-aab1-7f367889c194,pubAddr,0,"1640 E Portage Ave, Valparaiso, IN 46315"
+93139557-4d25-59c9-aab1-7f367889c194,affiants.name,0,Marisol Freeman
+93139557-4d25-59c9-aab1-7f367889c194,signName,0,Rebecca Heather Abbott
+93139557-4d25-59c9-aab1-7f367889c194,signDate,0,2026-11-05
+a7f715c6-8725-51f0-87b9-d0aafa7634af,county,0,Monroe
+a7f715c6-8725-51f0-87b9-d0aafa7634af,pname,0,Ebony Aaliyah Jackson
+a7f715c6-8725-51f0-87b9-d0aafa7634af,hhPeople.name,0,Malik Jackson Jr
+a7f715c6-8725-51f0-87b9-d0aafa7634af,rname,0,Malik Isaiah Jackson
+a7f715c6-8725-51f0-87b9-d0aafa7634af,stayAddr,0,my house
+a7f715c6-8725-51f0-87b9-d0aafa7634af,evictAddr,0,"4632 Lincoln Ave, Bloomington, IN 47414"
+a7f715c6-8725-51f0-87b9-d0aafa7634af,owners,0,"me, the lease is only in my name"
+a7f715c6-8725-51f0-87b9-d0aafa7634af,parenting,0,he can see MJ on saturdays at his moms house but not overnight
+a7f715c6-8725-51f0-87b9-d0aafa7634af,pubAddr,0,"PO Box 3381, Bloomington, IN 47433"
+a7f715c6-8725-51f0-87b9-d0aafa7634af,signName,0,Ebony D Jackson
+a7f715c6-8725-51f0-87b9-d0aafa7634af,inc.date,0,2026-11-06
+a7f715c6-8725-51f0-87b9-d0aafa7634af,inc.place,0,our house
+a7f715c6-8725-51f0-87b9-d0aafa7634af,inc.what,0,"Malik came home drunk around midnight and began going through my phone. When I tried to take it back he choked me against the fridge until I couldnt breathe and said if I ever left he would find me. MJ woke up and came in the kitchen and he let go. I have marks on my neck, my sister took pictures the next morning. He has put his hands on me before but never like this."
+a7f715c6-8725-51f0-87b9-d0aafa7634af,inc.present,0,my son MJ (10)
+d132aadf-5571-5a1c-94cc-2d81099a34ff,county,0,Elkhart
+d132aadf-5571-5a1c-94cc-2d81099a34ff,pname,0,Heather Brooke Novak
+d132aadf-5571-5a1c-94cc-2d81099a34ff,rname,0,Connor (dont know last name)
+d132aadf-5571-5a1c-94cc-2d81099a34ff,rage,0,mid 20s
+d132aadf-5571-5a1c-94cc-2d81099a34ff,stayAddr,0,my apartment
+d132aadf-5571-5a1c-94cc-2d81099a34ff,pubAddr,0,"PO Box 2210, Elkhart, IN 46507"
+d132aadf-5571-5a1c-94cc-2d81099a34ff,signName,0,Heather Novak
+d132aadf-5571-5a1c-94cc-2d81099a34ff,signDate,0,11/19/2026
+d132aadf-5571-5a1c-94cc-2d81099a34ff,inc.date,0,idk the last few weeks
+d132aadf-5571-5a1c-94cc-2d81099a34ff,inc.place,0,muncie
+d132aadf-5571-5a1c-94cc-2d81099a34ff,inc.what,0,he keeps texting me and showing up at my job and my apartment I told him stop. I have not slept well since.
+d132aadf-5571-5a1c-94cc-2d81099a34ff,inc.present,0,nobody
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,county,0,Howard
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,pname,0,Amanda Allison Schneider
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,rname,0,Logan Wayne Abbott
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,inc.date,0,2026-10-04
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,inc.place,0,"4124 Cedarbrook Dr, Russiaville, IN"
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,inc.what,0,"I am writing this down the way I remember it. logan was following me down the block while I walked my dog at dusk, shouting that he watches my back porch every night and knows when I am home alone."
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,inc.present,0,None
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,inc.date,1,2026-10-12
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,inc.place,1,"4124 Cedarbrook Dr, Russiaville, IN"
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,inc.what,1,"To the best of my memory, around 9:45 PM, Logan came onto my back porch, forced open my latched screen door, and stepped into my kitchen yelling at me until I dialed 911. I did not feel safe in my own home."
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,inc.present,1,None; Russiaville Police arrived at 9:55 PM
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,stayAddr,0,"4124 Cedarbrook Dr, Russiaville, IN 46974"
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,pubAddr,0,"4124 Cedarbrook Dr, Russiaville, IN 46974"
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,signName,0,Amanda Allison Schneider
+1b332d9a-bd98-54bb-ac2e-755af81cbc26,signDate,0,2026-10-13
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,county,0,Lake
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,pname,0,Gabriela Quintero Navarro
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,hhPeople.name,0,Mariana Navarro Quintero
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rname,0,Luis Navarro Rios
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,stayAddr,0,our house
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,evictAddr,0,"our house, Merrillville"
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,owners,0,"we rent, both names on lease"
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,signName,0,Gabriela Quintero Navarro
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,signDate,0,2026-09-24
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,inc.date,0,2026-09-20
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,inc.place,0,our house in Merrillville
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,inc.what,0,"My husband Luis he drink every weekend and when he drink he get very angry. Friday night 28 of September he come home late and the food was cold and he start to yell me. He take my arm very hard and push me to the wall and slap my face two times. My daughter Mariana she see everything and she cry and he tell her go to your room. He say if I call police he will take Mariana to Mexico and I will never see her again. Before this one, in the summer he hit me too but I dont call nobody because I was afraid. I dont work so I dont have money for to leave. I want he leave the house and I stay with my daughter. Sorry for my english."
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,inc.present,0,my daughter Mariana 11 years
