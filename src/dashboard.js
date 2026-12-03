@@ -297,7 +297,17 @@
     function sessionHtml() {
       var m = o.metrics.snapshot();
       var parts = PARTS.map(function (p, k) { return [p.name, m.partSeconds[k]]; });
-      var any = m.sent || m.totalSeconds || m.help || m.back || m.unknownTotal;
+      // Usability testing: starting and stopping sections
+      var startRows = m.startParts.map(function (r) {
+        return [PARTS[Number(r[0])].name, r[1]];
+      });
+      
+      var stopRows = m.stopParts.map(function (r) {
+        return [PARTS[Number(r[0])].name, r[1]];
+      });
+      
+      var any = m.sent || m.totalSeconds || m.help ||
+          m.back || m.unknownTotal || m.formsStarted;
       return '<p class="dz-banner"><span class="dz-tag live">Counted here</span> Counted in this browser tab since it was opened, and gone when it closes. Only counts are kept: no answer, name or typed text reaches this page.</p>' +
         (any ? "" : empty("Nothing has been counted yet.", "Log out, sign in as the demo petitioner, answer a few questions and send the petition, then come back.")) +
         '<div class="dz-tiles">' +
@@ -305,11 +315,27 @@
         tile("passed the automatic check the first time", m.sent ? pctN(m.sentClean, m.sent) + "%" : "None yet", m.sent ? m.sentClean + " of " + m.sent : "") +
         tile("returned for correction", String(m.returned)) +
         tile("spent on the petition", mins(m.totalSeconds)) +
+        tile("average form completion time", m.completedForms ? mins(m.avgCompletionSeconds) : "None yet") +
+        tile("forms started", String(m.formsStarted)) +
+        tile("forms completed", String(m.completedForms)) +
+        tile("incomplete forms", String(m.incompleteForms)) +
+        tile("forms in progress", String(m.activeForms)) +
+        tile("completion rate", m.completedForms + m.incompleteForms > 0 ? m.completionRate + "%" : "None yet") +
+        tile("incident descriptions recorded", String(m.incidentCount)) +
+        tile("average incident description length", m.incidentCount ? m.avgIncidentWords + " words" : "None yet") +
+        tile("average incident character count", m.incidentCount ? m.avgIncidentChars + " chars" : "None yet") +
         tile("times a help button was opened", String(m.help)) +
         tile("“I don’t know yet” answers", String(m.unknownTotal)) +
         tile("times Back was pressed", String(m.back)) +
         "</div>" +
         '<div class="dz-grid two even">' +
+        card("Where users start", "Starting section of each petition attempt",
+          ranked(startRows, "attempts") ||
+          empty("No attempts started yet.", "It fills when a demo petitioner begins.")) +
+          
+        card("Where users stop", "Last section reached before an incomplete attempt ends",
+          ranked(stopRows, "attempts") ||
+          empty("No incomplete attempts yet.", "It fills when a petitioner restarts or logs out before submitting.")) +
         card("Time spent on each part", "Each column is one part of the petition", m.totalSeconds ? columns(parts, mins) : empty("No time on the petition yet.", "It fills as the demo petitioner answers questions.")) +
         card("What the automatic check listed", "Each bar is one item, by times listed", ranked(m.flagged, "times") || empty("No petition has been sent yet.", "It fills when the demo petitioner sends one.")) +
         card("Questions marked “I don’t know yet”", "Each bar is one question, by times marked", ranked(m.unknown, "times") || empty("No question has been marked yet.", "It fills when a question is marked “I don’t know yet”.")) +

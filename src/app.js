@@ -84,10 +84,35 @@
      Back and "I don't know yet" buttons. Nothing typed is read. ---- */
   var prepRoot = document.getElementById("prep-root");
   function countPart() {
-    var k = prepRoot.querySelector(".kicker"), m = k && /Part (\d+) of/.exec(k.textContent);
-    if (m && view === "prep" && !document.documentElement.classList.contains("at-home")) metrics.part(+m[1] - 1);
+  // Usability testing: exclude paused and hidden sessions
+  if (document.hidden || prepRoot.querySelector("[data-resume]")) {
+    metrics.pause();
+    return;
   }
+
+  var k = prepRoot.querySelector(".kicker"),
+      m = k && /Part (\d+) of/.exec(k.textContent);
+
+  if (m && view === "prep" &&
+      !document.documentElement.classList.contains("at-home")) {
+    metrics.part(+m[1] - 1);
+  }
+}
   new MutationObserver(countPart).observe(prepRoot, { childList: true, subtree: true });
+  // Usability testing: handle restart and browser visibility
+prepRoot.addEventListener("click", function (e) {
+  if (e.target.closest("[data-restart]")) {
+    metrics.restartForm();
+  }
+}, true);
+
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) {
+    metrics.pause();
+  } else {
+    countPart();
+  }
+});
   prepRoot.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-nav], .help") : null;
     if (!t) return;
@@ -297,7 +322,28 @@
     root: document.getElementById("prep-root"),
     onAsk: function (o) { push({ q: o.q, kind: "answer", entry: o.nodef ? { q: o.q, nodef: true, refs: [] } : { q: o.q, intro: o.intro || "The court documents say:", refs: (o.quotes || []).map(function (k) { return "P:" + k; }) } }); setOpen(true); },
     onSection: function () { if (prep && view === "prep") drawLog(); },
-    onSubmit: function () { var fl = prep.flags(), ch = chosenChannels(); metrics.sent(fl, ch); startFiling(ch, fl); show("track"); }
+        onSubmit: function () {
+      var fl = prep.flags(), ch = chosenChannels();
+
+      // Usability testing: calculate incident description lengths
+      var incidents = prep.answers().inc || [];
+
+      incidents.forEach(function (incident) {
+        var description = String(incident.what || "").trim();
+
+        if (description.length > 0) {
+          var words = description.split(/\s+/).length;
+          var chars = description.length;
+
+          metrics.recordIncident(words, chars);
+        }
+      });
+
+      // Existing petition submission workflow
+      metrics.sent(fl, ch);
+      startFiling(ch, fl);
+      show("track");
+    }
   });
   trk = TRACKER.create({
     D: D,
@@ -403,7 +449,15 @@
   }
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-back").addEventListener("click", goHome);
-  document.getElementById("logout").addEventListener("click", function () { signedRole = null; goHome(); });
+  document.getElementById("logout").addEventListener("click", function () {
+  // Usability testing: end an incomplete petitioner attempt
+    if (signedRole === "filer") {
+      metrics.stopForm();
+    }
+    
+    signedRole = null;
+    goHome();
+  });
   /* Quick exit puts a weather page in this page's place, so Back does not return here. */
   document.getElementById("quick-exit").addEventListener("click", function () { window.location.replace("https://weather.com/"); });
 
