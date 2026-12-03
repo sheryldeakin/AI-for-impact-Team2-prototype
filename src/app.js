@@ -20,7 +20,7 @@
 
   var REFUSAL = "I can’t choose for you, tell you what to write, or say how the judge will decide. That choice is yours, and the clerk can’t make it for you either. I can show you what the documents say about each option.";
   var NOANS = "The court documents I can quote don’t answer that question. These people can:";
-  var CONTACTS = PET.CONTACTS;
+  var HELP = PET.HELP;
   var LEAD = { "E-filing user guide": "The e-filing guide says:", "Trial Rule 88": "Trial Rule 88 says:", "Deskbook": "The deskbook says:" };
 
   function smart(s) { return s.replace(/(^|[\s(\[—-])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s(\[])'/g, "$1‘").replace(/'/g, "’"); }
@@ -103,9 +103,21 @@
   /* Words the court defines get a ? button the first time they appear in an answer (terms.js). */
   var SEEN = {};
   function quoteCard(id, text) { return '<div class="qc"><span>“' + TERMS.mark(smart(text), esc, SEEN) + "”</span>" + cite(id) + "</div>"; }
+  /* Free help with the person's own situation (petition-data.js, HELP). The one list drawn under a refusal,
+     a question the documents don't answer and a word they don't define, so those cannot drift apart. */
+  function ext(url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + "</a>"; }
+  function helpHtml() {
+    return '<div class="helpout"><span class="ql-t">' + esc(HELP.title) + "</span>" + HELP.contacts.map(function (c) {
+      return '<div class="contact"><b>' + esc(c.name) + "</b>" +
+        (c.phone ? '<span class="c-ph"><a href="tel:' + esc(c.tel) + '">' + esc(c.phone) + "</a>" + (c.hours ? " · " + esc(c.hours) : "") + "</span>" : "") +
+        "<span>" + esc(c.text) + "</span>" +
+        (c.links || []).map(function (l) { return '<span class="c-ln">' + ext(l.url, l.l) + "</span>"; }).join("") +
+        (c.src ? '<span class="c-src">Source: ' + ext(c.src.url, c.src.l) + "</span>" : "") + "</div>";
+    }).join("") + '<span class="c-guide">' + esc(HELP.guide.lead) + " " + ext(HELP.guide.url, HELP.guide.l) + "</span></div>";
+  }
   /* A word with no definition in the documents we hold: say so, and name who can answer. */
   function noDefinition() {
-    return "<span>" + TERMS.NODEF + "</span>" + CONTACTS.map(function (c) { return '<div class="contact"><b>' + esc(c.l) + "</b><span>" + esc(c.d) + "</span></div>"; }).join("");
+    return "<span>" + TERMS.NODEF + "</span>" + helpHtml();
   }
   /* The petition's answers show every quotation they hold, as they always did. */
   function cards(ids) {
@@ -172,8 +184,10 @@
       else if (en.kind === "more") h += bubble("<span>More from the documents:</span>" + restOf(en.ids, en.shown).map(function (r) { return quoteCard(r.id, r.text); }).join(""));
       else if (en.kind === "limits") h += bubble("<span>What this source does not say:</span>" + limitLines(en.ids).map(function (l) { return "<span>" + esc(l) + "</span>"; }).join(""));
       else if (en.kind === "nosource") h += bubble('<span class="flag">No published document we hold explains this</span><span>' + esc(smart(NONE[en.entry.none] || "The passages we hold set no time for this.")) + "</span><span>Your county clerk’s office can tell you where your filing is.</span>");
-      else if (en.kind === "refusal") h += bubble("<span>" + REFUSAL + "</span>" + (view === "prep" ? cards(["P:clerk"]) : "") + chips(here.filter(function (a) { return !a.refuse; })));
-      else h += bubble("<span>" + NOANS + "</span>" + CONTACTS.map(function (c) { return '<div class="contact"><b>' + esc(c.l) + "</b><span>" + esc(c.d) + "</span></div>"; }).join(""));
+      /* A refusal on the petitioner's pages (the petition and Track) says where to get help with the person's
+         own situation. Clerk review and the dashboard are court staff's pages, so the list is left off there. */
+      else if (en.kind === "refusal") h += bubble("<span>" + REFUSAL + "</span>" + (view === "prep" ? cards(["P:clerk"]) : "") + (view === "prep" || view === "track" ? helpHtml() : "") + chips(here.filter(function (a) { return !a.refuse; })));
+      else h += bubble("<span>" + NOANS + "</span>" + helpHtml());
     });
     logEl.innerHTML = h; logEl.scrollTop = logEl.scrollHeight;
     var unasked = here.filter(function (a) { return !log.some(function (e) { return e.q === a.q; }); });

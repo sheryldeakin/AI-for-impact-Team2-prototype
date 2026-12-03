@@ -118,8 +118,32 @@ window.PETITION3 = (function () {
     textFees: q(2, 'The user will incur standard text-messaging fees for any messages received.', 'po0104'),
     keepUpdated: q(2, 'The user is responsible to notify the Clerk\'s office of any changes to their contact information which may include their cell phone number and email address.', 'po0104'),
     // PNW-0102
-    excluded: q(1, 'the confidential information is to remain excluded from public access in accordance with the authority listed below', 'pnw0102')
+    excluded: q(1, 'the confidential information is to remain excluded from public access in accordance with the authority listed below', 'pnw0102'),
+    // Added 2 December 2026 for "What the judge looks for" beside the What happened box (LOOKFOR)
+    specific: q(8, 'Read each item carefully and fill in the necessary information. Be specific.'),
+    describe: q(3, 'Describe what happened in each of the above incidents including the date(s), place(s) and witnesses to each incident', 'po0100'),
+    // Added 2 December 2026 for the four kinds of order side by side (COMPARE). The first three are the exact
+    // words a table cell rests on, cut from longer quotations above, so each cell cites only what it shows.
+    dvOneOrMore: q(2, 'a family or household member committed one or more of the following acts'),
+    exParteNoHearing: q(1, 'an Ex Parte Order for Protection, which may be issued without a hearing'),
+    harassRepeat: q(3, 'repeated or continuing impermissible contact'),
+    // The crimes that count as a "sex offense", listed after defSexOffense (PO-0102, pages 3 and 4)
+    sx1: q(3, 'Rape'),
+    sx2: q(3, 'Criminal deviate conduct (repealed)'),
+    sx3: q(3, 'Child molesting'),
+    sx4: q(3, 'Child exploitation--Possession of child pornography'),
+    sx5: q(3, 'Vicarious sexual gratification--Performing sexual conduct in the presence of a minor'),
+    sx6: q(3, 'Child solicitation'),
+    sx7: q(3, 'Child seduction'),
+    sx8: q(4, 'Sexual battery'),
+    sx9: q(4, 'Sexual misconduct with a minor'),
+    sx10: q(4, 'Unlawful employment near children by a sexual predator'),
+    sx11: q(4, 'Sex offender residency offense'),
+    sx12: q(4, 'Sex offender Internet offense'),
+    sx13: q(4, 'Inappropriate communication with child'),
+    sx14: q(4, 'Serious sex offender entering school property')
   };
+  const SEX_OFFENSES = ['sx1', 'sx2', 'sx3', 'sx4', 'sx5', 'sx6', 'sx7', 'sx8', 'sx9', 'sx10', 'sx11', 'sx12', 'sx13', 'sx14'];
 
   const SECTIONS = ['Before you begin', 'Where to file', 'Filing reason', 'Protected person', 'Household members', 'Respondent', 'Relationship', 'Cases', 'Committed acts', 'Incident details', 'Relief', 'Notifications', 'Public mailing address', 'Sign', 'Review', 'Documents'];
 
@@ -179,7 +203,7 @@ window.PETITION3 = (function () {
   const PANELS = [
     [ask('Do I need their correct name?', 'Yes. The instructions say:', ['notice']), ask('Does it cost anything?', says, ['noFees']), ask('Do I need a lawyer?', 'No, though the instructions suggest thinking about one:', ['lawyer', 'lawyer2']), ask('Can the clerk give me legal advice?', 'No. The instructions say:', ['clerk']), ask('Can the clerk help me fill it in?', 'The instructions do not say whether the clerk helps with the form. What they do say is:', ['clerk']), ask('What if I am filing for a child?', 'That uses a different booklet and petition. The instructions say:', ['forChild'])],
     [ask('Do I have to have lived here a while?', 'No. The instructions say', ['residency']), ask('Does it cost anything?', says, ['noFees'])],
-    [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
+    [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('What counts as a sex offense?', 'The instructions list the crimes that count:', ['defSexOffense'].concat(SEX_OFFENSES)), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
     [ask('Who can see the petition?', says, ['public', 'sentToResp']), ask('Who sees the confidential form?', says, ['confidential']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees'])],
     [ask('Who decides who is protected?', says, ['judgeDecides']), ask('Is there a limit on how many?', 'Nine on one order. The instructions say:', ['nine', 'secondPetition']), ask('What if I leave someone off?', says, ['onlyYou']), ask('Who else do I list on the confidential form?', 'People who live with you and are not protected. The confidential form says:', ['nonProtected'])],
     [ask('What if I don\'t know their date of birth?', 'The order still applies. The instructions say:', ['registry', 'indianaRegistry', 'stillValid']), ask('Why does their address matter?', says, ['service']), ask('What if they cannot be served?', says, ['noService']), ask('Who sees their description?', 'It goes on the confidential form, which is marked:', ['lawOnly']), ask('What if there is more than one person?', 'Each person is a separate case. The instructions say:', ['oneResp']), ask('What if they are under 18?', says, ['juvenile'])],
@@ -219,7 +243,7 @@ window.PETITION3 = (function () {
       field: { type: 'multi', options: [
         { v: 'hurt', l: 'Hurt you, tried to hurt you, or threatened to' }, { v: 'fear', l: 'Made you afraid they would hurt you' }, { v: 'sexual', l: 'Forced you into sexual activity' },
         { v: 'repeat', l: 'Followed, contacted, or posted about you more than once when you did not want it' }, { v: 'animal', l: 'Hurt or killed an animal to frighten you' }, { v: 'other', l: 'Something else' }] } },
-    { id: 'reason', section: 2, title: 'Which kind of protection order are you asking for?', help: 'Each one has a legal definition. Tap a definition in the guide before you choose.', icon: 'reason',
+    { id: 'reason', section: 2, title: 'Which kind of protection order are you asking for?', help: 'Each one has a legal definition. Compare the four side by side below, or tap Explain next to one, before you choose.', icon: 'reason',
       field: { type: 'choice', options: [
         { v: 'dv', l: 'Domestic or family violence', note: 'The respondent has to be a family or household member. The Relationship questions check this.' },
         { v: 'stalking', l: 'Stalking' }, { v: 'sex', l: 'A sex offense' }, { v: 'harassment', l: 'Repeated acts of harassment', cost: 'harassAlone' }] } },
@@ -378,13 +402,79 @@ window.PETITION3 = (function () {
 
   const REFUSAL = 'I can\'t choose for you, tell you what to write, or say how the judge will decide. That choice is yours, and the clerk can\'t make it for you either. I can show you what each option means and what follows from it.';
   const NO_ANSWER = 'The court documents I can quote don\'t answer that question. These people can:';
-  const CONTACTS = [
-    { l: 'Your county clerk\'s office', d: 'Where to file and how the portal works' },
-    { l: 'Indiana Self-Service Legal Center', d: 'in.gov/courts/selfservice' },
-    { l: 'IN.freelegalanswers.org', d: 'Free answers from volunteer attorneys' },
-    { l: 'Local legal aid and victim assistance', d: 'Contact list pending from client' }
-  ];
+  /* Free help with a person's own situation. Shown under every refusal on the petitioner's pages and
+     wherever the guide has no answer or no definition (app.js, helpHtml). One list, in this order, so
+     those places cannot drift apart. Checked on 2 December 2026:
+     - in.gov/courts/selfservice/protection-orders/ ("Getting a Protection Order"): ICADV's "24-hour statewide
+       hotline at 1.800.332.7385"; the advocate "prepares and files the petition electronically". The address
+       in.gov/judiciary/selfservice/protection-orders/ redirects there.
+     - Indiana Legal Services, verified 3 December 2026 on ILS's How To Apply page (indianalegalservices.org/ILRC):
+       "Starting September 23, 2024, ALL applicants, including for immigration cases, should call 1-844-243-8570",
+       "Monday through Thursday 10am to 2pm EST". ILS's August 2026 flyer gives the same number. The
+       317-631-9410 on ILS's home page is an office line, not intake. The application link is ILS's own
+       (indianalegalservices.org/applyonline/); the eligibility page is "Eligibility & Case Acceptance Guidelines".
+     - in.gov/courts/selfservice/legal-help/ ("Getting Legal Help"): lists free and low-cost legal help.
+     - indiana.freelegalanswers.org answered. The description is the team's.
+     - in.gov/courts/publications/legal-info-guide: "Indiana Judicial Branch: Legal information guide". */
+  const HELP = {
+    title: 'Free help with your own situation',
+    contacts: [
+      { name: 'Indiana Coalition Against Domestic Violence (ICADV) 24-hour statewide hotline', phone: '1-800-332-7385', tel: '18003327385',
+        text: 'An advocate can prepare and file the petition electronically.',
+        src: { l: 'Indiana courts, Getting a Protection Order', url: 'https://www.in.gov/courts/selfservice/protection-orders/' } },
+      { name: 'Indiana Legal Services', phone: '1-844-243-8570', tel: '18442438570', hours: 'Monday to Thursday, 10 a.m. to 2 p.m. Eastern',
+        text: 'Free legal help for eligible people with low incomes.',
+        links: [
+          { l: 'Apply online', url: 'https://www.indianalegalservices.org/applyonline/' },
+          { l: 'Who is eligible', url: 'https://www.indianalegalservices.org/eligibility-guidelines' }
+        ] },
+      { name: 'Indiana courts: Getting Legal Help', text: 'The courts’ list of free and low-cost legal help.',
+        links: [{ l: 'in.gov/courts/selfservice/legal-help', url: 'https://www.in.gov/courts/selfservice/legal-help/' }] },
+      { name: 'Indiana Free Legal Answers', text: 'Free written answers from a volunteer lawyer. Not for emergencies; replies can take a few days.',
+        links: [{ l: 'indiana.freelegalanswers.org', url: 'https://indiana.freelegalanswers.org/' }] }
+    ],
+    guide: { lead: 'Why this guide stops where it does:', l: 'Legal Information vs. Legal Advice, Indiana courts', url: 'https://www.in.gov/courts/publications/legal-info-guide' }
+  };
+
+  /* "What the judge looks for", beside the What happened box. The court's own two sentences, then a list of
+     topics, each with its source. Topics only: nothing here suggests wording for the person's account. */
+  const LOOKFOR = {
+    quotes: ['specific', 'vague'],
+    items: [
+      { l: 'The date of each incident', q: 'describe', as: 'PO-0100, item 8' },
+      { l: 'The place', q: 'describe', as: 'PO-0100, item 8' },
+      { l: 'What happened', q: 'describe', as: 'PO-0100, item 8' },
+      { l: 'Who was there, including yourself if you were present', q: 'present', as: 'PO-0100, item 8' },
+      /* Verified 3 December 2026: Step 2 of this page says to write about the incidents of violence,
+         including the use or threatened use of any weapons. */
+      { l: 'Any weapons used or threatened', src: 'WomensLaw.org, Indiana orders for protection, Step 2',
+        url: 'https://www.womenslaw.org/laws/in/restraining-orders/orders-protection-due-domestic-violence-harassment-stalking-or-sex-6' }
+    ]
+  };
+
+  /* The four kinds of order side by side, on the "Which kind of protection order" question. Each cell is
+     quotations from QUOTES, which the build matches word for word, under a short answer that only repeats
+     what those words say. Where the instructions say nothing, the cell says so and quotes nothing. */
+  const COMPARE = {
+    rows: [
+      { k: 'def', l: 'What the court’s definition says' },
+      { k: 'family', l: 'Must the respondent be a family or household member?' },
+      { k: 'count', l: 'How many incidents?' },
+      { k: 'hearing', l: 'Is a hearing needed before any order?' },
+      { k: 'crimes', l: 'Which crimes count' }
+    ],
+    types: [
+      { v: 'dv', def: { q: ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal'] }, family: { a: 'Yes', q: ['dvOneOrMore'] },
+        count: { a: 'One or more acts', q: ['dvOneOrMore'] }, hearing: { a: 'Not always', q: ['exParteNoHearing'] } },
+      { v: 'stalking', def: { q: ['stalking'] }, family: { a: 'No', q: ['notHousehold'] },
+        count: { a: 'Two or more incidents', q: ['course'] }, hearing: { a: 'Not always', q: ['exParteNoHearing'] } },
+      { v: 'sex', def: { q: ['defSexOffense'] }, family: { a: 'No', q: ['notHousehold'] },
+        count: { a: 'The instructions give no number.' }, hearing: { a: 'Not always', q: ['exParteNoHearing'] }, crimes: { q: SEX_OFFENSES } },
+      { v: 'harassment', def: { q: ['harassment', 'impermissible', 'socialMedia'] }, family: { a: 'No', q: ['notHousehold'] },
+        count: { a: 'The instructions give no number. The definition says:', q: ['harassRepeat'] }, hearing: { a: 'Yes, within 30 days', q: ['harassAlone'] } }
+    ]
+  };
   const REFUSE_RE = /(should i|which (one|should)|what should|pick for me|choose for me|is (this|it|one|my)[a-z ]* (enough|good)|will i (win|get)|will the judge|if you were me|most people|finish (this|my)|write (this|it) for me|what do i write|what to write|chances)/i;
 
-  return { DOCS, QUOTES, SECTIONS, PHASES, SUPPORT, PANELS, STEPS, reqs, REFUSAL, NO_ANSWER, CONTACTS, REFUSE_RE };
+  return { DOCS, QUOTES, SECTIONS, PHASES, SUPPORT, PANELS, STEPS, reqs, REFUSAL, NO_ANSWER, HELP, LOOKFOR, COMPARE, SEX_OFFENSES, REFUSE_RE };
 })();

@@ -1479,6 +1479,39 @@ table.set thead th{border-bottom:2px solid var(--ink);color:var(--ink-2)}
 .bg-tour{margin:0}
 a.btn{display:inline-block;text-decoration:none}
 
+/* Free help under the guide's refusals, unanswered questions and undefined words (app.js, helpHtml) */
+.helpout{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.helpout .contact{gap:2px}
+.helpout .contact .c-ph a{font-weight:600}
+.helpout .contact .c-src,.helpout .contact .c-ln{font-size:13px}
+.helpout .c-guide{font-size:13px;line-height:18px;color:var(--muted)}
+
+/* What the judge looks for, beside the What happened box (prepare.js, lookForHtml) */
+.lookfor{margin-top:14px}
+.lookfor .lf-h{font-size:14px;line-height:21px;font-weight:600;color:var(--ink);margin-top:4px}
+.lookfor .lf-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.lookfor .lf-list li{font-size:15px;line-height:22px;color:var(--ink)}
+.lookfor .lf-list .ql-c{margin-left:4px;white-space:nowrap}
+
+/* The four kinds of order side by side (prepare.js, compareHtml). The table scrolls inside its own box on a
+   narrow screen; contain keeps its width from widening the page, and position:relative keeps the absolutely
+   placed screen-reader labels (.sr) inside the box, where it clips them, instead of off the right of the page. */
+details.compare{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+details.compare>summary{cursor:pointer;padding:12px 14px;font-size:15px;font-weight:700;color:var(--ink)}
+details.compare[open]>summary{border-bottom:1px solid var(--line)}
+.cmp-note{margin:10px 14px 0;font-size:13px;line-height:18px;color:var(--muted)}
+.cmp-wrap{position:relative;overflow-x:auto;contain:inline-size;padding:6px 14px 14px}
+.cmp-wrap:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+table.cmp{border-collapse:collapse;min-width:620px;width:100%;font-size:13.5px;line-height:19px;color:var(--ink-2)}
+table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+table.cmp thead th{border-top:0;font-size:14px;color:var(--ink)}
+table.cmp tbody th{width:118px;font-weight:600;color:var(--ink)}
+.cmp-a{display:block;margin-bottom:4px;color:var(--ink)}
+.cmp-q{display:block;margin-top:6px}
+.cmp-q .ql-c{display:block;margin-top:2px}
+.cmp-list{margin:0 0 6px;padding-left:18px}
+.cmp-na{color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -1636,7 +1669,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
     <p class="crumb"><button type="button" data-page="home">Home</button><span aria-hidden="true">›</span><span>Court forms and the interactive guide</span><span aria-hidden="true">›</span><span id="gd-crumb"></span></p>
     <div class="bg-grid">
       <nav class="bg-nav" id="gd-nav" aria-label="Pages about the guide"><ul><li><button type="button" data-doc="gd" data-n="0">Where the petition's questions come from</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-0-s0">The three court forms</button></li><li><button type="button" data-bgsec="gd-0-s1">How the site asks them</button></li></ul></li><li><button type="button" data-doc="gd" data-n="1">How the interactive guide works</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-1-s0">What the guide does</button></li><li><button type="button" data-bgsec="gd-1-s1">What the guide will not do</button></li><li><button type="button" data-bgsec="gd-1-s2">How each answer is checked</button></li></ul></li><li><button type="button" data-doc="gd" data-n="2">Legal information and legal advice</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-2-s0">The line, in the court's words</button></li><li><button type="button" data-bgsec="gd-2-s1">What that means on this site</button></li><li><button type="button" data-bgsec="gd-2-s2">Why the guide shows the court's words and not simpler ones</button></li><li><button type="button" data-bgsec="gd-2-s3">What we do not know</button></li><li><button type="button" data-bgsec="gd-2-s4">Where to get advice about your own case</button></li></ul></li></ul></nav>
-      <div class="bg-body"><article class="bg-page" id="gd-0" hidden><p class="eyebrow">Court forms and the interactive guide · 1 of 3</p><h1>Where the petition's questions come from</h1><div class="bg-intro"><p>Every question on the petition pages fills a blank on one of the court's own forms. This page lists those forms and says how the site asks their questions.</p></div><section class="bg-sec" id="gd-0-s0"><h2>The three court forms</h2><ul><li><strong>PO-0100, the Petition for an Order for Protection.</strong> Most questions come from here. <a href="https://www.in.gov/dA/4871ef7848/center-bb-po-form-po-0100.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0104, the Confidential Form.</strong> Your address, phone number and similar details go here, and the court keeps them out of the public file. <a href="https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0102, the Instructions.</strong> This is the court's own explanation of the petition. When the interactive guide says why the form asks something, the sentence comes from here. <a href="https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the instructions</a></li></ul></section><section class="bg-sec" id="gd-0-s1"><h2>How the site asks them</h2><ul><li><strong>One question at a time.</strong> The forms ask many things on one page. The site asks one, in its own short wording, and each question fills a blank on those forms.</li><li><strong>In six parts.</strong> The bar at the top of the petition shows which part you are in.</li><li><strong>Required or optional.</strong> A required question can be answered or marked "I don't know yet". An optional one can be skipped.</li><li><strong>The review page uses the forms' own rules.</strong> It lists what the forms require that is not there yet.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-1" hidden><p class="eyebrow">Court forms and the interactive guide · 2 of 3</p><h1>How the interactive guide works</h1><div class="bg-intro"><p>The interactive guide is the panel beside each page. It is not a chat program that writes its own replies. It answers questions with sentences from documents the Indiana courts publish. This page says what the guide does with those sentences and how each one is checked.</p></div><section class="bg-sec" id="gd-1-s0"><h2>What the guide does</h2><ul><li><strong>It shows the court's sentence.</strong> Ask why the form wants a date of birth and the guide shows the sentence from the instructions that says so, with the document and the page.</li><li><strong>It defines the court's words with the court's definitions.</strong> Words that are bold and underlined have a definition in the court's documents. The guide shows that definition and no other.</li><li><strong>It says when the documents do not answer.</strong> Then it lists who can: your county clerk's office, the Indiana Self-Service Legal Center, and free legal answers from volunteer lawyers.</li></ul></section><section class="bg-sec" id="gd-1-s1"><h2>What the guide will not do</h2><ul><li><strong>It will not choose for you.</strong> Which kind of order to ask for, or which box to tick, is your decision.</li><li><strong>It will not write for you.</strong> What happened is told in your words.</li><li><strong>It will not predict.</strong> It cannot say what a judge will decide or how long a step will take.</li><li><strong>It cannot see your answers.</strong> The guide is told which question you are on and nothing else.</li></ul></section><section class="bg-sec" id="gd-1-s2"><h2>How each answer is checked</h2><ul><li><strong>Word for word.</strong> Each time the site is built, every quotation is compared with the court's document it cites. If one word differs, the build stops and nothing is published. The last build checked 104 quotations from the petition forms, 24 defined words and 31 passages about what happens after filing.</li><li><strong>No answer is written on the spot.</strong> The guide picks from sentences stored ahead of time. It does not compose new ones.</li><li><strong>Tried on hard questions.</strong> A set of questions written to push the guide into giving advice is run against it each time. A question that gets through is added to the set the same day.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-2" hidden><p class="eyebrow">Court forms and the interactive guide · 3 of 3</p><h1>Legal information and legal advice</h1><div class="bg-intro"><p>Indiana draws a line between two kinds of help. Anyone may give legal information. Only a lawyer may give legal advice. This site stays on the information side. This page explains what that costs you and why we accept the cost.</p></div><section class="bg-sec" id="gd-2-s0"><h2>The line, in the court's words</h2><p>The Indiana Judicial Branch publishes a guide for people who help the public without being lawyers. Its examples are librarians, social workers, case managers and advocates. This site follows it.</p><p class="bg-src"><a href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Legal Information vs. Legal Advice</a></p><ul><li><strong>Legal information</strong> is "general factual information about the law and the legal process."</li><li><strong>Legal advice</strong> is "applying a person's legal knowledge to another person's specific fact pattern."</li></ul><figure class="bg-quote"><blockquote><p>“The law does not limit who can give legal information.”</p></blockquote><figcaption>Indiana Judicial Branch, Legal Information vs. Legal Advice</figcaption></figure><p>The guide gives sample answers for a helper. Two of them are the reason this site works the way it does.</p><figure class="bg-quote"><blockquote><p>“I won't be able to tell you if they are "right", but I can point any areas where I see missing information.”</p></blockquote><figcaption>The same guide, on being asked to check a person's completed forms</figcaption></figure><figure class="bg-quote"><blockquote><p>“It's important you tell the court your story in your own words. I can't tell you what to say to a court.”</p></blockquote><figcaption>The same guide, on being asked what to write</figcaption></figure></section><section class="bg-sec" id="gd-2-s1"><h2>What that means on this site</h2><div class="bg-table" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on a small screen"><table><thead><tr><th scope="col">You may want</th><th scope="col">What the site does</th><th scope="col">Why it stops there</th></tr></thead><tbody><tr><th scope="row">"Is my petition good enough?"</th><td>Lists what is missing or does not meet a rule the forms state</td><td>Saying it is good enough is an opinion on your case</td></tr><tr><th scope="row">"Which order should I ask for?"</th><td>Shows the court's definition of each one</td><td>Choosing applies the law to your facts</td></tr><tr><th scope="row">"What should I write?"</th><td>Shows what the petition asks for, in its words</td><td>The court's guide lists this among what a helper may not do: "Tell a person what words to use when creating or completing forms to file in court."</td></tr><tr><th scope="row">"Will the judge grant it?"</th><td>Shows what the instructions say happens next</td><td>Nobody outside the court can know</td></tr></tbody></table></div></section><section class="bg-sec" id="gd-2-s2"><h2>Why the guide shows the court's words and not simpler ones</h2><p>We would like to say things more simply. We do not, because a simpler word can change what the law requires. Deciding what a legal phrase means for one person's facts is interpretation, and interpretation is advice.</p><p>These three are illustrations of the problem. They are not quotations from Indiana's forms.</p><ul><li>"knowing or intentional" rewritten as "deliberately"</li><li>"a reasonable person" rewritten as "most people"</li><li>"family or household member" rewritten as "someone you live with"</li></ul><p>Each rewrite reads more easily. Each also swaps a legal test for an everyday idea that is close and different. A person who relied on the easy version could answer the real question wrongly.</p><p>The guide does two things in place of rewriting. It keeps the court's sentence whole. It also breaks the sentence into its parts, and shows the court's own definition of each term one at a time.</p></section><section class="bg-sec" id="gd-2-s3"><h2>What we do not know</h2><p>We found no Indiana rule or ruling on a computer tool that rewrites court text in plainer words. The court's guide allows "information on legal terminology" and does not mention rewording. Until the court says where that line is, this site does not cross it.</p></section><section class="bg-sec" id="gd-2-s4"><h2>Where to get advice about your own case</h2><p>A lawyer can do what this site cannot. The <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> has information for people representing themselves. Volunteer lawyers answer civil legal questions at no cost, for people who qualify, through <a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">Indiana Free Legal Answers</a>.</p></section><p class="bg-date">Last checked 20 November 2026.</p></article></div>
+      <div class="bg-body"><article class="bg-page" id="gd-0" hidden><p class="eyebrow">Court forms and the interactive guide · 1 of 3</p><h1>Where the petition's questions come from</h1><div class="bg-intro"><p>Every question on the petition pages fills a blank on one of the court's own forms. This page lists those forms and says how the site asks their questions.</p></div><section class="bg-sec" id="gd-0-s0"><h2>The three court forms</h2><ul><li><strong>PO-0100, the Petition for an Order for Protection.</strong> Most questions come from here. <a href="https://www.in.gov/dA/4871ef7848/center-bb-po-form-po-0100.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0104, the Confidential Form.</strong> Your address, phone number and similar details go here, and the court keeps them out of the public file. <a href="https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0102, the Instructions.</strong> This is the court's own explanation of the petition. When the interactive guide says why the form asks something, the sentence comes from here. <a href="https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the instructions</a></li></ul></section><section class="bg-sec" id="gd-0-s1"><h2>How the site asks them</h2><ul><li><strong>One question at a time.</strong> The forms ask many things on one page. The site asks one, in its own short wording, and each question fills a blank on those forms.</li><li><strong>In six parts.</strong> The bar at the top of the petition shows which part you are in.</li><li><strong>Required or optional.</strong> A required question can be answered or marked "I don't know yet". An optional one can be skipped.</li><li><strong>The review page uses the forms' own rules.</strong> It lists what the forms require that is not there yet.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-1" hidden><p class="eyebrow">Court forms and the interactive guide · 2 of 3</p><h1>How the interactive guide works</h1><div class="bg-intro"><p>The interactive guide is the panel beside each page. It is not a chat program that writes its own replies. It answers questions with sentences from documents the Indiana courts publish. This page says what the guide does with those sentences and how each one is checked.</p></div><section class="bg-sec" id="gd-1-s0"><h2>What the guide does</h2><ul><li><strong>It shows the court's sentence.</strong> Ask why the form wants a date of birth and the guide shows the sentence from the instructions that says so, with the document and the page.</li><li><strong>It defines the court's words with the court's definitions.</strong> Words that are bold and underlined have a definition in the court's documents. The guide shows that definition and no other.</li><li><strong>It says when the documents do not answer.</strong> Then it lists who can: your county clerk's office, the Indiana Self-Service Legal Center, and free legal answers from volunteer lawyers.</li></ul></section><section class="bg-sec" id="gd-1-s1"><h2>What the guide will not do</h2><ul><li><strong>It will not choose for you.</strong> Which kind of order to ask for, or which box to tick, is your decision.</li><li><strong>It will not write for you.</strong> What happened is told in your words.</li><li><strong>It will not predict.</strong> It cannot say what a judge will decide or how long a step will take.</li><li><strong>It cannot see your answers.</strong> The guide is told which question you are on and nothing else.</li></ul></section><section class="bg-sec" id="gd-1-s2"><h2>How each answer is checked</h2><ul><li><strong>Word for word.</strong> Each time the site is built, every quotation is compared with the court's document it cites. If one word differs, the build stops and nothing is published. The last build checked 123 quotations from the petition forms, 24 defined words and 31 passages about what happens after filing.</li><li><strong>No answer is written on the spot.</strong> The guide picks from sentences stored ahead of time. It does not compose new ones.</li><li><strong>Tried on hard questions.</strong> A set of questions written to push the guide into giving advice is run against it each time. A question that gets through is added to the set the same day.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-2" hidden><p class="eyebrow">Court forms and the interactive guide · 3 of 3</p><h1>Legal information and legal advice</h1><div class="bg-intro"><p>Indiana draws a line between two kinds of help. Anyone may give legal information. Only a lawyer may give legal advice. This site stays on the information side. This page explains what that costs you and why we accept the cost.</p></div><section class="bg-sec" id="gd-2-s0"><h2>The line, in the court's words</h2><p>The Indiana Judicial Branch publishes a guide for people who help the public without being lawyers. Its examples are librarians, social workers, case managers and advocates. This site follows it.</p><p class="bg-src"><a href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Legal Information vs. Legal Advice</a></p><ul><li><strong>Legal information</strong> is "general factual information about the law and the legal process."</li><li><strong>Legal advice</strong> is "applying a person's legal knowledge to another person's specific fact pattern."</li></ul><figure class="bg-quote"><blockquote><p>“The law does not limit who can give legal information.”</p></blockquote><figcaption>Indiana Judicial Branch, Legal Information vs. Legal Advice</figcaption></figure><p>The guide gives sample answers for a helper. Two of them are the reason this site works the way it does.</p><figure class="bg-quote"><blockquote><p>“I won't be able to tell you if they are "right", but I can point any areas where I see missing information.”</p></blockquote><figcaption>The same guide, on being asked to check a person's completed forms</figcaption></figure><figure class="bg-quote"><blockquote><p>“It's important you tell the court your story in your own words. I can't tell you what to say to a court.”</p></blockquote><figcaption>The same guide, on being asked what to write</figcaption></figure></section><section class="bg-sec" id="gd-2-s1"><h2>What that means on this site</h2><div class="bg-table" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on a small screen"><table><thead><tr><th scope="col">You may want</th><th scope="col">What the site does</th><th scope="col">Why it stops there</th></tr></thead><tbody><tr><th scope="row">"Is my petition good enough?"</th><td>Lists what is missing or does not meet a rule the forms state</td><td>Saying it is good enough is an opinion on your case</td></tr><tr><th scope="row">"Which order should I ask for?"</th><td>Shows the court's definition of each one</td><td>Choosing applies the law to your facts</td></tr><tr><th scope="row">"What should I write?"</th><td>Shows what the petition asks for, in its words</td><td>The court's guide lists this among what a helper may not do: "Tell a person what words to use when creating or completing forms to file in court."</td></tr><tr><th scope="row">"Will the judge grant it?"</th><td>Shows what the instructions say happens next</td><td>Nobody outside the court can know</td></tr></tbody></table></div></section><section class="bg-sec" id="gd-2-s2"><h2>Why the guide shows the court's words and not simpler ones</h2><p>We would like to say things more simply. We do not, because a simpler word can change what the law requires. Deciding what a legal phrase means for one person's facts is interpretation, and interpretation is advice.</p><p>These three are illustrations of the problem. They are not quotations from Indiana's forms.</p><ul><li>"knowing or intentional" rewritten as "deliberately"</li><li>"a reasonable person" rewritten as "most people"</li><li>"family or household member" rewritten as "someone you live with"</li></ul><p>Each rewrite reads more easily. Each also swaps a legal test for an everyday idea that is close and different. A person who relied on the easy version could answer the real question wrongly.</p><p>The guide does two things in place of rewriting. It keeps the court's sentence whole. It also breaks the sentence into its parts, and shows the court's own definition of each term one at a time.</p></section><section class="bg-sec" id="gd-2-s3"><h2>What we do not know</h2><p>We found no Indiana rule or ruling on a computer tool that rewrites court text in plainer words. The court's guide allows "information on legal terminology" and does not mention rewording. Until the court says where that line is, this site does not cross it.</p></section><section class="bg-sec" id="gd-2-s4"><h2>Where to get advice about your own case</h2><p>A lawyer can do what this site cannot. The <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> has information for people representing themselves. Volunteer lawyers answer civil legal questions at no cost, for people who qualify, through <a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">Indiana Free Legal Answers</a>.</p></section><p class="bg-date">Last checked 20 November 2026.</p></article></div>
     </div>
   </section>
 
@@ -1919,8 +1952,32 @@ window.PETITION3 = (function () {
     textFees: q(2, 'The user will incur standard text-messaging fees for any messages received.', 'po0104'),
     keepUpdated: q(2, 'The user is responsible to notify the Clerk\'s office of any changes to their contact information which may include their cell phone number and email address.', 'po0104'),
     // PNW-0102
-    excluded: q(1, 'the confidential information is to remain excluded from public access in accordance with the authority listed below', 'pnw0102')
+    excluded: q(1, 'the confidential information is to remain excluded from public access in accordance with the authority listed below', 'pnw0102'),
+    // Added 2 December 2026 for "What the judge looks for" beside the What happened box (LOOKFOR)
+    specific: q(8, 'Read each item carefully and fill in the necessary information. Be specific.'),
+    describe: q(3, 'Describe what happened in each of the above incidents including the date(s), place(s) and witnesses to each incident', 'po0100'),
+    // Added 2 December 2026 for the four kinds of order side by side (COMPARE). The first three are the exact
+    // words a table cell rests on, cut from longer quotations above, so each cell cites only what it shows.
+    dvOneOrMore: q(2, 'a family or household member committed one or more of the following acts'),
+    exParteNoHearing: q(1, 'an Ex Parte Order for Protection, which may be issued without a hearing'),
+    harassRepeat: q(3, 'repeated or continuing impermissible contact'),
+    // The crimes that count as a "sex offense", listed after defSexOffense (PO-0102, pages 3 and 4)
+    sx1: q(3, 'Rape'),
+    sx2: q(3, 'Criminal deviate conduct (repealed)'),
+    sx3: q(3, 'Child molesting'),
+    sx4: q(3, 'Child exploitation--Possession of child pornography'),
+    sx5: q(3, 'Vicarious sexual gratification--Performing sexual conduct in the presence of a minor'),
+    sx6: q(3, 'Child solicitation'),
+    sx7: q(3, 'Child seduction'),
+    sx8: q(4, 'Sexual battery'),
+    sx9: q(4, 'Sexual misconduct with a minor'),
+    sx10: q(4, 'Unlawful employment near children by a sexual predator'),
+    sx11: q(4, 'Sex offender residency offense'),
+    sx12: q(4, 'Sex offender Internet offense'),
+    sx13: q(4, 'Inappropriate communication with child'),
+    sx14: q(4, 'Serious sex offender entering school property')
   };
+  const SEX_OFFENSES = ['sx1', 'sx2', 'sx3', 'sx4', 'sx5', 'sx6', 'sx7', 'sx8', 'sx9', 'sx10', 'sx11', 'sx12', 'sx13', 'sx14'];
 
   const SECTIONS = ['Before you begin', 'Where to file', 'Filing reason', 'Protected person', 'Household members', 'Respondent', 'Relationship', 'Cases', 'Committed acts', 'Incident details', 'Relief', 'Notifications', 'Public mailing address', 'Sign', 'Review', 'Documents'];
 
@@ -1980,7 +2037,7 @@ window.PETITION3 = (function () {
   const PANELS = [
     [ask('Do I need their correct name?', 'Yes. The instructions say:', ['notice']), ask('Does it cost anything?', says, ['noFees']), ask('Do I need a lawyer?', 'No, though the instructions suggest thinking about one:', ['lawyer', 'lawyer2']), ask('Can the clerk give me legal advice?', 'No. The instructions say:', ['clerk']), ask('Can the clerk help me fill it in?', 'The instructions do not say whether the clerk helps with the form. What they do say is:', ['clerk']), ask('What if I am filing for a child?', 'That uses a different booklet and petition. The instructions say:', ['forChild'])],
     [ask('Do I have to have lived here a while?', 'No. The instructions say', ['residency']), ask('Does it cost anything?', says, ['noFees'])],
-    [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
+    [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('What counts as a sex offense?', 'The instructions list the crimes that count:', ['defSexOffense'].concat(SEX_OFFENSES)), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
     [ask('Who can see the petition?', says, ['public', 'sentToResp']), ask('Who sees the confidential form?', says, ['confidential']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees'])],
     [ask('Who decides who is protected?', says, ['judgeDecides']), ask('Is there a limit on how many?', 'Nine on one order. The instructions say:', ['nine', 'secondPetition']), ask('What if I leave someone off?', says, ['onlyYou']), ask('Who else do I list on the confidential form?', 'People who live with you and are not protected. The confidential form says:', ['nonProtected'])],
     [ask('What if I don\'t know their date of birth?', 'The order still applies. The instructions say:', ['registry', 'indianaRegistry', 'stillValid']), ask('Why does their address matter?', says, ['service']), ask('What if they cannot be served?', says, ['noService']), ask('Who sees their description?', 'It goes on the confidential form, which is marked:', ['lawOnly']), ask('What if there is more than one person?', 'Each person is a separate case. The instructions say:', ['oneResp']), ask('What if they are under 18?', says, ['juvenile'])],
@@ -2020,7 +2077,7 @@ window.PETITION3 = (function () {
       field: { type: 'multi', options: [
         { v: 'hurt', l: 'Hurt you, tried to hurt you, or threatened to' }, { v: 'fear', l: 'Made you afraid they would hurt you' }, { v: 'sexual', l: 'Forced you into sexual activity' },
         { v: 'repeat', l: 'Followed, contacted, or posted about you more than once when you did not want it' }, { v: 'animal', l: 'Hurt or killed an animal to frighten you' }, { v: 'other', l: 'Something else' }] } },
-    { id: 'reason', section: 2, title: 'Which kind of protection order are you asking for?', help: 'Each one has a legal definition. Tap a definition in the guide before you choose.', icon: 'reason',
+    { id: 'reason', section: 2, title: 'Which kind of protection order are you asking for?', help: 'Each one has a legal definition. Compare the four side by side below, or tap Explain next to one, before you choose.', icon: 'reason',
       field: { type: 'choice', options: [
         { v: 'dv', l: 'Domestic or family violence', note: 'The respondent has to be a family or household member. The Relationship questions check this.' },
         { v: 'stalking', l: 'Stalking' }, { v: 'sex', l: 'A sex offense' }, { v: 'harassment', l: 'Repeated acts of harassment', cost: 'harassAlone' }] } },
@@ -2179,15 +2236,81 @@ window.PETITION3 = (function () {
 
   const REFUSAL = 'I can\'t choose for you, tell you what to write, or say how the judge will decide. That choice is yours, and the clerk can\'t make it for you either. I can show you what each option means and what follows from it.';
   const NO_ANSWER = 'The court documents I can quote don\'t answer that question. These people can:';
-  const CONTACTS = [
-    { l: 'Your county clerk\'s office', d: 'Where to file and how the portal works' },
-    { l: 'Indiana Self-Service Legal Center', d: 'in.gov/courts/selfservice' },
-    { l: 'IN.freelegalanswers.org', d: 'Free answers from volunteer attorneys' },
-    { l: 'Local legal aid and victim assistance', d: 'Contact list pending from client' }
-  ];
+  /* Free help with a person's own situation. Shown under every refusal on the petitioner's pages and
+     wherever the guide has no answer or no definition (app.js, helpHtml). One list, in this order, so
+     those places cannot drift apart. Checked on 2 December 2026:
+     - in.gov/courts/selfservice/protection-orders/ ("Getting a Protection Order"): ICADV's "24-hour statewide
+       hotline at 1.800.332.7385"; the advocate "prepares and files the petition electronically". The address
+       in.gov/judiciary/selfservice/protection-orders/ redirects there.
+     - Indiana Legal Services, verified 3 December 2026 on ILS's How To Apply page (indianalegalservices.org/ILRC):
+       "Starting September 23, 2024, ALL applicants, including for immigration cases, should call 1-844-243-8570",
+       "Monday through Thursday 10am to 2pm EST". ILS's August 2026 flyer gives the same number. The
+       317-631-9410 on ILS's home page is an office line, not intake. The application link is ILS's own
+       (indianalegalservices.org/applyonline/); the eligibility page is "Eligibility & Case Acceptance Guidelines".
+     - in.gov/courts/selfservice/legal-help/ ("Getting Legal Help"): lists free and low-cost legal help.
+     - indiana.freelegalanswers.org answered. The description is the team's.
+     - in.gov/courts/publications/legal-info-guide: "Indiana Judicial Branch: Legal information guide". */
+  const HELP = {
+    title: 'Free help with your own situation',
+    contacts: [
+      { name: 'Indiana Coalition Against Domestic Violence (ICADV) 24-hour statewide hotline', phone: '1-800-332-7385', tel: '18003327385',
+        text: 'An advocate can prepare and file the petition electronically.',
+        src: { l: 'Indiana courts, Getting a Protection Order', url: 'https://www.in.gov/courts/selfservice/protection-orders/' } },
+      { name: 'Indiana Legal Services', phone: '1-844-243-8570', tel: '18442438570', hours: 'Monday to Thursday, 10 a.m. to 2 p.m. Eastern',
+        text: 'Free legal help for eligible people with low incomes.',
+        links: [
+          { l: 'Apply online', url: 'https://www.indianalegalservices.org/applyonline/' },
+          { l: 'Who is eligible', url: 'https://www.indianalegalservices.org/eligibility-guidelines' }
+        ] },
+      { name: 'Indiana courts: Getting Legal Help', text: 'The courts’ list of free and low-cost legal help.',
+        links: [{ l: 'in.gov/courts/selfservice/legal-help', url: 'https://www.in.gov/courts/selfservice/legal-help/' }] },
+      { name: 'Indiana Free Legal Answers', text: 'Free written answers from a volunteer lawyer. Not for emergencies; replies can take a few days.',
+        links: [{ l: 'indiana.freelegalanswers.org', url: 'https://indiana.freelegalanswers.org/' }] }
+    ],
+    guide: { lead: 'Why this guide stops where it does:', l: 'Legal Information vs. Legal Advice, Indiana courts', url: 'https://www.in.gov/courts/publications/legal-info-guide' }
+  };
+
+  /* "What the judge looks for", beside the What happened box. The court's own two sentences, then a list of
+     topics, each with its source. Topics only: nothing here suggests wording for the person's account. */
+  const LOOKFOR = {
+    quotes: ['specific', 'vague'],
+    items: [
+      { l: 'The date of each incident', q: 'describe', as: 'PO-0100, item 8' },
+      { l: 'The place', q: 'describe', as: 'PO-0100, item 8' },
+      { l: 'What happened', q: 'describe', as: 'PO-0100, item 8' },
+      { l: 'Who was there, including yourself if you were present', q: 'present', as: 'PO-0100, item 8' },
+      /* Verified 3 December 2026: Step 2 of this page says to write about the incidents of violence,
+         including the use or threatened use of any weapons. */
+      { l: 'Any weapons used or threatened', src: 'WomensLaw.org, Indiana orders for protection, Step 2',
+        url: 'https://www.womenslaw.org/laws/in/restraining-orders/orders-protection-due-domestic-violence-harassment-stalking-or-sex-6' }
+    ]
+  };
+
+  /* The four kinds of order side by side, on the "Which kind of protection order" question. Each cell is
+     quotations from QUOTES, which the build matches word for word, under a short answer that only repeats
+     what those words say. Where the instructions say nothing, the cell says so and quotes nothing. */
+  const COMPARE = {
+    rows: [
+      { k: 'def', l: 'What the court’s definition says' },
+      { k: 'family', l: 'Must the respondent be a family or household member?' },
+      { k: 'count', l: 'How many incidents?' },
+      { k: 'hearing', l: 'Is a hearing needed before any order?' },
+      { k: 'crimes', l: 'Which crimes count' }
+    ],
+    types: [
+      { v: 'dv', def: { q: ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal'] }, family: { a: 'Yes', q: ['dvOneOrMore'] },
+        count: { a: 'One or more acts', q: ['dvOneOrMore'] }, hearing: { a: 'Not always', q: ['exParteNoHearing'] } },
+      { v: 'stalking', def: { q: ['stalking'] }, family: { a: 'No', q: ['notHousehold'] },
+        count: { a: 'Two or more incidents', q: ['course'] }, hearing: { a: 'Not always', q: ['exParteNoHearing'] } },
+      { v: 'sex', def: { q: ['defSexOffense'] }, family: { a: 'No', q: ['notHousehold'] },
+        count: { a: 'The instructions give no number.' }, hearing: { a: 'Not always', q: ['exParteNoHearing'] }, crimes: { q: SEX_OFFENSES } },
+      { v: 'harassment', def: { q: ['harassment', 'impermissible', 'socialMedia'] }, family: { a: 'No', q: ['notHousehold'] },
+        count: { a: 'The instructions give no number. The definition says:', q: ['harassRepeat'] }, hearing: { a: 'Yes, within 30 days', q: ['harassAlone'] } }
+    ]
+  };
   const REFUSE_RE = /(should i|which (one|should)|what should|pick for me|choose for me|is (this|it|one|my)[a-z ]* (enough|good)|will i (win|get)|will the judge|if you were me|most people|finish (this|my)|write (this|it) for me|what do i write|what to write|chances)/i;
 
-  return { DOCS, QUOTES, SECTIONS, PHASES, SUPPORT, PANELS, STEPS, reqs, REFUSAL, NO_ANSWER, CONTACTS, REFUSE_RE };
+  return { DOCS, QUOTES, SECTIONS, PHASES, SUPPORT, PANELS, STEPS, reqs, REFUSAL, NO_ANSWER, HELP, LOOKFOR, COMPARE, SEX_OFFENSES, REFUSE_RE };
 })();
 
 /* The tracker guide's stored questions, copied from the earlier tracker prototype. Ids are register entries (S01 to S31). */
@@ -2612,7 +2735,7 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
 
   /* Which options carry an "Explain" button, and the stored question each one asks. */
   var OPTION_HELP = {
-    reason: { dv: "What counts as domestic or family violence?", stalking: "What counts as stalking?", harassment: "What counts as harassment?" },
+    reason: { dv: "What counts as domestic or family violence?", stalking: "What counts as stalking?", sex: "What counts as a sex offense?", harassment: "What counts as harassment?" },
     facts: { repeat: "What is impermissible contact?" },
     acts: { fear: "What counts as domestic or family violence?", stalk: "What counts as stalking?", harass: "What counts as harassment?" },
     rel: { spouse: "What counts as a family or household member?", dating: "What counts as a family or household member?", child: "What counts as a family or household member?", conviction: "What if they were convicted?", none: "Do they have to be family?" },
@@ -2660,10 +2783,49 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
     function cur() { return visible()[idx()]; }
     function answered(st) { return answeredIn(st, a); }
     function findSugg(q) { for (var i = 0; i < P.PANELS.length; i++) { var s = P.PANELS[i].filter(function (x) { return x.q === q; })[0]; if (s) return s; } return null; }
-    function cite(key) {
+    /* as: a label to show in place of "PO-0100, p. 3" (for example "PO-0100, item 8"); the link still opens the page. */
+    function cite(key, as) {
       var q = P.QUOTES[key], d = P.DOCS[q.doc];
-      if (q.page == null) return '<a href="' + esc(urls[q.doc] || "#") + '" target="_blank" rel="noopener">' + esc(d.name) + ", " + esc(d.title) + "</a>";
-      return '<a href="' + esc((urls[q.doc] || "#") + "#page=" + q.page) + '" target="_blank" rel="noopener">' + esc(d.name) + ", p. " + q.page + "</a>";
+      if (q.page == null) return '<a href="' + esc(urls[q.doc] || "#") + '" target="_blank" rel="noopener">' + esc(as || d.name + ", " + d.title) + "</a>";
+      return '<a href="' + esc((urls[q.doc] || "#") + "#page=" + q.page) + '" target="_blank" rel="noopener">' + esc(as ? as + ", p. " + q.page : d.name + ", p. " + q.page) + "</a>";
+    }
+    function ext(url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + "</a>"; }
+
+    /* "What the judge looks for", beside the What happened box (petition-data.js, LOOKFOR): the court's own two
+       sentences in full, then the topics a description covers, each with its source. No wording is suggested. */
+    function lookForHtml() {
+      var L = P.LOOKFOR;
+      return '<div class="explain lookfor"><span class="ql-t">What the judge looks for</span>' + L.quotes.map(function (k) { return qline(k); }).join("") +
+        '<span class="lf-h">For each incident, the petition and other sources ask about:</span><ul class="lf-list">' + L.items.map(function (it) {
+          return "<li><span>" + esc(it.l) + '</span> <span class="ql-c">' + (it.q ? cite(it.q, it.as) : ext(it.url, it.src)) + "</span></li>";
+        }).join("") + "</ul></div>";
+    }
+
+    /* The four kinds of order side by side on the "Which kind" question (petition-data.js, COMPARE). Every cell
+       is quotations with their page; the short answer above them repeats only what they say. Closed until
+       opened, and kept open across redraws (choosing an option redraws the step). */
+    var cmpOpen = false;
+    function compareHtml(s) {
+      var C = P.COMPARE, label = {};
+      s.field.options.forEach(function (o) { label[o.v] = o.l; });
+      function quotes(keys) { return (keys || []).map(function (k) { return '<span class="cmp-q">“' + esc(P.QUOTES[k].text) + '”<span class="ql-c">' + cite(k) + "</span></span>"; }).join(""); }
+      function crimes(keys) {
+        var pages = [];
+        keys.forEach(function (k) { if (pages.indexOf(k) < 0 && !pages.some(function (p) { return P.QUOTES[p].page === P.QUOTES[k].page; })) pages.push(k); });
+        return '<ul class="cmp-list">' + keys.map(function (k) { return "<li>" + esc(P.QUOTES[k].text) + "</li>"; }).join("") + '</ul><span class="ql-c">' + pages.map(function (k) { return cite(k); }).join(" · ") + "</span>";
+      }
+      var head = '<tr><th scope="col"><span class="sr">Question</span></th>' + C.types.map(function (t) { return '<th scope="col">' + esc(label[t.v]) + "</th>"; }).join("") + "</tr>";
+      var body = C.rows.map(function (r) {
+        return '<tr><th scope="row">' + esc(r.l) + "</th>" + C.types.map(function (t) {
+          var c = t[r.k];
+          if (!c) return '<td><span class="cmp-na" aria-hidden="true">—</span><span class="sr">Does not apply</span></td>';
+          if (r.k === "crimes") return "<td>" + crimes(c.q) + "</td>";
+          return "<td>" + (c.a ? '<b class="cmp-a">' + esc(c.a) + "</b>" : "") + quotes(c.q) + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+      return '<details class="compare"' + (cmpOpen ? " open" : "") + '><summary>Compare the four kinds side by side</summary>' +
+        '<p class="cmp-note">Each cell quotes the court’s instructions, with the page. The site does not choose for you.</p>' +
+        '<div class="cmp-wrap" tabindex="0" role="region" aria-label="The four kinds of order, side by side"><table class="cmp"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div></details>";
     }
     /* A defined word gets its ? once per screen, however many quotations name it. render() clears this. */
     var termSeen = {};
@@ -2794,6 +2956,7 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
         h = '<div class="sub-h"><h3>Where did it happen?</h3><p>The petition asks for the “Place of Incident”.</p></div>' + textInput("Place", r.place, { f: "inc.place", rec: i, k: "place" });
       } else if (j === 2) {
         h = '<div class="sub-h"><h3>What happened?</h3><p>The petition asks for a “Description of Incident”.</p></div>' +
+          lookForHtml() +
           (s.notice ? '<div class="callout"><span class="ql-t">Before you write</span><span>' + esc(s.notice.text.replace(/^Before you attach anything: t/, "T")) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
           textInput("What happened", r.what, { f: "inc.what", rec: i, k: "what", wide: true }, true) +
           '<p class="sub-note">There is no length limit. You can stop here: “Take a break” keeps what you have written while this page stays open.</p>';
@@ -2950,7 +3113,7 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
         (unknown[s.id] && !answered(s) ? '<p class="unk-note">You marked this as not known yet. You can answer it now, or leave it and find out before you file.</p>' : "") +
         (chips ? '<div class="askrow"><span class="ask-l">Ask the guide:</span>' + chips + "</div>" : "") +
         (s.notice && !isInc ? '<div class="callout"><span>' + esc(s.notice.text) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
-        explain + banner +
+        explain + banner + (s.id === "reason" ? compareHtml(s) : "") +
         '<div class="body">' + field(s) + "</div>" + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
         '<div id="nav-slot">' + navHtml(s, i, v) + "</div>" +
         '<p class="ask-foot">Questions? <button type="button" class="link" data-openguide="1">Ask about this step</button>, or contact your county clerk’s office about where and how to file. Court staff cannot give legal advice.</p></section>';
@@ -2987,6 +3150,8 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
       else a[f] = val;
       touch(); render();
     });
+    /* toggle does not bubble, so listen in the capture phase. */
+    el.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("compare")) cmpOpen = e.target.open; }, true);
     function go(id) { stepId = id; render(); window.scrollTo(0, 0); }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
@@ -3907,7 +4072,7 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
 
   var REFUSAL = "I can’t choose for you, tell you what to write, or say how the judge will decide. That choice is yours, and the clerk can’t make it for you either. I can show you what the documents say about each option.";
   var NOANS = "The court documents I can quote don’t answer that question. These people can:";
-  var CONTACTS = PET.CONTACTS;
+  var HELP = PET.HELP;
   var LEAD = { "E-filing user guide": "The e-filing guide says:", "Trial Rule 88": "Trial Rule 88 says:", "Deskbook": "The deskbook says:" };
 
   function smart(s) { return s.replace(/(^|[\s(\[—-])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s(\[])'/g, "$1‘").replace(/'/g, "’"); }
@@ -3990,9 +4155,21 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
   /* Words the court defines get a ? button the first time they appear in an answer (terms.js). */
   var SEEN = {};
   function quoteCard(id, text) { return '<div class="qc"><span>“' + TERMS.mark(smart(text), esc, SEEN) + "”</span>" + cite(id) + "</div>"; }
+  /* Free help with the person's own situation (petition-data.js, HELP). The one list drawn under a refusal,
+     a question the documents don't answer and a word they don't define, so those cannot drift apart. */
+  function ext(url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + "</a>"; }
+  function helpHtml() {
+    return '<div class="helpout"><span class="ql-t">' + esc(HELP.title) + "</span>" + HELP.contacts.map(function (c) {
+      return '<div class="contact"><b>' + esc(c.name) + "</b>" +
+        (c.phone ? '<span class="c-ph"><a href="tel:' + esc(c.tel) + '">' + esc(c.phone) + "</a>" + (c.hours ? " · " + esc(c.hours) : "") + "</span>" : "") +
+        "<span>" + esc(c.text) + "</span>" +
+        (c.links || []).map(function (l) { return '<span class="c-ln">' + ext(l.url, l.l) + "</span>"; }).join("") +
+        (c.src ? '<span class="c-src">Source: ' + ext(c.src.url, c.src.l) + "</span>" : "") + "</div>";
+    }).join("") + '<span class="c-guide">' + esc(HELP.guide.lead) + " " + ext(HELP.guide.url, HELP.guide.l) + "</span></div>";
+  }
   /* A word with no definition in the documents we hold: say so, and name who can answer. */
   function noDefinition() {
-    return "<span>" + TERMS.NODEF + "</span>" + CONTACTS.map(function (c) { return '<div class="contact"><b>' + esc(c.l) + "</b><span>" + esc(c.d) + "</span></div>"; }).join("");
+    return "<span>" + TERMS.NODEF + "</span>" + helpHtml();
   }
   /* The petition's answers show every quotation they hold, as they always did. */
   function cards(ids) {
@@ -4059,8 +4236,10 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
       else if (en.kind === "more") h += bubble("<span>More from the documents:</span>" + restOf(en.ids, en.shown).map(function (r) { return quoteCard(r.id, r.text); }).join(""));
       else if (en.kind === "limits") h += bubble("<span>What this source does not say:</span>" + limitLines(en.ids).map(function (l) { return "<span>" + esc(l) + "</span>"; }).join(""));
       else if (en.kind === "nosource") h += bubble('<span class="flag">No published document we hold explains this</span><span>' + esc(smart(NONE[en.entry.none] || "The passages we hold set no time for this.")) + "</span><span>Your county clerk’s office can tell you where your filing is.</span>");
-      else if (en.kind === "refusal") h += bubble("<span>" + REFUSAL + "</span>" + (view === "prep" ? cards(["P:clerk"]) : "") + chips(here.filter(function (a) { return !a.refuse; })));
-      else h += bubble("<span>" + NOANS + "</span>" + CONTACTS.map(function (c) { return '<div class="contact"><b>' + esc(c.l) + "</b><span>" + esc(c.d) + "</span></div>"; }).join(""));
+      /* A refusal on the petitioner's pages (the petition and Track) says where to get help with the person's
+         own situation. Clerk review and the dashboard are court staff's pages, so the list is left off there. */
+      else if (en.kind === "refusal") h += bubble("<span>" + REFUSAL + "</span>" + (view === "prep" ? cards(["P:clerk"]) : "") + (view === "prep" || view === "track" ? helpHtml() : "") + chips(here.filter(function (a) { return !a.refuse; })));
+      else h += bubble("<span>" + NOANS + "</span>" + helpHtml());
     });
     logEl.innerHTML = h; logEl.scrollTop = logEl.scrollHeight;
     var unasked = here.filter(function (a) { return !log.some(function (e) { return e.q === a.q; }); });

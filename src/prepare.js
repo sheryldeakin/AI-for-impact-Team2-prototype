@@ -21,7 +21,7 @@
 
   /* Which options carry an "Explain" button, and the stored question each one asks. */
   var OPTION_HELP = {
-    reason: { dv: "What counts as domestic or family violence?", stalking: "What counts as stalking?", harassment: "What counts as harassment?" },
+    reason: { dv: "What counts as domestic or family violence?", stalking: "What counts as stalking?", sex: "What counts as a sex offense?", harassment: "What counts as harassment?" },
     facts: { repeat: "What is impermissible contact?" },
     acts: { fear: "What counts as domestic or family violence?", stalk: "What counts as stalking?", harass: "What counts as harassment?" },
     rel: { spouse: "What counts as a family or household member?", dating: "What counts as a family or household member?", child: "What counts as a family or household member?", conviction: "What if they were convicted?", none: "Do they have to be family?" },
@@ -69,10 +69,49 @@
     function cur() { return visible()[idx()]; }
     function answered(st) { return answeredIn(st, a); }
     function findSugg(q) { for (var i = 0; i < P.PANELS.length; i++) { var s = P.PANELS[i].filter(function (x) { return x.q === q; })[0]; if (s) return s; } return null; }
-    function cite(key) {
+    /* as: a label to show in place of "PO-0100, p. 3" (for example "PO-0100, item 8"); the link still opens the page. */
+    function cite(key, as) {
       var q = P.QUOTES[key], d = P.DOCS[q.doc];
-      if (q.page == null) return '<a href="' + esc(urls[q.doc] || "#") + '" target="_blank" rel="noopener">' + esc(d.name) + ", " + esc(d.title) + "</a>";
-      return '<a href="' + esc((urls[q.doc] || "#") + "#page=" + q.page) + '" target="_blank" rel="noopener">' + esc(d.name) + ", p. " + q.page + "</a>";
+      if (q.page == null) return '<a href="' + esc(urls[q.doc] || "#") + '" target="_blank" rel="noopener">' + esc(as || d.name + ", " + d.title) + "</a>";
+      return '<a href="' + esc((urls[q.doc] || "#") + "#page=" + q.page) + '" target="_blank" rel="noopener">' + esc(as ? as + ", p. " + q.page : d.name + ", p. " + q.page) + "</a>";
+    }
+    function ext(url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + "</a>"; }
+
+    /* "What the judge looks for", beside the What happened box (petition-data.js, LOOKFOR): the court's own two
+       sentences in full, then the topics a description covers, each with its source. No wording is suggested. */
+    function lookForHtml() {
+      var L = P.LOOKFOR;
+      return '<div class="explain lookfor"><span class="ql-t">What the judge looks for</span>' + L.quotes.map(function (k) { return qline(k); }).join("") +
+        '<span class="lf-h">For each incident, the petition and other sources ask about:</span><ul class="lf-list">' + L.items.map(function (it) {
+          return "<li><span>" + esc(it.l) + '</span> <span class="ql-c">' + (it.q ? cite(it.q, it.as) : ext(it.url, it.src)) + "</span></li>";
+        }).join("") + "</ul></div>";
+    }
+
+    /* The four kinds of order side by side on the "Which kind" question (petition-data.js, COMPARE). Every cell
+       is quotations with their page; the short answer above them repeats only what they say. Closed until
+       opened, and kept open across redraws (choosing an option redraws the step). */
+    var cmpOpen = false;
+    function compareHtml(s) {
+      var C = P.COMPARE, label = {};
+      s.field.options.forEach(function (o) { label[o.v] = o.l; });
+      function quotes(keys) { return (keys || []).map(function (k) { return '<span class="cmp-q">“' + esc(P.QUOTES[k].text) + '”<span class="ql-c">' + cite(k) + "</span></span>"; }).join(""); }
+      function crimes(keys) {
+        var pages = [];
+        keys.forEach(function (k) { if (pages.indexOf(k) < 0 && !pages.some(function (p) { return P.QUOTES[p].page === P.QUOTES[k].page; })) pages.push(k); });
+        return '<ul class="cmp-list">' + keys.map(function (k) { return "<li>" + esc(P.QUOTES[k].text) + "</li>"; }).join("") + '</ul><span class="ql-c">' + pages.map(function (k) { return cite(k); }).join(" · ") + "</span>";
+      }
+      var head = '<tr><th scope="col"><span class="sr">Question</span></th>' + C.types.map(function (t) { return '<th scope="col">' + esc(label[t.v]) + "</th>"; }).join("") + "</tr>";
+      var body = C.rows.map(function (r) {
+        return '<tr><th scope="row">' + esc(r.l) + "</th>" + C.types.map(function (t) {
+          var c = t[r.k];
+          if (!c) return '<td><span class="cmp-na" aria-hidden="true">—</span><span class="sr">Does not apply</span></td>';
+          if (r.k === "crimes") return "<td>" + crimes(c.q) + "</td>";
+          return "<td>" + (c.a ? '<b class="cmp-a">' + esc(c.a) + "</b>" : "") + quotes(c.q) + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+      return '<details class="compare"' + (cmpOpen ? " open" : "") + '><summary>Compare the four kinds side by side</summary>' +
+        '<p class="cmp-note">Each cell quotes the court’s instructions, with the page. The site does not choose for you.</p>' +
+        '<div class="cmp-wrap" tabindex="0" role="region" aria-label="The four kinds of order, side by side"><table class="cmp"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div></details>";
     }
     /* A defined word gets its ? once per screen, however many quotations name it. render() clears this. */
     var termSeen = {};
@@ -203,6 +242,7 @@
         h = '<div class="sub-h"><h3>Where did it happen?</h3><p>The petition asks for the “Place of Incident”.</p></div>' + textInput("Place", r.place, { f: "inc.place", rec: i, k: "place" });
       } else if (j === 2) {
         h = '<div class="sub-h"><h3>What happened?</h3><p>The petition asks for a “Description of Incident”.</p></div>' +
+          lookForHtml() +
           (s.notice ? '<div class="callout"><span class="ql-t">Before you write</span><span>' + esc(s.notice.text.replace(/^Before you attach anything: t/, "T")) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
           textInput("What happened", r.what, { f: "inc.what", rec: i, k: "what", wide: true }, true) +
           '<p class="sub-note">There is no length limit. You can stop here: “Take a break” keeps what you have written while this page stays open.</p>';
@@ -359,7 +399,7 @@
         (unknown[s.id] && !answered(s) ? '<p class="unk-note">You marked this as not known yet. You can answer it now, or leave it and find out before you file.</p>' : "") +
         (chips ? '<div class="askrow"><span class="ask-l">Ask the guide:</span>' + chips + "</div>" : "") +
         (s.notice && !isInc ? '<div class="callout"><span>' + esc(s.notice.text) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
-        explain + banner +
+        explain + banner + (s.id === "reason" ? compareHtml(s) : "") +
         '<div class="body">' + field(s) + "</div>" + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
         '<div id="nav-slot">' + navHtml(s, i, v) + "</div>" +
         '<p class="ask-foot">Questions? <button type="button" class="link" data-openguide="1">Ask about this step</button>, or contact your county clerk’s office about where and how to file. Court staff cannot give legal advice.</p></section>';
@@ -396,6 +436,8 @@
       else a[f] = val;
       touch(); render();
     });
+    /* toggle does not bubble, so listen in the capture phase. */
+    el.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("compare")) cmpOpen = e.target.open; }, true);
     function go(id) { stepId = id; render(); window.scrollTo(0, 0); }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
