@@ -41,11 +41,15 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
 </div>
 
 <header class="bar">
-  <svg class="bar-mark" viewBox="0 0 63.7 100" aria-hidden="true"><path d="__MARK__"/></svg>
-  <div><div class="t1">Indiana Judicial Branch</div><div class="t2">Protection order e-filing</div></div>
+  <button type="button" class="brand" data-page="home" aria-label="Indiana Judicial Branch, Protection order e-filing: go to the first page">
+    <img class="bar-mark" src="__LOGO__" alt="" width="147" height="208">
+    <span><span class="t1">Indiana Judicial Branch</span><span class="t2">Protection order e-filing</span></span>
+  </button>
   <nav class="bar-links" aria-label="Site">
     <button type="button" class="bl bl-home" data-page="home">Home</button>
     <button type="button" class="bl bl-info" data-page="info">How this site works</button>
+    <button type="button" class="bl bl-gd" data-page="gd">Court forms and the interactive guide</button>
+    <button type="button" class="bl bl-rs" data-page="rs">Resources</button>
     <button type="button" class="bl bl-bg" data-page="bg">Background</button>
     <button type="button" class="bl bl-sign" data-signin="filer">Sign in</button>
   </nav>
@@ -65,6 +69,8 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
   </div>
   <div class="info-tabs">
     <button type="button" id="it-info" data-page="info">How this site works</button>
+    <button type="button" id="it-gd" data-page="gd">Court forms and the interactive guide</button>
+    <button type="button" id="it-rs" data-page="rs">Resources</button>
     <button type="button" id="it-bg" data-page="bg">Background</button>
   </div>
   <span class="staff-tag">Court staff view</span>
@@ -131,12 +137,20 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
         <button type="button" class="btn ghost" data-enter="clerk">Court staff sign in</button>
       </div>
     </div>
+    <div class="info-steps">
+      <div>
+        <h2>Step by step, with pictures</h2>
+        <p>Each screen in order, for a petitioner and for court staff, and what to do on it.</p>
+        <p>The interactive walkthroughs show the same steps on the pages themselves, with each part highlighted in turn.</p>
+      </div>
+      <nav class="bg-links" aria-label="Step-by-step guides and interactive walkthroughs">__ST_LINKS__<a href="?tour=filer"><span>Interactive walkthrough for a petitioner</span><span aria-hidden="true">→</span></a><a href="?tour=clerk"><span>Interactive walkthrough for court staff</span><span aria-hidden="true">→</span></a></nav>
+    </div>
     <div class="info-low">
       <div class="about-site" id="about-site">
         <h2>What this site is, and is not</h2>
         <ul>
           <li><b>It is a class demonstration.</b> The data is made up, and nothing you enter is sent to a court.</li>
-          <li><b>It does not give legal advice.</b> The guide beside each page only quotes documents the Indiana courts publish.</li>
+          <li><b>It does not give legal advice.</b> The interactive guide beside each page only quotes documents the Indiana courts publish.</li>
           <li><b>It does not keep your answers.</b> They stay in this browser tab and are gone when you close it.</li>
         </ul>
       </div>
@@ -153,6 +167,30 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
     <div class="bg-grid">
       <nav class="bg-nav" id="bg-nav" aria-label="Background pages">__BG_NAV__</nav>
       <div class="bg-body">__BG_PAGES__</div>
+    </div>
+  </section>
+
+  <section id="gd" aria-label="Court forms and the interactive guide" hidden>
+    <p class="crumb"><button type="button" data-page="home">Home</button><span aria-hidden="true">›</span><span>Court forms and the interactive guide</span><span aria-hidden="true">›</span><span id="gd-crumb"></span></p>
+    <div class="bg-grid">
+      <nav class="bg-nav" id="gd-nav" aria-label="Pages about the guide">__GD_NAV__</nav>
+      <div class="bg-body">__GD_PAGES__</div>
+    </div>
+  </section>
+
+  <section id="rs" aria-label="Resources" hidden>
+    <p class="crumb"><button type="button" data-page="home">Home</button><span aria-hidden="true">›</span><span id="rs-crumb"></span></p>
+    <div class="bg-grid">
+      <nav class="bg-nav" id="rs-nav" aria-label="Sections of the resources page">__RS_NAV__</nav>
+      <div class="bg-body">__RS_PAGES__</div>
+    </div>
+  </section>
+
+  <section id="st" aria-label="Step by step" hidden>
+    <p class="crumb"><button type="button" data-page="home">Home</button><span aria-hidden="true">›</span><button type="button" data-page="info">How this site works</button><span aria-hidden="true">›</span><span id="st-crumb"></span></p>
+    <div class="bg-grid">
+      <nav class="bg-nav" id="st-nav" aria-label="Step-by-step guides">__ST_NAV__</nav>
+      <div class="bg-body">__ST_PAGES__</div>
     </div>
   </section>
 
@@ -186,7 +224,10 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
       <section class="view" id="view-prep" role="tabpanel" aria-labelledby="tab-prep">
         <h1>Petition for an order for protection</h1>
         <p class="sub lead">Take your time. Asking the court for protection is a big step, and you can do it one question at a time, at your own pace.</p>
-        <p class="sub">You do not have to do this alone. Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help. If you are in danger now, call 911.</p>
+        <div class="box911 prep-911">
+          <b>If you are in danger now, call 911.</b>
+          <span>You do not have to do this alone. Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help.</span>
+        </div>
         <div id="prep-root"></div>
       </section>
 
@@ -238,11 +279,11 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
   <aside class="guide" id="guide" aria-labelledby="g-title">
     <div class="g-head">
       <div class="ava" aria-hidden="true">?</div>
-      <div><span class="gt" id="g-title">Guide</span><span class="gs" id="g-sub"></span></div>
+      <div><span class="gt" id="g-title">Interactive guide</span><span class="gs" id="g-sub"></span></div>
       <button class="g-close" id="g-close" type="button">Hide</button>
     </div>
     <p class="g-hint">Words that are <u>bold and underlined</u> have a definition from the court’s own documents. Tap one to see it, or ask “What does … mean?”</p>
-    <div class="log" id="log" aria-live="polite" tabindex="0" role="region" aria-label="Conversation with the guide"></div>
+    <div class="log" id="log" role="log" aria-label="Conversation with the guide" tabindex="0"></div>
     <div class="g-foot">
       <div class="sugg" id="sugg"></div>
       <div class="send" id="send">
@@ -279,6 +320,8 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
       <div>
         <h2>This site</h2>
         <p><button type="button" data-page="info">How this site works</button></p>
+        <p><button type="button" data-page="gd">Court forms and the interactive guide</button></p>
+        <p><button type="button" data-page="rs">Resources</button></p>
         <p><button type="button" data-page="bg">Background</button></p>
         <p class="sf-signin"><button type="button" data-signin="filer">Sign in</button></p>
         <p><button type="button" data-a11y="open">Accessibility settings</button></p>
