@@ -313,6 +313,10 @@ html:not(.at-home) .sf-signin{display:none}
 .chip{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;line-height:22px;font-weight:600;padding:10px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chip::after{content:"→";flex:none}
 .chip:hover{background:var(--gold-soft)}
+/* The guide names the stored question it is answering when a typed question was worded differently. */
+.answering{font-size:13px;line-height:18px;color:var(--muted)}
+.answering b{font-weight:600;color:var(--ink-2)}
+.chip-none{font-weight:500;color:var(--ink-2)}
 .g-foot{padding:14px 20px 16px}
 .sugg{flex-direction:column;overflow:visible;gap:6px;padding-bottom:12px;max-height:32vh;overflow-y:auto}
 .sugg::before{content:"More questions";font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}

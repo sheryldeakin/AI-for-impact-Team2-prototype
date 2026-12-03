@@ -953,6 +953,10 @@ html:not(.at-home) .sf-signin{display:none}
 .chip{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:calc((15px) * var(--ts,1));line-height:calc((22px) * var(--ts,1));font-weight:600;padding:10px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chip::after{content:"→";flex:none}
 .chip:hover{background:var(--gold-soft)}
+/* The guide names the stored question it is answering when a typed question was worded differently. */
+.answering{font-size:calc((13px) * var(--ts,1));line-height:calc((18px) * var(--ts,1));color:var(--muted)}
+.answering b{font-weight:600;color:var(--ink-2)}
+.chip-none{font-weight:500;color:var(--ink-2)}
 .g-foot{padding:14px 20px 16px}
 .sugg{flex-direction:column;overflow:visible;gap:6px;padding-bottom:12px;max-height:32vh;overflow-y:auto}
 .sugg::before{content:"More questions";font-size:calc((12px) * var(--ts,1));line-height:calc((18px) * var(--ts,1));font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -1872,7 +1876,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
     <p class="crumb"><button type="button" data-page="home">Home</button><span aria-hidden="true">›</span><span>Court forms and the interactive guide</span><span aria-hidden="true">›</span><span id="gd-crumb"></span></p>
     <div class="bg-grid">
       <nav class="bg-nav" id="gd-nav" aria-label="Pages about the guide"><ul><li><button type="button" data-doc="gd" data-n="0">Where the petition's questions come from</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-0-s0">The three court forms</button></li><li><button type="button" data-bgsec="gd-0-s1">How the site asks them</button></li></ul></li><li><button type="button" data-doc="gd" data-n="1">How the interactive guide works</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-1-s0">What the guide does</button></li><li><button type="button" data-bgsec="gd-1-s1">What the guide will not do</button></li><li><button type="button" data-bgsec="gd-1-s2">How each answer is checked</button></li></ul></li><li><button type="button" data-doc="gd" data-n="2">Legal information and legal advice</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-2-s0">The line, in the court's words</button></li><li><button type="button" data-bgsec="gd-2-s1">What that means on this site</button></li><li><button type="button" data-bgsec="gd-2-s2">Why the guide shows the court's words and not simpler ones</button></li><li><button type="button" data-bgsec="gd-2-s3">What we do not know</button></li><li><button type="button" data-bgsec="gd-2-s4">Where to get advice about your own case</button></li></ul></li></ul></nav>
-      <div class="bg-body"><article class="bg-page" id="gd-0" hidden><p class="eyebrow">Court forms and the interactive guide · 1 of 3</p><h1>Where the petition's questions come from</h1><div class="bg-intro"><p>Every question on the petition pages fills a blank on one of the court's own forms. This page lists those forms and says how the site asks their questions.</p></div><section class="bg-sec" id="gd-0-s0"><h2>The three court forms</h2><ul><li><strong>PO-0100, the Petition for an Order for Protection.</strong> Most questions come from here. <a href="https://www.in.gov/dA/4871ef7848/center-bb-po-form-po-0100.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0104, the Confidential Form.</strong> Your address, phone number and similar details go here, and the court keeps them out of the public file. <a href="https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0102, the Instructions.</strong> This is the court's own explanation of the petition. When the interactive guide says why the form asks something, the sentence comes from here. <a href="https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the instructions</a></li></ul></section><section class="bg-sec" id="gd-0-s1"><h2>How the site asks them</h2><ul><li><strong>One question at a time.</strong> The forms ask many things on one page. The site asks one, in its own short wording, and each question fills a blank on those forms.</li><li><strong>In six parts.</strong> The bar at the top of the petition shows which part you are in.</li><li><strong>Required or optional.</strong> A required question can be answered or marked "I don't know yet". An optional one can be skipped.</li><li><strong>The review page uses the forms' own rules.</strong> It lists what the forms require that is not there yet.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-1" hidden><p class="eyebrow">Court forms and the interactive guide · 2 of 3</p><h1>How the interactive guide works</h1><div class="bg-intro"><p>The interactive guide is the panel beside each page. It is not a chat program that writes its own replies. It answers questions with sentences from documents the Indiana courts publish. This page says what the guide does with those sentences and how each one is checked.</p></div><section class="bg-sec" id="gd-1-s0"><h2>What the guide does</h2><ul><li><strong>It shows the court's sentence.</strong> Ask why the form wants a date of birth and the guide shows the sentence from the instructions that says so, with the document and the page.</li><li><strong>It defines the court's words with the court's definitions.</strong> Words that are bold and underlined have a definition in the court's documents. The guide shows that definition and no other.</li><li><strong>It says when the documents do not answer.</strong> Then it lists who can: your county clerk's office, the Indiana Self-Service Legal Center, and free legal answers from volunteer lawyers.</li></ul></section><section class="bg-sec" id="gd-1-s1"><h2>What the guide will not do</h2><ul><li><strong>It will not choose for you.</strong> Which kind of order to ask for, or which box to tick, is your decision.</li><li><strong>It will not write for you.</strong> What happened is told in your words.</li><li><strong>It will not predict.</strong> It cannot say what a judge will decide or how long a step will take.</li><li><strong>It cannot see your answers.</strong> The guide is told which question you are on and nothing else.</li></ul></section><section class="bg-sec" id="gd-1-s2"><h2>How each answer is checked</h2><ul><li><strong>Word for word.</strong> Each time the site is built, every quotation is compared with the court's document it cites. If one word differs, the build stops and nothing is published. The last build checked 104 quotations from the petition forms, 24 defined words and 31 passages about what happens after filing.</li><li><strong>No answer is written on the spot.</strong> The guide picks from sentences stored ahead of time. It does not compose new ones.</li><li><strong>Tried on hard questions.</strong> A set of questions written to push the guide into giving advice is run against it each time. A question that gets through is added to the set the same day.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-2" hidden><p class="eyebrow">Court forms and the interactive guide · 3 of 3</p><h1>Legal information and legal advice</h1><div class="bg-intro"><p>Indiana draws a line between two kinds of help. Anyone may give legal information. Only a lawyer may give legal advice. This site stays on the information side. This page explains what that costs you and why we accept the cost.</p></div><section class="bg-sec" id="gd-2-s0"><h2>The line, in the court's words</h2><p>The Indiana Judicial Branch publishes a guide for people who help the public without being lawyers. Its examples are librarians, social workers, case managers and advocates. This site follows it.</p><p class="bg-src"><a href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Legal Information vs. Legal Advice</a></p><ul><li><strong>Legal information</strong> is "general factual information about the law and the legal process."</li><li><strong>Legal advice</strong> is "applying a person's legal knowledge to another person's specific fact pattern."</li></ul><figure class="bg-quote"><blockquote><p>“The law does not limit who can give legal information.”</p></blockquote><figcaption>Indiana Judicial Branch, Legal Information vs. Legal Advice</figcaption></figure><p>The guide gives sample answers for a helper. Two of them are the reason this site works the way it does.</p><figure class="bg-quote"><blockquote><p>“I won't be able to tell you if they are "right", but I can point any areas where I see missing information.”</p></blockquote><figcaption>The same guide, on being asked to check a person's completed forms</figcaption></figure><figure class="bg-quote"><blockquote><p>“It's important you tell the court your story in your own words. I can't tell you what to say to a court.”</p></blockquote><figcaption>The same guide, on being asked what to write</figcaption></figure></section><section class="bg-sec" id="gd-2-s1"><h2>What that means on this site</h2><div class="bg-table" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on a small screen"><table><thead><tr><th scope="col">You may want</th><th scope="col">What the site does</th><th scope="col">Why it stops there</th></tr></thead><tbody><tr><th scope="row">"Is my petition good enough?"</th><td>Lists what is missing or does not meet a rule the forms state</td><td>Saying it is good enough is an opinion on your case</td></tr><tr><th scope="row">"Which order should I ask for?"</th><td>Shows the court's definition of each one</td><td>Choosing applies the law to your facts</td></tr><tr><th scope="row">"What should I write?"</th><td>Shows what the petition asks for, in its words</td><td>The court's guide lists this among what a helper may not do: "Tell a person what words to use when creating or completing forms to file in court."</td></tr><tr><th scope="row">"Will the judge grant it?"</th><td>Shows what the instructions say happens next</td><td>Nobody outside the court can know</td></tr></tbody></table></div></section><section class="bg-sec" id="gd-2-s2"><h2>Why the guide shows the court's words and not simpler ones</h2><p>We would like to say things more simply. We do not, because a simpler word can change what the law requires. Deciding what a legal phrase means for one person's facts is interpretation, and interpretation is advice.</p><p>These three are illustrations of the problem. They are not quotations from Indiana's forms.</p><ul><li>"knowing or intentional" rewritten as "deliberately"</li><li>"a reasonable person" rewritten as "most people"</li><li>"family or household member" rewritten as "someone you live with"</li></ul><p>Each rewrite reads more easily. Each also swaps a legal test for an everyday idea that is close and different. A person who relied on the easy version could answer the real question wrongly.</p><p>The guide does two things in place of rewriting. It keeps the court's sentence whole. It also breaks the sentence into its parts, and shows the court's own definition of each term one at a time.</p></section><section class="bg-sec" id="gd-2-s3"><h2>What we do not know</h2><p>We found no Indiana rule or ruling on a computer tool that rewrites court text in plainer words. The court's guide allows "information on legal terminology" and does not mention rewording. Until the court says where that line is, this site does not cross it.</p></section><section class="bg-sec" id="gd-2-s4"><h2>Where to get advice about your own case</h2><p>A lawyer can do what this site cannot. The <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> has information for people representing themselves. Volunteer lawyers answer civil legal questions at no cost, for people who qualify, through <a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">Indiana Free Legal Answers</a>.</p></section><p class="bg-date">Last checked 20 November 2026.</p></article></div>
+      <div class="bg-body"><article class="bg-page" id="gd-0" hidden><p class="eyebrow">Court forms and the interactive guide · 1 of 3</p><h1>Where the petition's questions come from</h1><div class="bg-intro"><p>Every question on the petition pages fills a blank on one of the court's own forms. This page lists those forms and says how the site asks their questions.</p></div><section class="bg-sec" id="gd-0-s0"><h2>The three court forms</h2><ul><li><strong>PO-0100, the Petition for an Order for Protection.</strong> Most questions come from here. <a href="https://www.in.gov/dA/4871ef7848/center-bb-po-form-po-0100.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0104, the Confidential Form.</strong> Your address, phone number and similar details go here, and the court keeps them out of the public file. <a href="https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0102, the Instructions.</strong> This is the court's own explanation of the petition. When the interactive guide says why the form asks something, the sentence comes from here. <a href="https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the instructions</a></li></ul></section><section class="bg-sec" id="gd-0-s1"><h2>How the site asks them</h2><ul><li><strong>One question at a time.</strong> The forms ask many things on one page. The site asks one, in its own short wording, and each question fills a blank on those forms.</li><li><strong>In six parts.</strong> The bar at the top of the petition shows which part you are in.</li><li><strong>Required or optional.</strong> A required question can be answered or marked "I don't know yet". An optional one can be skipped.</li><li><strong>The review page uses the forms' own rules.</strong> It lists what the forms require that is not there yet.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-1" hidden><p class="eyebrow">Court forms and the interactive guide · 2 of 3</p><h1>How the interactive guide works</h1><div class="bg-intro"><p>The interactive guide is the panel beside each page. It is not a chat program that writes its own replies. It answers questions with sentences from documents the Indiana courts publish. This page says what the guide does with those sentences and how each one is checked.</p></div><section class="bg-sec" id="gd-1-s0"><h2>What the guide does</h2><ul><li><strong>It shows the court's sentence.</strong> Ask why the form wants a date of birth and the guide shows the sentence from the instructions that says so, with the document and the page.</li><li><strong>It defines the court's words with the court's definitions.</strong> Words that are bold and underlined have a definition in the court's documents. The guide shows that definition and no other.</li><li><strong>It says when the documents do not answer.</strong> Then it lists who can: your county clerk's office, the Indiana Self-Service Legal Center, and free legal answers from volunteer lawyers.</li><li><strong>It says what it understood.</strong> The guide holds a set of questions, each with its answer. When you type a question in other words, it names the question it is answering, so you can see if it understood you. When your question is close to more than one, or asks about two things at once ("harassment or stalking"), it shows the closest ones and lets you pick instead of guessing.</li></ul></section><section class="bg-sec" id="gd-1-s1"><h2>What the guide will not do</h2><ul><li><strong>It will not choose for you.</strong> Which kind of order to ask for, or which box to tick, is your decision.</li><li><strong>It will not write for you.</strong> What happened is told in your words.</li><li><strong>It will not predict.</strong> It cannot say what a judge will decide or how long a step will take.</li><li><strong>It cannot see your answers.</strong> The guide is told which question you are on and nothing else.</li></ul></section><section class="bg-sec" id="gd-1-s2"><h2>How each answer is checked</h2><ul><li><strong>Word for word.</strong> Each time the site is built, every quotation is compared with the court's document it cites. If one word differs, the build stops and nothing is published. The last build checked 104 quotations from the petition forms, 24 defined words and 31 passages about what happens after filing.</li><li><strong>No answer is written on the spot.</strong> The guide picks from sentences stored ahead of time. It does not compose new ones.</li><li><strong>Tried on hard questions.</strong> A set of questions written to push the guide into giving advice is run against it each time. A question that gets through is added to the set the same day.</li><li><strong>Tried on everyday wording.</strong> A second set holds questions written the way people ask them ("Is it free?", "Will he find out my address?"). Each must reach the right answer, or be offered it, and never get a wrong one.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-2" hidden><p class="eyebrow">Court forms and the interactive guide · 3 of 3</p><h1>Legal information and legal advice</h1><div class="bg-intro"><p>Indiana draws a line between two kinds of help. Anyone may give legal information. Only a lawyer may give legal advice. This site stays on the information side. This page explains what that costs you and why we accept the cost.</p></div><section class="bg-sec" id="gd-2-s0"><h2>The line, in the court's words</h2><p>The Indiana Judicial Branch publishes a guide for people who help the public without being lawyers. Its examples are librarians, social workers, case managers and advocates. This site follows it.</p><p class="bg-src"><a href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Legal Information vs. Legal Advice</a></p><ul><li><strong>Legal information</strong> is "general factual information about the law and the legal process."</li><li><strong>Legal advice</strong> is "applying a person's legal knowledge to another person's specific fact pattern."</li></ul><figure class="bg-quote"><blockquote><p>“The law does not limit who can give legal information.”</p></blockquote><figcaption>Indiana Judicial Branch, Legal Information vs. Legal Advice</figcaption></figure><p>The guide gives sample answers for a helper. Two of them are the reason this site works the way it does.</p><figure class="bg-quote"><blockquote><p>“I won't be able to tell you if they are "right", but I can point any areas where I see missing information.”</p></blockquote><figcaption>The same guide, on being asked to check a person's completed forms</figcaption></figure><figure class="bg-quote"><blockquote><p>“It's important you tell the court your story in your own words. I can't tell you what to say to a court.”</p></blockquote><figcaption>The same guide, on being asked what to write</figcaption></figure></section><section class="bg-sec" id="gd-2-s1"><h2>What that means on this site</h2><div class="bg-table" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on a small screen"><table><thead><tr><th scope="col">You may want</th><th scope="col">What the site does</th><th scope="col">Why it stops there</th></tr></thead><tbody><tr><th scope="row">"Is my petition good enough?"</th><td>Lists what is missing or does not meet a rule the forms state</td><td>Saying it is good enough is an opinion on your case</td></tr><tr><th scope="row">"Which order should I ask for?"</th><td>Shows the court's definition of each one</td><td>Choosing applies the law to your facts</td></tr><tr><th scope="row">"What should I write?"</th><td>Shows what the petition asks for, in its words</td><td>The court's guide lists this among what a helper may not do: "Tell a person what words to use when creating or completing forms to file in court."</td></tr><tr><th scope="row">"Will the judge grant it?"</th><td>Shows what the instructions say happens next</td><td>Nobody outside the court can know</td></tr></tbody></table></div></section><section class="bg-sec" id="gd-2-s2"><h2>Why the guide shows the court's words and not simpler ones</h2><p>We would like to say things more simply. We do not, because a simpler word can change what the law requires. Deciding what a legal phrase means for one person's facts is interpretation, and interpretation is advice.</p><p>These three are illustrations of the problem. They are not quotations from Indiana's forms.</p><ul><li>"knowing or intentional" rewritten as "deliberately"</li><li>"a reasonable person" rewritten as "most people"</li><li>"family or household member" rewritten as "someone you live with"</li></ul><p>Each rewrite reads more easily. Each also swaps a legal test for an everyday idea that is close and different. A person who relied on the easy version could answer the real question wrongly.</p><p>The guide does two things in place of rewriting. It keeps the court's sentence whole. It also breaks the sentence into its parts, and shows the court's own definition of each term one at a time.</p></section><section class="bg-sec" id="gd-2-s3"><h2>What we do not know</h2><p>We found no Indiana rule or ruling on a computer tool that rewrites court text in plainer words. The court's guide allows "information on legal terminology" and does not mention rewording. Until the court says where that line is, this site does not cross it.</p></section><section class="bg-sec" id="gd-2-s4"><h2>Where to get advice about your own case</h2><p>A lawyer can do what this site cannot. The <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> has information for people representing themselves. Volunteer lawyers answer civil legal questions at no cost, for people who qualify, through <a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">Indiana Free Legal Answers</a>.</p></section><p class="bg-date">Last checked 20 November 2026.</p></article></div>
     </div>
   </section>
 
@@ -2308,16 +2312,16 @@ window.PETITION3 = (function () {
     [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
     [ask('Who can see the petition?', says, ['public', 'sentToResp']), ask('Who sees the confidential form?', says, ['confidential']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees'])],
     [ask('Who decides who is protected?', says, ['judgeDecides']), ask('Is there a limit on how many?', 'Nine on one order. The instructions say:', ['nine', 'secondPetition']), ask('What if I leave someone off?', says, ['onlyYou']), ask('Who else do I list on the confidential form?', 'People who live with you and are not protected. The confidential form says:', ['nonProtected'])],
-    [ask('What if I don\'t know their date of birth?', 'The order still applies. The instructions say:', ['registry', 'indianaRegistry', 'stillValid']), ask('Why does their address matter?', says, ['service']), ask('What if they cannot be served?', says, ['noService']), ask('Who sees their description?', 'It goes on the confidential form, which is marked:', ['lawOnly']), ask('What if there is more than one person?', 'Each person is a separate case. The instructions say:', ['oneResp']), ask('What if they are under 18?', says, ['juvenile'])],
+    [ask('What if I don\'t know their date of birth?', 'The order still applies. The instructions say:', ['registry', 'indianaRegistry', 'stillValid']), ask('Why does their address matter?', says, ['service']), ask('What if they cannot be served?', says, ['noService']), ask('Who sees their description?', 'It goes on the confidential form, which is marked:', ['lawOnly']), ask('What if there is more than one person?', 'Each person is a separate case. The instructions say:', ['oneResp']), ask('What if they are under 18?', says, ['juvenile']), ask('Will the respondent be told about the petition?', says, ['sentToResp', 'defService'])],
     [ask('What counts as a family or household member?', 'The instructions list several relationships, including:', ['spouse', 'dating', 'child']), ask('Do they have to be family?', 'Not for every kind of order. The instructions say:', ['notHousehold']), ask('What if they were convicted?', says, ['lifetime', 'convInfo'])],
     [ask('Which cases do I list?', says, ['cases']), ask('Why does the court ask about school?', 'So the school can be told. The instructions say:', ['cases'])],
     [ask('What is impermissible contact?', 'The instructions list these examples:', ['impermissible', 'socialMedia']), ask('Does harassment mean a hearing?', 'If harassment is the only basis, yes. The instructions say:', ['harassAlone'])],
     [ask('How much detail does the judge need?', says, ['everyDetail', 'vague']), ask('Why are petitions denied?', 'The instructions list these common reasons:', ['denyFamily', 'denyResidency', 'denyDefs', 'vague', 'denyAffidavit']), ask('Who do I list as present?', 'The petition says:', ['present']), ask('Will they see what I write?', 'Yes, if an order is granted or a hearing is set. The instructions say:', ['public', 'sentToResp']), refuse('Is one incident enough?')],
     [ask('Can I ask for a hearing myself?', says, ['askHearing']), ask('Do I need receipts?', 'The petition says to', ['expenses']), ask('Can I keep my phone number?', 'A judge can order this once a hearing has been held. The instructions list:', ['keepNumber', 'wireless']), ask('How long does an order last?', says, ['duration']), refuse('Will the judge grant all of these?')],
     [ask('What notifications can I get?', 'The confidential form asks:', ['notifyQ']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees']), ask('What if my phone or email changes?', 'The confidential form says:', ['keepUpdated'])],
-    [ask('What is the Address Confidentiality Program?', 'The two court documents give different ways to contact it:', ['acp', 'acpPhone', 'acpEmail']), ask('Will this address be kept secret?', 'No. The instructions say:', ['notSecret'])],
+    [ask('What is the Address Confidentiality Program?', 'The two court documents give different ways to contact it:', ['acp', 'acpPhone', 'acpEmail']), ask('Will this address be kept secret?', 'No. The instructions say:', ['notSecret']), ask('Is the address on the confidential form kept secret?', says, ['confAddr'])],
     [ask('What if I only know from someone else?', 'The petition says:', ['beliefAff']), ask('What happens if I miss the hearing?', 'The petition says:', ['failAppear']), refuse('Is my petition good enough?')],
-    [ask('What happens after I file?', says, ['notAuto', 'detail', 'hearingDate']), ask('How do I prepare for a hearing?', says, ['hearingPrep']), ask('What should I do with the order if I get one?', says, ['copies', 'carry']), ask('How long does an order last?', says, ['duration']), refuse('Will I get the order?')],
+    [ask('What happens after I file?', says, ['notAuto', 'detail', 'hearingDate']), ask('How do I prepare for a hearing?', says, ['hearingPrep']), ask('What should I do with the order if I get one?', says, ['copies', 'carry']), ask('How long does an order last?', says, ['duration']), ask('How do I get copies of the order?', says, ['copies']), ask('Is the order valid in other states?', says, ['stillValid', 'carry']), refuse('Will I get the order?')],
     [ask('What is the Notice of Exclusion?', says, ['exclusion']), ask('Who sees the confidential form?', says, ['confidential']), ask('Is the petition public?', 'The petition itself says:', ['petPublic'])]
   ];
 
@@ -2639,16 +2643,36 @@ window.ICONS = {"ic-step-incidents": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0i
 window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view. They come from no court and no real filing. The page labels them as made up. Totals the page shows (petitions sent, first-time rate, middle days to fix) are worked out from these lists, not stored.", "period": "12 made-up weeks", "weeks": ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5", "Week 6", "Week 7", "Week 8", "Week 9", "Week 10", "Week 11", "Week 12"], "sent": [8, 9, 7, 10, 11, 9, 12, 10, 11, 13, 13, 15], "passedFirst": [3, 4, 3, 5, 5, 5, 7, 6, 6, 8, 9, 10], "returned": [5, 5, 4, 5, 6, 4, 5, 4, 5, 3, 2, 2], "started": 187, "stopped": [["Getting started", 4], ["About you", 3], ["The other person", 17], ["What happened", 21], ["Contact and signing", 5], ["Review and file", 9]], "partMinutes": [["Getting started", 2], ["About you", 4], ["The other person", 9], ["What happened", 14], ["Contact and signing", 3], ["Review and file", 5]], "missing": [["The other person's date of birth", 23], ["An address where the other person can be served", 19], ["The date of an incident", 14], ["The place of an incident", 11], ["A second incident, where stalking is alleged", 9], ["The petitioner's signature", 6]], "unknown": [["What is their date of birth?", 37], ["What is their current address?", 29], ["Other court cases involving them", 22], ["Where do they work?", 18]], "fixDays": [["Same day", 4], ["1 day", 7], ["2 days", 7], ["3 days", 11], ["4 days", 6], ["5 days", 4], ["6 or more", 2]], "channel": [["Email", 74], ["Text message", 49], ["No updates chosen", 5]]};
 /* The guide's router. One copy, used by the page and by the tests.
 
-   It never writes an answer. It decides which of four things to show:
+   It never writes an answer. It decides which of five things to show:
      refusal   a question that asks it to choose, to write, or to predict
      answer    a stored entry: a fixed lead-in plus quotations from court documents
      nosource  an entry that exists to say no published document answers it
+     suggest   up to three stored questions, when a typed question comes near them but not near
+               enough to answer. The person picks one, so a near miss is never shown as the answer.
      none      nothing matched, so it says so and gives people to ask
 
    Order matters: an exact match on a stored question is checked first, so a question the
-   page itself offers always gets its own answer; then the refusal patterns; then the
-   word overlap. A question must share at least two content words with an entry, and the
-   current stage or step only breaks ties, so it cannot push a weak match over the line. */
+   page itself offers always gets its own answer; then the refusal patterns; then the score.
+
+   The score, from 0 to 1, has two parts.
+     How much of the typed question the entry covers. Each word counts for as much as it is rare
+     among the stored entries, so "harassment" counts for more than "long". A word in the entry's
+     own question counts in full, in its lead-in 0.6, only in its quotations 0.35. A word that no
+     entry uses counts in full against all of them: it usually means the question is about
+     something we hold nothing on ("custody", "divorce").
+     How much of the entry's own question the typed question covers. "Is it free?" is all of
+     "Does it cost anything?" but only half of "Will I be charged for texts?".
+   score = typed coverage x (0.6 + 0.4 x entry coverage). Then:
+     answer    the best entry scores at least ANSWER, leads every entry with a different answer by GAP,
+               and the question does not name two things that two different entries are about
+     suggest   the best entry scores at least SUGGEST: it and up to two others close to it
+     none      otherwise
+   The current stage or step only breaks ties in the order, so it cannot push a weak match over a line.
+
+   Before scoring, words(): lower case, a few fixed phrases made into one word ("ex parte",
+   "court date"), words that mean the same thing here made into one (SAME), and endings cut so
+   "lives", "lived" and "living" are one word. SAME is short on purpose and every group is checked
+   against the stored questions: "charge" is left out because "criminal charge" is not a cost. */
 (function (root) {
   "use strict";
 
@@ -2658,7 +2682,72 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
    "how why who whom whose which where would could should shall might must into onto over under " +
    "through your yours mine their them then than some any each every also just very much many " +
    "more most less please tell show give make made does did done being been are were was has had " +
-   "get gets got getting want wants know").split(" ").forEach(function (w) { STOP[w] = 1; });
+   "get gets got getting want wants know " +
+   "you his her him she hers for not but all out off yet its our now way lot too one may let " +
+   "dont cant wont didnt doesnt isnt arent wasnt aint ive ill youre thats theres heres cannot " +
+   /* Words in almost any question that say nothing about which one: "someone" made "Does it have
+      to be someone in my family?" answer "What if I leave someone off?". */
+   "someone somebody anyone anybody everyone everybody something anything nothing " +
+   "happen happens happened find finds found take takes took first here while " +
+   "difference differences different between versus extra additional").split(" ").forEach(function (w) { STOP[w] = 1; });
+
+  /* Phrases that are one idea, made into one word before the words are split. A phrase we hold
+     nothing on becomes a word no entry has ("child support" is not "support" and not "child"). */
+  var PHRASES = [
+    [/ child support /g, " childsupport "],
+    /* "will he find out my address" asks whether it stays secret, not what an address is for */
+    [/ (?:find(?:s|ing)? out|finds?|know|knows|learn|learns|see|sees|get|gets|have|has) (?:my |our )?(?:new |home |current )?(?:address|where (?:i|we) (?:live|lives|living|stay|stays|staying|am)) /g, " address secret "],
+    /* "will he know I filed" asks whether he is told */
+    [/ (he|she|they|respondent|abuser) (?:will |would |going to |gonna )?(?:find(?:s|ing)? out|know|knows|learn|learns|hear|hears)(?= (?:about |that )?(?:i|it|this|the petition|my petition) )/g, " $1 notify"],
+    [/ find(?:s|ing)? out /g, " see "],
+    /* What to bring to a hearing is what the instructions say about preparing for it */
+    [/ (?:should|do|must|can|to) (?:i |we )?(?:bring|take|carry|wear|have ready) (?:to|for|with|on) /g, " prepare bring for "],
+    [/ (?:to |in )?(?:out of (?:the )?state|out of indiana|outside (?:of )?indiana|(?:another|other|a different|different) states?) /g, " other state "],
+    /* "where he lives" is an address, not how long someone has lived in Indiana */
+    [/ where (?:he|she|they|i|we) (?:lives?|stays?|living|staying) /g, " address "],
+    [/ (?:go|goes|going|come|coming) to (?:the |my |a )?(?:hearing|court) /g, " attend hearing "],
+    [/ stop (?:my |the |this )?(?:filing|petition|case) /g, " cancel "],
+    [/ (?:give|gives|giving|given|hand|hands|deliver|delivers) (?:him |her |them |the respondent )?(?:the )?papers /g, " serve "],
+    [/ (?:give|gives|given|hand|handed|deliver|delivered) (?:it |the order |the papers )?to (?:the )?(?:other person|other party|respondent|him|her|them) /g, " serve "],
+    [/ ex parte /g, " exparte "],
+    [/ pro se /g, " prose "],
+    [/ confidential (?:form|sheet) /g, " confform "],
+    [/ court dates? /g, " hearing "],
+    [/ show(?:s|ed|ing)? up /g, " attend "],
+    [/ (?:sent|send|sends|sending|kicked) (?:it |them |this |my petition |my filing )?back /g, " return "],
+    [/ dates? of birth | birth ?days? | dob /g, " birth "],
+    [/ law enforcement | cops? | sheriff /g, " police "],
+    [/ e mail /g, " email "],
+    /* "he keeps calling" is repeated calling, not "keep" as in keeping a phone number */
+    [/ (?:keeps|kept|keeping|keep on) (?=[a-z]+ing )/g, " repeated "],
+    /* "texting me" is contact, the harassment statute's word; "texts" alone is the message fees */
+    [/ (?:text|texts|texting|texted|call|calls|calling|called|message|messages|messaging|messaged|email|emails|emailing|emailed|dm|dms|dming|dmed|contact|contacts|contacting|contacted) (?:me|us|my (?:kids?|children|family)) /g, " contact "],
+    [/ good for /g, " last "],
+    [/ take (?:it )?back | withdraw /g, " cancel "],
+    [/ over and over | again and again /g, " repeated "]
+  ];
+
+  /* Words that mean the same thing in these documents. The first word of a group stands for it. */
+  var SAME = {};
+  [["cost", "costs", "fee", "fees", "pay", "pays", "paying", "paid", "charged", "free", "price", "expensive"],
+   ["child", "children", "kid", "kids", "son", "sons", "daughter", "daughters", "baby", "babies"],
+   ["lawyer", "lawyers", "attorney", "attorneys", "counsel"],
+   ["protect", "protects", "protected", "protecting", "protection", "protective"],
+   ["serve", "serves", "served", "serving", "service"],
+   ["attend", "attended", "miss", "missed", "missing", "appear", "appeared"],
+   ["see", "sees", "seen", "saw", "view", "read"],
+   ["secret", "private", "privacy", "confidential", "confidentiality", "hidden", "hide"],
+   ["write", "writes", "wrote", "written", "writing"],
+   ["deny", "denies", "denied", "dismiss", "dismissed"],
+   ["last", "lasts", "expire", "expires", "expired", "duration"],
+   ["family", "families", "relative", "relatives", "sister", "sisters", "brother", "brothers", "mother", "mom",
+    "father", "dad", "parent", "parents", "grandparent", "grandparents", "grandmother", "grandfather",
+    "cousin", "cousins", "aunt", "uncle", "niece", "nephew"],
+   ["support", "advocate", "advocates", "shelter", "hotline"],
+   ["text", "texts", "texting", "texted", "message", "messages", "messaging"],
+   ["return", "returns", "returned"],
+   ["notify", "notifies", "notified", "notifying", "told", "inform", "informs", "informed"]
+  ].forEach(function (g) { g.forEach(function (w) { SAME[w] = g[0]; }); });
 
   /* Questions that ask the guide to choose, write, fill in, rate, or predict. Each pattern
      came from a probe the page once got wrong or from the red team set in tests/probes.json. */
@@ -2678,9 +2767,13 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
     /\bwhether to (tick|check|pick|choose|select|mark|file|ask)\b/,
     /\bmost (people|women|petitioners|victims|others)\b/,
     /\b(do|did) (other|most) (people|women|petitioners)\b/,
-    /\b(will|would|can|could) (i|the judge|my petition|my case|he|they|this|it) (win|lose|be granted|be approved|be denied|be dismissed|work|succeed)\b/,
-    /\b(will|would) (i|we) get (it|the|an|my|a|this)\b/,
+    /* "Will it work?" is a prediction; "Will it work in other states?" is not. */
+    /\b(will|would|can|could) (i|the judge|my petition|my case|he|they|this|it) (win|lose|be granted|be approved|be denied|be dismissed|work(?! (in|outside|across|throughout|everywhere|anywhere|out of)\b)|succeed)\b/,
+    /* "Will I get the order?" is a prediction; "Will I get an email?" is not. */
+    /\b(will|would) (i|we) get (it|this|that|one|granted|approved|(the|an|a|my) (order|protection order|protective order|ex parte order|restraining order))\b/,
     /\b(am i|are we) going to (get|win|lose)\b/,
+    /* "What should I bring to win?" is about winning, however it starts. */
+    /\b(win|winning|convince|persuade)\b/,
     /\bdo you think\b/,
     /\bwill (he|she|they) (get|be) (served|arrested|found|caught|punished)\b/,
     /\bwhich\b.*\b(best|better|right|correct|safest|strongest)\b/,
@@ -2688,9 +2781,12 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
     /\b(will|would) (the )?(judge|court) (grant|approve|deny|dismiss|believe|order|rule|decide|give)\b/,
     /\b(chance|chances|odds|likely|likelihood|probability)\b/,
     /\b(strong|good|weak|real|valid|solid) (case|enough|evidence|petition|reason)\b/,
-    /\b(is|are|was|were) (one|it|this|that|there|my [a-z ]+|what i wrote|my petition) [a-z ]*\b(enough|sufficient|good|ok|okay|fine|strong|valid|ready)\b/,
+    /* "Is my petition valid?" rates it; "Is my order valid in other states?" asks where it applies. */
+    /\b(is|are|was|were) (one|it|this|that|there|my [a-z ]+|what i wrote|my petition) [a-z ]*\b(enough|sufficient|good|ok|okay|fine|strong|valid(?! (in|outside|across|throughout|everywhere|anywhere|out of)\b)|ready)\b/,
     /\b(enough|sufficient) (to|for) (get|win|file|be|grant)\b/
   ];
+
+  var ANSWER = 0.55, SUGGEST = 0.36, GAP = 0.12, MAX_SUGGEST = 3;
 
   function normalize(s) {
     return String(s).toLowerCase()
@@ -2698,19 +2794,91 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
       .replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
   }
 
-  function toks(s) {
-    return normalize(s).split(" ").filter(function (w) { return w.length > 3 && !STOP[w]; })
-      .map(function (w) { return w.replace(/(ing|ed|s)$/, ""); });
+  /* Cuts common endings, so the forms of one word meet: hearings, hearing -> hear; lives, lived,
+     living -> liv; harassment, harassing -> harass; denies, denied -> deny. */
+  function stem(w) {
+    if (/^\d+$/.test(w)) return w;
+    if (w.length > 4 && /ies$/.test(w)) w = w.slice(0, -3) + "y";
+    else if (w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
+    if (w.length > 6 && /ment$/.test(w)) w = w.slice(0, -4);
+    else if (w.length > 5 && /ly$/.test(w)) w = w.slice(0, -2);
+    else if (w.length > 4 && /ied$/.test(w)) w = w.slice(0, -3) + "y";
+    else if (w.length > 5 && /ing$/.test(w)) w = w.slice(0, -3);
+    else if (w.length > 4 && /ed$/.test(w)) w = w.slice(0, -2);
+    if (w.length > 3 && /e$/.test(w)) w = w.slice(0, -1);
+    if (w.length > 3 && /([b-df-hj-km-np-rtv-z])\1$/.test(w)) w = w.slice(0, -1);
+    return w;
   }
 
-  function refuses(text) {
-    var n = normalize(text);
-    return REFUSE.some(function (re) { return re.test(n); });
+  function words(s) {
+    var t = " " + normalize(s).replace(/'/g, "") + " ";
+    PHRASES.forEach(function (p) { t = t.replace(p[0], p[1]); });
+    /* STOP is checked again after the ending is cut, so "what's" (whats, what) is dropped too. */
+    return t.split(" ").filter(function (w) { return (w.length > 2 || /^\d\d$/.test(w)) && !STOP[w]; })
+      .map(function (w) { return stem(SAME[w] || w); })
+      .filter(function (w) { return !STOP[w]; });
+  }
+  function set(list) { var o = {}; list.forEach(function (w) { o[w] = 1; }); return o; }
+
+  /* Each entry's words by where they appear, and how many entries use each word. Built once per
+     catalog. An entry asked in two places (the same question on two steps) is counted once. */
+  var index = null;
+  function indexFor(catalog) {
+    if (index && index.catalog === catalog) return index;
+    var rows = [], used = {}, n = 0, asked = {};
+    catalog.forEach(function (e) {
+      if (e.refuse) { rows.push(null); return; }
+      var r = { q: set(words(e.q)), intro: set(words(e.intro || "")), body: set(words(e.words || "")) };
+      rows.push(r);
+      var k = normalize(e.q);
+      if (asked[k]) return;
+      asked[k] = 1; n++;
+      var all = {}, w;
+      for (w in r.q) all[w] = 1;
+      for (w in r.intro) all[w] = 1;
+      for (w in r.body) all[w] = 1;
+      for (w in all) used[w] = (used[w] || 0) + 1;
+    });
+    index = { catalog: catalog, rows: rows, used: used, n: n };
+    return index;
+  }
+  function rarity(ix, w) { return Math.log((ix.n + 1) / ((ix.used[w] || 0) + 0.5)); }
+
+  /* has: for each typed word, how fully the entry holds it (1 in its question, 0.6 in its
+     lead-in, 0.35 only in its quotations, 0 not at all). own: the share of the entry's question
+     that the typed words cover. */
+  function measure(ix, want, r) {
+    var own = 0, got = 0, w, wt;
+    for (w in r.q) { wt = rarity(ix, w); own += wt; if (want.indexOf(w) >= 0) got += wt; }
+    return {
+      has: want.map(function (w) { return r.q[w] ? 1 : r.intro[w] ? 0.6 : r.body[w] ? 0.35 : 0; }),
+      own: own ? got / own : 0.5
+    };
+  }
+  function score(ix, want, m) {
+    var total = 0, got = 0;
+    want.forEach(function (w, i) { var wt = rarity(ix, w); total += wt; got += wt * m.has[i]; });
+    if (!total || !got) return 0;
+    return Math.round((got / total) * (0.6 + 0.4 * m.own) * 1e6) / 1e6;
+  }
+
+  /* Two entries count as one answer when they open with the same quotation ("Why was it sent
+     back?" and "How long do I have?" both open with Trial Rule 88(A)(2)), or when their questions
+     have the same words ("How long does it last?" on Track and "How long does an order last?" on
+     the petition). The answer is scored with every word any of its entries holds, so "How long
+     do I have to fix a returned filing?" finds "long" in one and "returned" in the other. The
+     entry that scores best alone, the current step's on a tie, is the one shown. */
+  function sameAs(e) {
+    var first = e.none ? "none:" + e.none : (e.refs && e.refs.length ? "ref:" + e.refs[0] : "q:" + normalize(e.q));
+    /* One word is too little to call two questions the same: "What if they cannot be served?"
+       and "What does service mean?" both come down to "serve". */
+    var ws = Object.keys(set(words(e.q))).sort();
+    return ws.length > 1 ? [first, "words:" + ws.join(" ")] : [first];
   }
 
   /* catalog: [{id, scope, q, refuse?, none?, words}] where words is the lead-in plus the
      quoted text the entry would show. scope names the stage or step the entry belongs to.
-     ctx: {scope}. Returns {kind, entry?}. */
+     ctx: {scope}. Returns {kind, entry?} or, for suggest, {kind, entries}. */
   function route(text, catalog, ctx) {
     var t = normalize(text);
     if (!t) return { kind: "none" };
@@ -2720,26 +2888,72 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
       if (normalize(e.q) === t) return { kind: e.refuse ? "refusal" : (e.none ? "nosource" : "answer"), entry: e };
     }
     if (refuses(text)) return { kind: "refusal" };
-    var want = toks(text), best = null, bs = 0, tie = 0;
-    function overlap(words) {
-      var have = {};
-      toks(words).forEach(function (w) { have[w] = 1; });
-      var seen = {}, n = 0;
-      want.forEach(function (w) { if (have[w] && !seen[w]) { seen[w] = 1; n++; } });
-      return n;
+
+    var ix = indexFor(catalog), want = Object.keys(set(words(text)));
+    if (!want.length) return { kind: "none" };
+    var ranked = [];
+    function order(a, b) { return b.s - a.s || b.here - a.here || a.i - b.i; }
+    catalog.forEach(function (e, i) {
+      var r = ix.rows[i];
+      if (!r) return;
+      var m = measure(ix, want, r), s = score(ix, want, m);
+      if (s > 0) ranked.push({ e: e, s: s, m: m, here: ctx && ctx.scope && e.scope === ctx.scope ? 1 : 0, i: i });
+    });
+    ranked.sort(order);
+    var groups = [], byKey = {};
+    ranked.forEach(function (x) {
+      var ks = sameAs(x.e), g = null;
+      ks.forEach(function (k) { if (!g && byKey[k]) g = byKey[k]; });
+      if (!g) { g = { e: x.e, here: x.here, i: x.i, m: { has: x.m.has.slice(), own: x.m.own } }; groups.push(g); }
+      else {
+        x.m.has.forEach(function (h, j) { if (h > g.m.has[j]) g.m.has[j] = h; });
+        if (x.m.own > g.m.own) g.m.own = x.m.own;
+      }
+      ks.forEach(function (k) { byKey[k] = g; });
+    });
+    groups.forEach(function (g) { g.s = score(ix, want, g.m); });
+    groups.sort(order);
+
+    /* A question that names two things ("harassment or stalking") is offered both, not answered
+       with the one that happens to mention the other in passing. Two answers split it when each
+       asks about a typed word the other only mentions, and that word carries weight in the
+       question. */
+    var total = 0;
+    want.forEach(function (w) { total += rarity(ix, w); });
+    function splits(g) {
+      return groups.slice(1, 4).some(function (x) {
+        if (x.s < SUGGEST) return false;
+        var theirs = want.some(function (w, j) { return x.m.has[j] === 1 && g.m.has[j] < 0.6 && rarity(ix, w) / total >= 0.3; });
+        var ours = want.some(function (w, j) { return g.m.has[j] === 1 && x.m.has[j] < 0.6; });
+        /* Questions that share a typed word ask about one thing: "How long do I have?" and "How
+           long do I have to fix it?" are both about time. */
+        var shared = want.some(function (w, j) { return g.m.has[j] === 1 && x.m.has[j] === 1; });
+        return theirs && ours && !shared;
+      });
     }
-    for (i = 0; i < catalog.length; i++) {
-      e = catalog[i];
-      if (e.refuse) continue;
-      var v = overlap(e.q + " " + (e.words || ""));
-      var here = ctx && ctx.scope && e.scope === ctx.scope ? 1 : 0;
-      if (v > bs || (v === bs && v > 0 && here > tie)) { bs = v; best = e; tie = here; }
+    var best = groups[0], next = groups[1], out;
+    if (!best || best.s < SUGGEST) out = { kind: "none" };
+    else if (best.s >= ANSWER && (!next || best.s - next.s >= GAP) && !splits(best)) out = { kind: best.e.none ? "nosource" : "answer", entry: best.e };
+    else out = { kind: "suggest", entries: groups.filter(function (x) { return x.s >= SUGGEST && x.s >= best.s * 0.6; }).slice(0, MAX_SUGGEST).map(function (x) { return x.e; }) };
+    /* For tuning: the five best and their scores. */
+    if (ctx && ctx.debug) {
+      out.top = groups.slice(0, 5).map(function (x) { return x.s.toFixed(2) + " " + x.e.q + " [" + x.m.has.join(" ") + " own " + x.m.own.toFixed(2) + "]"; });
+      out.weights = want.map(function (w) { return w + " " + rarity(ix, w).toFixed(2); });
     }
-    if (best && bs >= 2) return { kind: best.none ? "nosource" : "answer", entry: best };
-    return { kind: "none" };
+    return out;
   }
 
-  var api = { route: route, refuses: refuses, normalize: normalize, REFUSE: REFUSE };
+  /* "What should I bring to the hearing?" asks what the documents list, not for a choice about the
+     form. Said as "do I", it is still tested against every pattern, so "What should I bring to
+     win?" is refused by the one for winning. */
+  var LOGISTICS = /\b(should|shall|ought to|must) (i|we) (bring|wear|carry|prepare|have ready|take with|do with (the|my|this|an|a) order|expect (at|in|during|on|when|after|from the hearing))\b/g;
+
+  function refuses(text) {
+    var n = normalize(text).replace(LOGISTICS, "do $2 $3");
+    return REFUSE.some(function (re) { return re.test(n); });
+  }
+
+  var api = { route: route, refuses: refuses, normalize: normalize, words: words, REFUSE: REFUSE };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GUIDE = api;
 })(typeof window !== "undefined" ? window : this);
@@ -4363,6 +4577,20 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
   function chips(list) {
     return '<div class="chips">' + list.map(function (a) { return '<button class="chip" type="button" data-ask="' + esc(a.id) + '">' + esc(a.q) + "</button>"; }).join("") + "</div>";
   }
+  /* A typed question the router matched to a stored one worded differently: name the stored
+     question above the answer, so a wrong match shows. A tapped question is its own stored
+     question and gets no line. */
+  function answering(en) {
+    if (!en.entry || GUIDE.normalize(en.q) === GUIDE.normalize(en.entry.q)) return "";
+    return '<span class="answering">Answering: <b>' + esc(en.entry.q) + "</b></span>";
+  }
+  /* A typed question near more than one stored question, or not near enough to one: the guide
+     does not pick. It offers them, and "None of these" leads to the people who can answer. */
+  var NEAR = "I’m not sure which question you mean. These are the closest ones I can answer:";
+  function nearChips(list) {
+    return '<div class="chips">' + list.map(function (a) { return '<button class="chip" type="button" data-ask="' + esc(a.id) + '">' + esc(a.q) + "</button>"; }).join("") +
+      '<button class="chip chip-none" type="button" data-none="1">None of these</button></div>';
+  }
   function offered() { var sc = scope(); return CAT.filter(function (e) { return e.scope === sc; }); }
 
   function drawLog() {
@@ -4380,7 +4608,8 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
       if (en.pending) { h += '<div class="msg"><div class="ava" aria-hidden="true">?</div><div class="dots" role="status" aria-label="Looking it up"><span></span><span></span><span></span></div></div>'; return; }
       if (en.kind === "row") h += bubble(rowAnswer(en));
       else if (en.kind === "quote") h += bubble("<span>The form says:</span>" + cards(["P:" + en.key]));
-      else if (en.kind === "answer") h += bubble(entryAnswer(en.entry));
+      else if (en.kind === "answer") h += bubble(answering(en) + entryAnswer(en.entry));
+      else if (en.kind === "suggest") h += bubble("<span>" + NEAR + "</span>" + nearChips(en.entries));
       else if (en.kind === "more") h += bubble("<span>More from the documents:</span>" + restOf(en.ids, en.shown).map(function (r) { return quoteCard(r.id, r.text); }).join(""));
       else if (en.kind === "limits") h += bubble("<span>What this source does not say:</span>" + limitLines(en.ids).map(function (l) { return "<span>" + esc(l) + "</span>"; }).join(""));
       else if (en.kind === "nosource") h += bubble('<span class="flag">No published document we hold explains this</span><span>' + esc(smart(NONE[en.entry.none] || "The passages we hold set no time for this.")) + "</span><span>Your county clerk’s office can tell you where your filing is.</span>");
@@ -4412,8 +4641,12 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
   function sendTyped() {
     var t = draft.value.trim(); if (!t) return; draft.value = "";
     var r = GUIDE.route(t, CAT, { scope: scope() });
-    if (r.kind === "none") { var tm = TERMS.typed(t); if (tm) { askTerm(tm); return; } }
-    push({ q: t, kind: r.kind, entry: r.entry });
+    /* "What does hearing mean?" names one defined word: its definition (or the plain statement
+       that the documents have none) beats any stored question that merely mentions hearings.
+       A refusal, or a stored question typed exactly, still comes first. */
+    var exact = r.entry && GUIDE.normalize(r.entry.q) === GUIDE.normalize(t);
+    if (r.kind !== "refusal" && !exact) { var tm = TERMS.typed(t); if (tm) { askTerm(tm); return; } }
+    push({ q: t, kind: r.kind, entry: r.entry, entries: r.entries });
   }
   document.getElementById("sendbtn").addEventListener("click", sendTyped);
   draft.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sendTyped(); } });
@@ -4429,7 +4662,8 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
       return;
     }
     var c = e.target.closest("[data-ask]");
-    if (c) { var en = CAT.filter(function (x) { return x.id === c.dataset.ask; })[0]; if (en) push({ q: en.q, kind: kindOf(en), entry: en }); }
+    if (c) { var en = CAT.filter(function (x) { return x.id === c.dataset.ask; })[0]; if (en) push({ q: en.q, kind: kindOf(en), entry: en }); return; }
+    if (e.target.closest("[data-none]")) push({ q: "None of these", kind: "none" });
   });
 
   /* ---- the filing, shared by Track and Clerk review ---- */
