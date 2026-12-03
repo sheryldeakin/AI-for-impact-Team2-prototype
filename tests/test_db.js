@@ -14,6 +14,7 @@
    6. The sample filings (db/samples.sql) load into a fresh database, every answer lands in the
       right table, and their hidden-name examples keep none of the filing's own identifying values.
    7. db/reset.sql clears it all, and everything loads again on top.
+   8. The petitions storage bucket: who may read, upload and remove which PDF.
 
    Needs `npm install` once (PGlite, in package.json). */
 "use strict";
@@ -45,7 +46,13 @@ const SUPABASE = `
   create schema auth; grant usage on schema auth to anon, authenticated;
   create function auth.jwt() returns jsonb language sql stable as
     $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
-  create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt() ->> 'sub', '')::uuid $$;`;
+  create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt() ->> 'sub', '')::uuid $$;
+  create schema storage; grant usage on schema storage to anon, authenticated;
+  create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets(id),
+                                name text not null, owner uuid default auth.uid(), unique (bucket_id, name));
+  alter table storage.objects enable row level security;
+  grant all on storage.objects to anon, authenticated; grant select on storage.buckets to anon, authenticated;`;
 
 (async () => {
   const db = new PGlite();
@@ -53,6 +60,8 @@ const SUPABASE = `
   await db.exec(fs.readFileSync(path.join(DB, "schema.sql"), "utf8"));
   await db.exec(fs.readFileSync(path.join(DB, "catalog.sql"), "utf8"));
   await db.exec(fs.readFileSync(path.join(DB, "words.sql"), "utf8"));
+  await db.exec(fs.readFileSync(path.join(DB, "storage.sql"), "utf8"));
+  await db.exec(fs.readFileSync(path.join(DB, "storage.sql"), "utf8"));   /* safe to run twice */
   const opt = async (q, code) => (await db.query("select id from options where question_id = $1 and code = $2", [q, code])).rows[0].id;
   const STALK = await opt("reason", "stalking"), DV = await opt("reason", "dv");
 
@@ -234,12 +243,40 @@ const SUPABASE = `
   check(await as("authenticated", ANALYST, () => count("redacted_for_review")) > 0, "analyst: reads checked hidden-name examples");
   check(await as("authenticated", CLERK, () => count("redacted_for_review")) === 0, "clerk: does not read hidden-name examples");
 
+  /* 8. The petitions bucket. */
+  const open2 = await as("authenticated", PET_A, async () => (await rows("insert into filings (filing_number, county, route) values ('T-A2', 'Marion', 'guided') returning id"))[0].id);
+  const put = (who, name) => as("authenticated", who, () => db.query("insert into storage.objects (bucket_id, name) values ('petitions', $1)", [name]));
+  const seen = (role, who) => as(role, who, () => count("storage.objects"));
+  await db.query("insert into storage.objects (bucket_id, name, owner) values ('petitions', $1, null), ('petitions', $2, null)", [ids[0] + "/PO-0104.pdf", open2 + "/PO-0100.pdf"]);
+  check(!denied(await put(PET_A, open2 + "/upload-1.pdf")), "storage: a petitioner can upload to their open filing");
+  check(denied(await put(PET_A, open2 + "/PO-0104.pdf")), "storage: a petitioner cannot write a court form");
+  check(denied(await put(PET_A, open2 + "/upload.exe")), "storage: an upload must be named upload….pdf");
+  check(denied(await put(PET_A, open2 + "/sub/upload.pdf")), "storage: an upload cannot go into a subfolder");
+  check(denied(await put(PET_A, mine + "/upload-2.pdf")), "storage: a petitioner cannot upload once the filing is sent");
+  check(denied(await put(PET_A, ids[0] + "/upload.pdf")), "storage: a petitioner cannot upload to someone else's filing");
+  check(denied(await put(PET_A, "not-a-filing/upload.pdf")), "storage: a path that is not a filing is refused");
+  check(denied(await put(PET_A, "../" + open2 + "/upload.pdf")), "storage: a path that climbs out of the folder is refused");
+  check(denied(await as("anon", null, () => db.query("insert into storage.objects (bucket_id, name) values ('petitions', $1)", [open2 + "/upload-9.pdf"]))), "storage: not signed in, cannot upload");
+  check(await seen("anon", null) === 0, "storage: not signed in, sees no file");
+  check(await seen("authenticated", PET_A) === 2, "storage: a petitioner sees their own filing's files (their upload and the court's form)");
+  check(await seen("authenticated", PET_B) === 0, "storage: another petitioner sees none of them");
+  const rmForm = await as("authenticated", PET_A, async () => (await db.query("delete from storage.objects where name = $1", [open2 + "/PO-0100.pdf"])).affectedRows);
+  check(rmForm === 0, "storage: a petitioner cannot remove the court's form");
+  const rmMine = await as("authenticated", PET_A, async () => (await db.query("delete from storage.objects where name = $1", [open2 + "/upload-1.pdf"])).affectedRows);
+  check(rmMine === 1, "storage: a petitioner can remove their own upload while the filing is open");
+  const total = Number((await rows("select count(*) from storage.objects"))[0].count);
+  check(await seen("authenticated", CLERK) === total, "storage: a clerk sees every file");
+  check(await seen("authenticated", ANALYST) === 0, "storage: an analyst sees no file");
+  check(denied(await as("authenticated", PET_A, () => db.query("insert into documents (filing_id, form, file_path) values ($1, 'upload', $2)", [open2, ids[0] + "/upload.pdf"]))), "documents: a petitioner cannot point their upload at another filing's file");
+  check(!denied(await as("authenticated", PET_A, () => db.query("insert into documents (filing_id, form, file_path) values ($1, 'upload', $2)", [open2, open2 + "/upload-1.pdf"]))), "documents: a petitioner can record their own upload");
+
   /* 6. Sample filings, in a database of their own so the counts above are not disturbed. */
   const sdb = new PGlite();
   await sdb.exec(SUPABASE);
   await sdb.exec(fs.readFileSync(path.join(DB, "schema.sql"), "utf8"));
   await sdb.exec(fs.readFileSync(path.join(DB, "catalog.sql"), "utf8"));
   await sdb.exec(fs.readFileSync(path.join(DB, "words.sql"), "utf8"));
+  await sdb.exec(fs.readFileSync(path.join(DB, "storage.sql"), "utf8"));
   let loaded = true;
   try { await sdb.exec(fs.readFileSync(path.join(DB, "samples.sql"), "utf8")); } catch (e) { loaded = false; check(false, "sample filings load (" + e.message + ")"); }
   if (loaded) {
@@ -286,7 +323,7 @@ const SUPABASE = `
     const left = (await sdb.query("select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public', 'private')")).rows.map((r) => r.relname);
     check(!left.length, "reset.sql leaves no table, view or index behind" + (left.length ? " (left: " + left.join(", ") + ")" : ""));
     let again = true;
-    try { for (const f of ["schema.sql", "catalog.sql", "words.sql", "samples.sql"]) await sdb.exec(fs.readFileSync(path.join(DB, f), "utf8")); }
+    try { for (const f of ["schema.sql", "catalog.sql", "words.sql", "storage.sql", "samples.sql"]) await sdb.exec(fs.readFileSync(path.join(DB, f), "utf8")); }
     catch (e) { again = false; check(false, "everything loads again after reset.sql (" + e.message + ")"); }
     if (again) check(Number((await sdb.query("select count(*) from filings")).rows[0].count) === 10, "everything loads again after reset.sql");
   }

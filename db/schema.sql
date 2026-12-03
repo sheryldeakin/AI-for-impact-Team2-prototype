@@ -105,6 +105,18 @@ create function private.my_open_filing(f uuid) returns boolean language sql stab
                  where id = f and petitioner_id = auth.uid() and (submitted_at is null or status = 'returned'))
 $$;
 
+-- Stored files (db/storage.sql) live at <filing_id>/<name>.pdf.
+-- The filing a stored file belongs to: its first folder, if that is a filing id; null otherwise.
+create function private.filing_of(path text) returns uuid language sql immutable set search_path = '' as $$
+  select case when split_part(path, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+              then split_part(path, '/', 1)::uuid end
+$$;
+
+-- An upload of the petitioner's: directly in the filing's folder, named upload<anything>.pdf.
+create function private.is_upload(path text) returns boolean language sql immutable set search_path = '' as $$
+  select path ~ '^[^/]+/upload[^/]*\.pdf$'
+$$;
+
 -- What a petitioner may change on their own filing. Row rules cannot compare old and new values.
 create function private.petitioner_filing_change() returns trigger language plpgsql set search_path = '' as $$
 begin
@@ -648,7 +660,8 @@ create policy court_adds on events for insert to authenticated
 grant select, insert on documents to authenticated;
 create policy petitioner_reads on documents for select to authenticated using (private.my_filing(filing_id));
 create policy petitioner_uploads on documents for insert to authenticated
-  with check (private.my_open_filing(filing_id) and form = 'upload');
+  with check (private.my_open_filing(filing_id) and form = 'upload'
+              and private.filing_of(file_path) = filing_id and private.is_upload(file_path));
 create policy court_reads on documents for select to authenticated using (private.is_court());
 
 -- Sealed-record openings: court staff add a line in their own name and cannot read or change the log.

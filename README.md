@@ -54,7 +54,7 @@ Deploy only that folder.
 1. Run `db/schema.sql`, then `db/catalog.sql`, then `db/words.sql` (common English words for redaction).
    On a project that already has an earlier schema, run `db/reset.sql` first. It deletes every table, view and
    function the schema makes, with all their rows (so only on made-up data), and keeps the storage bucket.
-2. Run `db/storage.sql` for the private PDF bucket. To try it with data, run `db/samples.sql`: ten made-up filings.
+2. Run `db/storage.sql` for the private PDF bucket and its rules: files live at `<filing id>/<form>.pdf`; a petitioner reads their own filing's files and, while it is open, adds or removes their own `upload….pdf`; clerks and judges read every file; only server code writes the court's forms. To try it with data, run `db/samples.sql`: ten made-up filings.
    The samples are written as CSV in `db/samples/` (one file per answer table, filing ids 1–10, the confidential
    form's typed answers in their own file). `node tools/make_samples.js` checks every question and option
    against `db/codebook.csv`, moves confidential choices to `confidential_choices`, gives each filing a fixed id
