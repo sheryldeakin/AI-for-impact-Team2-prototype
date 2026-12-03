@@ -19,7 +19,7 @@ Live: https://indiana-filing-prototype.vercel.app (synthetic data only; nothing 
 ```
 python -I tests/run_all.py      # all of the checks below in one command, one line each
 python -I build.py              # refuses unless every quotation is in the court's own text
-node tests/test_guide.js        # red team set against the router and the real catalog
+node tests/test_guide.js        # red team set and questions in people's own words, against the router and the real catalog
 node tests/test_messages.js     # no message names the case type, and no text or call states a status
 node tests/test_logic.js        # filing and clerk rules: who is sent which message, when a return can be sent, which court event can come next
 node tests/test_petition.js     # petition branches: which steps appear, each unmet requirement both ways, what counts as answered
@@ -53,7 +53,7 @@ Deploy only that folder.
 
 | File | What it is |
 |---|---|
-| `src/guide.js` | The router. Refuses, answers from stored entries, or says nothing matches. Never writes text. |
+| `src/guide.js` | The router. Refuses, answers from stored entries, offers the closest stored questions when a typed one is near several (or not near enough to one), or says nothing matches. Never writes text. Its first comment explains the score, the phrase and same-word lists, and the three thresholds. |
 | `src/catalog.js` | Joins the tracker's, the clerk's and the petition's stored questions into one catalog with one source table. |
 | `src/prepare.js` | The petition renderer, drawn from `src/petition-data.js` (the petition's own step table). |
 | `src/tracker.js` | The tracker, drawn from `src/tracker-data.js` (rows from the design spec). |
@@ -77,7 +77,7 @@ Deploy only that folder.
 | `src/a11y-prefs.js` | The accessibility settings: what is chosen, where it is kept, and the attributes it puts on `<html>`. Runs in `<head>` so a theme or text size shows from the first frame. |
 | `src/a11y.js` | The Accessibility panel and read aloud. |
 | `src/a11y.css` | The panel and the read-aloud bar, then what each setting does to the page. Loaded last. |
-| `tests/probes.json` | The red team set. A prompt that should have been refused and was not goes in here the same day. |
+| `tests/probes.json` | The red team set. A prompt that should have been refused and was not goes in here the same day. `typed` holds questions in people's own words: each must reach the right stored answer, directly or under "Did you mean", and never a wrong one. A typed question the guide gets wrong goes in here too. |
 
 ## Accessibility settings
 
