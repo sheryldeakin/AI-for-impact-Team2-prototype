@@ -52,6 +52,8 @@ Deploy only that folder.
 `db/` holds the PostgreSQL schema for filings, answers and statistics (runs as-is in Supabase's SQL editor). Synthetic data only.
 
 1. Run `db/schema.sql`, then `db/catalog.sql`, then `db/words.sql` (common English words for redaction).
+   On a project that already has an earlier schema, run `db/reset.sql` first. It deletes every table, view and
+   function the schema makes, with all their rows (so only on made-up data), and keeps the storage bucket.
 2. Run `db/storage.sql` for the private PDF bucket. To try it with data, run `db/samples.sql`: ten made-up filings.
    The samples are written as CSV in `db/samples/` (one file per answer table, filing ids 1–10, the confidential
    form's typed answers in their own file). `node tools/make_samples.js` checks every question and option

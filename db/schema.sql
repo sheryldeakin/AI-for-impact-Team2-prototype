@@ -85,7 +85,7 @@ create index filings_petitioner on filings (petitioner_id);
 -- ---------------------------------------------------------------- who is asking
 -- Used by the rules at the end. In a schema of their own so the website cannot call them directly.
 
-create schema private;
+create schema if not exists private;
 
 create function private.staff_role() returns text language sql stable set search_path = '' as $$
   select auth.jwt() -> 'app_metadata' ->> 'role'
