@@ -9,6 +9,10 @@
    answers, and it holds no reference to the form or the filing. */
 (function () {
   "use strict";
+  /* Whether a finished petition's page results (results.js) are sent to the class database. Off until
+     three things are true: the page tells people it happens, the database has been reloaded with the
+     current db/schema.sql, and the Supabase project allows sign-in without an account. */
+  var SEND_PAGE_RESULTS = false;
   var REG = JSON.parse(document.getElementById("register").textContent);
   var URLS = JSON.parse(document.getElementById("petition-urls").textContent);
   var D = window.TRACKER_DATA, PET = window.PETITION3, esc = TRACKER.esc, LOOKUP = window.TRACKER_LOOKUP;
@@ -464,7 +468,7 @@ document.addEventListener("visibilitychange", function () {
     root: document.getElementById("prep-root"),
     onAsk: function (o) { push({ q: o.q, kind: "answer", entry: o.nodef ? { q: o.q, nodef: true, refs: [] } : { q: o.q, intro: o.intro || "The court documents say:", refs: (o.quotes || []).map(function (k) { return "P:" + k; }) } }); setOpen(true); },
     onSection: function () { if (prep && view === "prep") drawLog(); },
-        onSubmit: function () {
+    onSubmit: function () {
       var fl = prep.flags(), ch = chosenChannels();
 
       // Usability testing: calculate incident description lengths
@@ -481,11 +485,27 @@ document.addEventListener("visibilitychange", function () {
         }
       });
 
-      // Existing petition submission workflow
+      // Save individual usability run to Supabase.
       saveUsabilityRun(true);
+
+      // Existing petition submission workflow.
       metrics.sent(fl, ch);
       startFiling(ch, fl);
       show("track");
+
+      // Preserve teammates' page-quality reporting.
+      var pages = prep.results();
+      window.LAST_PAGE_RESULTS = pages;
+
+      RESULTS.send({
+        on: SEND_PAGE_RESULTS &&
+          !/[?&](controls=1|tour=)/.test(location.search),
+        lib: window.supabase,
+        config: window.DB_CONFIG,
+        rows: pages
+      }).then(function (r) {
+        window.LAST_PAGE_RESULTS_SENT = r;
+      });
     }
   });
   trk = TRACKER.create({
@@ -589,11 +609,13 @@ document.addEventListener("visibilitychange", function () {
     TABBED.forEach(function (k) { document.querySelector(".bl-" + k).removeAttribute("aria-current"); });
     document.getElementById("who").textContent = "Signed in as " + ROLES[r].who;
     show(r === "clerk" ? "clerk" : (wired ? "track" : "prep"));
-    if (r === "clerk") queue.load();
+    if (r === "clerk") { demoLevels.load(); queue.load(); }
   }
   /* The clerk's filing queue (queue.js): the sample filings in the database, loaded on entering as the clerk.
      Off in the test mode (?controls=1) and during a walkthrough (?tour=), whose stops are placed on the page as it was. */
   var queue = QUEUE.create({ root: document.getElementById("clerk-queue"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
+  /* The security levels demo (demo-levels.js), above the queue, with the same switches. */
+  var demoLevels = DEMO_LEVELS.create({ root: document.getElementById("demo-levels"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-back").addEventListener("click", goHome);
   document.getElementById("logout").addEventListener("click", function () {

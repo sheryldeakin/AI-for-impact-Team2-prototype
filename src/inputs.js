@@ -4,7 +4,7 @@
    attributes the input carries (the keyboard a phone shows, a list to pick from), how the answer
    is tidied when the person leaves the field, and a note when it does not look like that kind of
    answer. A note never blocks: the person can leave the answer as typed and go on. Nothing here
-   says what the answer should be, and nothing is sent anywhere: an address is tidied on this
+   says what the answer should be, and nothing is sent anywhere: an answer is tidied on this
    page, not looked up, because the address of a person asking for protection must not leave the
    browser.
 
@@ -82,28 +82,6 @@
       .replace(/\b(Ne|Nw|Se|Sw)\b/g, function (w) { return w.toUpperCase(); }).replace(/\bP\.?\s?O\.?\s+Box\b/i, "PO Box");
   }
 
-  /* An address tidied on this page: spacing, capitals, the state's two letters, the ZIP code's
-     shape. It is not checked against any list of real addresses. */
-  function tidyAddress(v) {
-    var flat = squeeze(String(v == null ? "" : v).replace(/\s*\n\s*/g, ", ")).replace(/\s+,/g, ",").replace(/,+/g, ",").replace(/,$/, "");
-    var out = { text: flat, missing: [] };
-    if (!flat) return out;
-    var rest = flat, zip = "", st = null;
-    var z = rest.match(/[,\s]+(\d{5})(?:[-\s]?(\d{4}))?$/);
-    if (z) { zip = z[1] + (z[2] ? "-" + z[2] : ""); rest = rest.slice(0, z.index); } else out.missing.push("ZIP code");
-    var words = rest.split(/[,\s]+/);
-    for (var n = 3; n >= 1 && !st; n--) {
-      var tail = words.slice(-n).join(" "), hit = words.length > n ? state(tail) : null;
-      if (hit && (n > 1 || tail.length > 2 || tail === tail.toUpperCase() || z)) { st = hit; rest = rest.replace(new RegExp("[,\\s]+" + tail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "$"), ""); }
-    }
-    if (!st) out.missing.push("state");
-    var parts = rest.split(/\s*,\s*/).filter(Boolean).map(titleCase);
-    var last = [st ? st[0] : "", zip].filter(Boolean).join(" ");
-    if (parts.length >= 2) { var city = parts.pop(); out.text = parts.join(", ") + "\n" + city + (last ? ", " + last : ""); }
-    else out.text = parts.join("") + (last ? ", " + last : "");
-    return out;
-  }
-
   var KINDS = {
     county: { list: COUNTIES, placeholder: "Start typing, or pick from the list" },
     state: { list: STATES.map(function (s) { return s[1]; }), placeholder: "State" },
@@ -124,7 +102,10 @@
     money: { inputmode: "decimal", maxlength: 12, placeholder: "0.00" },
     years: { inputmode: "numeric", maxlength: 3 },
     times: { picks: TIMES, placeholder: "Pick below, or type" },
-    address: { placeholder: "Street address\nCity, State ZIP" }
+    zip: { inputmode: "numeric", maxlength: 10, placeholder: "46204" },
+    feet: { inputmode: "numeric", maxlength: 1 },
+    inches: { inputmode: "numeric", maxlength: 2 },
+    pounds: { inputmode: "numeric", maxlength: 3 }
   };
 
   function attrs(kind) { return KINDS[kind] || {}; }
@@ -132,7 +113,7 @@
   /* The answer as it is kept once the person leaves the field. An answer that does not parse is left alone. */
   function format(kind, v) {
     var s = squeeze(v), d, n;
-    if (!s) return kind === "address" ? String(v || "").trim() : s;
+    if (!s) return s;
     switch (kind) {
       case "county": return county(s) || s;
       case "state": d = state(s); return d ? d[1] : s;
@@ -142,7 +123,7 @@
       case "email": return s.replace(/\s+/g, "");
       case "ssn": n = digits(s); return n.length === 9 ? n.slice(0, 3) + "-" + n.slice(3, 5) + "-" + n.slice(5) : s;
       case "money": n = s.replace(/[$,\s]/g, ""); return /^\d+(\.\d{1,2})?$/.test(n) ? (+n).toFixed(2) : s;
-      case "address": return String(v).trim();
+      case "zip": n = digits(s); return /^[\d\s-]+$/.test(s) && (n.length === 5 || n.length === 9) ? (n.length === 9 ? n.slice(0, 5) + "-" + n.slice(5) : n) : s;
       default: return s;
     }
   }
@@ -168,7 +149,10 @@
       case "ssn": n = digits(s); return n.length === 9 ? "" : "A Social Security number has 9 digits. This one has " + n.length + ".";
       case "money": return /^\d+(\.\d{1,2})?$/.test(s.replace(/[$,\s]/g, "")) ? "" : "Write the amount in numbers, like 125.50.";
       case "years": return /^\d{1,3}$/.test(s) ? "" : "Write the age as a number.";
-      case "address": d = tidyAddress(v); return d.missing.length ? "This address has no " + d.missing.join(" and no ") + "." : "";
+      case "zip": n = digits(s); return n.length === 5 || n.length === 9 ? "" : "A ZIP code has 5 digits.";
+      case "feet": return /^\d+$/.test(s) && +s >= 3 && +s <= 8 ? "" : "Height in feet is usually a number from 3 to 8.";
+      case "inches": return /^\d+$/.test(s) && +s <= 11 ? "" : "Inches go from 0 to 11.";
+      case "pounds": return /^\d+$/.test(s) && +s >= 40 && +s <= 700 ? "" : "Weight in pounds is a number, such as 160.";
       default: return "";
     }
   }
@@ -182,7 +166,7 @@
   }
   function hasPick(v, pick) { return squeeze(v).split(/\s*,\s*/).some(function (x) { return x.toLowerCase() === pick.toLowerCase(); }); }
 
-  var API = { KINDS: KINDS, COUNTIES: COUNTIES, STATES: STATES, TIMES: TIMES, RACES: RACES, HAIR: HAIR, EYES: EYES, CHOICES: CHOICES, attrs: attrs, format: format, note: note, tidyAddress: tidyAddress, togglePick: togglePick, hasPick: hasPick };
+  var API = { KINDS: KINDS, COUNTIES: COUNTIES, STATES: STATES, TIMES: TIMES, RACES: RACES, HAIR: HAIR, EYES: EYES, CHOICES: CHOICES, attrs: attrs, format: format, note: note, togglePick: togglePick, hasPick: hasPick };
   root.INPUTS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);

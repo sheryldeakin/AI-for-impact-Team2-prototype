@@ -82,22 +82,24 @@ eq(I.format("casetype", "cb"), "cb", "two letters shared by several case types a
 ok(I.note("casetype", "cb") !== "", "and get a note");
 eq(I.format("title", "Ms"), "Ms", "a title the portal does not list is kept as typed");
 
-/* Addresses: tidied here, never looked up. */
-[["1 main st, indianapolis, in 46204", "1 Main St\nIndianapolis, IN 46204"],
- ["1 MAIN ST\nINDIANAPOLIS IN 46204", "1 Main St\nIndianapolis, IN 46204"],
- ["12 N Elm Street, Apt 4, South Bend, Indiana 46601-1234", "12 N Elm Street, Apt 4\nSouth Bend, IN 46601-1234"],
- ["po box 12, gary, in 46401", "PO Box 12\nGary, IN 46401"],
- ["1 Main St\nIndianapolis, IN 46204", "1 Main St\nIndianapolis, IN 46204"]].forEach(function (c) {
-  var t = I.tidyAddress(c[0]);
-  eq(t.text, c[1], "address " + JSON.stringify(c[0]));
-  eq(t.missing.length, 0, "nothing missing in " + JSON.stringify(c[0]));
-  eq(I.tidyAddress(t.text).text, t.text, "tidying twice changes nothing: " + JSON.stringify(c[1]));
+/* ZIP codes: 5 digits or 5+4, a number keyboard, a note and never a block. */
+eq(I.KINDS.zip.inputmode + "/" + I.KINDS.zip.maxlength, "numeric/10", "a ZIP code gets a number keyboard and room for 5+4");
+[["46204", "46204"], [" 46204 ", "46204"], ["466011234", "46601-1234"], ["46601-1234", "46601-1234"], ["46601 1234", "46601-1234"], ["4680", "4680"], ["46x02", "46x02"], ["123456", "123456"]].forEach(function (c) {
+  eq(I.format("zip", c[0]), c[1], "zip " + JSON.stringify(c[0]));
 });
-eq(I.tidyAddress("1 Main St, Indianapolis").missing.join(), "ZIP code,state", "no state and no ZIP are both named");
-ok(/no ZIP code and no state/.test(I.note("address", "1 Main St, Indianapolis")), "and the note names both");
-eq(I.tidyAddress("x").text, "X", "one word is left as a word");
-eq(I.tidyAddress("").text, "", "an empty address stays empty");
-eq(I.format("address", " 1 main st, indianapolis, in 46204 "), "1 main st, indianapolis, in 46204", "an address is not rewritten without the person choosing it");
+["46204", "46601-1234", "466011234", ""].forEach(function (v) { eq(I.note("zip", v), "", "no note for ZIP " + JSON.stringify(v)); });
+["4680", "123456", "abcde", "46204-12"].forEach(function (v) { eq(I.note("zip", v), "A ZIP code has 5 digits.", "a note for ZIP " + JSON.stringify(v)); });
+
+/* Height and weight: numbers, with a note outside the usual range. */
+eq(I.KINDS.feet.maxlength + "/" + I.KINDS.inches.maxlength + "/" + I.KINDS.pounds.maxlength, "1/2/3", "feet, inches and pounds have room for 1, 2 and 3 digits");
+["3", "5", "8"].forEach(function (v) { eq(I.note("feet", v), "", "no note for " + v + " feet"); });
+["2", "9", "x", "5.5"].forEach(function (v) { eq(I.note("feet", v), "Height in feet is usually a number from 3 to 8.", "a note for " + JSON.stringify(v) + " feet"); });
+["0", "7", "11"].forEach(function (v) { eq(I.note("inches", v), "", "no note for " + v + " inches"); });
+["12", "x", "-1"].forEach(function (v) { eq(I.note("inches", v), "Inches go from 0 to 11.", "a note for " + JSON.stringify(v) + " inches"); });
+["40", "160", "700"].forEach(function (v) { eq(I.note("pounds", v), "", "no note for " + v + " pounds"); });
+["39", "701", "heavy", "160 lb"].forEach(function (v) { eq(I.note("pounds", v), "Weight in pounds is a number, such as 160.", "a note for " + JSON.stringify(v) + " pounds"); });
+eq(I.note("feet", ""), "", "an empty height gets no note");
+
 
 /* Best times: the picks add to and take from what is typed. */
 eq(I.togglePick("", "Mornings"), "Mornings", "first pick");
