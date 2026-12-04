@@ -92,7 +92,7 @@ section_no,section,question_id,question,answer_type,repeatable,confidential,free
 6,Relationship,rel,Which of these are true of you and the respondent?,multi,false,false,false,,34,child,We have a child together,
 6,Relationship,rel,Which of these are true of you and the respondent?,multi,false,false,false,,35,adopted,I have adopted their child,
 6,Relationship,rel,Which of these are true of you and the respondent?,multi,false,false,false,,36,blood,We are related by blood or adoption,
-6,Relationship,rel,Which of these are true of you and the respondent?,multi,false,false,false,,37,marriage,We are or were related by marriage,
+6,Relationship,rel,Which of these are true of you and the respondent?,multi,false,false,false,,37,marriage,"We are or were related by marriage (for example, a step-brother and a step-sister)",
 6,Relationship,rel,Which of these are true of you and the respondent?,multi,false,false,false,,38,guardian,"One of us was the other's guardian, ward, custodian, or foster parent",
 6,Relationship,rel,Which of these are true of you and the respondent?,multi,false,false,false,,39,conviction,They were convicted of a sex or violent offense against me,
 6,Relationship,rel,Which of these are true of you and the respondent?,multi,false,false,false,,40,none,None of these,

@@ -22,7 +22,6 @@ steps += [
     ("messages: banned words, statuses in texts and calls", ["node", os.path.join(HERE, "test_messages.js")]),
     ("filing and clerk rules: who is sent what, when a return can go", ["node", os.path.join(HERE, "test_logic.js")]),
     ("petition branches: steps shown, requirements, answered", ["node", os.path.join(HERE, "test_petition.js")]),
-    ("answers file: one entry per stored answer, in step order, nothing empty", ["node", os.path.join(HERE, "test_answers_file.js")]),
     ("dashboard counts: time per part, button presses, nothing typed is kept", ["node", os.path.join(HERE, "test_metrics.js")]),
     ("kinds of answer: counties, dates, phones, emails, ZIP codes, heights and weights tidied and noted", ["node", os.path.join(HERE, "test_inputs.js")]),
     ("simpler versions of the court's quotations: one per quotation, every number kept, no advice", ["node", os.path.join(HERE, "test_plain.js")]),

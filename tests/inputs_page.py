@@ -98,7 +98,11 @@ with sync_playwright() as p:
         pg.locator(NEXT).click()
         check("Which court" in title(pg), "the court question follows the county", "after the county came: " + title(pg))
         opts = pg.evaluate("(function () { var f = document.querySelector(\"#prep-root input[data-as='court']\"); var l = f && document.getElementById(f.getAttribute('list')); return l ? Array.from(l.options).map(function (o) { return o.value; }) : []; })()")
-        check(len(opts) == 10 and "Allen Superior Court 9" in opts and "Allen Circuit Court" in opts, "Allen County offers its circuit court and nine superior courts", "Allen County offered: %s" % opts)
+        check(len(opts) == 11 and opts[0] == "Any court in this county" and "Allen Superior Court 9" in opts and "Allen Circuit Court" in opts, "Allen County offers 'Any court in this county' first, then its circuit court and nine superior courts", "Allen County offered: %s" % opts)
+        pg.fill("#prep-root input[data-as='court']", "Any court in this county")
+        pg.keyboard.press("Tab")
+        check(pg.locator("#prep-root .fmt").first.inner_text().strip() == "" and pg.locator("#prep-root input[data-as='court']").input_value() == "Any court in this county", "'Any court in this county' is kept as typed and draws no note", "'Any court in this county' drew a note or was changed: %r" % pg.locator("#prep-root .fmt").first.inner_text())
+        pg.fill("#prep-root input[data-as='court']", "")
         check(pg.locator("#prep-root [data-nav='skip']").count() == 1, "and the court question can be skipped", "the court question cannot be skipped")
 
     # The home address is five answers: the State box offers the state list, a short ZIP code gets a note and never blocks.

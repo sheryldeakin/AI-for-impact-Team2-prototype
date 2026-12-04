@@ -249,7 +249,7 @@ insert into options (id, question_id, code, label, tier, sort) values
   (34, 'rel', 'child', 'We have a child together', null, 4),
   (35, 'rel', 'adopted', 'I have adopted their child', null, 5),
   (36, 'rel', 'blood', 'We are related by blood or adoption', null, 6),
-  (37, 'rel', 'marriage', 'We are or were related by marriage', null, 7),
+  (37, 'rel', 'marriage', 'We are or were related by marriage (for example, a step-brother and a step-sister)', null, 7),
   (38, 'rel', 'guardian', 'One of us was the other''s guardian, ward, custodian, or foster parent', null, 8),
   (39, 'rel', 'conviction', 'They were convicted of a sex or violent offense against me', null, 9),
   (40, 'rel', 'none', 'None of these', null, 10),

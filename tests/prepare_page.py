@@ -207,6 +207,7 @@ with sync_playwright() as p:
     else:
         fault("the top bar shows no unmet count")
     seen_done = seen_started = False
+    cite_seen = None
     for _ in range(100):
         if "Requirements not yet met" in title(pg):
             break
@@ -214,7 +215,12 @@ with sync_playwright() as p:
             break
         seen_done = seen_done or pg.locator(".phases .ph.done svg").count() > 0
         seen_started = seen_started or pg.locator(".phases .ph.started").count() > 0
+        if cite_seen is None and pg.locator("#prep-root .ql-c a:visible").count():
+            ca = pg.locator("#prep-root .ql-c a:visible").first
+            cite_seen = (ca.inner_text(), ca.get_attribute("title") or "", ca.text_content(), ca.get_attribute("href") or "", ca.get_attribute("target"))
         advance(pg)
+    check(cite_seen is not None and cite_seen[0].startswith("Where this comes from") and cite_seen[1] != "" and cite_seen[1] in cite_seen[2] and "#page=" in cite_seen[3] and cite_seen[4] == "_blank",
+          "a citation on a petition page reads 'Where this comes from', carries the form and page in its title and hidden text, and keeps its page link", "the petition page citation is wrong: %s" % (cite_seen,))
     check(seen_done, "a finished part shows a tick", "no part ever showed a tick")
     check(seen_started, "a part in progress shows as started", "no part ever showed as in progress")
     if "Requirements not yet met" in title(pg):
@@ -224,14 +230,6 @@ with sync_playwright() as p:
             ok("review is grouped by section (%d groups)" % n)
         else:
             fault("review has no section groups")
-        dl = pg.locator("#prep-root [data-answers-file]")
-        check(dl.count() == 1 and "Download your answers as data" in dl.inner_text() and "nothing is sent" in pg.locator("#prep-root .card.step").inner_text(), "the review offers the answers as a download, with a line saying nothing is sent", "the review has no answers download or its line is missing")
-        with pg.expect_download() as dli:
-            dl.click()
-        got = dli.value
-        import json
-        data = json.load(open(got.path(), encoding="utf8"))
-        check(got.suggested_filename == "petition-answers.json" and data.get("note") == "Made in your browser. Nothing was sent." and isinstance(data.get("answers"), list) and len(data["answers"]) > 0 and set(data["answers"][0]) == {"step", "question", "section", "id", "value"}, "the download is petition-answers.json with the agreed shape", "the download is wrong: %s %s" % (got.suggested_filename, str(data)[:200]))
         go = pg.locator("#prep-root [data-go]").first
         target = go.get_attribute("data-go")
         go.click()

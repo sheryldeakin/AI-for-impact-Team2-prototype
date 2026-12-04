@@ -110,8 +110,14 @@ with sync_playwright() as p:
     # A glossary word cites the glossary.
     type_to_guide(pg, "what is an affidavit")
     bub = last_bubble(pg)
-    cite = bub.locator(".qc .cite a").first.inner_text() if bub.locator(".qc .cite a").count() else ""
+    cl = bub.locator(".qc .cite a").first if bub.locator(".qc .cite a").count() else None
+    cite = (cl.get_attribute("title") or "") if cl else ""
     check("sworn" in bub.inner_text() and "glossary" in cite.lower(), "a glossary word cites the Indiana glossary", "affidavit answer did not cite the glossary: " + cite)
+    shown_text = cl.inner_text() if cl else ""
+    full_text = cl.text_content() if cl else ""
+    href = (cl.get_attribute("href") or "") if cl else ""
+    check(shown_text.startswith("Where this comes from") and cite and cite in full_text and href.startswith("http") and cl.get_attribute("target") == "_blank",
+          "a citation in the guide reads 'Where this comes from', carries the form and page in its title and hidden text, and keeps its link", "the guide citation is wrong: %r %r %r" % (shown_text, full_text, cite))
 
     # A word with no definition says so and lists who can answer.
     type_to_guide(pg, "what does hearing mean")

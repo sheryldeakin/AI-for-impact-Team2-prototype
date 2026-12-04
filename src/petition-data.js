@@ -254,7 +254,7 @@ window.PETITION3 = (function () {
         { l: 'Numbers of other court cases involving them, you, or a child you share', tag: 'Good to have', why: ask('Why does the court ask about other cases?', says, ['cases']) }] } },
 
     { id: 'county', section: 1, title: 'Which Indiana county are you filing in?', help: 'The petition is filed with a court in one county.', icon: 'address', field: { type: 'text', as: 'county' } },
-    { id: 'court', section: 1, optional: true, title: 'Which court in that county?', help: 'You do not have to choose one. The petition is filed either way. A county has a circuit court and may have superior courts. Where a county has several, they are numbered, and each numbered court has its own judge. Your county clerk’s office can tell you how protection order cases are assigned.', helpQuote: 'county', helpLabel: 'What does the form say?', icon: 'address',
+    { id: 'court', section: 1, optional: true, title: 'Which court in that county?', help: 'You do not have to choose one. The petition is filed either way. A county has a circuit court and may have superior courts. Where a county has several, they are numbered, and each numbered court has its own judge. If you are not sure, leave this blank.', helpQuote: 'county', helpLabel: 'What does the form say?', icon: 'address',
       explainTitle: 'Where these court names come from', field: { type: 'text', as: 'court' } },
     { id: 'filedBecause', section: 1, title: 'Why are you filing in this county?', help: 'Choose all that apply. One is enough.', icon: 'raddr',
       field: { type: 'multi', options: [{ v: 'resp', l: 'They live in this county' }, { v: 'incident', l: 'What happened took place in this county' }, { v: 'me', l: 'I live in this county' }] } },
@@ -310,7 +310,8 @@ window.PETITION3 = (function () {
     { id: 'rel', section: 6, title: 'Which of these are true of you and the respondent?', help: 'Choose all that apply. The relationship category is worked out from your answers.', icon: 'relationship',
       field: { type: 'multi', options: [
         { v: 'spouse', l: 'We are or were married' }, { v: 'lived', l: 'We lived together in an intimate relationship' }, { v: 'dating', l: 'We are dating or used to date' }, { v: 'sexual', l: 'We are or were in a sexual relationship' },
-        { v: 'child', l: 'We have a child together' }, { v: 'adopted', l: 'I have adopted their child' }, { v: 'blood', l: 'We are related by blood or adoption' }, { v: 'marriage', l: 'We are or were related by marriage' },
+        /* The example in the "related by marriage" label is the court's own, from the PO-0102 instructions. */
+        { v: 'child', l: 'We have a child together' }, { v: 'adopted', l: 'I have adopted their child' }, { v: 'blood', l: 'We are related by blood or adoption' }, { v: 'marriage', l: 'We are or were related by marriage (for example, a step-brother and a step-sister)' },
         { v: 'guardian', l: 'One of us was the other\'s guardian, ward, custodian, or foster parent' }, { v: 'conviction', l: 'They were convicted of a sex or violent offense against me' }, { v: 'none', l: 'None of these' }] } },
     { id: 'conv', section: 6, show: a => has(a, 'rel', 'conviction'), title: 'Details of the conviction', help: 'If they must register for life, the petition asks for an order with no end date.', helpQuote: 'indefinite', icon: 'caseList',
       field: { type: 'group', items: [{ id: 'convCause', label: 'Cause number' }, { id: 'convCourt', label: 'Court' }, { id: 'convState', label: 'State', as: 'state' }, { id: 'convDate', label: 'Date of conviction', as: 'date' }] } },

@@ -82,11 +82,14 @@
       .replace(/\b(Ne|Nw|Se|Sw)\b/g, function (w) { return w.toUpperCase(); }).replace(/\bP\.?\s?O\.?\s+Box\b/i, "PO Box");
   }
 
+  var ANY_COURT = "Any court in this county";
+
   var KINDS = {
     county: { list: COUNTIES, placeholder: "Start typing, or pick from the list" },
     state: { list: STATES.map(function (s) { return s[1]; }), placeholder: "State" },
-    /* The courts offered depend on the county already given. With no county, or off the built page, there are none and the field is plain typing. */
-    court: { list: function (answers) { return (root.COURTS_BY_COUNTY || {})[county(answers && answers.county) || ""] || []; }, placeholder: "Optional" },
+    /* The courts offered depend on the county already given. With no county, or off the built page, there are none and the field is plain typing.
+       When there are some, the first one offered is "Any court in this county", stored as typed like any court name. */
+    court: { list: function (answers) { var l = (root.COURTS_BY_COUNTY || {})[county(answers && answers.county) || ""] || []; return l.length ? [ANY_COURT].concat(l) : l; }, placeholder: "Optional" },
     race: { list: RACES, placeholder: "Pick from the list" },
     hair: { list: HAIR, placeholder: "Pick from the list" },
     eyes: { list: EYES, placeholder: "Pick from the list" },

@@ -270,7 +270,8 @@ document.addEventListener("visibilitychange", function () {
 
   /* ---- drawing answers ---- */
   function bubble(inner) { return '<div class="msg"><div class="ava" aria-hidden="true">?</div><div class="bub">' + inner + "</div></div>"; }
-  function cite(id) { var s = SRC[id]; return '<span class="cite"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.doc) + ", " + esc(s.where) + "</a></span>"; }
+  /* The link reads "Where this comes from"; the form and page stay in it as visually hidden text and as its title. */
+  function cite(id) { var s = SRC[id], what = s.doc + ", " + s.where; return '<span class="cite"><a href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(what) + '">Where this comes from<span class="sr">: ' + esc(what) + "</span></a></span>"; }
   /* Words the court defines get a ? button the first time they appear in an answer (terms.js). */
   var SEEN = {};
   /* A petition quotation ("P:key") that has a simpler version carries both wordings; the switch in the section bar shows one (twoways.js). */

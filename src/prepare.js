@@ -71,25 +71,6 @@
     return out;
   }
 
-  /* The answers as one plain object for download: one entry per stored answer that is not empty, in the order of the steps. */
-  function hasContent(v) {
-    if (v == null) return false;
-    if (Array.isArray(v)) return v.some(hasContent);
-    if (typeof v === "object") return Object.keys(v).some(function (k) { return hasContent(v[k]); });
-    return String(v).trim() !== "";
-  }
-  function answersFile(a, steps, now) {
-    var out = [];
-    steps.forEach(function (s) {
-      if (SPECIAL.indexOf(s.field.type) >= 0 || s.field.type === "ready") return;
-      var ids = s.field.type === "group" ? s.field.items.map(function (it) { return it.id; }) : [s.id];
-      ids.forEach(function (id) {
-        if (hasContent(a[id])) out.push({ step: s.id, question: s.title, section: s.section, id: id, value: a[id] });
-      });
-    });
-    return { made: (now || new Date()).toISOString(), note: "Made in your browser. Nothing was sent.", answers: out };
-  }
-
   function create(opts) {
     var P = opts.P, el = opts.root, urls = opts.urls || {}, icons = opts.icons || {}, ask = opts.onAsk, sectionHook = opts.onSection, submitHook = opts.onSubmit, openGuide = opts.onOpenGuide || function () {};
     /* Three different things can be true of a question with no firm answer, and the review keeps them apart:
@@ -116,10 +97,11 @@
     function answered(st) { return answeredIn(st, a); }
     function findSugg(q) { for (var i = 0; i < P.PANELS.length; i++) { var s = P.PANELS[i].filter(function (x) { return x.q === q; })[0]; if (s) return s; } return null; }
     /* as: a label to show in place of "PO-0100, p. 3" (for example "PO-0100, item 8"); the link still opens the page. */
+    /* The link reads "Where this comes from"; the form and page stay in it as visually hidden text and as its title. */
     function cite(key, as) {
       var q = P.QUOTES[key], d = P.DOCS[q.doc];
-      if (q.page == null) return '<a href="' + esc(urls[q.doc] || "#") + '" target="_blank" rel="noopener">' + esc(as || d.name + ", " + d.title) + "</a>";
-      return '<a href="' + esc((urls[q.doc] || "#") + "#page=" + q.page) + '" target="_blank" rel="noopener">' + esc(as ? as + ", p. " + q.page : d.name + ", p. " + q.page) + "</a>";
+      var what = q.page == null ? (as || d.name + ", " + d.title) : (as ? as + ", p. " + q.page : d.name + ", p. " + q.page);
+      return '<a href="' + esc(q.page == null ? (urls[q.doc] || "#") : (urls[q.doc] || "#") + "#page=" + q.page) + '" target="_blank" rel="noopener" title="' + esc(what) + '">Where this comes from<span class="sr">: ' + esc(what) + "</span></a>";
     }
     function ext(url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + "</a>"; }
 
@@ -301,7 +283,7 @@
             return '<div class="tier"><div class="tier-h"><b>' + esc(t.label) + "</b>" + chip("When can these be granted?", 'data-tier="' + esc(t.quote) + '" data-label="' + esc(t.label) + '"') + "</div>" +
               optionList(s.id, t.options, a[s.id] || [], false, ' data-f="' + s.id + '" data-multi="1"') + "</div>";
           }).join("");
-        case "review": return reviewHtml() + '<p class="rv-dl"><button type="button" class="btn ghost" data-answers-file="1">Download your answers as data</button></p><p class="note">A file for a court’s computer system. Made in your browser; nothing is sent.</p>';
+        case "review": return reviewHtml();
         case "documents": return '<p class="note">The preview of the generated forms is not in this version. In the portal, each form says who will see it.</p>';
         case "submitted":
           return '<p>This is where the prototype ends. In the portal, the clerk receives the filing and assigns a case number. <b>Track your filing</b> shows what the court would report from here, using made-up events.</p>' +
@@ -507,7 +489,7 @@
       var big = !isShort(s.field) && s.icon ? icon("ic-step-" + s.icon, "step-ic") : "";
       el.innerHTML = top +
         '<section class="card step' + (isInc ? " inc" : "") + '" aria-labelledby="st-t"><div class="step-head' + (big ? " has-ic" : "") + '">' + (big ? '<span class="step-tile">' + big + "</span>" : "") + '<div class="step-hd">' +
-        (SPECIAL.indexOf(s.field.type) >= 0 || s.field.type === "ready" ? "" : '<p class="reqrow"><span class="req-tag ' + (s.optional ? "opt" : "req") + '">' + (s.optional ? "Optional" : "Required") + "</span><span>" + (isInc ? "Four short questions for each incident." : s.optional ? "You can skip this one." : "Answer it, or choose “I don’t know yet”.") + "</span></p>") +
+        (SPECIAL.indexOf(s.field.type) >= 0 || s.field.type === "ready" ? "" : '<p class="reqrow"><span class="req-tag ' + (s.optional ? "opt" : "req") + '">' + (s.optional ? "Optional" : "Required") + "</span><span>" + (isInc ? "Four short questions for each incident." : s.optional ? "You can leave this blank and go on." : "Answer it, or choose “I don’t know yet”.") + "</span></p>") +
         '<h2 id="st-t">' + esc(s.title) + "</h2>" +
         (help && !isInc ? '<p class="help-t">' + esc(help) + (s.helpQuote && !isIntro ? " " + cite(s.helpQuote) : "") + "</p>" : "") + "</div></div>" +
         (s.care ? '<div class="care" role="note">' + esc(s.care) + "</div>" : "") +
@@ -581,13 +563,6 @@
     function go(id) { stepId = id; render(); window.scrollTo(0, 0); }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.answersFile) {
-        var blob = new Blob([JSON.stringify(answersFile(a, visible()), null, 2)], { type: "application/json" });
-        var link = document.createElement("a"), href = URL.createObjectURL(blob);
-        link.href = href; link.download = "petition-answers.json"; document.body.appendChild(link); link.click(); document.body.removeChild(link);
-        setTimeout(function () { URL.revokeObjectURL(href); }, 0);
-        return;
-      }
       if (b.dataset.unsure) {
         unsure[stepId] = !unsure[stepId];
         b.classList.toggle("on", !!unsure[stepId]); b.setAttribute("aria-pressed", unsure[stepId] ? "true" : "false");
@@ -666,5 +641,5 @@
     return { flags: flags, results: results, render: render, current: cur, answers: function () { return a; }, restart: function () { reset(); render(); } };
   }
 
-  root.PREPARE = { create: create, OPTION_HELP: OPTION_HELP, answeredIn: answeredIn, presentNames: presentNames, answersFile: answersFile };
+  root.PREPARE = { create: create, OPTION_HELP: OPTION_HELP, answeredIn: answeredIn, presentNames: presentNames };
 })(typeof window !== "undefined" ? window : this);
