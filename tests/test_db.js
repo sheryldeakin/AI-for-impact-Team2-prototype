@@ -254,6 +254,31 @@ const SUPABASE = `
   check(!denied(dq) && Object.keys(dq[0]).sort().join() === "county,filing_number,status,submitted_at", "demo queue: only number, county, status and time sent");
   check(denied(await as("anon", null, () => count("filings"))), "demo queue: the filings table itself stays closed to the public key");
 
+  /* Usability testing: the page saves a run with the public key; nobody reads runs back with it. */
+  const run = (args) => as("anon", null, () => db.query("select record_usability_run($1, $2, $3, $4, $5, $6, $7, $8)", args.concat(args.length < 8 ? [0] : [])));
+  check(!denied(await run([true, "county", "submitted", 600, 2, 150, "automated", 800])), "usability: not signed in, can save a finished run");
+  check(!denied(await run([true, "county", "submitted", 300, 1, 90, "person", 400])), "usability: not signed in, can save a tester's run");
+  check(!denied(await run([false, "county", "inc", 200, 0, 0, "person"])), "usability: not signed in, can save a run that stopped early");
+  check(!denied(await run([false, "pname", "inc", 100, 0, 0, "person"])), "usability: a run that resumed part-way is saved");
+  check(denied(await run([true, "county", "submitted", -5, 0, 0, "person"])), "usability: a negative time is refused");
+  check(denied(await run([true, "county", "no-such-step", 60, 0, 0, "person"])), "usability: a step that does not exist is refused");
+  check(denied(await run([true, "county", "submitted", 60, 0, 0, "Maya Carter"])), "usability: text in the source is refused");
+  for (const t of ["usability_runs", "usability_summary", "usability_steps"]) {
+    check(denied(await as("anon", null, () => count(t))), "usability: not signed in, cannot read " + t);
+    check(denied(await as("authenticated", PET_A, () => count(t))), "usability: a petitioner cannot read " + t);
+  }
+  const sumAll = (await rows("select * from usability_summary where source = 'all'"))[0];
+  check(Number(sumAll.runs) === 4 && Number(sumAll.completed) === 2 && Number(sumAll.completion_rate_pct) === 50,
+    "usability summary: 4 runs, 2 finished, 50% (got " + sumAll.runs + ", " + sumAll.completed + ", " + sumAll.completion_rate_pct + "%)");
+  check(Number(sumAll.avg_seconds_to_complete) === 450, "usability summary: average time to finish counts finished runs only (450 s, got " + sumAll.avg_seconds_to_complete + ")");
+  check(Number(sumAll.avg_words_per_incident) === 80, "usability summary: average words per incident description (240 / 3 = 80, got " + sumAll.avg_words_per_incident + ")");
+  check(Number(sumAll.avg_chars_per_incident) === 400, "usability summary: average characters per incident description (1200 / 3 = 400, got " + sumAll.avg_chars_per_incident + ")");
+  const sumBy = await rows("select source, runs from usability_summary order by source");
+  check(sumBy.map((r) => r.source + ":" + r.runs).join() === "all:4,automated:1,person:3", "usability summary: one row per source and one for all");
+  const steps = Object.fromEntries((await rows("select step_id, started, stopped from usability_steps")).map((r) => [r.step_id, r]));
+  check(Number(steps.county.started) === 3 && Number(steps.pname.started) === 1, "usability steps: where runs started");
+  check(Number(steps.inc.stopped) === 2 && Number(steps.submitted.stopped) === 0, "usability steps: where runs stopped early (finished runs not counted)");
+
   /* Clerk. */
   check(await as("authenticated", CLERK, () => count("filings")) === 13, "clerk: sees every filing");
   check(await as("authenticated", CLERK, () => count("confidential_text")) > 0, "clerk: can read the confidential form");
