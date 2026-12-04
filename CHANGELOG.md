@@ -16,7 +16,7 @@ This branch adds a PostgreSQL database for filings, answers and statistics, whic
 - **Two hand-written source sets, 10 filings each.** Added to give the database realistic test filings. Files: `data/synthetic_filings_mahaveer/*.csv`, `data/synthetic_filings_daymian/*.csv` (2441377).
 - **30 new hand-written filings.** They cover 25 counties and are in English, Spanish and mixed English–Spanish. Each leaves out one required answer on purpose. `scenarios_key.csv` says which answer, so the petition's checks can be measured against it. Files: `data/synthetic_filings_daymian_v4/` (`filings.csv`, `answer_choices.csv`, `confidential_choices.csv`, `answer_text.csv`, `confidential_text.csv`, `scenarios_key.csv`) (c0b6542).
 - **`data/synthetic_v3`, the schema-ready set.**
-  - What it holds: 110 filings (50 hand-written, 60 generated copies), 31 counties and 4 abandoned sessions. Row counts: 2,851 `answer_choices`, 1,911 `answer_text`, 1,723 `confidential_text` and 3,682 `form_quality`.
+  - What it holds: 110 filings (50 hand-written, 60 generated copies), 31 counties and 4 abandoned sessions. Row counts: 2,358 `answer_choices`, 493 `confidential_choices`, 1,911 `answer_text`, 1,723 `confidential_text` and 3,682 `form_quality`.
   - Statuses and routes: 82 queued, 17 reviewing and 11 returned; 93 guided and 17 PDF uploads.
   - Why: so the statistics views and the clerk queue have enough filings to test against, including the fewer-than-10 rule.
   - History: first built with 80 filings (2441377), rebuilt with 110 (c0b6542, 178f59a).
@@ -90,25 +90,28 @@ This branch adds a PostgreSQL database for filings, answers and statistics, whic
 - **`package.json` / `package-lock.json`.** PGlite 0.2.17 as a dev dependency, for `test_db.js` and the loader (from `saumya-branch`).
 - **`tests/run_all.py`.** Two steps added, `make_db.js --check` and `test_db.js` (from `saumya-branch`).
 - **`CHANGELOG.md`.** Added (178f59a), expanded here.
+- **Merged `main` (31318f6).** Brings in main's clerk queue, access rules, `confidential_choices` table, sample filings and redaction word list. Conflicts kept both sides: `.gitattributes` has main's comment plus `db/* text eol=lf` and `db/** text eol=lf`; `src/system.css` has daymian's guide styles, then main's queue styles; `indiana-filing.html` is rebuilt from the merged sources.
+- **Synthetic tools follow the merged schema.** Main's trigger refuses confidential choices in `answer_choices`, and its schema needs Supabase's `auth` and `storage` schemas. So the generator writes the 493 confidential choices (sex, notification) to `confidential_choices.csv`, with the same rows as before, only moved. The loader creates the same Supabase stand-in as `tests/test_db.js`, loads `confidential_choices`, `words.sql` and `storage.sql`, and reads the statistics as an analyst. The validator treats `confidential_choices` as a table, and a confidential choice in `answer_choices` is now an error. Files: `tools/make_synthetic_v3.js`, `tools/load_synthetic.js`, `tools/validate_synthetic.js`, `data/synthetic_v3/answer_choices.csv`, `data/synthetic_v3/confidential_choices.csv`.
 
 ### Not changed
 
 - **The database schema.** `db/schema.sql` and `db/storage.sql` are new compared with `main`, but only Saumya's four commits touch them, merged from `saumya-branch`. No other commit on this branch changes them.
 - **The 20 original filings (Mahaveer and Daymian sets).** Their source CSVs haven't changed since they were added (2441377). In `data/synthetic_v3`, all their rows in all five tables are byte-identical to c0b6542, when the 30 new filings went in. Compared with their first build (2441377), their answers are identical. Their filing numbers shifted because 30 more filings were numbered in among them, and 5 page records changed `failed_check` (acts, home address, confirmation) because of the new petition checks.
 - **Other people's branches and `main`.** Not modified.
-- **Pushing.** Six commits are not pushed: 15fe39c, 16a8678, c0b6542, 680dc8b, 178f59a, and the commit adding this changelog. The other nine commits on the branch are already on `origin/daymian`.
+- **Pushing.** Everything through 577ce50 is on `origin/daymian`. The merge of `main` (31318f6) and the commit that follows it are not pushed.
 
 ### How to verify
 
-Run from the repo root. Run `npm install` once first, for PGlite.
+Run from the repo root. Run `npm install` once first, for PGlite and the Supabase library (the build needs it).
 
 | Check | Command | Expected |
 |---|---|---|
-| Validator | `node tools/validate_synthetic.js data/synthetic_v3 --all` | `no errors, 8 kind(s) of warning`; no `[copies]` or `[incidents]` lines; exit 0 |
+| Validator | `node tools/validate_synthetic.js data/synthetic_v3 --all` | `no errors, 7 kind(s) of warning`; no `[copies]` or `[incidents]` lines; exit 0 |
 | Generator, run 1 | `node tools/make_synthetic_v3.js --count 60` then `git status --short data/synthetic_v3` | `Filings: 110 (50 from the sources, 60 copies), 31 counties`; no files listed as changed |
 | Generator, run 2 | `node tools/make_synthetic_v3.js --count 60 --out ../v3-again` then `diff -r data/synthetic_v3 ../v3-again` | no output (identical files) |
-| Loader | `node tools/load_synthetic.js` | six `ok` lines, starting `filings: 110 rows`; exit 0 |
+| Loader | `node tools/load_synthetic.js` | seven `ok` lines, starting `filings: 110 rows` and including `confidential_choices: 493 rows`; exit 0 |
 | Catalog | `node tools/make_db.js --check` | `ok   db/catalog.sql, db/codebook.csv and db/option-ids.json match src/petition-data.js` |
+| Main's checks | `node tools/make_words.js --check` and `node tools/make_samples.js --check` | `ok   db/words.sql matches …` and `ok   db/samples.sql matches …` |
 | Node tests | `node tests/test_petition.js` | `ok    0 failing check(s), 673 passing` |
 | | `node tests/test_logic.js` | `ok    0 failing check(s), 159 passing` |
 | | `node tests/test_guide.js` | `0 failing check(s); 122 stored questions, 156 sources` |
@@ -125,9 +128,9 @@ Run from the repo root. Run `npm install` once first, for PGlite.
 
 | Owner | Item |
 |---|---|
-| Saumya | A table for confidential choices (sex, notification choices and the like are stored in `answer_choices` beside public choices; the validator warns on 493 rows), and access policies for it. |
+| Saumya | Done on `main` (06ec9d3), merged here: the `confidential_choices` table and access rules. The synthetic data now uses the table. |
 | Vaishavi | A clerk-side check for confidential values typed into public fields (the 164 + 43 + 5 leak rows), and the threshold for hiding statistics. |
-| Monal | Report the median completion time, not the mean: scenario 9 was open for about 2¼ days (10 Nov 09:00 to 12 Nov 15:30), which pulls the guided-route average to 154 min against a median of 50. |
+| Monal | Report the median completion time, not the mean: scenario 9 was open for about 2¼ days (10 Nov 09:00 to 12 Nov 15:30), which pulls the guided-route average to 154.8 min against a median of 51. |
 | Team | Whether date of birth (`pdob`) and sex (`psex`) are required, pending the meeting with court staff. Until then the petition doesn't flag them, and 4 planted gaps stay unflagged. |
 | Generator | Four-part Hispanic names are split wrong in copies: a middle surname is treated as a first name ("Rebecca Priya Monique Quintero"). It is consistent within each copy, so no check catches it. |
 | Setup | Playwright 1.65.3 is installed into the main Python (`pip install --no-user playwright`), because the tests run Python with `-I`, which ignores per-user packages. |

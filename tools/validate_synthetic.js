@@ -8,8 +8,8 @@
      keys         no duplicate primary keys; every filing_id points at a row of filings.csv
      codebook     question_id and option_id exist, the option belongs to the question, a choice question
                   is stored as an option and a typed question as text
-     confidential typed answers to PO-0104 questions are in confidential_text and nothing else is; confidential
-                  choices are reported, because the schema has no confidential table for them
+     confidential answers to PO-0104 questions are in confidential_text or confidential_choices and nothing else
+                  is (schema.sql's right_table trigger refuses them anywhere else)
      records      record numbers above 0 only on repeatable questions; one option per single-choice answer
      branches     no answer to a page the petition would not have shown, given the filing's other answers
      leaks        a confidential address, phone, email or SSN typed again into a public answer
@@ -246,13 +246,15 @@ for (const file of files) {
     if (hasQ && hasO && q && o && o.question !== r.question_id) report("error", file, "codebook", "option belongs to another question", r._line, "option " + r.option_id + " is " + o.question + ":" + o.code + ", row says " + r.question_id);
     const qq = q || (o && book.questions[o.question]);
     if (!qq) return;
-    if (table.name === "answer_choices" && qq.type === "text") report("error", file, "codebook", "typed question stored as a choice", r._line, qq.id);
-    if ((table.name === "answer_text" || table.name === "confidential_text") && qq.type !== "text") report("error", file, "codebook", qq.type + "-choice question stored as text (store its option_id in answer_choices)", r._line, qq.id);
+    const choiceTable = table.name === "answer_choices" || table.name === "confidential_choices";
+    if (choiceTable && qq.type === "text") report("error", file, "codebook", "typed question stored as a choice", r._line, qq.id);
+    if ((table.name === "answer_text" || table.name === "confidential_text") && qq.type !== "text") report("error", file, "codebook", qq.type + "-choice question stored as text (store its option_id in answer_choices or confidential_choices)", r._line, qq.id);
 
     /* confidential */
     if (table.name === "answer_text" && qq.confidential) report("error", file, "confidential", "confidential (PO-0104) question in the public answer_text table", r._line, qq.id);
     if (table.name === "confidential_text" && !qq.confidential) report("error", file, "confidential", "public question in confidential_text", r._line, qq.id);
-    if (table.name === "answer_choices" && qq.confidential) report("warn", file, "confidential", "confidential (PO-0104) choice in answer_choices, beside public choices; the schema has no confidential table for choices", r._line, qq.id);
+    if (table.name === "answer_choices" && qq.confidential) report("error", file, "confidential", "confidential (PO-0104) choice in answer_choices (it belongs in confidential_choices)", r._line, qq.id);
+    if (table.name === "confidential_choices" && !qq.confidential) report("error", file, "confidential", "public choice in confidential_choices", r._line, qq.id);
 
     /* records */
     const rec = recCol ? r[recCol] : "0";
@@ -260,7 +262,7 @@ for (const file of files) {
   });
 
   /* one option per single-choice answer */
-  if (table.name === "answer_choices" && hasO) {
+  if ((table.name === "answer_choices" || table.name === "confidential_choices") && hasO) {
     const seen = new Map();
     rows.forEach((r) => {
       const o = book.options[r.option_id];
@@ -276,8 +278,10 @@ for (const file of files) {
 
 const byFiling = new Map();
 function filingOf(id) { if (!byFiling.has(id)) byFiling.set(id, { choices: [], texts: [] }); return byFiling.get(id); }
-const choicesCsv = data["answer_choices.csv"];
-if (choicesCsv) choicesCsv.rows.forEach((r) => { const o = book.options[r.option_id]; if (o) filingOf(r.filing_id).choices.push({ r, o, file: "answer_choices.csv" }); });
+["answer_choices.csv", "confidential_choices.csv"].forEach((file) => {
+  const d = data[file];
+  if (d) d.rows.forEach((r) => { const o = book.options[r.option_id]; if (o) filingOf(r.filing_id).choices.push({ r, o, file }); });
+});
 ["answer_text.csv", "confidential_text.csv"].forEach((file) => {
   const d = data[file];
   if (d) d.rows.forEach((r) => { if (book.questions[r.question_id]) filingOf(r.filing_id).texts.push({ r, file, q: book.questions[r.question_id] }); });
