@@ -55,6 +55,41 @@
     }
   }
 
+  /* The quick choices under "Who was there": the filer, then the respondent and the household people already named.
+     The petition says "You must include your own name if you were present", so the filer's choice is their own
+     name once they have typed it, and "Me" only before that. */
+  function presentNames(a) {
+    var out = [];
+    function add(first, last) {
+      var n = (String(first || "") + " " + String(last || "")).replace(/\s+/g, " ").trim();
+      if (n && out.indexOf(n) < 0) out.push(n);
+    }
+    add(a.pfirst, a.plast);
+    if (!out.length) out.push("Me");
+    add(a.rfirst, a.rlast);
+    (Array.isArray(a.hhPeople) ? a.hhPeople : []).forEach(function (r) { add((r || {}).first, (r || {}).last); });
+    return out;
+  }
+
+  /* The answers as one plain object for download: one entry per stored answer that is not empty, in the order of the steps. */
+  function hasContent(v) {
+    if (v == null) return false;
+    if (Array.isArray(v)) return v.some(hasContent);
+    if (typeof v === "object") return Object.keys(v).some(function (k) { return hasContent(v[k]); });
+    return String(v).trim() !== "";
+  }
+  function answersFile(a, steps, now) {
+    var out = [];
+    steps.forEach(function (s) {
+      if (SPECIAL.indexOf(s.field.type) >= 0 || s.field.type === "ready") return;
+      var ids = s.field.type === "group" ? s.field.items.map(function (it) { return it.id; }) : [s.id];
+      ids.forEach(function (id) {
+        if (hasContent(a[id])) out.push({ step: s.id, question: s.title, section: s.section, id: id, value: a[id] });
+      });
+    });
+    return { made: (now || new Date()).toISOString(), note: "Made in your browser. Nothing was sent.", answers: out };
+  }
+
   function create(opts) {
     var P = opts.P, el = opts.root, urls = opts.urls || {}, icons = opts.icons || {}, ask = opts.onAsk, sectionHook = opts.onSection, submitHook = opts.onSubmit, openGuide = opts.onOpenGuide || function () {};
     /* Three different things can be true of a question with no firm answer, and the review keeps them apart:
@@ -191,6 +226,9 @@
         }).join("") + "</div>";
         after += '<p class="fmt" id="' + id + 'n" aria-live="polite">' + esc(noteFor(kind, value, attrs.spec)) + "</p>";
       }
+      if (attrs.picks) after += '<div class="picks" role="group" aria-label="Quick choices">' + attrs.picks.map(function (p) {
+        return '<button type="button" class="pick' + (IN.hasPick(value, p) ? " on" : "") + '" data-timepick="' + esc(p) + '" aria-pressed="' + (IN.hasPick(value, p) ? "true" : "false") + '">' + esc(p) + "</button>";
+      }).join("") + "</div>";
       var ph = attrs.placeholder || K.placeholder || "";
       return '<div class="fld' + (attrs.wide ? " wide" : "") + '"><label for="' + id + '">' + esc(label) + '</label>' +
         (area ? '<textarea id="' + id + '" rows="4"' : '<input id="' + id + '" type="text"') + ' placeholder="' + esc(ph) + '" data-f="' + esc(attrs.f) + '"' + extra +
@@ -255,7 +293,7 @@
             return '<div class="tier"><div class="tier-h"><b>' + esc(t.label) + "</b>" + chip("When can these be granted?", 'data-tier="' + esc(t.quote) + '" data-label="' + esc(t.label) + '"') + "</div>" +
               optionList(s.id, t.options, a[s.id] || [], false, ' data-f="' + s.id + '" data-multi="1"') + "</div>";
           }).join("");
-        case "review": return reviewHtml();
+        case "review": return reviewHtml() + '<p class="rv-dl"><button type="button" class="btn ghost" data-answers-file="1">Download your answers as data</button></p><p class="note">A file for a court’s computer system. Made in your browser; nothing is sent.</p>';
         case "documents": return '<p class="note">The preview of the generated forms is not in this version. In the portal, each form says who will see it.</p>';
         case "submitted":
           return '<p>This is where the prototype ends. In the portal, the clerk receives the filing and assigns a case number. <b>Track your filing</b> shows what the court would report from here, using made-up events.</p>' +
@@ -297,7 +335,7 @@
           textInput("What happened", r.what, { f: "inc.what", rec: i, k: "what", wide: true }, true) +
           '<p class="sub-note">There is no length limit. You can stop here: “Take a break” keeps what you have written while this page stays open.</p>';
       } else {
-        h = '<div class="sub-h"><h3>Who was there?</h3></div>' + qline("present", "The petition says") + textInput("Who was there", r.present, { f: "inc.present", rec: i, k: "present", wide: true }) +
+        h = '<div class="sub-h"><h3>Who was there?</h3></div>' + qline("present", "The petition says") + textInput("Who was there", r.present, { f: "inc.present", rec: i, k: "present", wide: true, picks: presentNames(a) }) +
           (i === a.inc.length - 1 ? '<div class="inc-more"><b>Is there another incident to tell the court about?</b><span>Give each incident its own date, place, and the people who were there.</span><button type="button" class="btn ghost" data-add="inc">Add another incident</button></div>' : "");
       }
       return top + h + '<div data-increqs="' + i + '">' + reqList(stepReqs(s, i)) + "</div>";
@@ -531,6 +569,13 @@
     function go(id) { stepId = id; render(); window.scrollTo(0, 0); }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.answersFile) {
+        var blob = new Blob([JSON.stringify(answersFile(a, visible()), null, 2)], { type: "application/json" });
+        var link = document.createElement("a"), href = URL.createObjectURL(blob);
+        link.href = href; link.download = "petition-answers.json"; document.body.appendChild(link); link.click(); document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(href); }, 0);
+        return;
+      }
       if (b.dataset.unsure) {
         unsure[stepId] = !unsure[stepId];
         b.classList.toggle("on", !!unsure[stepId]); b.setAttribute("aria-pressed", unsure[stepId] ? "true" : "false");
@@ -538,7 +583,7 @@
       }
       if (b.dataset.q != null) { ask(ASKS[+b.dataset.q]); return; }
       if (b.dataset.timepick) {
-        var tf = b.closest(".fld").querySelector("[data-as]");
+        var tf = b.closest(".fld").querySelector("[data-as],[data-f]");
         tf.value = IN.togglePick(tf.value, b.dataset.timepick); store(tf); touch();
         [].forEach.call(b.parentNode.children, function (x) { var on = IN.hasPick(tf.value, x.dataset.timepick); x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
         refreshDynamic(); return;
@@ -609,5 +654,5 @@
     return { flags: flags, results: results, render: render, current: cur, answers: function () { return a; }, restart: function () { reset(); render(); } };
   }
 
-  root.PREPARE = { create: create, OPTION_HELP: OPTION_HELP, answeredIn: answeredIn };
+  root.PREPARE = { create: create, OPTION_HELP: OPTION_HELP, answeredIn: answeredIn, presentNames: presentNames, answersFile: answersFile };
 })(typeof window !== "undefined" ? window : this);

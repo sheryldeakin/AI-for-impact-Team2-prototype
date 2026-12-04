@@ -189,6 +189,14 @@ with sync_playwright() as p:
             ok("review is grouped by section (%d groups)" % n)
         else:
             fault("review has no section groups")
+        dl = pg.locator("#prep-root [data-answers-file]")
+        check(dl.count() == 1 and "Download your answers as data" in dl.inner_text() and "nothing is sent" in pg.locator("#prep-root .card.step").inner_text(), "the review offers the answers as a download, with a line saying nothing is sent", "the review has no answers download or its line is missing")
+        with pg.expect_download() as dli:
+            dl.click()
+        got = dli.value
+        import json
+        data = json.load(open(got.path(), encoding="utf8"))
+        check(got.suggested_filename == "petition-answers.json" and data.get("note") == "Made in your browser. Nothing was sent." and isinstance(data.get("answers"), list) and len(data["answers"]) > 0 and set(data["answers"][0]) == {"step", "question", "section", "id", "value"}, "the download is petition-answers.json with the agreed shape", "the download is wrong: %s %s" % (got.suggested_filename, str(data)[:200]))
         go = pg.locator("#prep-root [data-go]").first
         target = go.get_attribute("data-go")
         go.click()
@@ -236,6 +244,17 @@ with sync_playwright() as p:
     # is behind the switch, so the sentence is read from the page's markup, and the simpler one from what shows.
     behind = pg.locator("#prep-root [data-twpane='exact']").first.text_content()
     check("4 of 4" in eyebrow() and "If you were there, include your own name" in who and "You must include your own name if you were present" in behind and "optional" not in who.lower() and "Leave it blank" not in who, "the fourth question shows the petition's sentence about who was present, and is not marked optional", "the who-was-there question is wrong: " + who[:200])
+    # The filer's own quick choice is first: their typed name, or "Me" before a name is typed (the petition
+    # says "You must include your own name if you were present").
+    box = pg.locator("#prep-root input[data-k='present']")
+    me = box.locator("xpath=ancestor::div[contains(@class,'fld')][1]").locator(".picks .pick").first
+    own = me.inner_text().strip()
+    typed = pg.evaluate("(function () { try { return ((window.LAST_ANSWERS || {}).pfirst || '') } catch (e) { return '' } })()")
+    check(me.count() == 1 and own and me.get_attribute("aria-pressed") == "false" and me.evaluate("b => b.tagName === 'BUTTON' && b.type === 'button' && b.getBoundingClientRect().height >= 24"), "who was there offers the filer's own choice (%s) as a real button, not pressed, at least 24px tall" % own, "the filer's quick choice is missing or not a proper button")
+    me.click()
+    check(box.input_value() == own and me.get_attribute("aria-pressed") == "true", "pressing it writes %s into the box and says it is pressed" % own, "pressing the filer's choice left %r" % box.input_value())
+    me.click()
+    check(box.input_value() == "" and me.get_attribute("aria-pressed") == "false", "pressing it again takes it out", "pressing the filer's choice again left %r" % box.input_value())
     check("no date" not in who and "no place" not in who, "a month and year count as the incident's date", "an incident with a month and year is still flagged for its date: " + who[-200:])
     pg.locator("#prep-root [data-add='inc']").click()
     check("incident 2 · 1 of 4" in eyebrow(), "Add another incident starts a second one at its first question", "Add another incident did not start a second incident")

@@ -102,6 +102,13 @@ with sync_playwright() as p:
         check(pg.locator("#prep-root [data-nav='skip']").count() == 1, "and the court question can be skipped", "the court question cannot be skipped")
 
     # The home address is five answers: the State box offers the state list, a short ZIP code gets a note and never blocks.
+    # The respondent's acts are asked in the filer's own voice, like the later list of acts.
+    if go_to(pg, "Which of these has the respondent done"):
+        labels = pg.locator("#prep-root .card.step label").all_inner_texts()
+        joined = " | ".join(labels)
+        check("Hurt me, tried to hurt me, or threatened to" in joined and "Made me afraid" in joined and "about me more than once when I did not want it" in joined, "the first list of acts is worded in the first person", "the first list of acts is not in the first person: " + joined[:200])
+        check(" you" not in joined, "no option of the first list says you", "an option of the first list still says you: " + joined[:200])
+
     if go_to(pg, "What is your home address"):
         n = pg.locator("#prep-root input[type=text], #prep-root textarea").count()
         check(n == 5, "the home address step shows five boxes", "the home address step shows %s boxes" % n)
@@ -158,6 +165,14 @@ with sync_playwright() as p:
         check(pg.input_value(times) == "Weekends, after 5pm", "and the field can still be typed in", "the times field could not be typed in")
         answers = pg.evaluate("Array.from(document.querySelectorAll('#prep-root [data-as]')).filter(function (x) { return x.getAttribute('autocomplete') !== 'off'; }).length")
         check(answers == 0, "no field of a known kind lets the browser offer saved answers", "%s fields let the browser offer saved answers" % answers)
+
+    # Where the respondent can be found: one multi-line box that says more than one place can be listed.
+    if go_to(pg, "Where do they work"):
+        rp = pg.locator("#prep-root textarea[data-f='rplaces']")
+        check(rp.count() == 1, "the usual places question is a multi-line box", "the usual places question is not a textarea")
+        check("more than one place, one per line" in pg.locator("#prep-root .card.step").inner_text(), "its help line says more than one place can be listed, one per line", "its help line does not say more than one place can be listed")
+        rp.fill("Work\nGym")
+        check(rp.input_value() == "Work\nGym", "two places can be typed on two lines", "the box lost its second line: %r" % rp.input_value())
 
     check(not errors, "no script errors", "script errors: " + "; ".join(errors[:3]))
     b.close()

@@ -261,8 +261,8 @@ window.PETITION3 = (function () {
 
     { id: 'facts', section: 2, title: 'Which of these has the respondent done?', help: 'Choose everything that applies. The next question asks which kind of order this is.', icon: 'happened',
       field: { type: 'multi', options: [
-        { v: 'hurt', l: 'Hurt you, tried to hurt you, or threatened to' }, { v: 'fear', l: 'Made you afraid they would hurt you' }, { v: 'sexual', l: 'Forced you into sexual activity' },
-        { v: 'repeat', l: 'Followed, contacted, or posted about you more than once when you did not want it' }, { v: 'animal', l: 'Hurt or killed an animal to frighten you' }, { v: 'other', l: 'Something else' }] } },
+        { v: 'hurt', l: 'Hurt me, tried to hurt me, or threatened to' }, { v: 'fear', l: 'Made me afraid they would hurt me' }, { v: 'sexual', l: 'Forced me into sexual activity' },
+        { v: 'repeat', l: 'Followed, contacted, or posted about me more than once when I did not want it' }, { v: 'animal', l: 'Hurt or killed an animal to frighten me' }, { v: 'other', l: 'Something else' }] } },
     { id: 'reason', section: 2, title: 'Which kind of protection order are you asking for?', help: 'Each one has a legal definition. Compare the four side by side below, or tap Explain next to one, before you choose.', icon: 'reason',
       field: { type: 'choice', options: [
         { v: 'dv', l: 'Domestic or family violence', note: 'The respondent has to be a family or household member. The Relationship questions check this.' },
@@ -305,7 +305,7 @@ window.PETITION3 = (function () {
       field: { type: 'group', items: [{ id: 'rsex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'rrace', label: 'Race', as: 'race' }, { id: 'rhair', label: 'Hair color', as: 'hair' }, { id: 'reyes', label: 'Eye color', as: 'eyes' }, { id: 'rheightFt', label: 'Height: feet', as: 'feet' }, { id: 'rheightIn', label: 'inches', as: 'inches' }, { id: 'rweight', label: 'Weight in pounds', as: 'pounds' }, { id: 'rmark', label: 'Kind of mark, if any', as: 'mark' }, { id: 'rscars', label: 'Scars or tattoos, and where', wide: true }] } },
     { id: 'rcontact', section: 5, title: 'How can they be reached?', help: 'Confidential form only. Leave blank anything you don\'t know.', icon: 'pubEmail', optional: true,
       field: { type: 'group', items: [{ id: 'rcell', label: 'Cell', as: 'phone' }, { id: 'rhomePh', label: 'Home', as: 'phone' }, { id: 'rworkPh', label: 'Work', as: 'phone' }, { id: 'remail', label: 'Email', as: 'email' }] } },
-    { id: 'rplaces', section: 5, title: 'Where do they work, or where are they usually found?', help: 'Helps an officer find them to serve the order.', icon: 'raddr', optional: true, field: { type: 'textarea' } },
+    { id: 'rplaces', section: 5, title: 'Where do they work, or where are they usually found?', help: 'Helps an officer find them to serve the order. You can list more than one place, one per line.', icon: 'raddr', optional: true, field: { type: 'textarea' } },
 
     { id: 'rel', section: 6, title: 'Which of these are true of you and the respondent?', help: 'Choose all that apply. The relationship category is worked out from your answers.', icon: 'relationship',
       field: { type: 'multi', options: [

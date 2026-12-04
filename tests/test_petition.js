@@ -316,5 +316,12 @@ check(at.indexOf(normT(P.QUOTES.impermLead.text).replace(/"/g, "")) >= 0 || /Imp
 check(at.indexOf("Serious sex offender entering school property") >= 0, "acts: the sex offense box shows the list of crimes");
 check(/<\/label><div class="means-set">/.test(pa.html()), "acts: boxes sit after the option's label, not inside it");
 
+/* Who was there: quick choices from names already typed. */
+eq(PREP.presentNames({}), ["Me"], "who was there: with no names typed, only Me is offered");
+eq(PREP.presentNames({ rfirst: "Bob", rlast: "Doe", hhPeople: [{ first: "Cy", last: "Doe" }, {}, { first: "Bob", last: "Doe" }] }), ["Me", "Bob Doe", "Cy Doe"], "who was there: Me, the respondent, then each named household person, with no repeats or blanks");
+eq(PREP.presentNames({ rfirst: "Bob" }), ["Me", "Bob"], "who was there: a respondent with only a first name is still offered");
+/* The petition says "You must include your own name if you were present": once the filer's name is typed, it replaces Me. */
+eq(PREP.presentNames({ pfirst: "Ann", plast: "Lee", rfirst: "Bob", rlast: "Doe" }), ["Ann Lee", "Bob Doe"], "who was there: the filer's own name is offered in place of Me once it is typed");
+
 console.log((fails ? "FAIL  " : "ok    ") + fails + " failing check(s), " + passed + " passing");
 process.exit(fails ? 1 : 0);
