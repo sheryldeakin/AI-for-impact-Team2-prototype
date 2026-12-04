@@ -1,0 +1,434 @@
+filing_id,question_id,record_no,value
+8339bb45-3e6c-549d-b9b1-21f349a778ea,pdob,0,1993-04-11
+8339bb45-3e6c-549d-b9b1-21f349a778ea,prace,0,Hispana
+8339bb45-3e6c-549d-b9b1-21f349a778ea,phome,0,"3418 W 16th St, Indianapolis, IN 46222"
+8339bb45-3e6c-549d-b9b1-21f349a778ea,privEmail,0,yesenia.cd.privado@example.com
+8339bb45-3e6c-549d-b9b1-21f349a778ea,pcell,0,317-555-0142
+8339bb45-3e6c-549d-b9b1-21f349a778ea,preach,0,Despues de las 6 pm
+8339bb45-3e6c-549d-b9b1-21f349a778ea,rdob,0,1990-01-27
+8339bb45-3e6c-549d-b9b1-21f349a778ea,rrace,0,Hispano
+8339bb45-3e6c-549d-b9b1-21f349a778ea,raddr,0,"3418 W 16th St, Indianapolis, IN 46222"
+8339bb45-3e6c-549d-b9b1-21f349a778ea,rhair,0,Negro
+8339bb45-3e6c-549d-b9b1-21f349a778ea,reyes,0,Cafe
+8339bb45-3e6c-549d-b9b1-21f349a778ea,rheight,0,"5'7"""
+8339bb45-3e6c-549d-b9b1-21f349a778ea,rweight,0,190
+8339bb45-3e6c-549d-b9b1-21f349a778ea,rscars,0,Tatuaje de la Virgen en el brazo derecho
+8339bb45-3e6c-549d-b9b1-21f349a778ea,rcell,0,317-555-0187
+8339bb45-3e6c-549d-b9b1-21f349a778ea,rplaces,0,"Trabaja en construccion, casi siempre en obras en el lado oeste"
+8339bb45-3e6c-549d-b9b1-21f349a778ea,hhPeople.dob,0,2019-06-03
+8339bb45-3e6c-549d-b9b1-21f349a778ea,hhPeople.age,0,7
+8339bb45-3e6c-549d-b9b1-21f349a778ea,hhPeople.race,0,Hispana
+8339bb45-3e6c-549d-b9b1-21f349a778ea,hhPeople.dob,1,2022-02-18
+8339bb45-3e6c-549d-b9b1-21f349a778ea,hhPeople.age,1,4
+8339bb45-3e6c-549d-b9b1-21f349a778ea,hhPeople.race,1,Hispano
+8339bb45-3e6c-549d-b9b1-21f349a778ea,agencies.place,0,Indianapolis
+8339bb45-3e6c-549d-b9b1-21f349a778ea,agencies.place,1,Marion County
+adbc974c-c128-5051-add0-0aa407107448,prace,0,hispana
+adbc974c-c128-5051-add0-0aa407107448,phome,0,"1207 S 8th St, Goshen, IN 46526"
+adbc974c-c128-5051-add0-0aa407107448,pcell,0,574-555-0119
+adbc974c-c128-5051-add0-0aa407107448,pwork,0,574-555-0130
+adbc974c-c128-5051-add0-0aa407107448,rcell,0,574-555-0166
+adbc974c-c128-5051-add0-0aa407107448,rplaces,0,"trabaja en una planta de RV en Elkhart, turno de la noche. tambien va al billar de Main St"
+adbc974c-c128-5051-add0-0aa407107448,rhair,0,negro
+adbc974c-c128-5051-add0-0aa407107448,rheight,0,"5'9"""
+adbc974c-c128-5051-add0-0aa407107448,hhPeople.dob,0,2016-03-09
+adbc974c-c128-5051-add0-0aa407107448,hhPeople.age,0,10
+adbc974c-c128-5051-add0-0aa407107448,hhPeople.race,0,hispano
+d12579e3-7893-54f1-b081-6ebbef15b411,pdob,0,1999-12-19
+d12579e3-7893-54f1-b081-6ebbef15b411,prace,0,Latina
+d12579e3-7893-54f1-b081-6ebbef15b411,phome,0,"508 Townline Rd, Apt B, Ligonier, IN 46767"
+d12579e3-7893-54f1-b081-6ebbef15b411,privEmail,0,brenda.orozco99@example.com
+d12579e3-7893-54f1-b081-6ebbef15b411,pcell,0,260-555-0174
+d12579e3-7893-54f1-b081-6ebbef15b411,raddr,0,"508 Townline Rd, Apt A, Ligonier, IN 46767"
+d12579e3-7893-54f1-b081-6ebbef15b411,rplaces,0,Vive en el otro lado del duplex. Trabaja en la granja de pollos
+0cb8391d-5c08-59af-9780-e08dde313e25,pdob,0,1958-03-30
+0cb8391d-5c08-59af-9780-e08dde313e25,prace,0,Mexicana
+0cb8391d-5c08-59af-9780-e08dde313e25,phome,0,"1415 Wright St, Logansport, IN 46947"
+0cb8391d-5c08-59af-9780-e08dde313e25,phomePh,0,574-555-0103
+0cb8391d-5c08-59af-9780-e08dde313e25,preach,0,En la mañana
+0cb8391d-5c08-59af-9780-e08dde313e25,rhair,0,negro
+0cb8391d-5c08-59af-9780-e08dde313e25,rscars,0,cicatriz en la ceja
+0cb8391d-5c08-59af-9780-e08dde313e25,rplaces,0,"no tiene trabajo, anda en la calle"
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,pdob,0,1984-07-15
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,prace,0,Hispana
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,privEmail,0,lramos.v@example.com
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,pcell,0,765-555-0158
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,pwork,0,765-555-0161
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,preach,0,"Mensaje de texto, cualquier hora"
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,rdob,0,1981-10-02
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,rrace,0,Hispano
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,raddr,0,"652 S Jackson St, Frankfort, IN 46041"
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,rhair,0,Negro con canas
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,reyes,0,Cafes
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,rheight,0,"5'10"""
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,rweight,0,200
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,rcell,0,765-555-0193
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,rplaces,0,"Trabaja en la planta de alimentos en el sur de Frankfort, turno de día"
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,hhPeople.dob,0,2014-05-21
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,hhPeople.age,0,12
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,hhPeople.race,0,Hispana
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,hhPeople.dob,1,2017-09-08
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,hhPeople.age,1,9
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,hhPeople.race,1,Hispano
+cf586b9d-fdd5-5412-a054-de07856af8e3,pdob,0,1997-05-05
+cf586b9d-fdd5-5412-a054-de07856af8e3,prace,0,Hispanic
+cf586b9d-fdd5-5412-a054-de07856af8e3,phome,0,"4815 Melville Ave, East Chicago, IN 46312"
+cf586b9d-fdd5-5412-a054-de07856af8e3,pcell,0,219-555-0126
+cf586b9d-fdd5-5412-a054-de07856af8e3,preach,0,anytime text first
+cf586b9d-fdd5-5412-a054-de07856af8e3,rhair,0,"black, fade"
+cf586b9d-fdd5-5412-a054-de07856af8e3,rscars,0,tattoo of a rose on his neck
+cf586b9d-fdd5-5412-a054-de07856af8e3,rcell,0,219-555-0181
+cf586b9d-fdd5-5412-a054-de07856af8e3,rplaces,0,"works at a tire shop on Columbus Dr, East Chicago. lives with his mom in Hammond"
+cf586b9d-fdd5-5412-a054-de07856af8e3,npPeople.name,0,Rosa Ruelas
+cf586b9d-fdd5-5412-a054-de07856af8e3,npPeople.age,0,54
+cf586b9d-fdd5-5412-a054-de07856af8e3,npPeople.race,0,Hispanic
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,pdob,0,1990-08-23
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,prace,0,Guatemalteca
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,phome,0,"2231 S Belmont Ave, Indianapolis, IN 46221"
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,pcell,0,463-555-0137
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,preach,0,Fines de semana
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,rrace,0,White
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,rhair,0,gris
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,rcell,0,317-555-0172
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,raddr,0,"no se, el vive en Plainfield creo"
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,rplaces,0,"Es el landlord, tiene varias casas en la calle Belmont"
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,hhPeople.dob,0,2015-11-30
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,hhPeople.age,0,11
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,hhPeople.race,0,Guatemalteco
+8099e354-8a8f-5acf-987a-384be5273f96,pdob,0,1987-02-11
+8099e354-8a8f-5acf-987a-384be5273f96,prace,0,Asian (Karen)
+8099e354-8a8f-5acf-987a-384be5273f96,phome,0,"4210 Gaywood Dr, Fort Wayne, IN 46806"
+8099e354-8a8f-5acf-987a-384be5273f96,pcell,0,260-555-0151
+8099e354-8a8f-5acf-987a-384be5273f96,preach,0,call my son phone he speak english good 260-555-0152
+8099e354-8a8f-5acf-987a-384be5273f96,rhair,0,black
+8099e354-8a8f-5acf-987a-384be5273f96,rheight,0,"5'4"""
+8099e354-8a8f-5acf-987a-384be5273f96,raddr,0,"I dont know, he stay with friend now"
+8099e354-8a8f-5acf-987a-384be5273f96,rplaces,0,He work at the chicken plant in Huntington
+8099e354-8a8f-5acf-987a-384be5273f96,hhPeople.dob,0,2011-07-14
+8099e354-8a8f-5acf-987a-384be5273f96,hhPeople.age,0,15
+8099e354-8a8f-5acf-987a-384be5273f96,hhPeople.race,0,Asian
+8099e354-8a8f-5acf-987a-384be5273f96,hhPeople.dob,1,2017-01-30
+8099e354-8a8f-5acf-987a-384be5273f96,hhPeople.age,1,9
+8099e354-8a8f-5acf-987a-384be5273f96,hhPeople.race,1,Asian
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,pdob,0,1985-11-04
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,prace,0,White
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,phome,0,"13377 Kingsbury Dr, Fishers, IN 46037"
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,privEmail,0,lwcastellano.private@example.com
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,pcell,0,317-555-0164
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,pwork,0,317-555-0109
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,preach,0,"Weekdays 9-3, email preferred"
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,rdob,0,1983-06-19
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,rssn,0,900-41-2277
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,rrace,0,White
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,raddr,0,"13377 Kingsbury Dr, Fishers, IN 46037"
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,rhair,0,Brown
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,reyes,0,Blue
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,rheight,0,"6'2"""
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,rweight,0,205
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,rcell,0,317-555-0196
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,rworkPh,0,317-555-0110
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,remail,0,gcastellano@example.com
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,rplaces,0,Office in downtown Indianapolis (Mon-Thu); Saturday mornings at a gun range in Noblesville
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,hhPeople.dob,0,2013-03-02
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,hhPeople.age,0,13
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,hhPeople.race,0,White
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,hhPeople.dob,1,2016-08-27
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,hhPeople.age,1,10
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,hhPeople.race,1,White
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,agencies.place,0,Fishers
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,agencies.place,1,Hamilton County
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,agencies.place,2,Indianapolis
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,pdob,0,1991-09-14
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,prace,0,Black
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,phome,0,"1709 E Powell Ave, Evansville, IN 47714"
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,privEmail,0,marcus.hale.91@example.com
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,pcell,0,812-555-0115
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,rdob,0,1993-02-08
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,rrace,0,White
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,raddr,0,"2290 Lincoln Ave, Apt 3, Evansville, IN 47714"
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,rhair,0,Blond
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,reyes,0,Green
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,rheight,0,"5'11"""
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,rweight,0,170
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,rscars,0,Sleeve tattoo left arm
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,rcell,0,812-555-0179
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,rplaces,0,"Bartends at a bar on Franklin St, most nights after 7"
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,pdob,0,2005-06-29
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,prace,0,white
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,phome,0,"1601 W University Ave, Apt 210, Muncie, IN 47303"
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,privEmail,0,kendall.ostrowski@example.com
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,pcell,0,765-555-0124
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,preach,0,text me i dont answer calls from numbers i dont know
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,rhair,0,dark brown curly
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,rheight,0,around 6ft
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,rplaces,0,"i think he still goes to ball state, ive seen him at the rec center and the library"
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,npPeople.name,0,Maddie Fenwick
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,npPeople.age,0,21
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,npPeople.race,0,white
+72a54062-e81c-58c2-904c-c95da055ee19,pdob,0,1946-05-08
+72a54062-e81c-58c2-904c-c95da055ee19,prace,0,White
+72a54062-e81c-58c2-904c-c95da055ee19,phome,0,"2817 N 13th St, Terre Haute, IN 47804"
+72a54062-e81c-58c2-904c-c95da055ee19,phomePh,0,812-555-0106
+72a54062-e81c-58c2-904c-c95da055ee19,preach,0,"Home phone, mornings. I don't text"
+72a54062-e81c-58c2-904c-c95da055ee19,rhair,0,"Brown, long"
+72a54062-e81c-58c2-904c-c95da055ee19,rweight,0,skinny
+72a54062-e81c-58c2-904c-c95da055ee19,rscars,0,Has a spiderweb tattoo on his elbow
+72a54062-e81c-58c2-904c-c95da055ee19,rcell,0,812-555-0188
+72a54062-e81c-58c2-904c-c95da055ee19,raddr,0,"Lives with me, or with his girlfriend on the south side sometimes"
+72a54062-e81c-58c2-904c-c95da055ee19,rplaces,0,"Don't know, he doesn't work"
+72a54062-e81c-58c2-904c-c95da055ee19,privEmail,0,wanda.brummett46@example.com
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,pdob,0,2001-01-17
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,prace,0,Asian (Indian)
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,phome,0,"425 N 9th St, Apt 4, Lafayette, IN 47901"
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,privEmail,0,priya.r.2001@example.com
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,pcell,0,765-555-0147
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,preach,0,Afternoons
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,rrace,0,White
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,rhair,0,Red
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,reyes,0,Blue
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,rheight,0,"6'0"""
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,rcell,0,765-555-0185
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,rplaces,0,"Line cook at the restaurant where I serve, on Main St in Lafayette. Lives in West Lafayette"
+0d1d024e-af39-508a-be23-aa381119ad73,pdob,0,2007-02-14
+0d1d024e-af39-508a-be23-aa381119ad73,prace,0,Black
+0d1d024e-af39-508a-be23-aa381119ad73,phome,0,"1122 W Washington St, South Bend, IN 46601"
+0d1d024e-af39-508a-be23-aa381119ad73,pcell,0,574-555-0128
+0d1d024e-af39-508a-be23-aa381119ad73,rcell,0,574-555-0190
+0d1d024e-af39-508a-be23-aa381119ad73,rplaces,0,his cousins house on Western Ave
+0d1d024e-af39-508a-be23-aa381119ad73,npPeople.name,0,Tonya Harris
+0d1d024e-af39-508a-be23-aa381119ad73,npPeople.age,0,44
+0d1d024e-af39-508a-be23-aa381119ad73,npPeople.race,0,Black
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,pdob,0,1969-10-03
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,prace,0,White
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,phome,0,"912 Indian Boundary Rd, Chesterton, IN 46304"
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,pcell,0,219-555-0133
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,pwork,0,219-555-0134
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,preach,0,After 4pm
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,rrace,0,White
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,rhair,0,Bald
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,rheight,0,"6'3"""
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,rweight,0,260
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,rscars,0,Beard
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,rcell,0,219-555-0177
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,rplaces,0,"Same mill as me, Burns Harbor, day shift in the cold mill. Drinks at a bar in Portage after work"
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,hhPeople.dob,0,1971-04-22
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,hhPeople.age,0,55
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,hhPeople.race,0,White
+9d17533c-4231-5979-9281-b2e0dcc98e42,pdob,0,1998-03-12
+9d17533c-4231-5979-9281-b2e0dcc98e42,prace,0,Middle Eastern
+9d17533c-4231-5979-9281-b2e0dcc98e42,phome,0,"1830 E 10th St, Apt 6, Bloomington, IN 47408"
+9d17533c-4231-5979-9281-b2e0dcc98e42,privEmail,0,samira.haddad.98@example.com
+9d17533c-4231-5979-9281-b2e0dcc98e42,pcell,0,812-555-0149
+9d17533c-4231-5979-9281-b2e0dcc98e42,pwork,0,812-555-0150
+9d17533c-4231-5979-9281-b2e0dcc98e42,preach,0,Email any time
+9d17533c-4231-5979-9281-b2e0dcc98e42,rdob,0,1999-07-30
+9d17533c-4231-5979-9281-b2e0dcc98e42,rrace,0,White
+9d17533c-4231-5979-9281-b2e0dcc98e42,raddr,0,Unknown since he moved out in August
+9d17533c-4231-5979-9281-b2e0dcc98e42,rhair,0,Light brown
+9d17533c-4231-5979-9281-b2e0dcc98e42,reyes,0,Hazel
+9d17533c-4231-5979-9281-b2e0dcc98e42,rheight,0,"5'9"""
+9d17533c-4231-5979-9281-b2e0dcc98e42,rweight,0,150
+9d17533c-4231-5979-9281-b2e0dcc98e42,rcell,0,812-555-0191
+9d17533c-4231-5979-9281-b2e0dcc98e42,remail,0,ivollmer@example.com
+9d17533c-4231-5979-9281-b2e0dcc98e42,rplaces,0,Coffee shop on Kirkwood Ave most afternoons; sometimes the IU library
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,pdob,0,1995-08-19
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,prace,0,Black
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,phome,0,"2140 Pierce St, Gary, IN 46407"
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,pcell,0,219-555-0112
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,preach,0,text only he might take my phone
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,rdob,0,1995-04-02
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,rrace,0,Black
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,raddr,0,"5530 Broadway, Apt 2C, Merrillville, IN 46410"
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,rhair,0,"Black, short"
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,reyes,0,Brown
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,rheight,0,"6'1"""
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,rweight,0,220
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,rcell,0,219-555-0183
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,rplaces,0,He is a corrections officer at the Lake County Jail in Crown Point. 2nd shift
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,hhPeople.dob,0,2022-10-11
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,hhPeople.age,0,4
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,hhPeople.race,0,Black
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,agencies.place,0,Gary
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,agencies.place,1,Merrillville
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,agencies.place,2,Lake County
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,pdob,0,1990-12-01
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,prace,0,White
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,phome,0,"2614 Union St, Columbus, IN 47201"
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,privEmail,0,ashley.wethington@example.com
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,pcell,0,812-555-0145
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,preach,0,Weekday evenings
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,rdob,0,1989-03-15
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,rrace,0,White
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,raddr,0,"Halfway house, Columbus (address unknown)"
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,rhair,0,Brown
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,reyes,0,Brown
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,rheight,0,"5'10"""
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,rweight,0,180
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,rscars,0,"Scar on left forearm, ""KDB"" tattoo on right hand"
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,rplaces,0,Works at a car wash on National Rd
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,pdob,0,1962-07-07
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,prace,0,White
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,phome,0,"410 S 18th St, Richmond, IN 47374"
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,phomePh,0,765-555-0107
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,pcell,0,765-555-0108
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,preach,0,Any time
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,rhair,0,Brown
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,rheight,0,"5'8"""
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,rplaces,0,Lives out in the country near Centerville. Works for a roofing company
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,npPeople.name,0,Kaylee Gibbs
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,npPeople.age,0,16
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,npPeople.race,0,White
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,pdob,0,1994-01-25
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,prace,0,White
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,phome,0,"6870 Old State Rd 37, Martinsville, IN 46151"
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,pcell,0,765-555-0139
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,privEmail,0,kayla.shrock.94@example.com
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,preach,0,Evenings
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,rdob,0,1991-05-30
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,rrace,0,White
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,raddr,0,"6870 Old State Rd 37, Martinsville, IN 46151"
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,rhair,0,Brown
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,reyes,0,Brown
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,rheight,0,"6'0"""
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,rweight,0,230
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,rscars,0,Deer skull tattoo on right calf
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,rcell,0,765-555-0194
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,rplaces,0,Drives for a gravel hauler out of Mooresville. His brother's place on Low Gap Rd
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,prace,0,White
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,phome,0,"1219 W 4th St, Marion, IN 46952"
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,privEmail,0,becca.moorman@example.com
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,pcell,0,765-555-0153
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,preach,0,"I am Deaf. Text or email only, or video relay"
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,rdob,0,1986-09-09
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,rrace,0,White
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,raddr,0,"3302 S Washington St, Marion, IN 46953"
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,rhair,0,Brown
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,reyes,0,Blue
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,rheight,0,"5'11"""
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,rcell,0,765-555-0189
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,rplaces,0,"Works at the tire plant in Marion, 3rd shift"
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,pdob,0,1996-04-02
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,prace,0,White
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,phome,0,"1508 Spring St, Jeffersonville, IN 47130"
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,pcell,0,812-555-0121
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,preach,0,text
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,rrace,0,White
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,rhair,0,Dirty blond
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,rheight,0,"5'10"""
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,raddr,0,"Louisville, KY - Highlands area, don't know street"
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,rcell,0,502-555-0176
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,rplaces,0,Works at a car dealership on Dixie Hwy in Louisville
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,pdob,0,2004-02-20
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,prace,0,White
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,phome,0,"914 Newton St, Jasper, IN 47546"
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,pcell,0,812-555-0117
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,privEmail,0,hannah.schnell04@example.com
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,rdob,0,1974-11-11
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,rrace,0,White
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,raddr,0,"914 Newton St, Jasper, IN 47546"
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,rhair,0,Gray
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,reyes,0,Blue
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,rheight,0,"6'1"""
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,rweight,0,240
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,rcell,0,812-555-0198
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,rworkPh,0,812-555-0199
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,rplaces,0,"Works at a furniture plant in Jasper, days"
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,pdob,0,1993-10-28
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,prace,0,White
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,phome,0,"1477 Fairview Rd, Franklin, IN 46131"
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,privEmail,0,jess.pardo.93@example.com
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,pcell,0,317-555-0165
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,preach,0,Weekdays after 3
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,rdob,0,1992-06-06
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,rrace,0,White
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,raddr,0,"On base housing at Camp Atterbury, Edinburgh (temporary)"
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,rhair,0,"Brown, high and tight"
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,reyes,0,Brown
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,rheight,0,"5'10"""
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,rweight,0,185
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,rscars,0,Unit tattoo on left shoulder
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,rcell,0,317-555-0186
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,rplaces,0,Camp Atterbury during the week; his parents' house in Greenwood on weekends
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,hhPeople.dob,0,2020-01-19
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,hhPeople.age,0,6
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,hhPeople.race,0,White
+5a4009f5-b445-50a6-9c58-05f36b7c6215,pdob,0,2000-09-17
+5a4009f5-b445-50a6-9c58-05f36b7c6215,prace,0,White
+5a4009f5-b445-50a6-9c58-05f36b7c6215,phome,0,"210 W Lincoln Ave, Goshen, IN 46526"
+5a4009f5-b445-50a6-9c58-05f36b7c6215,pcell,0,574-555-0122
+5a4009f5-b445-50a6-9c58-05f36b7c6215,privEmail,0,megan.r.h@example.com
+5a4009f5-b445-50a6-9c58-05f36b7c6215,rrace,0,White
+5a4009f5-b445-50a6-9c58-05f36b7c6215,rhair,0,Brown
+5a4009f5-b445-50a6-9c58-05f36b7c6215,rheight,0,"6'0"""
+5a4009f5-b445-50a6-9c58-05f36b7c6215,raddr,0,Farm near Middlebury
+5a4009f5-b445-50a6-9c58-05f36b7c6215,rplaces,0,Works on his family's dairy farm near Middlebury. Church on Sundays
+5a4009f5-b445-50a6-9c58-05f36b7c6215,npPeople.name,0,Rachel Lehman
+5a4009f5-b445-50a6-9c58-05f36b7c6215,npPeople.age,0,24
+5a4009f5-b445-50a6-9c58-05f36b7c6215,npPeople.race,0,White
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,pdob,0,1983-08-05
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,prace,0,White
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,phome,0,"725 N State St, Greenfield, IN 46140"
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,pcell,0,317-555-0168
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,preach,0,Evenings
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,rdob,0,1986-12-14
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,rrace,0,White
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,raddr,0,"1918 Morristown Pike, Greenfield, IN 46140"
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,rhair,0,Blonde
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,reyes,0,Green
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,rheight,0,"5'5"""
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,rcell,0,317-555-0174
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,rplaces,0,"Dental office in Greenfield, weekdays"
+5e10780e-6711-501b-b7ed-616b9ab22564,pdob,0,1992-03-03
+5e10780e-6711-501b-b7ed-616b9ab22564,prace,0,White
+5e10780e-6711-501b-b7ed-616b9ab22564,phome,0,"2401 Columbus Ave, Anderson, IN 46016"
+5e10780e-6711-501b-b7ed-616b9ab22564,privEmail,0,brittany.coomer.92@example.com
+5e10780e-6711-501b-b7ed-616b9ab22564,pcell,0,765-555-0138
+5e10780e-6711-501b-b7ed-616b9ab22564,preach,0,Lunch time
+5e10780e-6711-501b-b7ed-616b9ab22564,rrace,0,White
+5e10780e-6711-501b-b7ed-616b9ab22564,rhair,0,Brown
+5e10780e-6711-501b-b7ed-616b9ab22564,rcell,0,765-555-0192
+5e10780e-6711-501b-b7ed-616b9ab22564,rplaces,0,Lives with his dad in Alexandria. Works at a warehouse in Anderson
+e9bd2f25-1b41-501f-a1db-74c144359960,pdob,0,1989-06-30
+e9bd2f25-1b41-501f-a1db-74c144359960,prace,0,White
+e9bd2f25-1b41-501f-a1db-74c144359960,privEmail,0,ngh.private@example.com
+e9bd2f25-1b41-501f-a1db-74c144359960,pcell,0,812-555-0156
+e9bd2f25-1b41-501f-a1db-74c144359960,preach,0,Text
+e9bd2f25-1b41-501f-a1db-74c144359960,rdob,0,1985-02-17
+e9bd2f25-1b41-501f-a1db-74c144359960,rrace,0,White
+e9bd2f25-1b41-501f-a1db-74c144359960,raddr,0,"Unknown, was in Clarksville"
+e9bd2f25-1b41-501f-a1db-74c144359960,rhair,0,Shaved
+e9bd2f25-1b41-501f-a1db-74c144359960,reyes,0,Blue
+e9bd2f25-1b41-501f-a1db-74c144359960,rheight,0,"6'0"""
+e9bd2f25-1b41-501f-a1db-74c144359960,rweight,0,210
+e9bd2f25-1b41-501f-a1db-74c144359960,rscars,0,Scar across his chin
+e9bd2f25-1b41-501f-a1db-74c144359960,rcell,0,812-555-0175
+e9bd2f25-1b41-501f-a1db-74c144359960,rplaces,0,Works construction around New Albany and Louisville
+d77b6ab4-f935-5fae-b122-89f0edabb94d,pdob,0,1998-10-10
+d77b6ab4-f935-5fae-b122-89f0edabb94d,prace,0,Black
+d77b6ab4-f935-5fae-b122-89f0edabb94d,phome,0,"3926 N Keystone Ave, Indianapolis, IN 46205"
+d77b6ab4-f935-5fae-b122-89f0edabb94d,pcell,0,317-555-0131
+d77b6ab4-f935-5fae-b122-89f0edabb94d,preach,0,text only
+d77b6ab4-f935-5fae-b122-89f0edabb94d,rrace,0,Black
+d77b6ab4-f935-5fae-b122-89f0edabb94d,rhair,0,locs
+d77b6ab4-f935-5fae-b122-89f0edabb94d,rheight,0,"5'9"""
+d77b6ab4-f935-5fae-b122-89f0edabb94d,rscars,0,"teardrop tattoo under left eye, ""RIP Dre"" on his arm"
+d77b6ab4-f935-5fae-b122-89f0edabb94d,rcell,0,317-555-0180
+d77b6ab4-f935-5fae-b122-89f0edabb94d,rplaces,0,"his grandma house on the eastside off 38th and Post Rd, he dont work"
+d77b6ab4-f935-5fae-b122-89f0edabb94d,hhPeople.dob,0,2021-04-03
+d77b6ab4-f935-5fae-b122-89f0edabb94d,hhPeople.age,0,5
+d77b6ab4-f935-5fae-b122-89f0edabb94d,hhPeople.race,0,Black
+d77b6ab4-f935-5fae-b122-89f0edabb94d,hhPeople.dob,1,2023-12-28
+d77b6ab4-f935-5fae-b122-89f0edabb94d,hhPeople.age,1,2
+d77b6ab4-f935-5fae-b122-89f0edabb94d,hhPeople.race,1,Black
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,prace,0,Asian
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,phome,0,"5718 Bluffton Rd, Fort Wayne, IN 46809"
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,pcell,0,260-555-0127
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,preach,0,"after 5pm, my daughter help translate"
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,rrace,0,White
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,rhair,0,gray beard
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,rweight,0,big
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,raddr,0,"New Haven, he live with his mother (my client)"
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,rplaces,0,"his mother house in New Haven, he stay there all day"
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,npPeople.name,0,Lan Nguyen
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,npPeople.age,0,19
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,npPeople.race,0,Asian

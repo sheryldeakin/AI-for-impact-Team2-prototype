@@ -3,8 +3,8 @@
    Run from the repo root:
      node tools/make_synthetic_v3.js                     (the source filings, plus 4 abandoned sessions)
      node tools/make_synthetic_v3.js --count 60          (plus 60 more filings varied from the sources)
-     node tools/make_synthetic_v3.js --src DIR [DIR ...] (source folders; default
-                                                          data/synthetic_filings_mahaveer data/synthetic_filings_daymian)
+     node tools/make_synthetic_v3.js --src DIR [DIR ...] (source folders; default data/synthetic_filings_mahaveer
+                                                          data/synthetic_filings_daymian data/synthetic_filings_daymian_v4)
      node tools/make_synthetic_v3.js --abandoned N       (petitions started and not sent; default 4)
      node tools/make_synthetic_v3.js --out DIR           (default data/synthetic_v3)
    Then: node tools/validate_synthetic.js data/synthetic_v3   and   node tools/load_synthetic.js
@@ -12,10 +12,15 @@
    Source folders are only read. Each holds filings.csv (filing_id, created_at, submitted_at, status),
    answer_choices.csv (filing_id, question_id, row_index, option_id), answer_text.csv and
    confidential_text.csv (filing_id, question_id, row_index, value). Ids may be anything; an id used in
-   two folders is kept apart by prefixing the folder name.
+   two folders is kept apart by prefixing the folder name. Also accepted: started_at for created_at,
+   record_no for row_index, an optional route column in filings.csv (guided or pdf_upload; a filled one is
+   kept, e.g. so a planted fault gets page rows), and an optional confidential_choices.csv (same columns as answer_choices.csv),
+   whose rows join answer_choices. A timestamp with no zone is read as UTC. Other files in a source
+   folder (scenarios_key.csv, generator_source.zip) are not read.
 
    Deterministic: the same sources and flags give the same files (uuids are name-based, randomness seeded).
-     filings          uuid ids; filing numbers like 49D02-2611-PO-004201, numbered in submission order;
+     filings          uuid ids (a source id that is already a uuid is kept); filing numbers like 49D02-2611-PO-004201, numbered in submission order
+                      (county code 00 where the county was left blank; county is then empty);
                       about 15% pdf_upload; about 10% returned (a filing the petition's own checks would
                       block, e.g. unsigned, is 4x as likely to be picked) and 15% reviewing, never in the
                       last day before the newest filing; the rest queued
@@ -39,7 +44,7 @@ const ROOT = path.join(__dirname, "..");
 const FLAGS = ["--src", "--count", "--abandoned", "--out"];
 const argList = (name) => { const i = process.argv.indexOf(name); if (i < 0) return null; const out = []; for (let k = i + 1; k < process.argv.length && !FLAGS.includes(process.argv[k]); k++) out.push(process.argv[k]); return out; };
 const argOne = (name) => { const v = argList(name); return v && v.length ? v[0] : null; };
-const SRCS = (argList("--src") || ["data/synthetic_filings_mahaveer", "data/synthetic_filings_daymian"]).map((d) => path.resolve(ROOT, d));
+const SRCS = (argList("--src") || ["data/synthetic_filings_mahaveer", "data/synthetic_filings_daymian", "data/synthetic_filings_daymian_v4"]).map((d) => path.resolve(ROOT, d));
 const COUNT = Number(argOne("--count") || 0), ABANDONED = Number(argOne("--abandoned") ?? 4);
 for (const [k, v] of [["--count", COUNT], ["--abandoned", ABANDONED]]) if (!Number.isInteger(v) || v < 0) { console.log(k + " needs a whole number"); process.exit(1); }
 const OUT = argOne("--out") ? path.resolve(argOne("--out")) : path.join(ROOT, "data/synthetic_v3");
@@ -112,16 +117,21 @@ const seenIds = new Set(), keysBySource = {};
 for (const dir of SRCS) {
   const name = path.basename(dir);
   const read = (f) => { const p = path.join(dir, f); if (!fs.existsSync(p)) throw new Error("missing " + path.relative(ROOT, p)); return parseCsv(fs.readFileSync(p, "utf8")); };
-  const fl = read("filings.csv");
+  /* A timestamp with no zone is read as UTC, so the output does not depend on this machine's zone. */
+  const utc = (t) => (t && !/(Z|[+-]\d{2}:?\d{2})$/.test(t) ? t + "Z" : t);
+  const fl = read("filings.csv").map((f) => Object.assign({}, f, { created_at: utc(f.created_at || f.started_at), submitted_at: utc(f.submitted_at) }));
   const clash = fl.some((f) => seenIds.has(f.filing_id));
   const key = (id) => (clash ? name + "/" + id : id);
   fl.forEach((f) => { seenIds.add(f.filing_id); filings.push(Object.assign({}, f, { filing_id: key(f.filing_id) })); });
   keysBySource[name] = fl.map((f) => key(f.filing_id));
   const known = new Set(fl.map((f) => f.filing_id));
-  for (const [file, into] of [["answer_choices.csv", choices], ["answer_text.csv", texts], ["confidential_text.csv", conf]]) {
+  for (const [file, into, optional] of [["answer_choices.csv", choices], ["confidential_choices.csv", choices, true], ["answer_text.csv", texts], ["confidential_text.csv", conf]]) {
+    if (optional && !fs.existsSync(path.join(dir, file))) continue;
     read(file).forEach((r) => {
       if (!known.has(r.filing_id)) throw new Error(name + "/" + file + ": filing_id " + r.filing_id + " is not in its filings.csv");
-      into.push(Object.assign({}, r, { filing_id: key(r.filing_id) }));
+      const rec = r.row_index !== undefined ? r.row_index : r.record_no;
+      if (rec === undefined) throw new Error(name + "/" + file + ": no row_index or record_no column");
+      into.push(Object.assign({}, r, { filing_id: key(r.filing_id), row_index: rec }));
     });
   }
 }
@@ -135,16 +145,20 @@ if (!templates.length) throw new Error("no submitted filings in " + SRCS.join(",
    first three ZIP digits and the area code. */
 const COUNTIES = {
   Adams: [1, "Decatur", "Berne", "467", "260"], Allen: [2, "Fort Wayne", "New Haven", "468", "260"],
-  Bartholomew: [3, "Columbus", "Hope", "472", "812"], Clark: [10, "Jeffersonville", "Clarksville", "471", "812"],
-  Delaware: [18, "Muncie", "Yorktown", "473", "765"], Elkhart: [20, "Elkhart", "Goshen", "465", "574"],
-  Floyd: [22, "New Albany", "Georgetown", "471", "812"], Hamilton: [29, "Carmel", "Fishers", "460", "317"],
-  Hendricks: [32, "Plainfield", "Avon", "461", "317"], Howard: [34, "Kokomo", "Russiaville", "469", "765"],
-  Johnson: [41, "Greenwood", "Franklin", "461", "317"], Kosciusko: [43, "Warsaw", "Winona Lake", "465", "574"],
-  Lake: [45, "Merrillville", "Crown Point", "464", "219"], LaPorte: [46, "Michigan City", "La Porte", "463", "219"],
-  Madison: [48, "Anderson", "Elwood", "460", "765"], Marion: [49, "Indianapolis", "Beech Grove", "462", "317"],
-  Monroe: [53, "Bloomington", "Ellettsville", "474", "812"], Porter: [64, "Valparaiso", "Portage", "463", "219"],
-  "St. Joseph": [71, "South Bend", "Mishawaka", "466", "574"], Tippecanoe: [79, "Lafayette", "West Lafayette", "479", "765"],
-  Vanderburgh: [82, "Evansville", "Darmstadt", "477", "812"], Vigo: [84, "Terre Haute", "West Terre Haute", "478", "812"]
+  Bartholomew: [3, "Columbus", "Hope", "472", "812"], Cass: [9, "Logansport", "Royal Center", "469", "574"],
+  Clark: [10, "Jeffersonville", "Clarksville", "471", "812"], Clinton: [12, "Frankfort", "Rossville", "460", "765"],
+  Delaware: [18, "Muncie", "Yorktown", "473", "765"], Dubois: [19, "Jasper", "Huntingburg", "475", "812"],
+  Elkhart: [20, "Elkhart", "Goshen", "465", "574"], Floyd: [22, "New Albany", "Georgetown", "471", "812"],
+  Grant: [27, "Marion", "Gas City", "469", "765"], Hamilton: [29, "Carmel", "Fishers", "460", "317"],
+  Hancock: [30, "Greenfield", "McCordsville", "461", "317"], Hendricks: [32, "Plainfield", "Avon", "461", "317"],
+  Howard: [34, "Kokomo", "Russiaville", "469", "765"], Johnson: [41, "Greenwood", "Franklin", "461", "317"],
+  Kosciusko: [43, "Warsaw", "Winona Lake", "465", "574"], Lake: [45, "Merrillville", "Crown Point", "464", "219"],
+  LaPorte: [46, "Michigan City", "La Porte", "463", "219"], Madison: [48, "Anderson", "Elwood", "460", "765"],
+  Marion: [49, "Indianapolis", "Beech Grove", "462", "317"], Monroe: [53, "Bloomington", "Ellettsville", "474", "812"],
+  Morgan: [55, "Martinsville", "Mooresville", "461", "765"], Noble: [57, "Kendallville", "Ligonier", "467", "260"],
+  Porter: [64, "Valparaiso", "Portage", "463", "219"], "St. Joseph": [71, "South Bend", "Mishawaka", "466", "574"],
+  Tippecanoe: [79, "Lafayette", "West Lafayette", "479", "765"], Vanderburgh: [82, "Evansville", "Darmstadt", "477", "812"],
+  Vigo: [84, "Terre Haute", "West Terre Haute", "478", "812"], Wayne: [89, "Richmond", "Cambridge City", "473", "765"]
 };
 const COUNTY_NO = Object.fromEntries(Object.entries(COUNTIES).map(([k, v]) => [k, v[0]]));
 /* Places the sources name beyond a county's two cities, and what each becomes in a copy. */
@@ -358,13 +372,17 @@ function makeCopy(vid, seed, tpl) {
   tcf.forEach((x) => conf.push({ filing_id: vid, question_id: x.question_id, row_index: x.row_index, value: transform(x.question_id, x.value) }));
   return r;
 }
-for (let i = 1; i <= COUNT; i++) makeCopy("x" + String(i).padStart(4, "0"), "variant:" + i, templates[(i - 1) % templates.length]);
+/* A copy moves to another county, so a source filing whose county was left blank is not copied. */
+const withCounty = new Set(texts.filter((x) => x.question_id === "county" && x.value.trim()).map((x) => x.filing_id));
+const copyable = templates.filter((t) => withCounty.has(t.filing_id));
+if ((COUNT || ABANDONED) && !copyable.length) throw new Error("no source filing with a county to copy");
+for (let i = 1; i <= COUNT; i++) makeCopy("x" + String(i).padStart(4, "0"), "variant:" + i, copyable[(i - 1) % copyable.length]);
 /* Abandoned petitions: copies from the other end of the list, so they differ from the first copies. */
 const STOP_WEIGHT = { inc: 5, relief: 3, rname: 2, raddr: 2, rdesc: 2, rcontact: 2, pubAddr: 2, phome: 2, hhPeople: 2, caseRecords: 2, acts: 2 };
 const abandonedCopies = [];
 for (let i = 1; i <= ABANDONED; i++) {
   const vid = "a" + String(i).padStart(4, "0");
-  const r = makeCopy(vid, "abandoned:" + i, templates[templates.length - 1 - ((i - 1) % templates.length)]);
+  const r = makeCopy(vid, "abandoned:" + i, copyable[copyable.length - 1 - ((i - 1) % copyable.length)]);
   NOT_FILINGS.add(vid);
   abandonedCopies.push({ vid, r });
 }
@@ -410,7 +428,10 @@ const blocked = new Set(real.filter((f) => Object.values(P.reqs(answersOf(f.key,
 const settled = real.filter((f) => newest - Date.parse(f.submitted_at) >= DAY);   /* a clerk has had a day */
 const returned = new Set(weightedPick(settled, Math.round(real.length * 0.10), (f) => (blocked.has(f.key) ? 4 : 1), "returned").map((f) => f.key));
 const reviewing = new Set(weightedPick(settled.filter((f) => !returned.has(f.key)), Math.round(real.length * 0.15), () => 1, "reviewing").map((f) => f.key));
-const pdf = new Set(weightedPick(real, Math.round(real.length * 0.15), () => 1, "route").map((f) => f.key));
+/* A route given in a source's filings.csv is kept; the rest of the 15% is drawn from the filings without one. */
+real.forEach((f) => { if (f.route && !["guided", "pdf_upload"].includes(f.route)) throw new Error("filing " + f.key + ": route must be guided or pdf_upload, not " + f.route); });
+const pinnedPdf = real.filter((f) => f.route === "pdf_upload").map((f) => f.key);
+const pdf = new Set(pinnedPdf.concat(weightedPick(real.filter((f) => !f.route), Math.max(0, Math.round(real.length * 0.15) - pinnedPdf.length), () => 1, "route").map((f) => f.key)));
 function addBusinessDays(iso, n) {
   const d = new Date(iso); d.setUTCHours(12, 0, 0, 0);
   while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6 !== 0) n--; }
@@ -418,11 +439,12 @@ function addBusinessDays(iso, n) {
 }
 const idOf = {};
 const outFilings = real.map((f, k) => {
-  const id = uuid("filing:" + f.key); idOf[f.key] = id;
+  /* A source id that is already a uuid is kept, so a source's own answer key still matches. */
+  const id = SOURCE_KEYS.has(f.key) && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(f.key) ? f.key : uuid("filing:" + f.key); idOf[f.key] = id;
   const county = countyOf[f.key];
-  if (!COUNTY_NO[county]) throw new Error("no county number for " + county);
+  if (county && !COUNTY_NO[county]) throw new Error("no county number for " + county);
   const sub = f.submitted_at;
-  const num = String(COUNTY_NO[county]).padStart(2, "0") + "D02-" + sub.slice(2, 4) + sub.slice(5, 7) + "-PO-" + String(4201 + k).padStart(6, "0");
+  const num = String(county ? COUNTY_NO[county] : 0).padStart(2, "0") + "D02-" + sub.slice(2, 4) + sub.slice(5, 7) + "-PO-" + String(4201 + k).padStart(6, "0");
   const status = returned.has(f.key) ? "returned" : reviewing.has(f.key) ? "reviewing" : "queued";
   const a = answersOf(f.key, choices, conf.concat(texts));
   return {

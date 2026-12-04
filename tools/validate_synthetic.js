@@ -13,14 +13,22 @@
      records      record numbers above 0 only on repeatable questions; one option per single-choice answer
      branches     no answer to a page the petition would not have shown, given the filing's other answers
      leaks        a confidential address, phone, email or SSN typed again into a public answer
+     incidents    a name or place in inc.what or inc.place that none of the filing's other answers has, and
+                  that the data ties to something else: a name from another filing's name fields, a city
+                  found only in addresses from other counties, or another county ("Lake County"). Made for
+                  generated copies, where a name or place changed elsewhere can survive in the story.
+                  Accents and case are ignored, so "Hector" matches "Héctor".
 
-   Run: node tools/validate_synthetic.js [folder]     (default data/synthetic; exit 1 if any error) */
+   Run: node tools/validate_synthetic.js [folder] [--all]
+        (default data/synthetic; --all lists every example, not three; exit 1 if any error) */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const DIR = path.resolve(process.argv[2] || path.join(ROOT, "data/synthetic"));
+const ARGS = process.argv.slice(2);
+const ALL = ARGS.includes("--all");
+const DIR = path.resolve(ARGS.find((a) => !a.startsWith("--")) || path.join(ROOT, "data/synthetic"));
 
 /* ---------------------------------------------------------------- reading files */
 
@@ -107,7 +115,7 @@ function loadCodebook() {
     if (!questions[r.question_id]) {
       questions[r.question_id] = {
         id: r.question_id, type: r.answer_type, repeatable: r.repeatable === "true",
-        confidential: r.confidential === "true", redact: r.redact_as || null
+        confidential: r.confidential === "true", redact: r.redact_as || null, free: r.free_text === "true"
       };
     }
     if (r.option_id) options[r.option_id] = { id: r.option_id, question: r.question_id, code: r.option_code };
@@ -157,7 +165,7 @@ function report(level, file, check, message, line, example) {
   if (!findings.has(key)) findings.set(key, { level, file, check, message, lines: [], examples: [] });
   const f = findings.get(key);
   if (line != null) f.lines.push(line);
-  if (example != null && f.examples.length < 3 && !f.examples.includes(example)) f.examples.push(example);
+  if (example != null && (ALL || f.examples.length < 3) && !f.examples.includes(example)) f.examples.push(example);
 }
 
 /* ---------------------------------------------------------------- the checks */
@@ -168,6 +176,7 @@ const pageOf = loadPages();
 
 if (!fs.existsSync(DIR)) { console.log("FAIL no folder " + DIR); process.exit(1); }
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".csv")).sort();
+if (!files.length) { console.log("FAIL no CSV files in " + DIR); process.exit(1); }
 const data = {};
 files.forEach((f) => { data[f] = parseCsv(fs.readFileSync(path.join(DIR, f), "utf8")); });
 
@@ -319,9 +328,75 @@ for (const [id, f] of byFiling) {
   });
 }
 
+/* ---------------------------------------------------------------- incidents: names and places */
+
+/* Compared without accents or case. */
+const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const byLength = (a, b) => b.length - a.length || (a < b ? -1 : 1);
+/* Capitalised words that are not names, and name particles. */
+const NOT_A_NAME = new Set(["jr", "sr", "mr", "mrs", "ms", "dr", "del", "los", "las", "van", "von", "der",
+  "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
+  "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]);
+const nameTokens = (s) => (s.match(/\p{Lu}[\p{L}'’-]*\p{L}/gu) || [])
+  .map((t) => ({ shown: t.replace(/['’]s$/, ""), key: fold(t.replace(/['’]s$/, "")) }))
+  .filter((t) => t.key.length >= 3 && !NOT_A_NAME.has(t.key));
+/* "..., Goshen, IN 46526" -> goshen */
+const citiesOf = (s) => [...s.matchAll(/(?:^|,)\s*(\p{Lu}[^,\d]*?)\s*,\s*(?:IN|Indiana)\b/gu)].map((m) => fold(m[1]));
+const NAME_FIELDS = new Set(Object.values(book.questions).filter((q) => ["PETITIONER", "RESPONDENT", "PERSON"].includes(q.redact) && !q.free).map((q) => q.id));
+const INCIDENT = new Set(["inc.what", "inc.place"]);
+
+const countyOfFiling = new Map(), nameOwners = new Map(), cityCounties = new Map(), countyNames = new Set();
+for (const [id, f] of byFiling) {
+  const c = f.texts.find((t) => t.q.id === "county");
+  const county = c ? fold(c.r.value.trim()) : "";
+  countyOfFiling.set(id, county);
+  if (county) countyNames.add(county);
+  f.texts.forEach(({ r, q }) => {
+    if (NAME_FIELDS.has(q.id)) nameTokens(r.value).forEach((t) => { if (!nameOwners.has(t.key)) nameOwners.set(t.key, new Set()); nameOwners.get(t.key).add(id); });
+    if (q.redact === "ADDRESS") citiesOf(r.value).forEach((city) => { if (!cityCounties.has(city)) cityCounties.set(city, new Set()); cityCounties.get(city).add(county); });
+  });
+}
+/* Longest first, so "west lafayette" is taken before "lafayette" and "marion county" before "marion". */
+const COUNTY_RE = countyNames.size ? new RegExp("(?<!\\p{L})(" + [...countyNames].sort(byLength).map(escRe).join("|") + ") county(?!\\p{L})", "gu") : null;
+const CITY_RE = cityCounties.size ? new RegExp("(?<!\\p{L})(" + [...cityCounties.keys()].sort(byLength).map(escRe).join("|") + ")(?!\\p{L})", "gu") : null;
+const PLACE_WORDS = new Set([...countyNames, ...cityCounties.keys()].flatMap((p) => p.split(/\s+/)));
+function placesIn(text) {
+  let t = fold(text);
+  const counties = [], cities = [];
+  if (COUNTY_RE) t = t.replace(COUNTY_RE, (m, c) => { counties.push(c); return " ".repeat(m.length); });
+  if (CITY_RE) t.replace(CITY_RE, (m) => { cities.push(m); return m; });
+  return { counties, cities };
+}
+
+for (const [id, f] of byFiling) {
+  const own = f.texts.filter((t) => !INCIDENT.has(t.q.id));
+  const ownNames = new Set(own.flatMap((t) => nameTokens(t.r.value).map((x) => x.key)));
+  const ownCities = new Set(), ownCounties = new Set([countyOfFiling.get(id)]);
+  own.forEach((t) => { const p = placesIn(t.r.value); p.cities.forEach((c) => ownCities.add(c)); p.counties.forEach((c) => ownCounties.add(c)); });
+  f.texts.filter((t) => INCIDENT.has(t.q.id)).forEach(({ r, q }) => {
+    const where = "filing " + id + ", " + q.id + (r.record_no && r.record_no !== "0" ? " #" + r.record_no : "") + ": ";
+    const seen = new Set();
+    nameTokens(r.value).forEach((t) => {
+      if (seen.has(t.key) || ownNames.has(t.key) || PLACE_WORDS.has(t.key) || !nameOwners.has(t.key)) return;
+      seen.add(t.key);
+      report("warn", "answer_text.csv", "incidents", "a name in an incident is in no other answer of this filing, and is a name in another filing", r._line, where + "\"" + t.shown + "\"");
+    });
+    const p = placesIn(r.value);
+    [...new Set(p.cities)].forEach((c) => {
+      if (ownCities.has(c) || (cityCounties.get(c) || new Set()).has(countyOfFiling.get(id))) return;
+      report("warn", "answer_text.csv", "incidents", "a city in an incident is in no other answer of this filing, and its addresses are in other counties", r._line, where + c);
+    });
+    [...new Set(p.counties)].forEach((c) => {
+      if (ownCounties.has(c)) return;
+      report("warn", "answer_text.csv", "incidents", "another county is named in an incident and nowhere else in this filing", r._line, where + c + " county (filed in " + (countyOfFiling.get(id) || "no county") + ")");
+    });
+  });
+}
+
 /* ---------------------------------------------------------------- report */
 
-const order = ["columns", "types", "allowed", "keys", "codebook", "confidential", "records", "branches", "leaks"];
+const order = ["columns", "types", "allowed", "keys", "codebook", "confidential", "records", "branches", "leaks", "incidents"];
 const all = [...findings.values()].sort((x, y) => (x.level === y.level ? 0 : x.level === "error" ? -1 : 1) || order.indexOf(x.check) - order.indexOf(y.check) || (x.file < y.file ? -1 : 1));
 const span = (ls) => { const u = [...new Set(ls)].sort((p, q) => p - q); return u.length > 8 ? u.slice(0, 8).join(", ") + " ... (" + u.length + " rows)" : u.join(", "); };
 console.log("Checked " + files.join(", ") + " in " + path.relative(ROOT, DIR) + " against db/schema.sql and db/codebook.csv\n");
