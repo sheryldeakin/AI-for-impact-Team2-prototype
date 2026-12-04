@@ -22,9 +22,9 @@ var STEP = {}; P.STEPS.forEach(function (s) { STEP[s.id] = s; });
 /* A petition with nothing missing. Each case below breaks one thing in it. */
 function base() {
   return {
-    county: "Marion", facts: ["hurt", "repeat"], reason: "dv", pname: "Ann Doe", notify: "no", others: "no", nonProt: "no",
-    rname: "Bob Doe", rdob: "01/01/1980", raddr: "1 Main St", rel: ["spouse"], hasCases: "no", school: "no",
-    inc: [{ date: "1 Jan 2026", place: "home", what: "He hit me", present: "Me" }], relief: [], pubAddr: "PO Box 1", basis: "personal", signName: "Ann Doe", signDate: "01/02/2026"
+    county: "Marion", filedBecause: ["me"], facts: ["hurt", "repeat"], reason: "dv", pname: "Ann Doe", phome: "2 Elm St", notify: "no", others: "no", nonProt: "no",
+    rname: "Bob Doe", rdob: "01/01/1980", raddr: "1 Main St", rel: ["spouse"], hasCases: "no", school: "no", acts: ["caused"],
+    inc: [{ date: "1 Jan 2026", place: "home", what: "He hit me", present: "Me" }], relief: [], pubAddr: "PO Box 1", basis: "personal", understand: ["ok"], signName: "Ann Doe", signDate: "01/02/2026"
   };
 }
 function mod(fn) { var a = base(); fn(a); return a; }
@@ -64,8 +64,17 @@ var CASES = [
   ["more than five places for the order", mod(function (a) { a.agencies = []; for (var i = 0; i < 6; i++) a.agencies.push({ place: "C" + i }); }), "agencies", "narrow"],
   ["no public mailing address", mod(function (a) { a.pubAddr = ""; }), "pubAddr", "block"],
   ["told by others, no affidavits", mod(function (a) { a.basis = "belief"; a.affiants = [{}]; }), "affiants", "block"],
-  ["not signed", mod(function (a) { a.signDate = ""; }), "signature", "block"]
+  ["not signed", mod(function (a) { a.signDate = ""; }), "signature", "block"],
+  ["no reason for filing in this county", mod(function (a) { a.filedBecause = []; }), "filedBecause"],
+  ["no kind of order chosen", mod(function (a) { a.reason = ""; }), "reason", undefined, "No kind of order"],
+  ["no home address", mod(function (a) { a.phome = "  "; }), "phome"],
+  ["asked to be notified, no method chosen", mod(function (a) { a.notify = "yes"; }), "notifyMethod", undefined, "no method"],
+  ["no relationship answer", mod(function (a) { a.rel = []; }), "rel", undefined, "None of these"],
+  ["no act chosen", mod(function (a) { a.acts = []; }), "acts"],
+  ["how you know is not answered", mod(function (a) { a.basis = ""; }), "basis"],
+  ["the confirmation is not ticked", mod(function (a) { delete a.understand; }), "understand"]
 ];
+eq(P.reqs(mod(function (a) { a.rel = []; })).rel.length, 1, "no relationship answer on a domestic violence petition: one message, not also the qualifying-relationship one");
 CASES.forEach(function (c) {
   var R = P.reqs(c[1]), got = R[c[2]];
   check(!!got, c[0] + ": raises a requirement on " + c[2] + " (got " + JSON.stringify(Object.keys(R)) + ")");
@@ -95,6 +104,12 @@ none("exactly five places", mod(function (a) { a.agencies = []; for (var i = 0; 
 none("an indefinite order with a conviction", mod(function (a) { a.relief = ["indefinite"]; a.rel = ["spouse", "conviction"]; a.convCause = "49D01"; a.convDate = "2019"; }), "relief");
 none("harassment with repeated contact", mod(function (a) { a.reason = "harassment"; a.facts = ["repeat"]; }), "reason");
 none("domestic violence through a relationship that qualifies", mod(function (a) { a.rel = ["dating"]; }), "rel");
+none("notify yes with a method chosen", mod(function (a) { a.notify = "yes"; a.notifyMethod = "text"; a.pcell = "555"; }), "notifyMethod");
+none("notify no and no method", mod(function (a) { a.notify = "no"; delete a.notifyMethod; }), "notifyMethod");
+none("only None of these chosen on a stalking petition", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.rel = ["none"]; }), "rel");
+none("told by others, with an affidavit", mod(function (a) { a.basis = "belief"; a.affiants = [{ name: "Kim Doe" }]; }), "basis");
+none("one reason for filing in this county is enough", mod(function (a) { a.filedBecause = ["incident"]; }), "filedBecause");
+none("one act is enough", mod(function (a) { a.acts = ["harass"]; }), "acts");
 none("a stalking petition needs no family relationship", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.rel = ["none"]; a.inc.push({ date: "d", place: "p", what: "x", present: "Me" }); }), "rel");
 
 /* A requirement may name only a step that exists, and only a quotation the page holds. */

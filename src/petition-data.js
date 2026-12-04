@@ -390,11 +390,15 @@ window.PETITION3 = (function () {
     const hasA = (k, v) => (a[k] || []).includes(v);
     const filledRecs = k => (a[k] || []).filter(r => Object.values(r || {}).some(v => String(v || '').trim()));
     if (!t('county')) add('county', { level: 'block', text: 'The petition names the county where it is filed.', quote: 'county' });
+    if (!(a.filedBecause || []).length) add('filedBecause', { text: 'No reason for filing in this county is chosen.', quote: 'specific' });
     const reason = a.reason;
+    if (!reason) add('reason', { text: 'No kind of order is chosen. Each kind has its own legal definition.', quote: 'detail' });
     if (reason === 'stalking' && !hasA('facts', 'repeat')) add('reason', { text: 'Stalking requires a course of conduct, meaning two or more incidents. None of your answers to the previous question describe repeated conduct.', quote: 'course' });
     if (reason === 'harassment' && !hasA('facts', 'repeat')) add('reason', { text: 'Harassment requires repeated or continuing impermissible contact. None of your answers to the previous question describe repeated contact.', quote: 'harassment' });
     if (reason === 'dv' && !['hurt', 'fear', 'sexual', 'animal'].some(v => hasA('facts', v))) add('reason', { text: 'Domestic or family violence requires one of the listed acts. None of your answers to the previous question match one.', quote: 'dvDef' });
     if (!t('pname')) add('pname', { level: 'block', text: 'Your name is required on the petition.', quote: 'names' });
+    if (!t('phome')) add('phome', { text: 'No home address is given. It goes on the confidential form.', quote: 'confAddr' });
+    if (a.notify === 'yes' && !a.notifyMethod) add('notifyMethod', { text: 'You asked to be notified, and no method is chosen.', quote: 'notifyMatch' });
     if (a.notify === 'yes' && a.notifyMethod === 'email' && !t('privEmail')) add('notifyMethod', { text: 'You chose email, and no private email is given.', quote: 'notifyMatch' });
     if (a.notify === 'yes' && a.notifyMethod === 'text' && !t('pcell')) add('notifyMethod', { text: 'You chose text, and no cell number is given.', quote: 'notifyMatch' });
     const hh = filledRecs('hhPeople');
@@ -410,10 +414,12 @@ window.PETITION3 = (function () {
     if (!t('rdob') && !t('rssn')) add('rssn', { level: 'narrow', text: 'Without their date of birth or Social Security number, the order cannot be entered into the national registry.', quote: 'registry' });
     if (!t('raddr')) add('raddr', { level: 'narrow', text: 'Without their current address they may not be served.', quote: 'service' });
     const rel = (a.rel || []).filter(v => v !== 'none' && v !== 'conviction');
-    if (reason === 'dv' && rel.length === 0) add('rel', { text: 'Domestic or family violence requires the respondent to be a family or household member. None of the relationships you chose qualify.', quote: 'dvDef' });
+    if (!(a.rel || []).length) add('rel', { text: 'No answer is chosen. If none of these is true, choose “None of these”.', quote: 'specific' });
+    else if (reason === 'dv' && rel.length === 0) add('rel', { text: 'Domestic or family violence requires the respondent to be a family or household member. None of the relationships you chose qualify.', quote: 'dvDef' });
     if (hasA('rel', 'conviction') && !(t('convCause') && t('convDate'))) add('conv', { text: 'The cause number and date of conviction are not both given.', quote: 'convInfo' });
     if (a.hasCases === 'yes' && filledRecs('caseRecords').length === 0) add('caseRecords', { text: 'The petition asks for information about every case involving them, you, or a child you share.', quote: 'cases' });
     if (a.school === 'yes' && !(t('schoolName') && t('schoolCorp'))) add('schoolInfo', { text: 'The school and its school corporation are not both given.', quote: 'cases' });
+    if (!(a.acts || []).length) add('acts', { text: 'No act is chosen.', quote: 'denyDefs' });
     const inc = a.inc || [];
     const filled = inc.filter(i => (i.what || '').trim());
     inc.forEach((i, idx) => {
@@ -430,7 +436,9 @@ window.PETITION3 = (function () {
     if ((a.relief || []).includes('firearmsSurrender') && filledRecs('firearms').length === 0) add('firearms', { text: 'No items are listed.', quote: 'firearmsList' });
     if (filledRecs('agencies').length > 5) add('agencies', { level: 'narrow', text: 'Only the first five places appear on the confidential form. Observed in the portal, 26 October 2026; not stated in the court documents.', quote: null });
     if (!t('pubAddr')) add('pubAddr', { level: 'block', text: 'A public mailing address is required if you have no attorney.', quote: 'pubAddrFill' });
+    if (!a.basis) add('basis', { text: 'Not answered. The petition asks whether you know this yourself or were told it.', quote: 'beliefAff' });
     if (a.basis === 'belief' && filledRecs('affiants').length === 0) add('affiants', { level: 'block', text: 'A petition made only on information and belief must attach affidavits.', quote: 'beliefAff' });
+    if (!hasA('understand', 'ok')) add('understand', { text: 'The petition asks you to confirm this before you sign, and it is not ticked.', quote: 'failAppear' });
     if (!(t('signName') && t('signDate'))) add('signature', { level: 'block', text: 'The petition is not yet signed and dated.', quote: 'sign' });
     return R;
   }
