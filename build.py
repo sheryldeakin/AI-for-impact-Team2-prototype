@@ -399,7 +399,7 @@ def main():
     parts.append("window.DB_CONFIG = " + json.dumps(cfg) + ";")
     # A simpler version of each court quotation, written ahead of time; the switch in the section bar shows it or the exact words.
     parts.append("window.PLAIN = " + read(os.path.join(SRC, "plain.json")) + ";")
-    for name in ("guide.js", "terms.js", "catalog.js", "inputs.js", "twoways.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "queue.js", "results.js", "app.js", "tour.js"):
+    for name in ("guide.js", "terms.js", "catalog.js", "inputs.js", "twoways.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "queue.js", "results.js", "demo-levels.js", "app.js", "tour.js"):
         parts.append(read(os.path.join(SRC, name)))
     style = "\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css"))
     page = read(os.path.join(SRC, "shell.html"))

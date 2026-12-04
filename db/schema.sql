@@ -592,7 +592,7 @@ select coalesce(source, 'all')                                              as s
        count(*)                                                             as runs,
        count(*) filter (where completed)                                    as completed,
        count(*) filter (where not completed)                                as stopped_early,
-       round(100.0 * count(*) filter (where completed) / count(*))          as completion_rate_pct,
+       round(100.0 * count(*) filter (where completed) / nullif(count(*), 0)) as completion_rate_pct,
        round(avg(seconds_spent) filter (where completed))                   as avg_seconds_to_complete,
        round(avg(seconds_spent) filter (where completed) / 60.0, 1)         as avg_minutes_to_complete,
        round(sum(incident_words)::numeric / nullif(sum(incident_count), 0)) as avg_words_per_incident,

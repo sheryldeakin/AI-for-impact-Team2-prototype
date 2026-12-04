@@ -420,11 +420,13 @@
     TABBED.forEach(function (k) { document.querySelector(".bl-" + k).removeAttribute("aria-current"); });
     document.getElementById("who").textContent = "Signed in as " + ROLES[r].who;
     show(r === "clerk" ? "clerk" : (wired ? "track" : "prep"));
-    if (r === "clerk") queue.load();
+    if (r === "clerk") { demoLevels.load(); queue.load(); }
   }
   /* The clerk's filing queue (queue.js): the sample filings in the database, loaded on entering as the clerk.
      Off in the test mode (?controls=1) and during a walkthrough (?tour=), whose stops are placed on the page as it was. */
   var queue = QUEUE.create({ root: document.getElementById("clerk-queue"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
+  /* The security levels demo (demo-levels.js), above the queue, with the same switches. */
+  var demoLevels = DEMO_LEVELS.create({ root: document.getElementById("demo-levels"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-anon").addEventListener("click", function () { enter("filer"); });
   document.getElementById("si-back").addEventListener("click", goHome);
