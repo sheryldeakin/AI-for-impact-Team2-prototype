@@ -95,7 +95,7 @@ The guide refuses in the right places. Where it falls short is what happens arou
 - It informs and does not block: "You can still submit; the judge reviews the petition as filed." ([petition-data.js:329](../src/petition-data.js#L329)).
 
 **What's missing**
-- **No check for a confidential address typed into a public field.** A home address typed into the incident place, stay-away address or mailing address isn't caught. The synthetic data shows this happens often: 104 rows in `data/synthetic_v3`.
+- **No check for a confidential address typed into a public field.** A home address typed into the incident place, stay-away address or mailing address isn't caught. The synthetic data shows this happens often: 164 rows in `data/synthetic_v3`.
 - **People can't read their forms before submitting.** The documents step says the preview "is not in this version" ([prepare.js:170](../src/prepare.js#L170)).
 
 ## 5. Explains what happens after submitting, with deadlines: DOES IT
