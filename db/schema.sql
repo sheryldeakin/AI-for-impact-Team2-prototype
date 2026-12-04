@@ -213,7 +213,9 @@ create trigger right_table before insert or update on confidential_text
 create table form_quality (
   filing_id      uuid not null references filings(id) on delete cascade,
   step_id        text not null references steps(id),
-  result         text not null check (result in ('answered', 'blank', 'dont_know', 'skipped', 'not_shown')),
+  -- 'not_sure' is an answered page the filer marked "I'm not sure about this answer": different from
+  -- 'dont_know' (no answer, said so) and from 'blank' (no answer, nothing said, so possibly missed).
+  result         text not null check (result in ('answered', 'not_sure', 'blank', 'dont_know', 'skipped', 'not_shown')),
   failed_check   boolean not null default false, -- a requirement on this page was not met at submit
   times_changed  smallint not null default 0,
   times_back     smallint not null default 0,
@@ -333,6 +335,8 @@ $$;
 
 -- Replaces, in one piece of text:
 --   1. every identifying value this filing gave anywhere in the petition, whole, longest first;
+--      (a person's first, middle and last names are separate answers; names side by side with the same
+--      label collapse to one label, so "Ann Lee Doe" becomes [PETITIONER], not three);
 --   2. each capitalised word of a person's name (3 letters or more). A word in more than one
 --      person's name, such as a shared family name, becomes [PERSON], unless only the respondent or
 --      only the petitioner has it among the two of them: "Rohan" in both the respondent's name and the
@@ -403,6 +407,8 @@ begin
   loop
     t := regexp_replace(t, '\m' || r.w || '\M', '[' || r.lbl || ']', 'gi');
   end loop;
+  -- a first and last name side by side (each is its own answer) come out as one label, not two
+  t := regexp_replace(t, '(\[([A-Z ]+)\])(\s+\[\2\])+', '\1', 'g');
   t := regexp_replace(t, '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[EMAIL]', 'g');
   t := regexp_replace(t, '\m\d{3}-\d{2}-\d{4}\M', '[SSN]', 'g');
   t := regexp_replace(t, '\m\d{2}[A-Z]\d{2}-\d{4}-[A-Z]{2}-\d{6}\M', '[CASE NUMBER]', 'g');
@@ -559,6 +565,7 @@ select step_id, section_id, title,
        shown between 1 and 9                                     as fewer_than_10,
        case when shown >= 10 then blank end                      as blank,
        case when shown >= 10 then dont_know end                  as dont_know,
+       case when shown >= 10 then not_sure end                   as not_sure,
        case when shown >= 10 then failed_check end               as failed_check,
        case when shown >= 10 then median_seconds end             as median_seconds,
        case when shown >= 10 then avg_words end                  as avg_words
@@ -567,6 +574,7 @@ from (
          count(f.step_id) filter (where f.result <> 'not_shown')       as shown,
          count(*) filter (where f.result = 'blank')                    as blank,
          count(*) filter (where f.result = 'dont_know')                as dont_know,
+         count(*) filter (where f.result = 'not_sure')                 as not_sure,
          count(*) filter (where f.failed_check)                        as failed_check,
          percentile_cont(0.5) within group (order by f.seconds_spent)  as median_seconds,
          round(avg(f.word_count))                                      as avg_words
@@ -584,7 +592,7 @@ select coalesce(source, 'all')                                              as s
        count(*)                                                             as runs,
        count(*) filter (where completed)                                    as completed,
        count(*) filter (where not completed)                                as stopped_early,
-       round(100.0 * count(*) filter (where completed) / count(*))          as completion_rate_pct,
+       round(100.0 * count(*) filter (where completed) / nullif(count(*), 0)) as completion_rate_pct,
        round(avg(seconds_spent) filter (where completed))                   as avg_seconds_to_complete,
        round(avg(seconds_spent) filter (where completed) / 60.0, 1)         as avg_minutes_to_complete,
        round(sum(incident_words)::numeric / nullif(sum(incident_count), 0)) as avg_words_per_incident,

@@ -19,7 +19,7 @@
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   /* The kinds of answer (inputs.js). A test that loads this file alone gets fields with no kind. */
-  var IN = root.INPUTS || { attrs: function () { return {}; }, note: function () { return ""; }, format: function (k, v) { return v; }, tidyAddress: function (v) { return { text: v, missing: [] }; }, hasPick: function () { return false; }, togglePick: function (v) { return v; } };
+  var IN = root.INPUTS || { attrs: function () { return {}; }, note: function () { return ""; }, format: function (k, v) { return v; }, hasPick: function () { return false; }, togglePick: function (v) { return v; } };
 
   /* Which options carry an "Explain" button, and the stored question each one asks. */
   var OPTION_HELP = {
@@ -52,8 +52,12 @@
 
   function create(opts) {
     var P = opts.P, el = opts.root, urls = opts.urls || {}, icons = opts.icons || {}, ask = opts.onAsk, sectionHook = opts.onSection, submitHook = opts.onSubmit, openGuide = opts.onOpenGuide || function () {};
-    var a, stepId, attempted, touched, submitted, unknown, incAt, paused;
-    function reset() { a = { inc: [{ date: "", place: "", what: "", present: "" }] }; stepId = P.STEPS[0].id; attempted = {}; touched = {}; unknown = {}; submitted = false; incAt = { i: 0, j: 0 }; paused = false; }
+    /* Three different things can be true of a question with no firm answer, and the review keeps them apart:
+       unknown  the person pressed "I don't know yet" (no answer, and they said so);
+       unsure   the person answered and ticked "I'm not sure about this answer";
+       neither  left blank, which may be on purpose or may be a question they missed. */
+    var a, stepId, attempted, touched, submitted, unknown, unsure, skipped, incAt, paused;
+    function reset() { a = { inc: [{ date: "", place: "", what: "", present: "" }] }; stepId = P.STEPS[0].id; attempted = {}; touched = {}; unknown = {}; unsure = {}; skipped = {}; submitted = false; incAt = { i: 0, j: 0 }; paused = false; }
     reset();
 
     /* The incidents step asks about one incident at a time, in four short questions. The petition has one
@@ -235,10 +239,28 @@
     }
 
     /* The review lists every unmet requirement, grouped by section, with a way back to the question. */
+    /* The tick that says an answer may be wrong. It is offered on every question a person answers, and never
+       on the opening page or the review, documents and submitted pages. */
+    function asksSomething(s, i) { return i > 0 && SPECIAL.indexOf(s.field.type) < 0 && s.field.type !== "ready"; }
+    function unsureHtml(s, i) {
+      if (!asksSomething(s, i)) return "";
+      /* A press-on, press-off button, not a checkbox: on this page a checkbox is always one of the answers. */
+      return '<button type="button" class="unsure' + (unsure[s.id] ? " on" : "") + '" data-unsure="1" aria-pressed="' + (unsure[s.id] ? "true" : "false") + '"><i aria-hidden="true"></i><span>I’m not sure about this answer</span></button>';
+    }
+    function pointerList(list) {
+      return '<ul class="reqs">' + list.map(function (s) {
+        return '<li class="warn"><b>' + esc(s.title) + '</b><button type="button" class="link" data-go="' + esc(s.id) + '">Go to question</button></li>';
+      }).join("") + "</ul>";
+    }
     function reviewHtml() {
       var R = P.reqs(a), steps = visible(), groups = [];
+      var asked = steps.filter(function (s, i) { return asksSomething(s, i); });
+      var us = asked.filter(function (s) { return unsure[s.id] && answered(s); });
+      var bl = asked.filter(function (s) { return !answered(s) && !unknown[s.id]; });
+      var usHtml = us.length ? '<div class="rv-g" data-rv="unsure"><div class="rv-h"><b>Answers you marked “not sure”</b></div>' + pointerList(us) + "</div>" : "";
+      var blHtml = bl.length ? '<div class="rv-g" data-rv="blank"><div class="rv-h"><b>Questions left blank</b></div><p class="note">You may have skipped these on purpose, or missed them.</p>' + pointerList(bl) + "</div>" : "";
       var dk = steps.filter(function (s) { return unknown[s.id] && !answered(s); });
-      var dkHtml = dk.length ? '<div class="rv-g"><div class="rv-h"><b>Questions you marked “I don’t know yet”</b></div><p class="note">Find these out before you file. The court’s requirement for each, where the forms give one, is listed below.</p><ul class="reqs">' + dk.map(function (s) {
+      var dkHtml = dk.length ? '<div class="rv-g" data-rv="unknown"><div class="rv-h"><b>Questions you marked “I don’t know yet”</b></div><p class="note">Find these out before you file. The court’s requirement for each, where the forms give one, is listed below.</p><ul class="reqs">' + dk.map(function (s) {
         return '<li class="warn"><b>' + esc(s.title) + '</b><button type="button" class="link" data-go="' + esc(s.id) + '">Go to question</button></li>';
       }).join("") + "</ul></div>" : "";
       P.SECTIONS.forEach(function (name, sec) {
@@ -246,6 +268,7 @@
         steps.forEach(function (s) { if (s.section === sec && R[s.id]) R[s.id].forEach(function (r) { items.push({ s: s, r: r }); }); });
         if (items.length) groups.push({ name: name, items: items });
       });
+      dkHtml = usHtml + dkHtml + blHtml;
       if (!groups.length) return dkHtml + '<p class="note">Every requirement this flow checks is met.</p>';
       var total = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
       var sum = '<p class="rv-sum"><b>' + total + "</b><span>" + (total === 1 ? "requirement not met" : "requirements not met") + " in " + esc(groups.map(function (g) { return g.name; }).join(", ")) + ".</span></p>";
@@ -297,7 +320,7 @@
       }
       return '<div class="nav"><button type="button" class="btn ghost" data-nav="back"' + (i === 0 ? " disabled" : "") + ">Back</button>" +
         '<span class="nav-r">' + (canSkip ? '<button type="button" class="link" data-nav="skip">Skip for now</button>' : "") +
-        (!s.optional && !last && i > 0 && !answered(s) && !special && !unknown[s.id] ? '<button type="button" class="link" data-nav="unknown">I don’t know yet</button>' : "") +
+        (!last && i > 0 && !answered(s) && !special && !unknown[s.id] ? '<button type="button" class="link" data-nav="unknown">I don’t know yet</button>' : "") +
         (s.field.type === "submitted" || last ? "" : '<button type="button" class="btn" data-nav="' + (s.field.type === "documents" ? "submit" : "next") + '"' + (ok ? "" : " disabled") + ">" + label + "</button>") + "</span></div>";
     }
 
@@ -381,7 +404,7 @@
         (chips ? '<div class="askrow"><span class="ask-l">Ask the guide:</span>' + chips + "</div>" : "") +
         (s.notice && !isInc ? '<div class="callout"><span>' + esc(s.notice.text) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
         explain + banner +
-        '<div class="body">' + field(s) + "</div>" + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
+        '<div class="body">' + field(s) + "</div>" + unsureHtml(s, i) + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
         '<div id="nav-slot">' + navHtml(s, i, v) + "</div>" +
         '<p class="ask-foot">Questions? <button type="button" class="link" data-openguide="1">Ask about this step</button>, or contact your county clerk’s office about where and how to file. Court staff cannot give legal advice.</p></section>';
       if (sectionHook) sectionHook(s.section, s);
@@ -413,42 +436,21 @@
       store(t);
       /* A note about the answer's shape goes away as soon as the answer is being changed. */
       if (t.dataset.as) { var n = t.closest(".fld").querySelector(".fmt"); if (n && n.firstChild) n.textContent = ""; }
-      /* The tidied address is offered once the typing has stopped, while the person is still in the
-         field. Offering it only on the way out would move the Next button as it is being pressed. */
-      if (t.dataset.as === "address") { clearTimeout(idle); idle = setTimeout(function () { if (document.activeElement === t) settle(t); }, 1200); }
       touch(); refreshDynamic();
     });
-    var idle = null;
 
     /* Leaving a field of a known kind: the answer is tidied (a phone number's brackets, a date's
        slashes, a county's capital letter), and a note is shown if it does not look like that kind
-       of answer. An address is never rewritten for the person: the tidied form is offered, and
-       they choose it or keep their own. */
+       of answer. */
     function settle(t) {
       var kind = t.dataset.as, slot = t.closest(".fld").querySelector(".fmt"); if (!kind || !slot) return;
       var spec = t.dataset.other ? { notSameAs: t.dataset.other, same: (P.STEPS.filter(function (s) { return s.id === t.dataset.f; })[0] || { field: {} }).field.same } : null;
-      if (kind === "address") {
-        var tidy = IN.tidyAddress(t.value), offer = t.tagName === "TEXTAREA" ? tidy.text : tidy.text.replace(/\n/g, ", ");
-        if (offer && offer !== t.value.trim() && t.dataset.kept !== t.value) {
-          slot.innerHTML = '<span class="fmt-offer"><span class="ql-t">The same address, tidied</span><span class="fmt-offer-a">' + esc(offer).replace(/\n/g, "<br>") + '</span><span class="fmt-offer-b"><button type="button" class="btn ghost sm" data-usefmt="1">Use this</button><button type="button" class="link" data-keepfmt="1">Keep what I typed</button></span>' +
-            "<span>This only tidies spacing, capitals and the ZIP code. It is not checked against a list of real addresses.</span></span>" + (tidy.missing.length ? "<span>" + esc(IN.note("address", t.value)) + "</span>" : "");
-          slot._offer = offer;
-          return;
-        }
-        slot.textContent = IN.note("address", t.value);
-        return;
-      }
       var tidied = IN.format(kind, t.value);
       if (tidied !== t.value) { t.value = tidied; store(t); refreshDynamic(); }
       slot.textContent = noteFor(kind, t.value, spec);
     }
     el.addEventListener("focusout", function (e) {
       var t = e.target; if (!t.dataset || !t.dataset.as) return;
-      /* Choosing "Use this" moves focus out of the field; the offer must still be there to be clicked. */
-      var to = e.relatedTarget;
-      if (to && to.closest && to.closest(".fmt")) return;
-      /* On the way to Back, Next or Skip nothing new is put on the page, so the button stays where it is. */
-      if (t.dataset.as === "address" && to && to.dataset && to.dataset.nav) return;
       settle(t);
     });
     el.addEventListener("change", function (e) {
@@ -462,12 +464,12 @@
     function go(id) { stepId = id; render(); window.scrollTo(0, 0); }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.q != null) { ask(ASKS[+b.dataset.q]); return; }
-      if (b.dataset.usefmt || b.dataset.keepfmt) {
-        var fld = b.closest(".fld"), box = fld.querySelector("[data-as]"), slot = fld.querySelector(".fmt");
-        if (b.dataset.usefmt) { box.value = slot._offer; store(box); touch(); refreshDynamic(); } else box.dataset.kept = box.value;
-        slot.textContent = IN.note("address", box.value); box.focus(); return;
+      if (b.dataset.unsure) {
+        unsure[stepId] = !unsure[stepId];
+        b.classList.toggle("on", !!unsure[stepId]); b.setAttribute("aria-pressed", unsure[stepId] ? "true" : "false");
+        return;
       }
+      if (b.dataset.q != null) { ask(ASKS[+b.dataset.q]); return; }
       if (b.dataset.timepick) {
         var tf = b.closest(".fld").querySelector("[data-as]");
         tf.value = IN.togglePick(tf.value, b.dataset.timepick); store(tf); touch();
@@ -499,7 +501,7 @@
       }
       if (n === "back" && i > 0) go(v[i - 1].id);
       else if (n === "unknown") { unknown[stepId] = true; attempted[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
-      else if (n === "next" || n === "skip") { attempted[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
+      else if (n === "next" || n === "skip") { attempted[stepId] = true; if (n === "skip") skipped[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
       else if (n === "submit" && !submitted) { submitted = true; if (i < v.length - 1) stepId = v[i + 1].id; render(); if (submitHook) submitHook(); }
     });
 
@@ -513,12 +515,31 @@
         var rs = R[s.id] || [];
         rs.forEach(function (r, k) { out.push({ id: s.id + ":" + k, title: s.title, text: r.text, level: r.level || "warn" }); });
         if (!rs.length && !s.optional && !answered(s)) out.push({ id: s.id, title: s.title, text: unknown[s.id] ? "The filer marked this “I don’t know yet”." : "Not answered.", level: "warn" });
+        else if (!rs.length && s.optional && !answered(s) && unknown[s.id]) out.push({ id: s.id, title: s.title, text: "The filer marked this “I don’t know yet”.", level: "warn" });
+        if (unsure[s.id] && answered(s)) out.push({ id: s.id + ":unsure", title: s.title, text: "The filer answered this and marked the answer “not sure”.", level: "warn" });
       });
       return out;
     }
 
+    /* What happened on each page, with nothing a person typed or chose: one word per page. This is what
+       the database's form_quality table holds (db/schema.sql) and what results.js sends.
+         not_shown  the question did not apply, so it was never offered
+         answered   answered
+         not_sure   answered, and marked "I'm not sure about this answer"
+         dont_know  not answered, and marked "I don't know yet"
+         skipped    not answered, and passed with "Skip for now"
+         blank      not answered and nothing said: jumped past, so it may have been missed */
+    function results() {
+      var R = P.reqs(a), on = {};
+      visible().forEach(function (s) { on[s.id] = 1; });
+      return P.STEPS.filter(function (s) { return SPECIAL.indexOf(s.field.type) < 0 && s.field.type !== "ready"; }).map(function (s) {
+        var r = !on[s.id] ? "not_shown" : answered(s) ? (unsure[s.id] ? "not_sure" : "answered") : unknown[s.id] ? "dont_know" : skipped[s.id] ? "skipped" : "blank";
+        return { step_id: s.id, result: r, failed_check: !!(on[s.id] && R[s.id] && R[s.id].length) };
+      });
+    }
+
     render();
-    return { flags: flags, render: render, current: cur, answers: function () { return a; }, restart: function () { reset(); render(); } };
+    return { flags: flags, results: results, render: render, current: cur, answers: function () { return a; }, restart: function () { reset(); render(); } };
   }
 
   root.PREPARE = { create: create, OPTION_HELP: OPTION_HELP, answeredIn: answeredIn };
