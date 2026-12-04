@@ -70,6 +70,9 @@ with sync_playwright() as p:
                 c.check()
         if pg.locator("#prep-root input[type=radio]").count():
             pg.locator("#prep-root input[type=radio]").first.check()
+        # The first page folds its good-to-have rows: open them so every button can be pressed.
+        if pg.locator("#prep-root details.ready-more:not([open]) > summary").count():
+            pg.locator("#prep-root details.ready-more > summary").click()
         for btn in pg.locator("#prep-root button.help").all():
             btn.click()
             asked += 1

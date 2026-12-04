@@ -438,13 +438,13 @@ table.set td{text-align:center}
 .sub.lead+.sub{max-width:68ch}
 
 /* The "what to have ready" page: a list to read, each row with a reason button. */
-.ready{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.ready li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.ready,.ready-rest{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ready li,.ready-rest li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
 .rd-t{display:flex;flex-direction:column;gap:4px;min-width:0}
 .rd-t b{font-weight:600;font-size:calc((16px) * var(--ts,1));line-height:calc((23px) * var(--ts,1))}
 .rd-tag{align-self:flex-start;font-size:calc((12px) * var(--ts,1));font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
 .rd-tag.need{color:#000F5D;background:#FEB903;border-color:#000F5D}
-@media (max-width:640px){.ready li{flex-direction:column;align-items:flex-start;gap:10px}}
+@media (max-width:640px){.ready li,.ready-rest li{flex-direction:column;align-items:flex-start;gap:10px}}
 
 /* Demo controls are hidden unless the address asks for them; a short line says what this page is. */
 .no-proto .proto{display:none}
@@ -1160,8 +1160,11 @@ fieldset.rec legend,fieldset.rf legend{font-size:calc((15px) * var(--ts,1));font
 .unk-note,.sub-note{margin:0;font-size:calc((14px) * var(--ts,1));line-height:calc((22px) * var(--ts,1));color:var(--muted)}
 
 /* "what to have ready": ruled rows */
-.ready{gap:0;border-bottom:1px solid var(--line-soft)}
-.ready li{padding:14px 0;border:0;border-top:1px solid var(--line-soft);border-radius:0;background:none;gap:16px}
+.ready,.ready-rest{gap:0;border-bottom:1px solid var(--line-soft)}
+.ready li,.ready-rest li{padding:14px 0;border:0;border-top:1px solid var(--line-soft);border-radius:0;background:none;gap:16px}
+.ready-more{margin-top:14px}
+.ready-more>summary{cursor:pointer;display:flex;align-items:center;min-height:44px;font-size:calc((15px) * var(--ts,1));font-weight:700;color:var(--ink)}
+.ready-more>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .rd-tag{font-size:calc((12px) * var(--ts,1));line-height:calc((18px) * var(--ts,1));font-weight:700;border-radius:var(--r);padding:1px 9px;background:none;border:1px solid var(--input-off);color:var(--ink-2)}
 .rd-tag.need{background:#000F5D;border-color:#000F5D;color:#fff}
 
@@ -3925,6 +3928,8 @@ window.PLAIN = {
        is quotations with their page; the short answer above them repeats only what they say. Closed until
        opened, and kept open across redraws (choosing an option redraws the step). */
     var cmpOpen = false;
+    /* The same for the folded "good to have" list on the first page. */
+    var readyMoreOpen = false;
     function compareHtml(s) {
       var C = P.COMPARE, label = {};
       s.field.options.forEach(function (o) { label[o.v] = o.l; });
@@ -4061,9 +4066,15 @@ window.PLAIN = {
           return html + (short ? shortCosts(f) : "");
         }
         /* A list to read, not to fill in: each thing the petition will ask for, with a button for the court's reason. */
-        case "ready": return '<ul class="ready">' + f.items.map(function (it) {
-          return '<li><span class="rd-t"><b>' + esc(it.l) + '</b><span class="rd-tag' + (it.need ? " need" : "") + '">' + esc(it.tag) + "</span></span>" + chip("Why?", 'data-q="' + register(it.why) + '" aria-label="' + esc(it.why.q) + '"') + "</li>";
-        }).join("") + "</ul>";
+        case "ready": {
+          function readyRow(it) {
+            return '<li><span class="rd-t"><b>' + esc(it.l) + '</b><span class="rd-tag' + (it.need ? " need" : "") + '">' + esc(it.tag) + "</span></span>" + chip("Why?", 'data-q="' + register(it.why) + '" aria-label="' + esc(it.why.q) + '"') + "</li>";
+          }
+          var must = f.items.filter(function (it) { return it.need; }), rest = f.items.filter(function (it) { return !it.need; });
+          /* What is needed to start stays in view. The rest folds into one closed details, kept open across redraws. */
+          return '<ul class="ready">' + must.map(readyRow).join("") + "</ul>" +
+            (rest.length ? '<details class="ready-more"' + (readyMoreOpen ? " open" : "") + "><summary>Good to have, if you can get them (" + rest.length + ')</summary><ul class="ready-rest">' + rest.map(readyRow).join("") + "</ul></details>" : "");
+        }
         case "multi": return optionList(s.id, f.options, v || [], false, ' data-f="' + s.id + '" data-multi="1"');
         case "group": return groupItems(f.items, function (k) { return a[k]; }, "", null);
         case "records": {
@@ -4353,7 +4364,11 @@ window.PLAIN = {
       touch(); render();
     });
     /* toggle does not bubble, so listen in the capture phase. */
-    el.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("compare")) cmpOpen = e.target.open; }, true);
+    el.addEventListener("toggle", function (e) {
+      if (!e.target.classList) return;
+      if (e.target.classList.contains("compare")) cmpOpen = e.target.open;
+      if (e.target.classList.contains("ready-more")) readyMoreOpen = e.target.open;
+    }, true);
     function go(id) { stepId = id; render(); window.scrollTo(0, 0); }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;

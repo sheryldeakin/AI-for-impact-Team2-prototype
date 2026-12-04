@@ -73,6 +73,41 @@ with sync_playwright() as p:
     pg.wait_for_timeout(500)
 
     nxt = "#prep-root [data-nav='next']"
+    # The first page folds what is only good to have into one closed details.
+    rm = pg.locator("#prep-root details.ready-more")
+    check(rm.count() == 1 and rm.evaluate("d => !d.open"), "the good-to-have list is one details, closed at first",
+          "the good-to-have list is not exactly one closed details")
+    check(rm.locator("summary").inner_text().strip() == "Good to have, if you can get them (5)",
+          "the summary reads 'Good to have, if you can get them (5)'", "the summary text or count is wrong: " + rm.locator("summary").inner_text())
+    check(rm.locator("summary").bounding_box()["height"] >= 24, "the summary is at least 24px tall", "the summary is under 24px tall")
+    check(pg.locator("#prep-root ul.ready li").count() == 1 and pg.locator("#prep-root ul.ready li").first.is_visible()
+          and "Needed to file" in pg.locator("#prep-root ul.ready li").first.inner_text(),
+          "the needed item is visible while the details is closed", "the needed item is not visible while the details is closed")
+    check(not pg.locator("#prep-root ul.ready-rest li").first.is_visible(), "the good-to-have items are hidden while closed", "good-to-have items show while closed")
+    pg.locator("#prep-root details.ready-more summary").click()
+    check(rm.evaluate("d => d.open") and pg.locator("#prep-root ul.ready-rest li:visible").count() == 5
+          and all("Good to have" in t for t in pg.locator("#prep-root ul.ready-rest li").all_inner_texts()),
+          "opening it shows all five good-to-have items", "opening it does not show all five good-to-have items")
+    check(pg.locator("#prep-root ul.ready-rest [data-q]").count() == 5, "each good-to-have item keeps its Why? button", "a good-to-have item lost its Why? button")
+    pg.locator("#prep-root ul.ready-rest [data-q]").first.click()
+    pg.wait_for_timeout(300)
+    check(pg.locator("#prep-root details.ready-more").evaluate("d => d.open"), "the details is still open after a Why? press and redraw",
+          "the details closed after a Why? press")
+    pg.locator("#prep-root details.ready-more summary").click()
+    pg.set_viewport_size({"width": 390, "height": 800})
+    pg.wait_for_timeout(200)
+    def above_next():
+        return pg.locator(nxt).evaluate("n => n.getBoundingClientRect().top + window.scrollY")
+    short = above_next()
+    pg.locator("#prep-root details.ready-more summary").click()
+    pg.wait_for_timeout(100)
+    tall = above_next()
+    check(short < tall, "at 390px the page above Next is shorter closed (%d) than open (%d)" % (short, tall),
+          "at 390px closed is not shorter than open (%d vs %d)" % (short, tall))
+    pg.locator("#prep-root details.ready-more summary").click()
+    pg.set_viewport_size({"width": 1400, "height": 1000})
+    pg.wait_for_timeout(200)
+    pg.evaluate("window.scrollTo(0, 0)")
     pg.locator(nxt).click()  # the first screen can always be passed
     if pg.locator(nxt).is_disabled():
         ok("Next is disabled until the question is answered")
@@ -375,6 +410,8 @@ with sync_playwright() as p:
     fits = lambda: plain.evaluate("(() => { const g = document.getElementById('guide').getBoundingClientRect(), d = document.getElementById('draft').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.bottom), Math.round(d.bottom), innerHeight]; })()")
     g = fits()
     check(g[0] > 60 and g[1] <= g[3] + 1 and g[2] <= g[3], "at the top of the page the whole guide, with its message box, is on screen", "the guide runs past the bottom of the window: top %d, bottom %d, box %d, window %d" % tuple(g))
+    # The page is long enough to scroll 400px only with the good-to-have list open (closed, it is shorter than the guide's travel).
+    plain.locator("#prep-root details.ready-more summary").click()
     plain.mouse.wheel(0, 400)
     plain.wait_for_timeout(250)
     g = fits()

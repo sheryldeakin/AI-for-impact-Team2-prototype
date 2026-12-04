@@ -137,6 +137,8 @@
        is quotations with their page; the short answer above them repeats only what they say. Closed until
        opened, and kept open across redraws (choosing an option redraws the step). */
     var cmpOpen = false;
+    /* The same for the folded "good to have" list on the first page. */
+    var readyMoreOpen = false;
     function compareHtml(s) {
       var C = P.COMPARE, label = {};
       s.field.options.forEach(function (o) { label[o.v] = o.l; });
@@ -273,9 +275,15 @@
           return html + (short ? shortCosts(f) : "");
         }
         /* A list to read, not to fill in: each thing the petition will ask for, with a button for the court's reason. */
-        case "ready": return '<ul class="ready">' + f.items.map(function (it) {
-          return '<li><span class="rd-t"><b>' + esc(it.l) + '</b><span class="rd-tag' + (it.need ? " need" : "") + '">' + esc(it.tag) + "</span></span>" + chip("Why?", 'data-q="' + register(it.why) + '" aria-label="' + esc(it.why.q) + '"') + "</li>";
-        }).join("") + "</ul>";
+        case "ready": {
+          function readyRow(it) {
+            return '<li><span class="rd-t"><b>' + esc(it.l) + '</b><span class="rd-tag' + (it.need ? " need" : "") + '">' + esc(it.tag) + "</span></span>" + chip("Why?", 'data-q="' + register(it.why) + '" aria-label="' + esc(it.why.q) + '"') + "</li>";
+          }
+          var must = f.items.filter(function (it) { return it.need; }), rest = f.items.filter(function (it) { return !it.need; });
+          /* What is needed to start stays in view. The rest folds into one closed details, kept open across redraws. */
+          return '<ul class="ready">' + must.map(readyRow).join("") + "</ul>" +
+            (rest.length ? '<details class="ready-more"' + (readyMoreOpen ? " open" : "") + "><summary>Good to have, if you can get them (" + rest.length + ')</summary><ul class="ready-rest">' + rest.map(readyRow).join("") + "</ul></details>" : "");
+        }
         case "multi": return optionList(s.id, f.options, v || [], false, ' data-f="' + s.id + '" data-multi="1"');
         case "group": return groupItems(f.items, function (k) { return a[k]; }, "", null);
         case "records": {
@@ -565,7 +573,11 @@
       touch(); render();
     });
     /* toggle does not bubble, so listen in the capture phase. */
-    el.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("compare")) cmpOpen = e.target.open; }, true);
+    el.addEventListener("toggle", function (e) {
+      if (!e.target.classList) return;
+      if (e.target.classList.contains("compare")) cmpOpen = e.target.open;
+      if (e.target.classList.contains("ready-more")) readyMoreOpen = e.target.open;
+    }, true);
     function go(id) { stepId = id; render(); window.scrollTo(0, 0); }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;

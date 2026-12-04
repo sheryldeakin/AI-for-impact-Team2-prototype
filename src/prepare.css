@@ -249,13 +249,13 @@ table.set td{text-align:center}
 .sub.lead+.sub{max-width:68ch}
 
 /* The "what to have ready" page: a list to read, each row with a reason button. */
-.ready{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.ready li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.ready,.ready-rest{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ready li,.ready-rest li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
 .rd-t{display:flex;flex-direction:column;gap:4px;min-width:0}
 .rd-t b{font-weight:600;font-size:16px;line-height:23px}
 .rd-tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
 .rd-tag.need{color:#000F5D;background:#FEB903;border-color:#000F5D}
-@media (max-width:640px){.ready li{flex-direction:column;align-items:flex-start;gap:10px}}
+@media (max-width:640px){.ready li,.ready-rest li{flex-direction:column;align-items:flex-start;gap:10px}}
 
 /* Demo controls are hidden unless the address asks for them; a short line says what this page is. */
 .no-proto .proto{display:none}
