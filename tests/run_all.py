@@ -33,6 +33,7 @@ steps += [
     ("page results sent to the database: one word per page, nothing typed, off unless switched on, failures reported", ["node", os.path.join(HERE, "test_results.js")]),
     # tests/usability_page.py is left out on purpose: it saves two runs to the real database each time it is run.
     ("usability runs: what a run records, averages, nothing typed", ["node", os.path.join(HERE, "test_usability.js")]),
+    ("test mode saves nothing to the real database (run first of the page tests, with the database blocked)", [sys.executable, "-I", os.path.join(HERE, "nosave_page.py")]),
     ("smoke: every stage, every step, no overflow, no errors", [sys.executable, "-I", os.path.join(HERE, "smoke_page.py")]),
     ("flow: intake, return, fix, accept, court events", [sys.executable, "-I", os.path.join(HERE, "flow_page.py")]),
     ("petition: gating, skip, review, rail, start over", [sys.executable, "-I", os.path.join(HERE, "prepare_page.py")]),

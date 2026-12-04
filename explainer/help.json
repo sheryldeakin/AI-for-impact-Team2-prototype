@@ -463,12 +463,12 @@
    "name": "This site's interactive guide",
    "runs": "A class demonstration, not a court service",
    "level": "defs",
-   "may": "Show the court's own sentence with the document it comes from, and the court's own definition of a word. It refuses to choose, write or predict, and it says so when no document answers.",
+   "may": "Show the court's own sentence with the document it comes from, and the court's own definition of a word. For instructions and glossary entries it can also show a simpler wording beside the court's sentence. It refuses to choose, write or predict, and it says so when no document answers.",
    "cost": "Free",
    "private": "Answers stay in the browser tab and are gone when you close it.",
    "hours": "Any time",
    "good": "Every sentence is checked against the court's text before the site is built.",
-   "watch": "It will not make the court's words simpler, so some answers stay hard to read. It is a demonstration and nothing is sent to a court.",
+   "watch": "The simpler wording is the site's own, not the court's, and no lawyer has reviewed it. Legal definitions are shown in the court's words only, so some stay hard to read. It is a demonstration and nothing is sent to a court.",
    "src": []
   },
   {

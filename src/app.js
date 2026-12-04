@@ -106,6 +106,11 @@ async function saveUsabilityRun(completed) {
   // Do not record scripted application walkthroughs.
   if (usabilityParams.has("tour")) return;
 
+  // Do not record the browser tests as people. They open the page in test mode (?controls=1), and until
+  // 4 December 2026 each one that logged out, restarted or sent a petition saved a run marked "person".
+  // A test that means to save a run says so with source=automated (tests/usability_page.py).
+  if (usabilityParams.has("controls") && usabilitySource !== "automated") return;
+
   var validStep = function (id) {
     return PET.STEPS.some(function (step) {
       return step.id === id;

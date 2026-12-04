@@ -55,7 +55,7 @@ This prototype adds three things. Each answers a gap in what the courts and thei
 | Stage | Today | This prototype adds |
 |---|---|---|
 | Before filing | The filer is guided through the forms. We found no description of a check for what is missing. | A list of what is still missing, shown before the petition is sent |
-| After filing | Emails at three points: submitted, accepted, and granted or denied | A tracker with nine stages, and a way to fix a returned filing from the same page |
+| After filing | Emails at three points: submitted, accepted, and granted or denied | A tracker with seven stages, and a way to fix a returned filing from the same page |
 | For the clerk | The clerk writes the reason for a return | A list of what an automatic check found, for the clerk to choose from |
 
 ## Before filing: what is still missing

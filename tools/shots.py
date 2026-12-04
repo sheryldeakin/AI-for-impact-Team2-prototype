@@ -21,6 +21,9 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME)
         pg = b.new_page(viewport={"width": 1280, "height": 760})
+        # Taking pictures walks the site as a person would, which would save a usability run marked "person"
+        # to the real database. That one call is blocked here; reading the clerk's queue is left alone.
+        pg.route("**/rpc/record_usability_run*", lambda route: route.abort())
         pg.goto(PAGE)
         pg.wait_for_timeout(600)
 
@@ -101,6 +104,11 @@ def main():
         shot("s-clerk-signin")
         pg.locator("#si-go").click()
         pg.locator("#clerk-root [data-act='open']").click()
+        # The queue and the security levels are read from the database: wait for them, so the picture does not say "Loading".
+        try:
+            pg.wait_for_function("!/Loading/.test(document.getElementById('clerk-queue').textContent + document.getElementById('demo-levels').textContent)", timeout=10000)
+        except Exception:
+            pass
         shot("s-clerk")
         pg.locator("#clerk-root [data-act='return']").click()
         pg.locator("#rf-date").fill("2026-11-24")
