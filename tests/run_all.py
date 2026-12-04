@@ -37,6 +37,7 @@ steps += [
     ("typing into fields: county list, tidied phone, five-box address, quick choices, notes never block", [sys.executable, "-I", os.path.join(HERE, "inputs_page.py")]),
     ("defined words: bold underlined terms, chips, no-definition answer", [sys.executable, "-I", os.path.join(HERE, "terms_page.py")]),
     ("accessibility: WCAG 2.1 A and AA scan of every step and tab, keyboard focus", [sys.executable, "-I", os.path.join(HERE, "a11y_page.py")]),
+    ("accessibility settings: panel, each setting, storage, read aloud", [sys.executable, "-I", os.path.join(HERE, "settings_page.py")]),
     ("walkthrough: every stop lit and in view at three widths, Back, keyboard, accessibility", [sys.executable, "-I", os.path.join(HERE, "tour_page.py")]),
 ]
 if live:
