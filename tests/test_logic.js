@@ -10,7 +10,7 @@ function load(p) { return fs.readFileSync(path.join(root, p), "utf8"); }
 
 global.window = global;
 global.TRACKER = { esc: function (s) { return String(s); } };
-var D = new Function(load("src/tracker-data.js") + "\nreturn {STAGES:STAGES,UPDATES:UPDATES,UP:UP};")();
+var D = new Function(load("src/tracker-data.js") + "\nreturn {STAGES:STAGES,SHOWN_STAGES:SHOWN_STAGES,SUBHEADS:SUBHEADS,shownStage:shownStage,UPDATES:UPDATES,UP:UP,ROWNAME:ROWNAME};")();
 var M = JSON.parse(load("src/messages.json"));
 new Function(load("src/filing.js"))();
 new Function(load("src/clerk.js"))();
@@ -162,6 +162,19 @@ w.add("U07"); w.add("U08", { dateText: "x" }); eq(ph(), "returned", "returned");
 w.add("U09"); eq(ph(), "fixed", "fixed by the filer");
 w.add("U11"); w.add("U12"); eq(ph(), "court", "accepted: with the court");
 check(w.scenario().events.map(function (e) { return e[1]; }).every(function (iso, i, all) { return i === 0 || iso >= all[i - 1]; }), "events are recorded in time order");
+
+/* ---- the seven shown stages cover the nine internal ones ---- */
+var covered = [];
+D.SHOWN_STAGES.forEach(function (s) { covered = covered.concat(s.covers); });
+eq(covered, [1, 2, 3, 4, 5, 6, 7, 8, 9], "the shown stages cover internal stages 1 to 9, each exactly once, in order");
+eq(D.SHOWN_STAGES.length, 7, "there are seven shown stages");
+eq(D.STAGES.map(function (s, i) { return D.shownStage(i + 1); }), [1, 1, 2, 3, 4, 4, 5, 6, 7], "shownStage maps each internal stage to its shown number");
+eq(D.shownStage(10), 0, "an internal stage that does not exist has no shown stage");
+eq(D.SHOWN_STAGES.map(function (s) { return s.n; }), ["Sent to the clerk", "The clerk is checking it", "The clerk needs something from you", "With the court", "The court has decided", "The order is being delivered", "The order is in effect"], "the seven shown names");
+check(D.SHOWN_STAGES.every(function (s) { return !/judge/i.test(s.n); }) && Object.keys(D.SUBHEADS).every(function (k) { return !/judge/i.test(D.SUBHEADS[k]); }), "no shown stage name or subheading says judge");
+check(D.STAGES.every(function (s) { return s.n === undefined; }), "the internal stages carry no visible name of their own");
+eq(D.ROWNAME.T6, "Stage 4: With the court", "the register panel names an internal stage by its shown number and name");
+eq(D.ROWNAME.U19, "The court has decided: Hearing set, with the date", "an update row is named by its shown stage");
 
 console.log((fails ? "FAIL  " : "ok    ") + fails + " failing check(s), " + passed + " passing");
 process.exit(fails ? 1 : 0);

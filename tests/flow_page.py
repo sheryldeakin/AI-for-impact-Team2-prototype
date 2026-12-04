@@ -4,7 +4,7 @@
 
 Intake, then Track, then Clerk review: open the filing, return it for correction with a
 reason and a fix-by date, see the tracker move and the messages go out, fix it as the filer,
-accept it as the clerk, then step the court-system events to "Order in force". Also checks
+accept it as the clerk, then step the court-system events to "The order is in effect". Also checks
 that a "What is this?" answer holds one quotation and offers follow-up questions, and that no
 message sent along the way names the case type or states a status in a text or a call.
 """
@@ -61,10 +61,52 @@ with sync_playwright() as p:
         pg.locator("#prep-root [data-nav='next']").click()
     pg.locator("#prep-root [data-nav='submit']").click()
     pg.wait_for_timeout(300)
-    if "Stage 2 of 9" in stage_text(pg):
-        ok("intake submitted and Track opened on stage 2 of 9 (waiting for the clerk)")
+    if "Stage 1 of 7" in stage_text(pg):
+        ok("intake submitted and Track opened on stage 1 of 7 (sent to the clerk)")
     else:
         fault("after submit Track shows: " + stage_text(pg))
+    # The rail shows exactly the seven shown stages, in order, and no stage name says judge
+    SEVEN = ["Sent to the clerk", "The clerk is checking it", "The clerk needs something from you", "With the court",
+             "The court has decided", "The order is being delivered", "The order is in effect"]
+    rail = [t.strip() for t in pg.locator("#segs .lab-t").all_text_contents()]
+    if rail == SEVEN:
+        ok("the rail shows exactly the seven stage names, in order")
+    else:
+        fault("the rail shows: %r" % rail)
+    # internal stage 2 (waiting to be opened) sits in shown stage 1, which is the current one
+    cur = pg.locator("#segs li.seg.current button").get_attribute("data-seg")
+    if cur == "1" and "Waiting to be opened" in pg.locator("#detail").inner_text():
+        ok("a filing at internal stage 2 shows shown stage 1 as current, with both parts under it")
+    else:
+        fault("at internal stage 2 the current shown stage is %s" % cur)
+    for sc in ("returned", "judge", "inforce"):
+        pg.select_option("#scenario", sc)
+        for n in range(1, 8):
+            pg.locator("#view-track [data-seg='%d']" % n).click()
+            names = " ".join([pg.locator("#tk-name").inner_text(), " ".join(pg.locator("#segs .lab-t").all_text_contents()),
+                              " ".join(pg.locator("#detail h2, #detail h3").all_text_contents())])
+            if "judge" in names.lower():
+                fault("a stage name or subheading says judge (%s, stage %d): %s" % (sc, n, names))
+    ok("no stage name or subheading on Track says judge, in all three synthetic filings")
+    # internal stage 6 has no clerk button, so draw a filing there: shown stage 4, with the correction deadline
+    pg.evaluate("""() => {
+        TRACKER_DATA.SCEN.t6 = {num: "49D02-2611-PO-009999", current: 6, events: [
+          ["U01", "2026-11-02T09:14"], ["U11", "2026-11-03T15:31"], ["U14", "2026-11-04T09:10"]]};
+        var o = document.createElement("option"); o.value = "t6"; o.textContent = "t6"; document.getElementById("scenario").appendChild(o);
+    }""")
+    pg.select_option("#scenario", "t6")
+    cur = pg.locator("#segs li.seg.current button").get_attribute("data-seg")
+    detail = pg.locator("#detail").inner_text()
+    if cur == "4" and pg.locator("#tk-name").inner_text() == "With the court" and "Stage 4 of 7" in stage_text(pg) \
+            and "Three business days" in detail and "A correction is needed" in detail:
+        ok("a filing at internal stage 6 shows shown stage 4, With the court, with the correction deadline")
+    else:
+        fault("at internal stage 6: current %s, name %s, step %s" % (cur, pg.locator("#tk-name").inner_text(), stage_text(pg)))
+    if pg.locator("#g-sub").inner_text() == "Stage 4 of 7 · With the court":
+        ok("the status line reads Stage 4 of 7 · With the court")
+    else:
+        fault("status line: " + pg.locator("#g-sub").inner_text())
+    pg.select_option("#scenario", "mine")
     if pg.locator("#filer-extras").is_visible():
         ok("the filer's channel choices and message list are on Track")
     else:
@@ -107,8 +149,8 @@ with sync_playwright() as p:
 
     # Filer: the tracker moved, with the reason and the date, and a message arrived
     pg.locator("#tab-track").click()
-    if "Stage 4 of 9" in stage_text(pg) and "Thursday 12 November 2026" in pg.locator("#tk-fix").inner_text():
-        ok("Track moved to stage 4 with the fix-by date from the notice")
+    if "Stage 3 of 7" in stage_text(pg) and "Thursday 12 November 2026" in pg.locator("#tk-fix").inner_text():
+        ok("Track moved to stage 3 of 7 with the fix-by date from the notice")
     else:
         fault("Track after return: %s / %s" % (stage_text(pg), pg.locator("#tk-fix").inner_text()))
     if "One page could not be opened" in pg.locator("#detail").inner_text():
@@ -133,11 +175,15 @@ with sync_playwright() as p:
         fault("clerk view does not show the fixed document")
     pg.locator("#clerk-root [data-act='pass']").click()
     pg.locator("#tab-track").click()
-    if "Stage 5 of 9" in stage_text(pg):
-        ok("accepting moved Track to stage 5")
+    if "Stage 4 of 7" in stage_text(pg) and pg.locator("#tk-name").inner_text() == "With the court":
+        ok("accepting moved Track to stage 4 of 7, With the court")
     else:
         fault("after accept Track shows " + stage_text(pg))
     pg.locator("#tab-clerk").click()
+    if pg.locator("#clerk-root .strip-st").inner_text().strip() == "With the court":
+        ok("the clerk's side shows the same stage name for the same filing")
+    else:
+        fault("clerk stage name: " + pg.locator("#clerk-root .strip-st").inner_text())
     for label in ["Judge granted without a hearing", "Order sent to the petitioner", "Recorded in the state registry", "Waiting for law enforcement", "Delivered to the other person"]:
         btn = pg.locator("#clerk-root button", has_text=label)
         if not btn.count():
@@ -145,8 +191,8 @@ with sync_playwright() as p:
             break
         btn.first.click()
     pg.locator("#tab-track").click()
-    if "Stage 9 of 9" in stage_text(pg):
-        ok("stepping the court events reached stage 9, order in force")
+    if "Stage 7 of 7" in stage_text(pg):
+        ok("stepping the court events reached stage 7 of 7, the order is in effect")
     else:
         fault("final stage is " + stage_text(pg))
 
@@ -193,7 +239,7 @@ with sync_playwright() as p:
     s.locator("#clerk-root [data-act='send-return']").click()
     s.locator("#tab-track").click()
     d = s.locator("#detail").inner_text().lower()
-    if "stage 4 of 9" in s.locator("#tk-step").inner_text().lower() and "date of birth" in d and "current address" not in d:
+    if "stage 3 of 7" in s.locator("#tk-step").inner_text().lower() and "date of birth" in d and "current address" not in d:
         ok("Track moved on and lists only the ticked item")
     else:
         fault("Track after the sample return: " + d[:120])

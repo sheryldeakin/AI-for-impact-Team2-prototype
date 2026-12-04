@@ -188,13 +188,13 @@ async function saveUsabilityRun(completed) {
   function scope() {
     if (view === "prep") return "prep:" + prep.current().section;
     if (view === "clerk" || view === "dash") return "clerk:1";
-    return "track:" + trk.stage();
+    return "track:" + trk.innerStage();
   }
   function label() {
     if (view === "prep") return "Petition · " + PET.SECTIONS[prep.current().section];
     if (view === "clerk") return "Court staff · Clerk review";
     if (view === "dash") return "Court staff · Dashboard";
-    return "Stage " + trk.stage() + " of 9 · " + D.STAGES[trk.stage() - 1].n;
+    return "Stage " + trk.stage() + " of " + D.SHOWN_STAGES.length + " · " + D.SHOWN_STAGES[trk.stage() - 1].n;
   }
   function show(which) {
     /* The guide starts closed on the dashboard, so the charts get the full width; its own button opens it. */

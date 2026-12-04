@@ -99,10 +99,10 @@ with sync_playwright() as p:
         _next(pg, pg.locator("#prep-root [data-nav='next']"))
     pg.locator("#prep-root [data-nav='submit']").click()
     pg.wait_for_timeout(500)
-    if pg.locator("#view-track").is_visible() and "Stage 2 of 9" in pg.text_content("#tk-step"):
-        ok("submitting opened Track on stage 2 of 9 (waiting for the clerk)")
+    if pg.locator("#view-track").is_visible() and "Stage 1 of 7" in pg.text_content("#tk-step"):
+        ok("submitting opened Track on stage 1 of 7 (sent to the clerk)")
     else:
-        fault("after Submit, Track did not show stage 2: " + pg.text_content("#tk-step"))
+        fault("after Submit, Track did not show stage 1: " + pg.text_content("#tk-step"))
     if pg.locator("#scenario").input_value() != "mine":
         fault("the new filing is not the selected one")
 
@@ -120,11 +120,11 @@ with sync_playwright() as p:
     for scen in ("returned", "judge", "inforce"):
         pg.select_option("#scenario", scen)
         pg.wait_for_timeout(200)
-        for n in range(1, 10):
+        for n in range(1, 8):
             pg.locator("#view-track [data-seg='%d']" % n).click()
             if not pg.locator("#detail").inner_text().strip():
                 fault("stage %d empty under %s" % (n, scen))
-    ok("all nine stages render under all three synthetic filings")
+    ok("all seven stages render under all three synthetic filings")
 
     # A second walk with answers, so the conditional steps and every field type are drawn
     pg.goto(PAGE)

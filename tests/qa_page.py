@@ -107,7 +107,7 @@ with sync_playwright() as p:
         for lvl in ("A", "B", "C"):
             pg.select_option("#scenario", scen)
             pg.select_option("#level", lvl)
-            for n in range(1, 10):
+            for n in range(1, 8):
                 pg.locator("#view-track [data-seg='%d']" % n).click()
                 for h in pg.locator("#detail button.help").all():
                     h.click()

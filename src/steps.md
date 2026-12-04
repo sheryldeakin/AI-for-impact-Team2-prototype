@@ -42,13 +42,13 @@ Before you send, the review page lists anything the court's forms require that i
 
 ## 6. Send it and follow it
 
-![The tracker after sending, on stage 2 of 9, Waiting for the clerk](shots/s-track.jpg) The tracker after sending.
+![The tracker after sending, on stage 1 of 7, Sent to the clerk](shots/s-track.jpg) The tracker after sending.
 
-After you send the petition, **Track your filing** shows where it is across nine stages. **What is this?** beside any line opens the interactive guide with the court's sentence about it. Under the stages you choose how to hear about updates: email, text message or a phone call.
+After you send the petition, **Track your filing** shows where it is across seven stages. **What is this?** beside any line opens the interactive guide with the court's sentence about it. Under the stages you choose how to hear about updates: email, text message or a phone call.
 
 ## 7. If the clerk sends it back
 
-![The tracker on stage 4 of 9, Needs something from you, with a Fix by date and the list of what to fix](shots/s-returned.jpg) The tracker after a return.
+![The tracker on stage 3 of 7, The clerk needs something from you, with a Fix by date and the list of what to fix](shots/s-returned.jpg) The tracker after a return.
 
 If the clerk returns the filing, the tracker shows what to fix and the date on the notice. **Send the fixed document** sends it again. Messages by email or text say only that there is an update. They never say what the filing is about.
 

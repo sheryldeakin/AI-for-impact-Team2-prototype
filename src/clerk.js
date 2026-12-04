@@ -151,7 +151,7 @@
         el.innerHTML = '<section class="card"><h2>No filings in the queue</h2><p>A petition appears here when a petitioner sends one. To try this page on its own, load a sample filing.</p><button type="button" class="btn" data-act="sample">Load a sample filing</button></section>';
         return;
       }
-      var stage = filing.stage(), st = D.STAGES[stage - 1], pr = filing.prefs();
+      var stage = filing.stage(), st = D.SHOWN_STAGES[D.shownStage(stage) - 1], pr = filing.prefs();
       el.innerHTML =
         '<section class="card strip" aria-label="This filing"><div><span class="micro">Filing</span><b class="strip-n">' + esc(filing.num()) + '</b></div>' +
         '<div><span class="micro">Stage</span><span class="strip-st"><i aria-hidden="true"></i>' + esc(st.n) + "</span></div>" +

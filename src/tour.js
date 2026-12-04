@@ -86,7 +86,7 @@
       b: "<b>Go to question</b> takes you back to fix one." },
     { go: function () { until(function () { return !!$("#prep-root [data-nav='submit']"); }, "the page that sends the petition"); press("#prep-root [data-nav='submit']"); },
       sel: "#segs", t: "Follow your filing",
-      b: "After you send the petition, <b>Track your filing</b> shows where it is across nine stages." },
+      b: "After you send the petition, <b>Track your filing</b> shows where it is across seven stages." },
     { sel: "#view-track button.help", t: "What is this?",
       b: "<b>What is this?</b> beside any line opens the interactive guide with the court’s sentence about it." },
     { sel: "#filer-extras .chans", t: "How you hear about updates",

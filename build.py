@@ -390,7 +390,7 @@ def main():
     reg = json.loads(registry_copy)
     urls = json.loads(read(os.path.join(SRC, "petition-sources.json")))
     tracker_data = "window.TRACKER_DATA = (function(){\n" + read(os.path.join(SRC, "tracker-data.js")) + \
-        "\nreturn {STAGES:STAGES,UPDATES:UPDATES,UP:UP,ROWNAME:ROWNAME,SCEN:SCEN};\n})();\n"
+        "\nreturn {STAGES:STAGES,SHOWN_STAGES:SHOWN_STAGES,SUBHEADS:SUBHEADS,shownStage:shownStage,UPDATES:UPDATES,UP:UP,ROWNAME:ROWNAME,SCEN:SCEN};\n})();\n"
     parts = [read(os.path.join(SRC, "petition-data.js")), read(os.path.join(SRC, "tracker-asks.js")), tracker_data]
     lookup = read(os.path.join(SRC, "tracker-lookup.json"))
     parts.append("window.TRACKER_LOOKUP = " + json.dumps(json.loads(lookup), ensure_ascii=False) + ";")
