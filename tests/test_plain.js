@@ -36,6 +36,9 @@ for (const k of Object.keys(Q)) {
   const p = PLAIN[k], q = Q[k].text;
   // _asis: a quotation that is already plain is shown as the court wrote it and has no plain version.
   if ((PLAIN._asis || []).includes(k)) { if (p !== undefined) faults.push(k + ": listed as already plain, and also has a plain version"); if (q.split(/\s+/).length > 14) faults.push(k + ": listed as already plain, but is " + q.split(/\s+/).length + " words long"); continue; }
+  // A held definition may have no draft at all: it shows the court's words alone either way (4 December 2026,
+  // when five parts of legal definitions arrived with the guide's new answers).
+  if (p === undefined && HOLD.includes(k)) continue;
   if (typeof p !== "string" || !p.trim()) { faults.push(k + ": no plain version"); continue; }
   const nq = numbers(q, false), np = numbers(p, false);
   for (const n of nq) if (!np.has(n)) faults.push(k + ": the quotation's " + n + " is missing from the plain version");

@@ -658,5 +658,11 @@
   "key": "excluded",
   "court": "the confidential information is to remain excluded from public access in accordance with the authority listed below",
   "plain": "The confidential information must stay excluded from public access, under the legal authority listed below."
+ },
+ {
+  "n": 114,
+  "key": "describe",
+  "court": "Describe what happened in each of the above incidents including the date(s), place(s) and witnesses to each incident",
+  "plain": "Describe what happened in each incident listed above. Include the date or dates, the place or places, and the witnesses to each incident."
  }
 ]

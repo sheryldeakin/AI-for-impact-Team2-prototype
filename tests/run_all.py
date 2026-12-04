@@ -39,6 +39,7 @@ steps += [
     ("defined words: bold underlined terms, chips, no-definition answer", [sys.executable, "-I", os.path.join(HERE, "terms_page.py")]),
     ("wording switch: simpler language first, the court's exact language one press away, nothing redrawn", [sys.executable, "-I", os.path.join(HERE, "twoways_page.py")]),
     ("accessibility: WCAG 2.1 A and AA scan of every step and tab, keyboard focus", [sys.executable, "-I", os.path.join(HERE, "a11y_page.py")]),
+    ("accessibility settings: panel, each setting, storage, read aloud", [sys.executable, "-I", os.path.join(HERE, "settings_page.py")]),
     ("walkthrough: every stop lit and in view at three widths, Back, keyboard, accessibility", [sys.executable, "-I", os.path.join(HERE, "tour_page.py")]),
 ]
 if live:
@@ -47,7 +48,9 @@ steps.append(("qa: every button, both themes, phone, keyboard", [sys.executable,
 
 bad = 0
 for name, cmd in steps:
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    # Read each step's output as UTF-8: on Windows the default is the console's own encoding, and a step that
+    # prints a curly quotation mark then ends this runner before it has printed a single result.
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
     out = (r.stdout + r.stderr)
     if r.returncode == 0:
         print("pass     " + name)

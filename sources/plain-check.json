@@ -2638,5 +2638,29 @@
   "grade_plain": 15.4,
   "words_court": 17,
   "words_plain": 15
+ },
+ "describe": {
+  "sig": "8e6448e9857b",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds 'or dates' and 'or places', making the phrasing more inclusive of multiple dates/places. B also adds introductory phrasing 'listed above'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 114,
+  "grade_court": 11.1,
+  "grade_plain": 7.9,
+  "words_court": 18,
+  "words_plain": 23
  }
 }

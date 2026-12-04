@@ -349,6 +349,10 @@ html:not(.at-home) .sf-signin{display:none}
 .chip{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;line-height:22px;font-weight:600;padding:10px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chip::after{content:"→";flex:none}
 .chip:hover{background:var(--gold-soft)}
+/* The guide names the stored question it is answering when a typed question was worded differently. */
+.answering{font-size:13px;line-height:18px;color:var(--muted)}
+.answering b{font-weight:600;color:var(--ink-2)}
+.chip-none{font-weight:500;color:var(--ink-2)}
 .g-foot{padding:14px 20px 16px}
 .sugg{flex-direction:column;overflow:visible;gap:6px;padding-bottom:12px;max-height:32vh;overflow-y:auto}
 .sugg::before{content:"More questions";font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -874,6 +878,47 @@ table.set thead th{border-bottom:2px solid var(--ink);color:var(--ink-2)}
 }
 .bg-tour{margin:0}
 a.btn{display:inline-block;text-decoration:none}
+
+/* Free help under the guide's refusals, unanswered questions and undefined words (app.js, helpHtml) */
+.helpout{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.helpout .contact{gap:2px}
+.helpout .contact .c-ph a{font-weight:600}
+.helpout .contact .c-src,.helpout .contact .c-ln{font-size:13px}
+.helpout .c-guide{font-size:13px;line-height:18px;color:var(--muted)}
+
+/* What the judge looks for, beside the What happened box (prepare.js, lookForHtml) */
+.lookfor{margin-top:14px}
+.lookfor .lf-h{font-size:14px;line-height:21px;font-weight:600;color:var(--ink);margin-top:4px}
+.lookfor .lf-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.lookfor .lf-list li{font-size:15px;line-height:22px;color:var(--ink)}
+.lookfor .lf-list .ql-c{margin-left:4px;white-space:nowrap}
+
+/* The four kinds of order side by side (prepare.js, compareHtml). The table scrolls inside its own box on a
+   narrow screen; contain keeps its width from widening the page, and position:relative keeps the absolutely
+   placed screen-reader labels (.sr) inside the box, where it clips them, instead of off the right of the page. */
+details.compare{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+details.compare>summary{cursor:pointer;padding:12px 14px;font-size:15px;font-weight:700;color:var(--ink)}
+details.compare[open]>summary{border-bottom:1px solid var(--line)}
+.cmp-note{margin:10px 14px 0;font-size:13px;line-height:18px;color:var(--muted)}
+.cmp-wrap{position:relative;overflow-x:auto;contain:inline-size;padding:6px 14px 14px}
+.cmp-wrap:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+table.cmp{border-collapse:collapse;min-width:620px;width:100%;font-size:13.5px;line-height:19px;color:var(--ink-2)}
+table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+table.cmp thead th{border-top:0;font-size:14px;color:var(--ink)}
+table.cmp tbody th{width:118px;font-weight:600;color:var(--ink)}
+.cmp-a{display:block;margin-bottom:4px;color:var(--ink)}
+.cmp-q{display:block;margin-top:6px}
+.cmp-q .ql-c{display:block;margin-top:2px}
+.cmp-list{margin:0 0 6px;padding-left:18px}
+.cmp-na{color:var(--muted)}
+
+/* "What this choice means" boxes under a ticked option (prepare.js, meansHtml). Same look as the .cost box;
+   drawn after the option, so they stack under it in the .opts column. */
+.means-set{display:flex;flex-direction:column;gap:8px;margin:-2px 0 4px}
+.cost.means{margin-top:0;min-width:0;overflow-wrap:anywhere}
+.cost.means .m-l{margin-top:6px;font-size:12.5px;line-height:18px;font-weight:700;color:var(--ink)}
+.cost.means .m-q{display:block}
+.cost.means .m-list{margin:4px 0 2px;padding-left:20px}
 
 /* The clerk's filing queue (queue.js). */
 .q-panel{margin:0 0 24px;padding:16px 20px;border:1px solid var(--line, #d6d9e4);border-radius:var(--r);background:var(--card)}

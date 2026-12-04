@@ -24,6 +24,7 @@ The interactive guide is the panel beside each page. It is not a chat program th
 - **It shows the court's sentence.** Ask why the form wants a date of birth and the guide shows the sentence from the instructions that says so, with the document and the page.
 - **It defines the court's words with the court's definitions.** Words that are bold and underlined have a definition in the court's documents. The guide shows that definition and no other.
 - **It says when the documents do not answer.** Then it lists who can: your county clerk's office, the Indiana Self-Service Legal Center, and free legal answers from volunteer lawyers.
+- **It says what it understood.** The guide holds a set of questions, each with its answer. When you type a question in other words, it names the question it is answering, so you can see if it understood you. When your question is close to more than one, or asks about two things at once ("harassment or stalking"), it shows the closest ones and lets you pick instead of guessing.
 
 ## What the guide will not do
 
@@ -37,6 +38,7 @@ The interactive guide is the panel beside each page. It is not a chat program th
 - **Word for word.** Each time the site is built, every quotation is compared with the court's document it cites. If one word differs, the build stops and nothing is published. The last build checked {QUOTES} quotations from the petition forms, {TERMS} defined words and {REGISTER} passages about what happens after filing.
 - **No answer is written on the spot.** The guide picks from sentences stored ahead of time. It does not compose new ones.
 - **Tried on hard questions.** A set of questions written to push the guide into giving advice is run against it each time. A question that gets through is added to the set the same day.
+- **Tried on everyday wording.** A second set holds questions written the way people ask them ("Is it free?", "Will he find out my address?"). Each must reach the right answer, or be offered it, and never get a wrong one.
 
 # Legal information and legal advice
 
@@ -136,7 +138,7 @@ The switch at the top of the petition pages shows what the court says in two wor
 | Court quotations on the petition pages and in the guide | {QUOTES} |
 | Shown with a simpler version | {PLAIN_SHOWN} |
 | Shown in the court's words only, because the law sets the definition | {PLAIN_HELD} |
-| Shown in the court's words only, because the sentence is already plain | {PLAIN_ASIS} |
+| Shown in the court's words only, because it is already plain or is the name of an offense | {PLAIN_ASIS} |
 | Middle reading grade, court's sentence to simpler sentence | {GRADE_COURT} to {GRADE_PLAIN} |
 | Simpler sentences that score as easier to read | {PLAIN_EASIER} of {PLAIN_SHOWN} |
 | Codex: same meaning, a small difference, a different meaning | {CODEX_SAME}, {CODEX_MINOR}, {CODEX_DIFF} |
@@ -152,7 +154,7 @@ The sentences a reader marked as different are kept as they are, for two reasons
 
 ## What is not simplified, and why
 
-- **Definitions set by law.** Stalking, harassment and {PLAIN_HELD_MORE} other definitions show the court's words alone. In an early draft, "knowing or intentional" became "on purpose", and a reader marked it as a change in meaning. A plainer word in a definition can change who the law covers, so these wait for court staff.
+- **Definitions set by law.** Stalking, harassment and {PLAIN_HELD_MORE} other definitions, or parts of definitions, show the court's words alone. In an early draft, "knowing or intentional" became "on purpose", and a reader marked it as a change in meaning. A plainer word in a definition can change who the law covers, so these wait for court staff.
 - **Words the court defines.** A bold underlined word opens the court's own definition, not ours.
 - **The questions and the Track pages.** Only court quotations on the petition pages and in the guide have a simpler version so far.
 

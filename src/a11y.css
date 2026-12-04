@@ -1,0 +1,158 @@
+/* Accessibility settings. Loaded last, after system.css, so these rules win. Two parts:
+   the panel, its button and the read-aloud bar; then what each setting does to the page
+   (a11y-prefs.js puts the setting on <html>; see the list at the top of that file).
+   Text size: build.py multiplies every font size and line height given in px by --ts. */
+:root{--ts:1;--a11y-on:#000F5D;--a11y-knob:#ffffff}
+:root[data-theme="dark"]{--a11y-on:#FEB903;--a11y-knob:#000F5D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--a11y-on:#FEB903;--a11y-knob:#000F5D}}
+
+/* ---- the Accessibility button in the masthead ---- */
+.a11y-open{flex:none;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;line-height:20px;font-weight:700;color:#fff;background:transparent;border:1.5px solid #c9cfee;border-radius:var(--r);padding:6px 12px 6px 10px;cursor:pointer}
+.a11y-open:hover{background:rgba(255,255,255,.12)}
+.a11y-open:focus-visible{outline:3px solid #FEB903;outline-offset:3px}
+.a11y-open svg,.a11y-readbtn svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.a11y-open svg circle{fill:currentColor;stroke:none}
+.pg-home .a11y-open{font-size:15px}
+@media (max-width:900px){
+  .bar>div:not(.acct){flex:1 1 auto;min-width:0}
+  .a11y-open{order:1}
+  .bar-links,.acct{order:2}
+}
+
+/* ---- the panel: a sheet on the right, over a dimmed page ---- */
+.a11y-panel{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100vw);max-width:100vw;height:100%;max-height:100%;padding:0;border:0;border-left:4px solid #FEB903;background:var(--card);color:var(--ink);box-shadow:-12px 0 40px rgba(0,15,93,.25);overflow:hidden}
+.a11y-panel[open]{display:flex;flex-direction:column}
+.a11y-panel::backdrop{background:rgba(0,8,40,.55)}
+.a11y-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;background:#000F5D;color:#fff}
+.a11y-head h2{margin:0;font-size:22px;line-height:30px;font-weight:800;color:#fff}
+.a11y-close{font:inherit;font-size:14px;line-height:20px;font-weight:700;color:#fff;background:transparent;border:1.5px solid #c9cfee;border-radius:var(--r);padding:6px 14px;cursor:pointer}
+.a11y-close:hover{background:rgba(255,255,255,.12)}
+.a11y-close:focus-visible{outline:3px solid #FEB903;outline-offset:2px}
+.a11y-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 24px 24px}
+.a11y-lead{margin:16px 0 0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.a11y-sec{display:flex;flex-direction:column;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.a11y-sec:last-child{border-bottom:0}
+.a11y-sec h3{margin:0;font-size:13px;line-height:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+.a11y-readbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.a11y-readbtn svg path:first-child{fill:currentColor}
+.a11y-note{margin:-6px 0 0;font-size:13.5px;line-height:20px;color:var(--ink-2)}
+.a11y-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+
+/* a row of choices, one of which is on */
+.a11y-seg{min-width:0;margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px}
+.a11y-seg legend{padding:0;margin:0 0 8px;font-size:15px;line-height:22px;font-weight:700;color:var(--ink)}
+.a11y-seg label{position:relative;display:flex}
+.a11y-seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.a11y-seg span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);font-size:14px;line-height:18px;font-weight:600;cursor:pointer}
+.a11y-seg label:hover span{border-color:var(--ink-2)}
+.a11y-seg input:checked+span{border:2px solid var(--ink);background:var(--gold-soft);font-weight:800}
+.a11y-seg input:checked+span::before{content:"✓";margin-right:6px;font-weight:800}
+.a11y-seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.a11y-seg input:disabled+span{opacity:.5;cursor:default}
+.a11y-sizes span{flex-direction:column;gap:4px}
+.a11y-sizes input:checked+span::before{display:none}
+.a11y-sizes i{font-style:normal;font-weight:800;line-height:1}
+.a11y-sizes label:nth-of-type(1) i{font-size:15px}
+.a11y-sizes label:nth-of-type(2) i{font-size:18px}
+.a11y-sizes label:nth-of-type(3) i{font-size:21px}
+.a11y-sizes label:nth-of-type(4) i{font-size:25px}
+
+/* an on/off switch: a checkbox drawn as a sliding knob */
+.a11y-sw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;cursor:pointer}
+.a11y-sw input{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:48px;height:28px;margin:0;border:2px solid var(--muted);border-radius:999px;background:var(--card);cursor:pointer;transition:background .15s,border-color .15s}
+.a11y-sw input::before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:transform .15s}
+.a11y-sw input:checked{background:var(--a11y-on);border-color:var(--a11y-on)}
+.a11y-sw input:checked::before{transform:translateX(20px);background:var(--a11y-knob)}
+.a11y-sw input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.a11y-sw input:disabled{opacity:.5;cursor:default}
+.a11y-sw b{display:block;font-size:15px;line-height:22px;font-weight:700}
+.a11y-sw small{display:block;margin-top:2px;font-size:13.5px;line-height:20px;color:var(--ink-2)}
+.a11y-fld{display:flex;flex-direction:column;gap:6px}
+.a11y-fld label{font-size:15px;line-height:22px;font-weight:700}
+.a11y-fld select{width:100%;font:inherit;font-size:15px;line-height:22px;color:var(--ink);background:var(--card);border:1.5px solid var(--muted);border-radius:var(--r);padding:10px 12px}
+
+/* ---- the read-aloud bar, and the block being read ---- */
+.a11y-reader{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:10px 12px 10px 16px;background:#000F5D;color:#fff;border-bottom:4px solid #FEB903;border-radius:var(--r);box-shadow:0 8px 28px rgba(0,15,93,.35);font-size:14px;line-height:20px}
+.a11y-reader-t{margin-right:6px}
+.a11y-reader-t span{color:#c9cfee}
+.a11y-reader button{font:inherit;font-size:14px;line-height:20px;font-weight:700;color:#fff;background:transparent;border:1.5px solid #c9cfee;border-radius:var(--r);padding:7px 12px;cursor:pointer}
+.a11y-reader button:hover{background:rgba(255,255,255,.14)}
+.a11y-reader button:disabled{opacity:.45;cursor:default}
+.a11y-reader button:focus-visible{outline:3px solid #FEB903;outline-offset:2px}
+@media (max-width:1000px){.a11y-reader{left:8px;right:8px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+/* The guide's conversation scrolls once it is long or the text is large, so it takes keyboard focus. */
+#log:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.a11y-reading{background-color:var(--gold-soft)!important;outline:3px solid var(--gold)!important;outline-offset:4px;border-radius:2px;scroll-margin:120px}
+
+/* ---- Text size: layouts that assumed one line of text ---- */
+:root[data-text] .bar,:root[data-text] .pg-home .bar{flex-wrap:wrap;height:auto;row-gap:10px;padding-top:12px;padding-bottom:12px}
+:root[data-text] .pick .btn{width:auto;white-space:normal}
+:root:is([data-text="2"],[data-text="3"]) .pick{grid-template-columns:1fr}
+:root:is([data-text="2"],[data-text="3"]) .pick .btn{justify-self:start}
+:root[data-text] .bar-links{flex-wrap:wrap;row-gap:4px}
+:root[data-text] .talk-n{white-space:normal}
+:root[data-text] .proto label{flex-wrap:wrap;max-width:100%}
+:root[data-text] .proto select{max-width:100%;min-width:0}
+@media (max-width:640px){:root[data-text] .talk-g li{flex-direction:column;gap:8px}}
+
+/* ---- Easy-to-read font ---- */
+:root.a11y-font *{font-family:"Atkinson Hyperlegible",Verdana,Tahoma,system-ui,sans-serif!important}
+
+/* ---- More space between lines and letters (WCAG 1.4.12 text spacing) ---- */
+:root.a11y-spacing *{line-height:1.75!important;letter-spacing:.05em!important;word-spacing:.14em!important}
+:root.a11y-spacing :is(h1,h2,h3,.fig-v,.talk-n,.dz-v){line-height:1.3!important}
+:root.a11y-spacing p{margin-bottom:.9em}
+
+/* ---- Underline links and mark keyboard focus ---- */
+:root.a11y-links a,:root.a11y-links .link,:root.a11y-links .crumb button,:root.a11y-links .site-foot button:not(.sf-exit){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
+:root.a11y-links :focus-visible{outline:4px solid #FEB903!important;outline-offset:3px!important;box-shadow:0 0 0 3px var(--card),0 0 0 10px var(--ink)!important}
+
+/* ---- Reduce motion ---- */
+:root.a11y-motion *,:root.a11y-motion *::before,:root.a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:root.a11y-motion .seg.current .pill::after{display:none}
+
+/* ---- Color strength: a filter over the whole page ---- */
+:root[data-color="soft"]{filter:saturate(.4)}
+:root[data-color="gray"]{filter:grayscale(1)}
+
+/* ---- High contrast: black and white with yellow for what is highlighted, every line full strength ---- */
+:root[data-contrast="high"]{
+  --bg:#ffffff; --card:#ffffff; --ink:#000000; --ink-2:#000000; --muted:#1a1a1a; --line:#000000; --line-soft:#000000; --track:#ffffff;
+  --input-off:#000000; --off-bg:#ffffff; --grid:#8a8a8a; --gold-soft:#ffe24d; --gold-ink:#000000; --navy-2:#000000;
+  --staff:#3a1d8a; --staff-bg:#ffffff; --good:#004d00; --good-bg:#ffffff; --proto:#3a1d8a; --proto-bg:#ffffff;
+  --dz-a:#000000; --dz-b:#a86b00; --dz-c:#8a8a8a; --dz-rate:#000000; --dz-1:#000000; --dz-2:#a86b00; --dz-3:#8a8a8a; --dz-4:#004d00; --dz-soft:#e6e6e6;
+  --a11y-on:#000000; --a11y-knob:#ffffff;
+}
+:root[data-contrast="high"][data-theme="dark"]{
+  --bg:#000000; --card:#000000; --ink:#ffffff; --ink-2:#ffffff; --muted:#e6e6e6; --line:#ffffff; --line-soft:#ffffff; --track:#000000;
+  --input-off:#ffffff; --off-bg:#000000; --grid:#7a7a7a; --gold:#ffd60a; --gold-soft:#3d3300; --gold-ink:#ffd60a; --navy-2:#ffd60a;
+  --staff:#e0d4ff; --staff-bg:#000000; --good:#8dff8d; --good-bg:#000000; --proto:#e0d4ff; --proto-bg:#000000;
+  --dz-a:#ffffff; --dz-b:#ffd60a; --dz-c:#8a8a8a; --dz-rate:#ffd60a; --dz-1:#ffffff; --dz-2:#ffd60a; --dz-3:#8a8a8a; --dz-4:#8dff8d; --dz-soft:#262626;
+  --a11y-on:#ffd60a; --a11y-knob:#000000;
+}
+@media (prefers-color-scheme:dark){:root[data-contrast="high"]:not([data-theme="light"]){
+  --bg:#000000; --card:#000000; --ink:#ffffff; --ink-2:#ffffff; --muted:#e6e6e6; --line:#ffffff; --line-soft:#ffffff; --track:#000000;
+  --input-off:#ffffff; --off-bg:#000000; --grid:#7a7a7a; --gold:#ffd60a; --gold-soft:#3d3300; --gold-ink:#ffd60a; --navy-2:#ffd60a;
+  --staff:#e0d4ff; --staff-bg:#000000; --good:#8dff8d; --good-bg:#000000; --proto:#e0d4ff; --proto-bg:#000000;
+  --dz-a:#ffffff; --dz-b:#ffd60a; --dz-c:#8a8a8a; --dz-rate:#ffd60a; --dz-1:#ffffff; --dz-2:#ffd60a; --dz-3:#8a8a8a; --dz-4:#8dff8d; --dz-soft:#262626;
+  --a11y-on:#ffd60a; --a11y-knob:#000000;
+}}
+/* the navy bands become black; buttons get a full-strength edge */
+:root[data-contrast="high"] :is(.bar,.site-foot,.sf-r,.sf-r::after,.tk-top,.a11y-head,.a11y-reader){background:#000000}
+:root[data-contrast="high"] .site-foot{color:#ffffff}
+:root[data-contrast="high"] .site-foot :is(p,span){color:#ffffff}
+:root[data-contrast="high"] .btn:not(.ghost){background:#000000;border-color:#000000;color:#ffffff}
+:root[data-contrast="high"] .btn:not(.ghost):hover{background:#333333;border-color:#333333}
+:root[data-contrast="high"] .btn.ghost{border-width:2px}
+:root[data-contrast="high"] :is(.card,.pick,.tracker,.dz-tile,.opt,.a11y-seg span){border-color:var(--line)}
+:root[data-contrast="high"] a{text-decoration:underline}
+:root[data-contrast="high"][data-theme="dark"] :is(.bar,.site-foot,.a11y-head){border-color:#ffd60a}
+:root[data-contrast="high"][data-theme="dark"] .btn:not(.ghost){background:#ffd60a;border-color:#ffd60a;color:#000000}
+:root[data-contrast="high"][data-theme="dark"] .btn:not(.ghost):hover{background:#ffe866;border-color:#ffe866}
+:root[data-contrast="high"][data-theme="dark"] .btn.ghost{background:#000000;border-color:#ffffff;color:#ffffff}
+@media (prefers-color-scheme:dark){
+  :root[data-contrast="high"]:not([data-theme="light"]) :is(.bar,.site-foot,.a11y-head){border-color:#ffd60a}
+  :root[data-contrast="high"]:not([data-theme="light"]) .btn:not(.ghost){background:#ffd60a;border-color:#ffd60a;color:#000000}
+  :root[data-contrast="high"]:not([data-theme="light"]) .btn:not(.ghost):hover{background:#ffe866;border-color:#ffe866}
+  :root[data-contrast="high"]:not([data-theme="light"]) .btn.ghost{background:#000000;border-color:#ffffff;color:#ffffff}
+}

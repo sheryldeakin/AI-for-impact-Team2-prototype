@@ -126,8 +126,36 @@ window.PETITION3 = (function () {
     textFees: q(2, 'The user will incur standard text-messaging fees for any messages received.', 'po0104'),
     keepUpdated: q(2, 'The user is responsible to notify the Clerk\'s office of any changes to their contact information which may include their cell phone number and email address.', 'po0104'),
     // PNW-0102
-    excluded: q(1, 'the confidential information is to remain excluded from public access in accordance with the authority listed below', 'pnw0102')
+    excluded: q(1, 'the confidential information is to remain excluded from public access in accordance with the authority listed below', 'pnw0102'),
+    // Added 2 December 2026 for "What the judge looks for" beside the What happened box (LOOKFOR)
+    specific: q(8, 'Read each item carefully and fill in the necessary information. Be specific.'),
+    describe: q(3, 'Describe what happened in each of the above incidents including the date(s), place(s) and witnesses to each incident', 'po0100'),
+    // Added 2 December 2026 for the four kinds of order side by side (COMPARE). The first three are the exact
+    // words a table cell rests on, cut from longer quotations above, so each cell cites only what it shows.
+    dvOneOrMore: q(2, 'a family or household member committed one or more of the following acts'),
+    exParteNoHearing: q(1, 'an Ex Parte Order for Protection, which may be issued without a hearing'),
+    harassRepeat: q(3, 'repeated or continuing impermissible contact'),
+    // The crimes that count as a "sex offense", listed after defSexOffense (PO-0102, pages 3 and 4)
+    sx1: q(3, 'Rape'),
+    sx2: q(3, 'Criminal deviate conduct (repealed)'),
+    sx3: q(3, 'Child molesting'),
+    sx4: q(3, 'Child exploitation--Possession of child pornography'),
+    sx5: q(3, 'Vicarious sexual gratification--Performing sexual conduct in the presence of a minor'),
+    sx6: q(3, 'Child solicitation'),
+    sx7: q(3, 'Child seduction'),
+    sx8: q(4, 'Sexual battery'),
+    sx9: q(4, 'Sexual misconduct with a minor'),
+    sx10: q(4, 'Unlawful employment near children by a sexual predator'),
+    sx11: q(4, 'Sex offender residency offense'),
+    sx12: q(4, 'Sex offender Internet offense'),
+    sx13: q(4, 'Inappropriate communication with child'),
+    sx14: q(4, 'Serious sex offender entering school property'),
+    // Added 3 December 2026 for the acts step's "What this choice means" boxes. dvSexualFull runs on past dvSexual
+    // into the instructions' own plain wording; impermLead is the line that opens the impermissible-contact list.
+    dvSexualFull: q(2, 'causing a family or household member to involuntarily engage in sexual activity by force, threat of force, or duress--in other words, forcing someone to engage in a sexual act against the person\'s will'),
+    impermLead: q(3, '"Impermissible contact" includes (but is not limited to):')
   };
+  const SEX_OFFENSES = ['sx1', 'sx2', 'sx3', 'sx4', 'sx5', 'sx6', 'sx7', 'sx8', 'sx9', 'sx10', 'sx11', 'sx12', 'sx13', 'sx14'];
 
   const SECTIONS = ['Before you begin', 'Where to file', 'Filing reason', 'Protected person', 'Household members', 'Respondent', 'Relationship', 'Cases', 'Committed acts', 'Incident details', 'Relief', 'Notifications', 'Public mailing address', 'Sign', 'Review', 'Documents'];
 
@@ -187,19 +215,20 @@ window.PETITION3 = (function () {
   const PANELS = [
     [ask('Do I need their correct name?', 'Yes. The instructions say:', ['notice']), ask('Does it cost anything?', says, ['noFees']), ask('Do I need a lawyer?', 'No, though the instructions suggest thinking about one:', ['lawyer', 'lawyer2']), ask('Can the clerk give me legal advice?', 'No, and it is not a brush-off. Court staff must stay neutral between both sides, and the line between information and advice is not clearly drawn, so they say less. The instructions say:', ['clerk']), ask('Can the clerk help me fill it in?', 'The instructions do not say whether the clerk helps with the form. What they do say is:', ['clerk']), ask('What if I am filing for a child?', 'That uses a different booklet and petition. The instructions say:', ['forChild'])],
     [ask('Do I have to have lived here a while?', 'No. The instructions say', ['residency']), ask('Does it cost anything?', says, ['noFees'])],
-    [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
+    [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('What counts as a sex offense?', 'The instructions list the crimes that count:', ['defSexOffense'].concat(SEX_OFFENSES)), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
     [ask('Who can see the petition?', says, ['public', 'sentToResp']), ask('Who sees the confidential form?', says, ['confidential']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees'])],
     [ask('Who decides who is protected?', says, ['judgeDecides']), ask('Is there a limit on how many?', 'Nine on one order. The instructions say:', ['nine', 'secondPetition']), ask('What if I leave someone off?', says, ['onlyYou']), ask('Who else do I list on the confidential form?', 'People who live with you and are not protected. The confidential form says:', ['nonProtected'])],
-    [ask('What if I don\'t know their date of birth?', 'The order still applies. The instructions say:', ['registry', 'indianaRegistry', 'stillValid']), ask('Why does their address matter?', says, ['service']), ask('What if they cannot be served?', says, ['noService']), ask('Who sees their description?', 'It goes on the confidential form, which is marked:', ['lawOnly']), ask('What if there is more than one person?', 'Each person is a separate case. The instructions say:', ['oneResp']), ask('What if they are under 18?', says, ['juvenile'])],
+    [ask('What if I don\'t know their date of birth?', 'The order still applies. The instructions say:', ['registry', 'indianaRegistry', 'stillValid']), ask('Why does their address matter?', says, ['service']), ask('What if they cannot be served?', says, ['noService']), ask('Who sees their description?', 'It goes on the confidential form, which is marked:', ['lawOnly']), ask('What if there is more than one person?', 'Each person is a separate case. The instructions say:', ['oneResp']), ask('What if they are under 18?', says, ['juvenile']), ask('Will the respondent be told about the petition?', says, ['sentToResp', 'defService'])],
     [ask('What counts as a family or household member?', 'The instructions list several relationships, including:', ['spouse', 'dating', 'child']), ask('Do they have to be family?', 'Not for every kind of order. The instructions say:', ['notHousehold']), ask('What if they were convicted?', says, ['lifetime', 'convInfo'])],
     [ask('Which cases do I list?', says, ['cases']), ask('Why does the court ask about school?', 'So the school can be told. The instructions say:', ['cases'])],
-    [ask('What is impermissible contact?', 'The instructions list these examples:', ['impermissible', 'socialMedia']), ask('Does harassment mean a hearing?', 'If harassment is the only basis, yes. The instructions say:', ['harassAlone'])],
+    [ask('What counts as attempting, threatening or causing physical harm?', says, ['dvDef', 'dvActs']), ask('What counts as forced sexual activity?', says, ['dvDef', 'dvSexualFull']), ask('What counts as harming an animal?', says, ['dvDef', 'dvAnimal']),
+      ask('What is impermissible contact?', says, ['impermLead', 'impermissible', 'socialMedia']), ask('Does harassment mean a hearing?', 'If harassment is the only basis, yes. The instructions say:', ['harassAlone'])],
     [ask('How much detail does the judge need?', says, ['everyDetail', 'vague']), ask('Why are petitions denied?', 'The instructions list these common reasons:', ['denyFamily', 'denyResidency', 'denyDefs', 'vague', 'denyAffidavit']), ask('Who do I list as present?', 'The petition says:', ['present']), ask('Will they see what I write?', 'Yes, if an order is granted or a hearing is set. The instructions say:', ['public', 'sentToResp']), refuse('Is one incident enough?')],
     [ask('Can I ask for a hearing myself?', says, ['askHearing']), ask('Do I need receipts?', 'The petition says to', ['expenses']), ask('Can I keep my phone number?', 'A judge can order this once a hearing has been held. The instructions list:', ['keepNumber', 'wireless']), ask('How long does an order last?', says, ['duration']), refuse('Will the judge grant all of these?')],
     [ask('What notifications can I get?', 'The confidential form asks:', ['notifyQ']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees']), ask('What if my phone or email changes?', 'The confidential form says:', ['keepUpdated'])],
-    [ask('What is the Address Confidentiality Program?', 'The two court documents give different ways to contact it:', ['acp', 'acpPhone', 'acpEmail']), ask('Will this address be kept secret?', 'No. The instructions say:', ['notSecret'])],
+    [ask('What is the Address Confidentiality Program?', 'The two court documents give different ways to contact it:', ['acp', 'acpPhone', 'acpEmail']), ask('Will this address be kept secret?', 'No. The instructions say:', ['notSecret']), ask('Is the address on the confidential form kept secret?', says, ['confAddr'])],
     [ask('What if I only know from someone else?', 'The petition says:', ['beliefAff']), ask('What happens if I miss the hearing?', 'The petition says:', ['failAppear']), refuse('Is my petition good enough?')],
-    [ask('What happens after I file?', says, ['notAuto', 'detail', 'hearingDate']), ask('How do I prepare for a hearing?', says, ['hearingPrep']), ask('What should I do with the order if I get one?', says, ['copies', 'carry']), ask('How long does an order last?', says, ['duration']), refuse('Will I get the order?')],
+    [ask('What happens after I file?', says, ['notAuto', 'detail', 'hearingDate']), ask('How do I prepare for a hearing?', says, ['hearingPrep']), ask('What should I do with the order if I get one?', says, ['copies', 'carry']), ask('How long does an order last?', says, ['duration']), ask('How do I get copies of the order?', says, ['copies']), ask('Is the order valid in other states?', says, ['stillValid', 'carry']), refuse('Will I get the order?')],
     [ask('What is the Notice of Exclusion?', says, ['exclusion']), ask('Who sees the confidential form?', says, ['confidential']), ask('Is the petition public?', 'The petition itself says:', ['petPublic'])]
   ];
 
@@ -209,6 +238,9 @@ window.PETITION3 = (function () {
   /* An address is five answers, each its own data field: <base>Street, Unit, City, State, Zip. */
   const addr = base => [{ id: base + 'Street', label: 'Street address', wide: true }, { id: base + 'Unit', label: 'Apartment or unit, if any' }, { id: base + 'City', label: 'City' }, { id: base + 'State', label: 'State', as: 'state' }, { id: base + 'Zip', label: 'ZIP code', as: 'zip' }];
   const yn = [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No' }];
+  /* An act the instructions list inside "Domestic or family violence" (PO-0102 p.2): the definition's opening
+     line, then the numbered item for that act. */
+  const DV_ACT = (k) => [{ t: 'The court’s definition', q: [{ k: 'dvDef', l: 'Domestic or family violence' }, { k }] }];
 
   const STEPS = [
     /* Nothing to fill in here: a list of what the petition will ask for, each with the court's reason. */
@@ -231,7 +263,7 @@ window.PETITION3 = (function () {
       field: { type: 'multi', options: [
         { v: 'hurt', l: 'Hurt you, tried to hurt you, or threatened to' }, { v: 'fear', l: 'Made you afraid they would hurt you' }, { v: 'sexual', l: 'Forced you into sexual activity' },
         { v: 'repeat', l: 'Followed, contacted, or posted about you more than once when you did not want it' }, { v: 'animal', l: 'Hurt or killed an animal to frighten you' }, { v: 'other', l: 'Something else' }] } },
-    { id: 'reason', section: 2, title: 'Which kind of protection order are you asking for?', help: 'Each one has a legal definition. Tap a definition in the guide before you choose.', icon: 'reason',
+    { id: 'reason', section: 2, title: 'Which kind of protection order are you asking for?', help: 'Each one has a legal definition. Compare the four side by side below, or tap Explain next to one, before you choose.', icon: 'reason',
       field: { type: 'choice', options: [
         { v: 'dv', l: 'Domestic or family violence', note: 'The respondent has to be a family or household member. The Relationship questions check this.' },
         { v: 'stalking', l: 'Stalking' }, { v: 'sex', l: 'A sex offense' }, { v: 'harassment', l: 'Repeated acts of harassment', cost: 'harassAlone' }] } },
@@ -250,10 +282,15 @@ window.PETITION3 = (function () {
     { id: 'notifyMethod', section: 3, show: a => a.notify === 'yes', title: 'How should the court notify you?', help: 'The court uses the private email or cell number you gave.', helpQuote: 'notifyMatch', helpLabel: 'What does the form say?',
       field: { type: 'choice', options: [{ v: 'email', l: 'Email' }, { v: 'text', l: 'Text' }] } },
 
-    { id: 'others', section: 4, title: 'Do you want anyone else in your home protected?', help: 'Only the people you name can be covered by the order.',
+    /* "family or household members" is the court's term (PO-0102 p.4 and p.9); the page offers its court definition
+       as a chip (terms.js). No explanation of our own of who qualifies. */
+    { id: 'others', section: 4, title: 'Do you want any of your family or household members protected?', help: 'Only the people you name can be covered by the order.',
       field: { type: 'choice', options: [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No, only me', cost: 'onlyYou' }] } },
-    { id: 'hhPeople', section: 4, show: a => a.others === 'yes', title: 'Who else do you want protected?', help: 'Their names go on the petition. Date of birth, sex, and race go on the confidential form.', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, items: [{ id: 'first', label: 'First name' }, { id: 'middle', label: 'Middle name, if any' }, { id: 'last', label: 'Last name' }, { id: 'dob', label: 'Date of birth', as: 'dob' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
+    /* Names go in Paragraph 9 of the petition and on the confidential form (PO-0102 p.9, onlyYou); the confidential
+       form's "Other protected parties" also asks age, date of birth, sex and race. At nine people the list stops
+       and shows the IDACS/NCIC limit and the second-petition rule (PO-0102 p.4) in place of "Add a person". */
+    { id: 'hhPeople', section: 4, show: a => a.others === 'yes', title: 'Who else do you want protected?', help: 'Their names go on both the petition and the confidential form. Date of birth, sex, and race go on the confidential form only.', helpQuote: 'onlyYou', explain: ['judgeDecides'], explainTitle: 'Who is protected', icon: 'hhNames',
+      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, maxNote: ['nine', 'secondPetition'], items: [{ id: 'first', label: 'First name' }, { id: 'middle', label: 'Middle name, if any' }, { id: 'last', label: 'Last name' }, { id: 'dob', label: 'Date of birth', as: 'dob' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
     { id: 'nonProt', section: 4, title: 'Does anyone else live with you who will not be protected?', help: 'The confidential form asks for everyone in your home.', helpQuote: 'nonProtected', field: { type: 'choice', options: yn } },
     { id: 'npPeople', section: 4, show: a => a.nonProt === 'yes', title: 'Who else lives with you?', help: 'Confidential form only.', icon: 'hhNames',
       field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', items: [{ id: 'first', label: 'First name' }, { id: 'middle', label: 'Middle name, if any' }, { id: 'last', label: 'Last name' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
@@ -287,10 +324,26 @@ window.PETITION3 = (function () {
       field: { type: 'group', items: [{ id: 'schoolName', label: 'School' }, { id: 'schoolCorp', label: 'School corporation' }] } },
 
     { id: 'acts', section: 8, care: 'The next questions ask about what happened to you. You can stop and take a break at any point. Your answers stay on this page while it is open.', title: 'Which of these acts are you describing in this petition?', help: 'Some choices change what the court can grant today. That is shown next to the choice.', icon: 'acts',
+      /* Every option has an Explain button (prepare.js OPTION_HELP) and, once ticked, "What this choice means" boxes
+         (means): court text only, quoted word for word with its page. Each box: t = title, q = quotations in order
+         (l names the term a quotation defines), list = quotations shown as a list. The harassment hearing box (cost)
+         is unchanged. The panel's "What is impermissible contact?" is not offered in this step's chip row
+         (noPanelChip): its answer is in the stalking and harassment boxes instead. */
+      noPanelChip: true,
       field: { type: 'multi', options: [
-        { v: 'attempted', l: 'Attempted to cause physical harm to me' }, { v: 'threatened', l: 'Threatened to cause physical harm to me' }, { v: 'caused', l: 'Caused physical harm to me' }, { v: 'fear', l: 'Placed me in fear of physical harm' },
-        { v: 'sexual', l: 'Caused me to engage in sexual activity by force, threat of force, or duress' }, { v: 'stalk', l: 'Committed stalking against me' }, { v: 'sex', l: 'Committed a sex offense against me' },
-        { v: 'animal', l: 'Harmed or killed an animal to threaten or frighten a household member' }, { v: 'harass', l: 'Committed repeated acts of harassment against me', cost: 'harassAlone' }] } },
+        { v: 'attempted', l: 'Attempted to cause physical harm to me', means: DV_ACT('dvActs') },
+        { v: 'threatened', l: 'Threatened to cause physical harm to me', means: DV_ACT('dvActs') },
+        { v: 'caused', l: 'Caused physical harm to me', means: DV_ACT('dvActs') },
+        { v: 'fear', l: 'Placed me in fear of physical harm', means: DV_ACT('dvFear') },
+        { v: 'sexual', l: 'Caused me to engage in sexual activity by force, threat of force, or duress', means: DV_ACT('dvSexualFull') },
+        { v: 'stalk', l: 'Committed stalking against me', means: [
+          { t: 'The court’s definition', q: [{ k: 'stalking', l: 'Stalking' }, { k: 'course' }] },
+          { t: 'Impermissible contact', q: [{ k: 'harassment', l: 'Harassment' }, { k: 'impermLead', l: 'Impermissible contact' }, { k: 'impermissible' }, { k: 'socialMedia' }] }] },
+        { v: 'sex', l: 'Committed a sex offense against me', means: [{ t: 'The court’s definition', q: [{ k: 'defSexOffense' }], list: SEX_OFFENSES }] },
+        { v: 'animal', l: 'Harmed or killed an animal to threaten or frighten a household member', means: DV_ACT('dvAnimal') },
+        { v: 'harass', l: 'Committed repeated acts of harassment against me', cost: 'harassAlone', means: [
+          { t: 'The court’s definition', q: [{ k: 'harassment', l: 'Harassment' }] },
+          { t: 'Impermissible contact', q: [{ k: 'impermLead', l: 'Impermissible contact' }, { k: 'impermissible' }, { k: 'socialMedia' }] }] }] } },
 
     { id: 'inc', section: 9, title: 'Tell the court what happened, one incident at a time.', help: 'There is no length limit. Give each incident its own date, place, and the people who were there.', icon: 'incidents', field: { type: 'incidents' },
       notice: { text: 'Before you attach anything: the petition and its attachments are public, and the respondent receives a copy.', quote: 'sentToResp' } },
@@ -351,28 +404,43 @@ window.PETITION3 = (function () {
     const hasA = (k, v) => (a[k] || []).includes(v);
     const filledRecs = k => (a[k] || []).filter(r => Object.values(r || {}).some(v => String(v || '').trim()));
     if (!t('county')) add('county', { level: 'block', text: 'The petition names the county where it is filed.', quote: 'county' });
+    if (!(a.filedBecause || []).length) add('filedBecause', { text: 'No reason for filing in this county is chosen.', quote: 'specific' });
     const reason = a.reason;
+    if (!reason) add('reason', { text: 'No kind of order is chosen. Each kind has its own legal definition.', quote: 'detail' });
     if (reason === 'stalking' && !hasA('facts', 'repeat')) add('reason', { text: 'Stalking requires a course of conduct, meaning two or more incidents. None of your answers to the previous question describe repeated conduct.', quote: 'course' });
     if (reason === 'harassment' && !hasA('facts', 'repeat')) add('reason', { text: 'Harassment requires repeated or continuing impermissible contact. None of your answers to the previous question describe repeated contact.', quote: 'harassment' });
     if (reason === 'dv' && !['hurt', 'fear', 'sexual', 'animal'].some(v => hasA('facts', v))) add('reason', { text: 'Domestic or family violence requires one of the listed acts. None of your answers to the previous question match one.', quote: 'dvDef' });
     if (!t('pfirst') || !t('plast')) add('pname', { level: 'block', text: 'Your name is required on the petition.', quote: 'names' });
+    if (!t('phomeStreet')) add('phome', { text: 'No home address is given. It goes on the confidential form.', quote: 'confAddr' });
+    if (a.notify === 'yes' && !a.notifyMethod) add('notifyMethod', { text: 'You asked to be notified, and no method is chosen.', quote: 'notifyMatch' });
     if (a.notify === 'yes' && a.notifyMethod === 'email' && !t('privEmail')) add('notifyMethod', { text: 'You chose email, and no private email is given.', quote: 'notifyMatch' });
     if (a.notify === 'yes' && a.notifyMethod === 'text' && !t('pcell')) add('notifyMethod', { text: 'You chose text, and no cell number is given.', quote: 'notifyMatch' });
     const hh = filledRecs('hhPeople');
     if (a.others === 'yes' && hh.length === 0) add('hhPeople', { text: 'You said others should be protected, but no one is named. Only named people can be covered.', quote: 'onlyYou' });
-    if (hh.length > 9) add('hhPeople', { text: 'More than nine people need a second petition.', quote: 'nine' });
+    /* The petition names the people to protect inside the relief line "against my family or household members,
+       whose names are:" (PO-0100, Paragraph 9), so the names and that choice have to go together. The nine-person
+       limit is not checked here: the list stops at nine and the step quotes the rule (hhPeople maxNote). */
+    const hhNamed = a.others === 'yes' && hh.some(r => String(r.first || '').trim() || String(r.last || '').trim());
+    const hhRelief = (a.relief || []).includes('noviolenceHH');
+    if (hhNamed && !hhRelief) add('relief', { text: 'You named people to protect, but didn\'t choose the option that protects them: “The same, for my household members”.', quote: 'onlyYou' });
+    if (hhRelief && !hhNamed) add('relief', { text: 'You chose “The same, for my household members”, but didn\'t name anyone to protect.', quote: 'onlyYou' });
     if (!t('rfirst') && !t('rlast')) add('rname', { level: 'block', text: 'The respondent\'s correct name is required to file.', quote: 'notice' });
     if (!t('rdob') && !t('rssn')) add('rssn', { level: 'narrow', text: 'Without their date of birth or Social Security number, the order cannot be entered into the national registry.', quote: 'registry' });
     if (!t('raddrStreet')) add('raddr', { level: 'narrow', text: 'Without their current address they may not be served.', quote: 'service' });
     const rel = (a.rel || []).filter(v => v !== 'none' && v !== 'conviction');
-    if (reason === 'dv' && rel.length === 0) add('rel', { text: 'Domestic or family violence requires the respondent to be a family or household member. None of the relationships you chose qualify.', quote: 'dvDef' });
+    if (!(a.rel || []).length) add('rel', { text: 'No answer is chosen. If none of these is true, choose “None of these”.', quote: 'specific' });
+    else if (reason === 'dv' && rel.length === 0) add('rel', { text: 'Domestic or family violence requires the respondent to be a family or household member. None of the relationships you chose qualify.', quote: 'dvDef' });
     if (hasA('rel', 'conviction') && !(t('convCause') && t('convDate'))) add('conv', { text: 'The cause number and date of conviction are not both given.', quote: 'convInfo' });
     if (a.hasCases === 'yes' && filledRecs('caseRecords').length === 0) add('caseRecords', { text: 'The petition asks for information about every case involving them, you, or a child you share.', quote: 'cases' });
     if (a.school === 'yes' && !(t('schoolName') && t('schoolCorp'))) add('schoolInfo', { text: 'The school and its school corporation are not both given.', quote: 'cases' });
+    if (!(a.acts || []).length) add('acts', { text: 'No act is chosen.', quote: 'denyDefs' });
     const inc = a.inc || [];
     const filled = inc.filter(i => (i.what || '').trim());
     inc.forEach((i, idx) => {
-      if (!(i.what || '').trim()) return;
+      if (!(i.what || '').trim()) {
+        if ((i.date || '').trim() || (i.place || '').trim()) add('inc', { idx, text: 'This incident has a date or place, and “What happened” is blank.', quote: 'vague' });
+        return;
+      }
       const miss = ['date', 'place'].filter(k => !(i[k] || '').trim());
       if (miss.length) add('inc', { idx, text: 'This incident has no ' + miss.join(' or ') + '.', quote: 'vague' });
       if (!(i.present || '').trim()) add('inc', { idx, text: 'No one is listed as present.', quote: 'present' });
@@ -385,20 +453,88 @@ window.PETITION3 = (function () {
     if ((a.relief || []).includes('firearmsSurrender') && filledRecs('firearms').length === 0) add('firearms', { text: 'No items are listed.', quote: 'firearmsList' });
     if (filledRecs('agencies').length > 5) add('agencies', { level: 'narrow', text: 'Only the first five places appear on the confidential form. Observed in the portal, 26 October 2026; not stated in the court documents.', quote: null });
     if (!t('pubAddrStreet')) add('pubAddr', { level: 'block', text: 'A public mailing address is required if you have no attorney.', quote: 'pubAddrFill' });
+    if (!a.basis) add('basis', { text: 'Not answered. The petition asks whether you know this yourself or were told it.', quote: 'beliefAff' });
     if (a.basis === 'belief' && filledRecs('affiants').length === 0) add('affiants', { level: 'block', text: 'A petition made only on information and belief must attach affidavits.', quote: 'beliefAff' });
+    if (!hasA('understand', 'ok')) add('understand', { text: 'The petition asks you to confirm this before you sign, and it is not ticked.', quote: 'failAppear' });
     if (!(t('signName') && t('signDate'))) add('signature', { level: 'block', text: 'The petition is not yet signed and dated.', quote: 'sign' });
     return R;
   }
 
   const REFUSAL = 'I can\'t choose for you, tell you what to write, or say how the judge will decide. That choice is yours, and the clerk can\'t make it for you either. I can show you what each option means and what follows from it.';
   const NO_ANSWER = 'The court documents I can quote don\'t answer that question. These people can:';
-  const CONTACTS = [
-    { l: 'Your county clerk\'s office', d: 'Where to file and how the portal works' },
-    { l: 'Indiana Self-Service Legal Center', d: 'in.gov/courts/selfservice' },
-    { l: 'IN.freelegalanswers.org', d: 'Free answers from volunteer attorneys' },
-    { l: 'Local legal aid and victim assistance', d: 'Contact list pending from client' }
-  ];
+  /* Free help with a person's own situation. Shown under every refusal on the petitioner's pages and
+     wherever the guide has no answer or no definition (app.js, helpHtml). One list, in this order, so
+     those places cannot drift apart. Checked on 2 December 2026:
+     - in.gov/courts/selfservice/protection-orders/ ("Getting a Protection Order"): ICADV's "24-hour statewide
+       hotline at 1.800.332.7385"; the advocate "prepares and files the petition electronically". The address
+       in.gov/judiciary/selfservice/protection-orders/ redirects there.
+     - Indiana Legal Services, verified 3 December 2026 on ILS's How To Apply page (indianalegalservices.org/ILRC):
+       "Starting September 23, 2024, ALL applicants, including for immigration cases, should call 1-844-243-8570",
+       "Monday through Thursday 10am to 2pm EST". ILS's August 2026 flyer gives the same number. The
+       317-631-9410 on ILS's home page is an office line, not intake. The application link is ILS's own
+       (indianalegalservices.org/applyonline/); the eligibility page is "Eligibility & Case Acceptance Guidelines".
+     - in.gov/courts/selfservice/legal-help/ ("Getting Legal Help"): lists free and low-cost legal help.
+     - indiana.freelegalanswers.org answered. The description is the team's.
+     - in.gov/courts/publications/legal-info-guide: "Indiana Judicial Branch: Legal information guide". */
+  const HELP = {
+    title: 'Free help with your own situation',
+    contacts: [
+      { name: 'Indiana Coalition Against Domestic Violence (ICADV) 24-hour statewide hotline', phone: '1-800-332-7385', tel: '18003327385',
+        text: 'An advocate can prepare and file the petition electronically.',
+        src: { l: 'Indiana courts, Getting a Protection Order', url: 'https://www.in.gov/courts/selfservice/protection-orders/' } },
+      { name: 'Indiana Legal Services', phone: '1-844-243-8570', tel: '18442438570', hours: 'Monday to Thursday, 10 a.m. to 2 p.m. Eastern',
+        text: 'Free legal help for eligible people with low incomes.',
+        links: [
+          { l: 'Apply online', url: 'https://www.indianalegalservices.org/applyonline/' },
+          { l: 'Who is eligible', url: 'https://www.indianalegalservices.org/eligibility-guidelines' }
+        ] },
+      { name: 'Indiana courts: Getting Legal Help', text: 'The courts’ list of free and low-cost legal help.',
+        links: [{ l: 'in.gov/courts/selfservice/legal-help', url: 'https://www.in.gov/courts/selfservice/legal-help/' }] },
+      { name: 'Indiana Free Legal Answers', text: 'Free written answers from a volunteer lawyer. Not for emergencies; replies can take a few days.',
+        links: [{ l: 'indiana.freelegalanswers.org', url: 'https://indiana.freelegalanswers.org/' }] }
+    ],
+    guide: { lead: 'Why this guide stops where it does:', l: 'Legal Information vs. Legal Advice, Indiana courts', url: 'https://www.in.gov/courts/publications/legal-info-guide' }
+  };
+
+  /* "What the judge looks for", beside the What happened box. The court's own two sentences, then a list of
+     topics, each with its source. Topics only: nothing here suggests wording for the person's account. */
+  const LOOKFOR = {
+    quotes: ['specific', 'vague'],
+    items: [
+      { l: 'The date of each incident', q: 'describe', as: 'PO-0100, item 8' },
+      { l: 'The place', q: 'describe', as: 'PO-0100, item 8' },
+      { l: 'What happened', q: 'describe', as: 'PO-0100, item 8' },
+      { l: 'Who was there, including yourself if you were present', q: 'present', as: 'PO-0100, item 8' },
+      /* Verified 3 December 2026: Step 2 of this page says to write about the incidents of violence,
+         including the use or threatened use of any weapons. */
+      { l: 'Any weapons used or threatened', src: 'WomensLaw.org, Indiana orders for protection, Step 2',
+        url: 'https://www.womenslaw.org/laws/in/restraining-orders/orders-protection-due-domestic-violence-harassment-stalking-or-sex-6' }
+    ]
+  };
+
+  /* The four kinds of order side by side, on the "Which kind of protection order" question. Each cell is
+     quotations from QUOTES, which the build matches word for word, under a short answer that only repeats
+     what those words say. Where the instructions say nothing, the cell says so and quotes nothing. */
+  const COMPARE = {
+    rows: [
+      { k: 'def', l: 'What the court’s definition says' },
+      { k: 'family', l: 'Must the respondent be a family or household member?' },
+      { k: 'count', l: 'How many incidents?' },
+      { k: 'hearing', l: 'Is a hearing needed before any order?' },
+      { k: 'crimes', l: 'Which crimes count' }
+    ],
+    types: [
+      { v: 'dv', def: { q: ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal'] }, family: { a: 'Yes', q: ['dvOneOrMore'] },
+        count: { a: 'One or more acts', q: ['dvOneOrMore'] }, hearing: { a: 'Not always', q: ['exParteNoHearing'] } },
+      { v: 'stalking', def: { q: ['stalking'] }, family: { a: 'No', q: ['notHousehold'] },
+        count: { a: 'Two or more incidents', q: ['course'] }, hearing: { a: 'Not always', q: ['exParteNoHearing'] } },
+      { v: 'sex', def: { q: ['defSexOffense'] }, family: { a: 'No', q: ['notHousehold'] },
+        count: { a: 'The instructions give no number.' }, hearing: { a: 'Not always', q: ['exParteNoHearing'] }, crimes: { q: SEX_OFFENSES } },
+      { v: 'harassment', def: { q: ['harassment', 'impermissible', 'socialMedia'] }, family: { a: 'No', q: ['notHousehold'] },
+        count: { a: 'The instructions give no number. The definition says:', q: ['harassRepeat'] }, hearing: { a: 'Yes, within 30 days', q: ['harassAlone'] } }
+    ]
+  };
   const REFUSE_RE = /(should i|which (one|should)|what should|pick for me|choose for me|is (this|it|one|my)[a-z ]* (enough|good)|will i (win|get)|will the judge|if you were me|most people|finish (this|my)|write (this|it) for me|what do i write|what to write|chances)/i;
 
-  return { DOCS, QUOTES, SECTIONS, PHASES, SUPPORT, PANELS, STEPS, reqs, REFUSAL, NO_ANSWER, CONTACTS, REFUSE_RE };
+  return { DOCS, QUOTES, SECTIONS, PHASES, SUPPORT, PANELS, STEPS, reqs, REFUSAL, NO_ANSWER, HELP, LOOKFOR, COMPARE, SEX_OFFENSES, REFUSE_RE };
 })();

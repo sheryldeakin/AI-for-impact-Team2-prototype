@@ -1,0 +1,31 @@
+filing_id,scenario_no,county,language,narrative_style,missing_required,notes
+8339bb45-3e6c-549d-b9b1-21f349a778ea,1,Marion,es,"clear Spanish, two incidents",notifyMethod,Strangulation; threatens to call immigration; kids present
+adbc974c-c128-5051-add0-0aa407107448,2,Elkhart,es,"WhatsApp-style Spanish, no accents, two incidents crammed into one",pdob,"Ex slashes tires at work, shows up at 2am; paternity case number unknown"
+d12579e3-7893-54f1-b081-6ebbef15b411,3,Noble,es,"Spanish, Facebook messages + one break-in",rel,Sister's husband in same duplex - relationship question left blank (in-laws confusion)
+0cb8391d-5c08-59af-9780-e08dde313e25,4,Cass,es,"very short, vague date",signDate,Older mother vs adult son; narrative should trip the vague-allegation check
+66dd6d2f-eefd-5c1a-b12f-36767790f38c,5,Clinton,es,"well-written Spanish, location tracking + school",phome,Ex-husband tracks via hidden phone; owns guns; existing divorce case
+cf586b9d-fdd5-5412-a054-de07856af8e3,6,Lake,es-en,Spanglish code-switching,understand,"Ex-boyfriend grabs arm in parking lot, posts video; mother witness"
+a7bbb381-03a6-56af-b6cd-45d216d6bf4d,7,Marion,es,"Spanish with English loanwords, landlord",reason,Landlord respondent: stay-away/residence relief conflicts with him owning the house
+8099e354-8a8f-5acf-987a-384be5273f96,8,Allen,en-ESL,ESL English (Karen/Burmese speaker),pubAddr,Knife threat; 15-yr-old son called police; criminal case number unknown
+a6cd8f49-e4dc-5f3b-a17d-4d256ba50599,9,Hamilton,en,"legalistic, copied-from-internet phrasing",basis,"Coercive control, finances, monitoring, guns; wants possession of home"
+923f790e-203b-5029-8bdf-d0ff0c53ad8a,10,Vanderburgh,en,"plain, mid-length, two incidents",filedBecause,"Male petitioner, same-sex ex-partner; broken nose, car vandalized"
+a14fcc39-9cf5-5153-99e0-800682fc0c7c,11,Delaware,en,"texting style, lowercase",rname,Respondent's name unknown (only first name guess + IG handles); campus stalking
+72a54062-e81c-58c2-904c-c95da055ee19,12,Vigo,en,"long, rambling, out of order, irrelevant detail",signName,"Grandmother vs grandson: money taken, car title, shoved; tests length handling"
+eb88ad92-a0f7-55cd-b373-6ff24fa20ec1,13,Tippecanoe,en,"restrained, non-graphic; second incident missing its date",inc.date,"Sexual assault by coworker; police report number, no charge yet"
+0d1d024e-af39-508a-be23-aa381119ad73,14,St. Joseph,en,very short; second incident has no description,inc.what,"19-year-old petitioner, dating violence"
+fb1ea667-0b88-5fb3-b40c-87cc637ac130,15,Porter,en,numbered list of events,acts,"Male coworkers at a steel mill; harassment; keyed truck, Facebook posts"
+9d17533c-4231-5979-9281-b2e0dcc98e42,16,Monroe,en,"organized with timestamps, long",pubAddr,Former roommate (not romantic) stalking; entered apartment
+581c3457-e3b3-51f4-8ba6-67a05b6b88de,17,Lake,en,"emotional, fragments",psex,Respondent is a county jail corrections officer with guns; petitioner pregnant
+77db0374-7dd7-59dd-98c1-5cca1edcfa63,18,Bartholomew,en,"plain, references prior conviction",convCause,Conviction relationship; conviction court/date given but cause number blank
+33cb7ae7-cf94-59ac-9c58-1fdafe39ad44,19,Wayne,en,secondhand facts (information and belief),affiants.name,Basis = belief but no affiant named; former son-in-law
+870821ee-9f3e-508b-a3cf-7e96a30bfaeb,20,Morgan,en,"rural, plain, animals + guns",signDate,Husband shot her dog; horses on jointly owned farm
+8ce97252-edd7-5942-a4d6-cfdc251a2dc1,21,Grant,en,"plain; Deaf petitioner, text-only contact",pdob,Ex-husband controls phone plan and tracks location
+772f0c0e-9465-5ff4-8855-6a5a49b8fc7b,22,Clark,en,screenshot-heavy texts transcribed,reason,Respondent lives in Louisville KY; filed in Clark
+f5cdf1a1-a6b9-5cb0-aea1-2279eb75ce26,23,Dubois,en,third person (filled out partly by petitioner's aunt),hhPeople.name,Others protected = yes but no names; adult daughter vs father; teen sister
+4b64cd87-0d53-5e68-9c92-65af8a6f32a5,24,Johnson,en,mentions military protective order,inc.place,Army reservist husband; MPO from his command listed under other cases
+5a4009f5-b445-50a6-9c58-05f36b7c6215,25,,en,"plain, formal-ish",county,Ex-fiance from conservative church community; county left blank
+ecfe5997-1f8d-5883-b9f9-91c4b4f40c39,26,Hancock,en,"male petitioner, female respondent, co-parenting",understand,"Ex-wife threw mug, threats by text; asks for contact only through co-parenting app"
+5e10780e-6711-501b-b7ed-616b9ab22564,27,Madison,en,mid-length; threats to share private photos,filedBecause,Ex-boyfriend threatens to send private photos to her employer
+e9bd2f25-1b41-501f-a1db-74c144359960,28,Floyd,en,plain; Address Confidentiality Program participant,phome,Expired prior PO; ACP substitute address used as mailing address
+d77b6ab4-f935-5fae-b122-89f0edabb94d,29,Marion,en,"out of order, slang, threats via Instagram",signName,Ex posts gun on IG with threat to shoot up her mom's house
+8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,30,Allen,en-ESL,"ESL English (Vietnamese speaker), workplace",pdob,Home health aide harassed by client's adult son
