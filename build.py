@@ -336,7 +336,7 @@ def main():
     if set(cfg) != {"url", "anonKey"} or "service_role" in json.dumps(cfg):
         sys.exit("build refused: src/supabase-config.json must hold only url and anonKey (never the service key)")
     parts.append("window.DB_CONFIG = " + json.dumps(cfg) + ";")
-    for name in ("guide.js", "terms.js", "catalog.js", "inputs.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "queue.js", "results.js", "app.js", "tour.js"):
+    for name in ("guide.js", "terms.js", "catalog.js", "inputs.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "queue.js", "results.js", "demo-levels.js", "app.js", "tour.js"):
         parts.append(read(os.path.join(SRC, name)))
     style = "\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css"))
     page = read(os.path.join(SRC, "shell.html"))

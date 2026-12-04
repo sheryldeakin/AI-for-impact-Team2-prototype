@@ -368,6 +368,62 @@ const SUPABASE = `
     check(made > 0 && !kept.length, "samples: " + made + " hidden-name examples keep none of their filing's identifying values" + (kept.length ? " (kept: " + [...new Set(kept)].join(", ") + ")" : ""));
   }
 
+  /* 9. The security levels demo (db/demo.sql), on the sample filings, as the page calls it: not signed in. */
+  if (loaded) {
+    await sdb.exec("reset role"); await sdb.query("select set_config('request.jwt.claims', '', false)");
+    /* An example not made by demo.sql, and a filing that is not one of the ten, must never come out. */
+    await sdb.query("insert into redacted_samples (question_id, route, week, value, reviewed, reviewed_by) values ('inc.what', 'guided', '2026-11-02', 'NOT-A-DEMO-EXAMPLE', true, 'someone')");
+    const other = (await sdb.query("insert into filings (filing_number, county, route, status, submitted_at, is_sample) values ('49D01-2611-PO-123456', 'Marion', 'guided', 'queued', now(), true) returning id")).rows[0].id;
+    await sdb.query("insert into answer_text (filing_id, question_id, record_no, value) values ($1, 'pfirst', 0, 'Notademo')", [other]);
+    let demoOk = true;
+    try { await sdb.exec(fs.readFileSync(path.join(DB, "demo.sql"), "utf8")); await sdb.exec(fs.readFileSync(path.join(DB, "demo.sql"), "utf8")); }
+    catch (e) { demoOk = false; check(false, "demo.sql loads, and again on top (" + e.message + ")"); }
+    if (demoOk) {
+      check(true, "demo.sql loads, and again on top");
+      const anon = async (sql, args) => {
+        await sdb.exec("set role anon");
+        try { return (await sdb.query(sql, args)).rows; } catch (e) { return { denied: e.message }; } finally { await sdb.exec("reset role"); }
+      };
+      const field = async (f, lv, filing) => {
+        const r = await anon("select * from demo_field($1, $2, $3) as line", [f, lv, filing || null]);
+        return denied(r) ? r : r.map((x) => x.line);
+      };
+      const F1 = "02D01-2611-PO-900001";
+      const fl = await anon("select id, level from demo_fields order by sort");
+      check(!denied(fl) && fl.length > 0 && ["1", "2", "3"].every((n) => fl.some((x) => String(x.level) === n)), "demo: anyone reads the field list, with fields at every level");
+      check(!denied(fl) && Object.keys(fl[0]).sort().join() === "id,level", "demo: the field list itself holds no values");
+      /* Each level refuses fields above it. */
+      for (const [f, lv] of [["ex_what", 1], ["pname", 1], ["pname", 2], ["phome", 2]])
+        check(denied(await field(f, lv, F1)) && /Level \d only/.test((await field(f, lv, F1)).denied), "demo: level " + lv + " cannot read " + f);
+      check(denied(await field("filings", 0)) && denied(await field("filings", 4)), "demo: only levels 1 to 3");
+      check(denied(await anon("select count(*) from redacted_samples")) && denied(await anon("select count(*) from answer_text")), "demo: the tables themselves stay closed");
+      /* Level 1: counts. No runs yet, until usability_runs has some. */
+      check((await field("filings", 1)).join() === "10", "demo level 1: 10 sample filings (the extra filing is not counted)");
+      check((await field("completion", 1)).join() === "No runs yet" && (await field("stops", 3)).join() === "No runs yet", "demo level 1: 'No runs yet' when usability_runs is empty");
+      const orders = await field("orders", 1);
+      check(!denied(orders) && orders.length === 4 && orders.every((l) => /: (fewer than 10, hidden|0 of 10|10 of 10)$/.test(l)), "demo level 1: kind of order keeps the fewer-than-10 rule (" + orders.join(" | ") + ")");
+      const relief = await field("relief", 1);
+      check(!denied(relief) && relief[0] === "No harassing, contacting, or communicating with me: 10 of 10" && /other orders: fewer than 10 filings each, hidden$/.test(relief[relief.length - 1]), "demo level 1: most-requested orders shows only counts of 10 or more");
+      await sdb.query("select record_usability_run(true, 'county', 'submitted', 540, 2, 160, 'automated', 900)");
+      await sdb.query("select record_usability_run(false, 'county', 'inc', 200, 0, 0, 'person', 0)");
+      check((await field("completion", 1)).join() === "50% (1 of 2 runs finished)", "demo level 1: completion rate from Monal's runs (" + (await field("completion", 1)).join() + ")");
+      check((await field("avg_time", 1)).join() === "9.0 minutes (540 seconds)" && (await field("avg_words", 1)).join() === "80 words", "demo level 1: average time and words from the runs");
+      check((await field("stops", 1)).join() === "Tell the court what happened, one incident at a time.: 1", "demo level 1: where unfinished runs stopped (" + (await field("stops", 1)).join() + ")");
+      await sdb.query("delete from usability_runs");
+      /* Level 2: only examples demo.sql made and checked; none keeps a sample filing's names. */
+      const ex = await field("ex_what", 2);
+      check(!denied(ex) && ex.length >= 10 && !ex.includes("NOT-A-DEMO-EXAMPLE"), "demo level 2: shows the demo's checked examples only (" + (denied(ex) ? ex.denied : ex.length) + ")");
+      const names = (await sdb.query("select value from answer_text where question_id in ('pfirst', 'plast', 'rfirst', 'rlast') union select value from confidential_text where question_id in ('npPeople.name')")).rows.map((r) => r.value);
+      const leaked = names.filter((n) => ex.some((l) => l.includes(n)));
+      check(!leaked.length && ex.some((l) => l.includes("[RESPONDENT]")), "demo level 2: no full name of a sample filing appears" + (leaked.length ? " (" + leaked.join(", ") + ")" : ""));
+      /* Level 3: one sample filing, the confidential form included; no other filing. */
+      check((await field("pname", 3, F1)).join() === "Maya Lin Carter" && (await field("phome", 3, F1)).join() === "1420 Maple Crest Ln, Fort Wayne, Indiana, 46805" && (await field("raddr", 3, F1)).join() === "815 Birchwood Ct, Apt 3B, Fort Wayne, Indiana, 46815", "demo level 3: the full petition, confidential answers included");
+      check((await field("inc_what", 3, F1)).length === 2 && (await field("inc_what", 3, F1))[0].startsWith("Incident 1: "), "demo level 3: incidents numbered");
+      check(denied(await field("pname", 3, "49D01-2611-PO-123456")), "demo level 3: a filing that is not one of the ten is refused, even marked as a sample");
+      check((await field("filings", 3)).join() === "10", "demo: a higher level also reads the fields below it");
+    }
+  }
+
   /* 7. Reset and load again, as on a Supabase project that already has the schema. */
   if (loaded) {
     await sdb.exec("reset role"); await sdb.query("select set_config('request.jwt.claims', '', false)");
@@ -375,7 +431,7 @@ const SUPABASE = `
     const left = (await sdb.query("select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public', 'private')")).rows.map((r) => r.relname);
     check(!left.length, "reset.sql leaves no table, view or index behind" + (left.length ? " (left: " + left.join(", ") + ")" : ""));
     let again = true;
-    try { for (const f of ["schema.sql", "catalog.sql", "words.sql", "storage.sql", "samples.sql"]) await sdb.exec(fs.readFileSync(path.join(DB, f), "utf8")); }
+    try { for (const f of ["schema.sql", "catalog.sql", "words.sql", "storage.sql", "samples.sql", "demo.sql"]) await sdb.exec(fs.readFileSync(path.join(DB, f), "utf8")); }
     catch (e) { again = false; check(false, "everything loads again after reset.sql (" + e.message + ")"); }
     if (again) check(Number((await sdb.query("select count(*) from filings")).rows[0].count) === 10, "everything loads again after reset.sql");
   }
