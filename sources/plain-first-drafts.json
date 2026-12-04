@@ -1,0 +1,95 @@
+{
+ "stalking": "Stalking is harassing someone again and again, on purpose, in a way that would make a reasonable person feel terrorized, frightened, intimidated or threatened, and that does make the victim feel that way.",
+ "service": "A correct, current address helps the respondent get copies of the court's orders and papers. A respondent who was not given those copies may not be held responsible for violating the order.",
+ "affidavit": [
+  "You must attach sworn written statements (affidavits) from the people who do know the facts first-hand.",
+  "You must attach to the petition sworn written statements (affidavits) from the people who do know first-hand the facts that support granting the order."
+ ],
+ "dvSexual": "making a family or household member take part in sexual activity against their will, by force, by threat of force, or under pressure",
+ "dvAnimal": "beating, torturing, mutilating or killing an animal with a backbone, without a valid reason, to threaten, intimidate, pressure, harass or terrorize a family or household member.",
+ "juvenile": "If the respondent is under 18 and still lives at home, any court of record can hear the petition. If a hearing is set, the case may be moved to juvenile court.",
+ "denyAffidavit": [
+  "The petition relies only on what another person saw or told you, and has no sworn written statement from that person.",
+  "If you rely only on what another person saw or told you: not having a sworn affidavit from that person.",
+  "Not having a sworn affidavit from another person when you rely only on what that person saw or told you."
+ ],
+ "defRespondent": "The petitioner files a petition in court against the other person, who is called the \"respondent.\"",
+ "defExParte2": "An ex parte order is an exception. The judge issues it after hearing only one side, before the other side even knows a case has been started against them.",
+ "gEvidence": "What people say under oath, documents, and physical objects that help show whether a claimed fact is true.",
+ "gWitness": [
+  "A person who says under oath what they saw or heard.",
+  "A person who says under oath what they saw, heard, or otherwise know.",
+  "A person who speaks under oath about what they saw, heard, or otherwise know."
+ ],
+ "gTestimony": [
+  "What a qualified witness says under oath at a trial, in a deposition, or in an affidavit.",
+  "What a qualified witness says, under oath or affirmation, at a trial, in a deposition, or in an affidavit."
+ ],
+ "indefinite": "Because of this, the petition asks that any order in this case last with no end date.",
+ "expenses": "Write the amount of each expense, and bring proof of each one to the hearing.",
+ "beliefAff": [
+  "If the petition rests only on what you were told and believe, you must attach sworn written statements (affidavits) from one or more people who know the facts first-hand.",
+  "If the petition is based only on information you have and what you believe, you must attach sworn affidavits from one or more people who know the facts first-hand."
+ ],
+ "otherRelief": [
+  "The court may also need the respondent's current address to grant some other kinds of relief.",
+  "The court may also need the respondent's current address to grant some of the other things a petition can ask for (the form calls these \"relief\")."
+ ],
+ "duration": [
+  "An order usually lasts 2 years. The judge can set a different length."
+ ],
+ "harassAlone": [
+  "If a petition is based only on harassment, the respondent must be notified and a hearing held within 30 days before the judge can grant anything.",
+  "If a petition is based only on harassment, the respondent must be notified and a hearing must be held within 30 days. The judge cannot grant anything before that."
+ ],
+ "askHearing": [
+  "Either you or the respondent can ask for a hearing at any time after the ex parte order, or a request to change it, has been served."
+ ],
+ "tier1": [
+  "These need no hearing unless the respondent asks for one:"
+ ],
+ "detail": [
+  "The judge reads the petition closely to decide whether the situation meets what the law requires for an ex parte order."
+ ],
+ "vague": [
+  "The description is too vague: it does not clearly say when the incident happened, where, or what was done."
+ ],
+ "residency": [
+  "You can file a petition no matter how long you have lived here. No length of time is required."
+ ],
+ "cases": [
+  "In Paragraph 4, give the details of every court case that involves the respondent, a child you have with the respondent, or you. If you and the respondent go to the same school, say so and name the school corporation, so the school can be told.",
+  "In Paragraph 4, give the details of every court case involving you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so and name the school corporation, so the school can be told."
+ ],
+ "forChild": [
+  "To ask for an order on behalf of a child, ask the clerk of the court for the instruction booklet and petition made for that."
+ ],
+ "lawyer": [
+  "In general, you have the right to file a petition, or to defend against one, and to go to court, with or without an attorney."
+ ],
+ "lawyer2": [
+  "The instructions say your situation may involve problems of its own, and that you may want to talk with an attorney."
+ ],
+ "copies": [
+  "If you get an ex parte order, the instructions say to get several copies from the clerk that are file-stamped and carry the judge's signature.",
+  "If you get an ex parte order, the instructions say to get several copies from the clerk. The copies should be file-stamped and have the judge's signature.",
+  "If you get an ex parte order, the instructions say to get several copies from the clerk. Each copy should be file-stamped (it has the clerk's office stamp showing the date it was accepted for filing) and have the judge's signature."
+ ],
+ "hearingDate": [
+  "If the court must hold a hearing, the instructions say to know its correct date and time before you leave the clerk's office."
+ ],
+ "gAffidavit": [
+  "A written statement of facts that a person gives by choice and has sworn is true."
+ ],
+ "notifyMatch": [
+  "Fill in the contact detail that matches the way you chose to be notified.",
+  "Enter the contact information that matches the way you chose to be notified."
+ ],
+ "excluded": [
+  "The confidential information stays out of public view, under the legal authority listed below.",
+  "The confidential information must stay out of public view, under the legal authority listed below."
+ ],
+ "gProsecutor": [
+  "The public official elected in each county to bring criminal cases on behalf of the state or the people."
+ ]
+}

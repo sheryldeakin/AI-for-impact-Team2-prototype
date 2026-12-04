@@ -67,6 +67,10 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
     <button type="button" id="it-bg" data-page="bg">Background</button>
   </div>
   <span class="staff-tag">Court staff view</span>
+  <div class="words" role="group" aria-label="Wording of what the court says">
+    <button type="button" data-words="plain" aria-pressed="true">Simpler language</button>
+    <button type="button" data-words="exact" aria-pressed="false">Court’s exact language</button>
+  </div>
 </nav>
 
 <main class="front" id="front">

@@ -95,6 +95,19 @@ html:not(.at-home) .bl-home,html:not(.at-home) .bl-sign,.pg-home .bl-home,.pg-si
 .info-tabs{display:none}
 .staff-tag{display:none;margin-left:auto;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--staff);background:var(--staff-bg);border-radius:var(--r);padding:3px 10px;white-space:nowrap}
 .role-clerk .staff-tag{display:inline-block}
+/* The wording switch at the right end of the section bar (owner: twoways.js). It only sets data-words on <html>. */
+.words{display:flex;flex:none;margin-left:auto;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--bg)}
+.role-clerk .words{margin-left:0}
+.at-home .words{display:none}
+.words button{font:inherit;font-size:13.5px;line-height:18px;font-weight:600;color:var(--ink-2);background:none;border:0;border-radius:999px;padding:6px 14px;min-height:32px;cursor:pointer;white-space:nowrap}
+.words button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.words button:not([aria-pressed="true"]):hover{color:var(--ink)}
+.words button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* A quotation's two wordings: both are in the page, and the switch shows one. */
+.tw{display:flex;flex-direction:column;gap:6px}
+.tw-pane{display:flex;flex-direction:column;gap:4px}
+.tw-ours{font-size:12.5px;line-height:18px;color:var(--ink-2)}
+html:not([data-words="exact"]) .tw-pane[data-twpane="exact"],html[data-words="exact"] .tw-pane[data-twpane="plain"]{display:none}
 .at-home .navrow{display:none}
 .at-home.pg-info .navrow,.at-home.pg-bg .navrow,.at-home.pg-gd .navrow,.at-home.pg-st .navrow,.at-home.pg-rs .navrow{display:flex}
 #rs .bg-sec li strong:first-child{display:inline}

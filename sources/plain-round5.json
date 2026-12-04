@@ -1,0 +1,8 @@
+{
+  "_about": "Fifth round, 3 December 2026: a sweep of Indiana's glossary against every court sentence and plain version shown found six more words the glossary defines (appellate court, defendant, order, prosecutor, right, trial). Each is now a quotation and a defined word. Two of the six definitions are already plain, so they are shown as the court wrote them, with no second tab (_asis).",
+  "_asis": ["gAppellate", "gRight"],
+  "gDefendant": "In a criminal case, the person charged with a crime. In a civil case, the person sued by the plaintiff.",
+  "gOrder": "A command or direction from a court or judge, written or spoken, that settles a matter, tells the parties to do something, or both.",
+  "gProsecutor": "The public official elected in each county to carry out criminal prosecutions on behalf of the state or the people.",
+  "gTrial": "A proceeding in open court where evidence is presented and arguments are made before a judge, and sometimes a jury. It ends with a verdict or judgment."
+}

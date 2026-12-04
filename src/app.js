@@ -106,7 +106,13 @@
   function cite(id) { var s = SRC[id]; return '<span class="cite"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.doc) + ", " + esc(s.where) + "</a></span>"; }
   /* Words the court defines get a ? button the first time they appear in an answer (terms.js). */
   var SEEN = {};
-  function quoteCard(id, text) { return '<div class="qc"><span>“' + TERMS.mark(smart(text), esc, SEEN) + "”</span>" + cite(id) + "</div>"; }
+  /* A petition quotation ("P:key") that has a simpler version carries both wordings; the switch in the section bar shows one (twoways.js). */
+  function quoteCard(id, text) {
+    var key = id.indexOf("P:") === 0 ? id.slice(2) : "", TW = window.TWOWAYS;
+    var m = TW ? TW.marked(key, smart(text), SEEN, function (t, seen) { return TERMS.mark(t, esc, seen); }) : { exact: TERMS.mark(smart(text), esc, SEEN), plain: "" };
+    var exact = "<span>“" + m.exact + "”</span>";
+    return '<div class="qc">' + (TW ? TW.block(key, exact, m.plain) : exact) + cite(id) + "</div>";
+  }
   /* A word with no definition in the documents we hold: say so, and name who can answer. */
   function noDefinition() {
     return "<span>" + TERMS.NODEF + "</span>" + CONTACTS.map(function (c) { return '<div class="contact"><b>' + esc(c.l) + "</b><span>" + esc(c.d) + "</span></div>"; }).join("");

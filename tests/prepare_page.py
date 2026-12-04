@@ -232,7 +232,10 @@ with sync_playwright() as p:
     check(pg.locator("#prep-root textarea[data-k='what']").input_value() == "kept while on a break", "coming back from a break keeps what was written", "the break lost what was written")
     pg.locator(nxt).click()
     who = inc()
-    check("4 of 4" in eyebrow() and "You must include your own name if you were present" in who and "optional" not in who.lower() and "Leave it blank" not in who, "the fourth question shows the petition's sentence about who was present, and is not marked optional", "the who-was-there question is wrong: " + who[:200])
+    # Since the wording switch (3 December 2026): the simpler version shows first and the petition's own sentence
+    # is behind the switch, so the sentence is read from the page's markup, and the simpler one from what shows.
+    behind = pg.locator("#prep-root [data-twpane='exact']").first.text_content()
+    check("4 of 4" in eyebrow() and "If you were there, include your own name" in who and "You must include your own name if you were present" in behind and "optional" not in who.lower() and "Leave it blank" not in who, "the fourth question shows the petition's sentence about who was present, and is not marked optional", "the who-was-there question is wrong: " + who[:200])
     check("no date" not in who and "no place" not in who, "a month and year count as the incident's date", "an incident with a month and year is still flagged for its date: " + who[-200:])
     pg.locator("#prep-root [data-add='inc']").click()
     check("incident 2 · 1 of 4" in eyebrow(), "Add another incident starts a second one at its first question", "Add another incident did not start a second incident")

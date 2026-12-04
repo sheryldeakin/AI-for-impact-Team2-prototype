@@ -24,6 +24,7 @@ steps += [
     ("petition branches: steps shown, requirements, answered", ["node", os.path.join(HERE, "test_petition.js")]),
     ("dashboard counts: time per part, button presses, nothing typed is kept", ["node", os.path.join(HERE, "test_metrics.js")]),
     ("kinds of answer: counties, dates, phones, emails, ZIP codes, heights and weights tidied and noted", ["node", os.path.join(HERE, "test_inputs.js")]),
+    ("simpler versions of the court's quotations: one per quotation, every number kept, no advice", ["node", os.path.join(HERE, "test_plain.js")]),
     ("effort per question: every answer of a known kind has its kind", ["node", os.path.join(HERE, "friction.js")]),
     ("database catalog matches the petition", ["node", os.path.join(ROOT, "tools", "make_db.js"), "--check"]),
     ("database common-word list matches db/words/", ["node", os.path.join(ROOT, "tools", "make_words.js"), "--check"]),
@@ -36,6 +37,7 @@ steps += [
     ("not sure, don't know yet and left blank are three separate lists on the review", [sys.executable, "-I", os.path.join(HERE, "unsure_page.py")]),
     ("typing into fields: county list, tidied phone, five-box address, quick choices, notes never block", [sys.executable, "-I", os.path.join(HERE, "inputs_page.py")]),
     ("defined words: bold underlined terms, chips, no-definition answer", [sys.executable, "-I", os.path.join(HERE, "terms_page.py")]),
+    ("wording switch: simpler language first, the court's exact language one press away, nothing redrawn", [sys.executable, "-I", os.path.join(HERE, "twoways_page.py")]),
     ("accessibility: WCAG 2.1 A and AA scan of every step and tab, keyboard focus", [sys.executable, "-I", os.path.join(HERE, "a11y_page.py")]),
     ("walkthrough: every stop lit and in view at three widths, Back, keyboard, accessibility", [sys.executable, "-I", os.path.join(HERE, "tour_page.py")]),
 ]

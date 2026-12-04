@@ -84,8 +84,11 @@
     var termSeen = {};
     function qline(key, title) {
       if (!key || !P.QUOTES[key]) return "";
-      return '<div class="qline">' + (title ? '<span class="ql-t">' + esc(title) + "</span>" : "") + "<span>“" + TERMS.mark(P.QUOTES[key].text, esc, termSeen) + "”</span><span class=\"ql-c\">" + cite(key) + "</span></div>";
+      var m = root.TWOWAYS ? root.TWOWAYS.marked(key, P.QUOTES[key].text, termSeen, function (t, seen) { return TERMS.mark(t, esc, seen); }) : { exact: TERMS.mark(P.QUOTES[key].text, esc, termSeen), plain: "" };
+      return '<div class="qline">' + (title ? '<span class="ql-t">' + esc(title) + "</span>" : "") + two(key, "<span>“" + m.exact + "”</span>", m.plain) + "<span class=\"ql-c\">" + cite(key) + "</span></div>";
     }
+    /* A quotation that has a simpler version carries both wordings; the switch in the section bar shows one (src/twoways.js). */
+    function two(key, exactHtml, plainHtml) { return root.TWOWAYS ? root.TWOWAYS.block(key, exactHtml, plainHtml) : exactHtml; }
     function chip(label, attrs) { return '<button type="button" class="help" ' + attrs + '><i aria-hidden="true">?</i>' + esc(label) + "</button>"; }
     function icon(key, cls) { return icons[key] ? '<img class="' + cls + '" src="' + icons[key] + '" alt="">' : ""; }
 
@@ -93,7 +96,7 @@
       var helpQ = OPTION_HELP[fid] && OPTION_HELP[fid][o.v], helpOk = helpQ && findSugg(helpQ);
       return '<label class="opt' + (selected ? " on" : "") + '"><input type="' + (onlyOne ? "radio" : "checkbox") + '" name="' + esc(fid) + '" data-pick="' + esc(o.v) + '"' + (selected ? " checked" : "") + tag + ">" + icon("ic-" + fid + "-" + o.v, "opt-ic") + "<span><b>" + esc(o.l) + "</b>" +
         (o.note ? "<small>" + esc(o.note) + "</small>" : "") +
-        (o.cost && !o.__short ? '<span class="cost"><span class="ql-t">What this choice means</span><span>“' + esc(P.QUOTES[o.cost].text) + "”</span><span class=\"ql-c\">" + cite(o.cost) + "</span></span>" : "") +
+        (o.cost && !o.__short ? '<span class="cost"><span class="ql-t">What this choice means</span>' + two(o.cost, "<span>“" + esc(P.QUOTES[o.cost].text) + "”</span>") + "<span class=\"ql-c\">" + cite(o.cost) + "</span></span>" : "") +
         "</span>" + (helpOk ? chip("Explain", 'data-explain="' + esc(fid + ":" + o.v) + '" aria-label="Explain ' + esc(o.l) + '"') : "") + "</label>";
     }
     function optionList(fid, options, val, onlyOne, tag) {
@@ -105,7 +108,7 @@
     function isShort(f) { return f.type === "choice" && f.options.every(function (o) { return o.l.length <= 24 && !o.note; }); }
     function shortCosts(f) {
       return f.options.filter(function (o) { return o.cost; }).map(function (o) {
-        return '<div class="qline"><span class="ql-t">If you choose “' + esc(o.l) + "”</span><span>“" + esc(P.QUOTES[o.cost].text) + "”</span><span class=\"ql-c\">" + cite(o.cost) + "</span></div>";
+        return '<div class="qline"><span class="ql-t">If you choose “' + esc(o.l) + "”</span>" + two(o.cost, "<span>“" + esc(P.QUOTES[o.cost].text) + "”</span>") + "<span class=\"ql-c\">" + cite(o.cost) + "</span></div>";
       }).join("");
     }
 

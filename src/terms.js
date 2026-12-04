@@ -34,6 +34,16 @@
     { id: "evidence", label: "evidence", re: /\bevidence\b/gi, keys: ["gEvidence"], intro: GSAYS, chip: true },
     { id: "witness", label: "witness", re: /\bwitness(?:es)?\b/gi, keys: ["gWitness"], intro: GSAYS, chip: true },
     { id: "testimony", label: "testimony", re: /\btestimony\b/gi, keys: ["gTestimony"], intro: GSAYS, chip: false },
+    { id: "file-stamped", label: "file-stamped", re: /\bfile[- ]stamped\b/gi, keys: ["gFileStamped"], intro: GSAYS, chip: false },
+    { id: "deposition", label: "deposition", re: /\bdepositions?\b/gi, keys: ["gDeposition"], intro: GSAYS, chip: false },
+    /* Added 3 December 2026 after a sweep of the glossary against every court sentence and plain version shown. */
+    { id: "appellate court", label: "appellate court", re: /\bappellate courts?\b|\bappeals courts?\b/gi, keys: ["gAppellate"], intro: GSAYS, chip: false },
+    { id: "defendant", label: "defendant", re: /\bdefendants?\b/gi, keys: ["gDefendant"], intro: GSAYS, chip: false },
+    { id: "prosecutor", label: "prosecutor", re: /\bprosecutors?\b|\bprosecuting attorney\b/gi, keys: ["gProsecutor"], intro: GSAYS, chip: false },
+    { id: "trial", label: "trial", re: /\btrial\b/gi, keys: ["gTrial"], intro: GSAYS, chip: false },
+    { id: "right", label: "right", re: /(?<=\b(?:the|a|your) )right\b(?! (?:instruction|away|one|form|court|booklet|petition))|^right$/gi, keys: ["gRight"], intro: GSAYS, chip: false },
+    /* The thing a court issues, not the verb: "the judge can order these" is left alone. */
+    { id: "order", label: "order", re: /(?<!can )(?<!to )(?<!may )\borders?\b(?! (?:the|a|that|him|her|them)\b)/gi, keys: ["gOrder"], intro: GSAYS, chip: false },
     { id: "clerk", label: "clerk", re: /\bclerk(?:['’]s)?\b/gi, keys: ["gClerk"], intro: GSAYS, chip: false },
     { id: "pro se", label: "pro se", re: /\bpro se\b/gi, keys: ["gProSe"], intro: GSAYS, chip: true },
     { id: "attorney", label: "attorney", re: /\battorneys?\b/gi, keys: ["gAttorney"], intro: GSAYS, chip: false },

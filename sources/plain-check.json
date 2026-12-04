@@ -1,0 +1,2642 @@
+{
+ "notice": {
+  "sig": "b54f40bdd65e",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 1,
+  "grade_court": 5.8,
+  "grade_plain": 4.8,
+  "words_court": 13,
+  "words_plain": 10
+ },
+ "registry": {
+  "sig": "5e46fc005828",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B uses the second-person \"you\" making it directly address the person filing the petition, implying a required action. B states the order *can* go into the registry, rather than stating what *cannot* happen.",
+    "drops": "A explicitly identifies who \"Petitioner\" and \"Respondent\" are. A uses the more formal language of legal documentation.",
+    "changes": "A states a condition preventing entry into the registry; B states a condition *allowing* entry. While logically equivalent, the framing is different and could subtly shift understanding.",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 2,
+  "grade_court": 18.7,
+  "grade_plain": 12.3,
+  "words_court": 25,
+  "words_plain": 21
+ },
+ "stillValid": {
+  "sig": "9f1fde83493c",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B uses the phrase 'anywhere in the United States' which is slightly broader than 'throughout the United States' though functionally equivalent in this context.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 3,
+  "grade_court": 16.9,
+  "grade_plain": 11.8,
+  "words_court": 24,
+  "words_plain": 22
+ },
+ "otherRelief": {
+  "sig": "bab81665bd4c",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "[\"That 'relief' refers to the help requested in a petition.\", \"That the form used to request help calls that help 'relief'.\"]",
+    "drops": "[\"That the address is 'necessary' - B states the court 'may need' it, which is weaker.\", \"The specificity of 'certain forms' of relief; B uses 'some other types'.\"]",
+    "changes": "['“Necessary” in A implies a requirement; “may need” in B suggests possibility, not a strict condition.']",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B says the help is requested in a petition and that the form calls it \"relief\"; A does not specify either.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 4,
+  "grade_court": 10.4,
+  "grade_plain": 11.8,
+  "words_court": 18,
+  "words_plain": 26
+ },
+ "duration": {
+  "sig": "04d629879cda",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'Orders for Protection' is dropped, replaced with 'An order'. This could slightly broaden the understanding to include any order, not specifically protection orders, though the context likely clarifies this.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 5,
+  "grade_court": 11.8,
+  "grade_plain": 3.9,
+  "words_court": 15,
+  "words_plain": 16
+ },
+ "dvDef": {
+  "sig": "64211576d691",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“committed” changed to “did”; “the following acts” changed to “these things”. These are stylistic and do not alter meaning.",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 6,
+  "grade_court": 12.4,
+  "grade_plain": 9.8,
+  "words_court": 18,
+  "words_plain": 17
+ },
+ "dvActs": {
+  "sig": "829fa0165552",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“attempting to cause” is replaced with “trying to”, which is a less formal phrasing but conveys the same meaning. “actually causing” is replaced with “physically harming”, which is less formal but conveys the same meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 7,
+  "grade_court": 13.9,
+  "grade_plain": 16.5,
+  "words_court": 17,
+  "words_plain": 16
+ },
+ "dvFear": {
+  "sig": "c59dd2a2aaa7",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the idea of *being* harmed, rather than just harm itself. This subtly shifts the focus to the victim's emotional state.",
+    "drops": "none",
+    "changes": "A uses the legal term 'fear of physical harm,' which implies a reasonable apprehension of imminent danger. B uses 'afraid,' which is a more general emotional state and doesn't necessarily imply the same level of threat or immediacy.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 8,
+  "grade_court": 9.1,
+  "grade_plain": 12.3,
+  "words_court": 11,
+  "words_plain": 11
+ },
+ "notHousehold": {
+  "sig": "9c61ca040580",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B explicitly states that a protection order *can* cover these offenses, implying possibility rather than simply stating they *are* subject to one.",
+    "drops": "A uses the legal terms 'stalking, sex offenses and harassment' as categories of behavior defined elsewhere. B doesn't specify these are legally defined terms.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 9,
+  "grade_court": 12.9,
+  "grade_plain": 12.4,
+  "words_court": 19,
+  "words_plain": 18
+ },
+ "spouse": {
+  "sig": "a8acce339ddb",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit definition/parenthetical explanation of 'current or former spouse'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 10,
+  "grade_court": 11.2,
+  "grade_plain": 5.9,
+  "words_court": 22,
+  "words_plain": 14
+ },
+ "dating": {
+  "sig": "78e09a14bf04",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B uses the second-person \"You\" addressing the reader directly, implying the reader is the Petitioner.",
+    "drops": "B drops the legal terms \"Petitioner\" and \"Respondent\", replacing them with more common language.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 11,
+  "grade_court": 9.1,
+  "grade_plain": 4.8,
+  "words_court": 15,
+  "words_plain": 11
+ },
+ "child": {
+  "sig": "96333827fffd",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B uses the second-person \"You\" making it directly address the reader, implying they are the Petitioner. B uses the more colloquial \"together\" instead of the legalistic \"in common\".",
+    "drops": "B drops the legal terms \"Petitioner\" and \"Respondent\", replacing them with less formal language.",
+    "changes": "The shift from legal terms to personal pronouns changes the framing – A is a statement of fact about two parties, while B is a direct address to one of them.",
+    "advice": "yes",
+    "verdict": "different"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 12,
+  "grade_court": 7.2,
+  "grade_plain": 5.2,
+  "words_court": 10,
+  "words_plain": 8
+ },
+ "stalking": {
+  "sig": "ae4fe1bc37d5",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B explicitly labels the described conduct as \"stalking\".",
+    "drops": "A includes the phrase \"course of conduct\", which emphasizes a pattern of behavior. While \"repeatedly or continuously\" implies a pattern, it's less explicit. A also uses \"actually causes\" which is slightly more precise than \"does make\".",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Labels the described conduct as stalking; A does not name it.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 13,
+  "grade_court": 25.4,
+  "grade_plain": 21.3,
+  "words_court": 41,
+  "words_plain": 35
+ },
+ "course": {
+  "sig": "632d940d537f",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit statement that the number '2' is written out as 'two (2)'",
+    "changes": "B uses numerals ('2') instead of words and numerals ('two (2)'). This is a stylistic change, not a difference in meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 14,
+  "grade_court": 3.7,
+  "grade_plain": 3.8,
+  "words_court": 11,
+  "words_plain": 9
+ },
+ "harassment": {
+  "sig": "a878db14f11a",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the introductory phrase 'Harassment is' to define the described conduct.",
+    "drops": "A uses the more formal legal term 'impermissible contact,' while B uses the more general 'contact that is not allowed.' A does not explicitly define 'conduct' while B does.",
+    "changes": "B substitutes 'aimed at a person' for 'directed toward a victim,' which could subtly shift the focus from a specific victim-offender relationship. While likely minor, 'aimed at' is broader than 'directed toward.'",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Identifies the definition as harassment, which A does not explicitly name.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 15,
+  "grade_court": 22.1,
+  "grade_plain": 18.6,
+  "words_court": 37,
+  "words_plain": 32
+ },
+ "impermissible": {
+  "sig": "b11e2f96afaa",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the introductory phrase 'Contact that is not allowed includes', framing the listed actions as prohibited.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Labels the listed acts as examples of contact that is not allowed; A supplies only the list.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 16,
+  "grade_court": 10.4,
+  "grade_plain": 16.8,
+  "words_court": 23,
+  "words_plain": 28
+ },
+ "noCharges": {
+  "sig": "218367a4ce60",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'Order for Protection' is simplified to 'an order'. The specific phrasing 'it is not necessary for' is dropped.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 17,
+  "grade_court": 15.7,
+  "grade_plain": 10.0,
+  "words_court": 34,
+  "words_plain": 21
+ },
+ "lifetime": {
+  "sig": "34f5a0096a96",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B specifies the respondent as the perpetrator and the victim as 'you'.",
+    "drops": "A explicitly states the protection order *may* be issued, while B states the order *may last* for life, implying issuance is already determined.",
+    "changes": "A focuses on the condition of the defendant being *required* to register, while B focuses on the respondent *must* register. This is a subtle shift in emphasis, but doesn't fundamentally alter the meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 18,
+  "grade_court": 16.6,
+  "grade_plain": 13.6,
+  "words_court": 35,
+  "words_plain": 29
+ },
+ "convInfo": {
+  "sig": "cc7e6edf98aa",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“information on” in A is replaced with “details of” in B. While similar, “details” is less formal and could imply a broader range of information than “information on,” though not significantly.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 19,
+  "grade_court": 6.8,
+  "grade_plain": 4.2,
+  "words_court": 15,
+  "words_plain": 14
+ },
+ "judgeDecides": {
+  "sig": "e041356050f6",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the word 'judge' to clarify 'judicial officer'. B uses the verb 'chooses' which implies a selection process not explicitly stated in A.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "Replaces 'judicial officer' with the narrower 'judge.'",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 20,
+  "grade_court": 14.5,
+  "grade_plain": 12.3,
+  "words_court": 27,
+  "words_plain": 23
+ },
+ "nine": {
+  "sig": "4ad41c5d2e25",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B states that this is a matter of law.",
+    "drops": "A uses the phrase 'Please be advised,' which is a direct address to the reader. A also implies a warning or notification.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Identifies IDACS/NCIC as law enforcement databases.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 21,
+  "grade_court": 10.9,
+  "grade_plain": 14.3,
+  "words_court": 14,
+  "words_plain": 14
+ },
+ "oneResp": {
+  "sig": "897843c9258d",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The specific role of 'The Clerk' is dropped. The phrasing 'has to' is dropped, making B less forceful.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "The clerk is responsible for creating each separate case.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 22,
+  "grade_court": 8.9,
+  "grade_plain": 4.8,
+  "words_court": 21,
+  "words_plain": 14
+ },
+ "confidential": {
+  "sig": "04b556b18283",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 23,
+  "grade_court": 10.5,
+  "grade_plain": 9.4,
+  "words_court": 19,
+  "words_plain": 13
+ },
+ "exclusion": {
+  "sig": "37696233ac54",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the implication that the notice is *for* anyone reading the court file, while A simply states who the notice *informs*.",
+    "drops": "A specifies the Confidential Form is a 'document', which B omits. While obvious, it's a detail lost in translation.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 24,
+  "grade_court": 15.0,
+  "grade_plain": 11.3,
+  "words_court": 27,
+  "words_plain": 26
+ },
+ "harassAlone": {
+  "sig": "2cc792128d35",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds that the judge 'cannot grant anything in the petition' before the 30 days, which is an implication of A but not explicitly stated.",
+    "drops": "A specifies the petition is for relief; B omits this.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 25,
+  "grade_court": 14.0,
+  "grade_plain": 9.1,
+  "words_court": 22,
+  "words_plain": 32
+ },
+ "askHearing": {
+  "sig": "9c830080547d",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds explanation of 'served' as 'formally delivered'.",
+    "drops": "A specifies 'Petitioner or Respondent' by name; B uses 'You or the respondent'. A mentions 'modification request' specifically; B generalizes it to 'a request to change it'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B assumes the reader is the petitioner.",
+    "drops": "B does not explicitly identify the petitioner as someone entitled to request a hearing.",
+    "changes": "B substitutes 'you' for 'the Petitioner,' making the statement depend on the reader's identity.",
+    "advice": "no",
+    "verdict": "different"
+   }
+  },
+  "n": 26,
+  "grade_court": 13.9,
+  "grade_plain": 12.6,
+  "words_court": 23,
+  "words_plain": 28
+ },
+ "tier1": {
+  "sig": "8af9536e841b",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the demonstrative pronoun \"These\", referring to unspecified things (presumably listed elsewhere).",
+    "drops": "A uses the more formal and legally precise term \"Respondent\" throughout, while B does not define who the respondent is, assuming the reader knows.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 27,
+  "grade_court": 5.8,
+  "grade_plain": 4.8,
+  "words_court": 12,
+  "words_plain": 12
+ },
+ "tier2": {
+  "sig": "270ba5b268b7",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the active voice 'The judge can order' making it clear *who* can order these things, which is not explicit in A.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 28,
+  "grade_court": 7.6,
+  "grade_plain": 5.4,
+  "words_court": 21,
+  "words_plain": 17
+ },
+ "tier3": {
+  "sig": "97b805d7c96b",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit mention that these are 'things' that can be ordered. The phrase 'once a hearing has been held' is simplified to 'after a hearing'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 29,
+  "grade_court": 5.2,
+  "grade_plain": 5.0,
+  "words_court": 15,
+  "words_plain": 9
+ },
+ "clerk": {
+  "sig": "20f4697fd945",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 30,
+  "grade_court": 7.6,
+  "grade_plain": 6.1,
+  "words_court": 15,
+  "words_plain": 16
+ },
+ "notAuto": {
+  "sig": "676fc99dfec4",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 31,
+  "grade_court": 4.8,
+  "grade_plain": 3.1,
+  "words_court": 12,
+  "words_plain": 13
+ },
+ "detail": {
+  "sig": "3b78621f61c0",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The detail that the judge reviewing the petition will 'carefully examine' the information, and the explicit mention that the requirements are 'statutory'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 32,
+  "grade_court": 17.7,
+  "grade_plain": 11.7,
+  "words_court": 30,
+  "words_plain": 20
+ },
+ "vague": {
+  "sig": "790d24f8663e",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 33,
+  "grade_court": 6.6,
+  "grade_plain": 4.2,
+  "words_court": 20,
+  "words_plain": 20
+ },
+ "noFees": {
+  "sig": "88540058a527",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 34,
+  "grade_court": 3.7,
+  "grade_plain": -1.1,
+  "words_court": 10,
+  "words_plain": 7
+ },
+ "service": {
+  "sig": "60984b8d05ea",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds explanation of 'served' as 'formally delivering copies'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Identifies the court as responsible for serving the respondent; A does not specify who serves the papers.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 35,
+  "grade_court": 10.2,
+  "grade_plain": 11.1,
+  "words_court": 41,
+  "words_plain": 39
+ },
+ "public": {
+  "sig": "cf6336bf5d97",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 36,
+  "grade_court": 5.6,
+  "grade_plain": 3.5,
+  "words_court": 18,
+  "words_plain": 12
+ },
+ "sentToResp": {
+  "sig": "2bff2fde81a7",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'Also,' which is introductory and doesn't affect meaning. The specific mention that the petition is sent *if the case is set for a hearing* is slightly deemphasized, though still implied by 'or sets a hearing'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 37,
+  "grade_court": 12.2,
+  "grade_plain": 8.5,
+  "words_court": 30,
+  "words_plain": 22
+ },
+ "names": {
+  "sig": "8696fa4b4c2c",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 38,
+  "grade_court": 2.3,
+  "grade_plain": 2.3,
+  "words_court": 9,
+  "words_plain": 8
+ },
+ "county": {
+  "sig": "d45ec1f8a475",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 39,
+  "grade_court": 4.2,
+  "grade_plain": 3.6,
+  "words_court": 17,
+  "words_plain": 15
+ },
+ "residency": {
+  "sig": "e726e82b4126",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the concept of 'you' filing, making it directly addressed to the reader. B repeats the idea of 'no minimum time' for emphasis.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 40,
+  "grade_court": 13.1,
+  "grade_plain": 4.3,
+  "words_court": 10,
+  "words_plain": 18
+ },
+ "cases": {
+  "sig": "0251b99b4d81",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B explicitly states the information is to be given *in* Paragraph 4, which A implies but doesn't directly state. B breaks the instruction into shorter, more direct sentences.",
+    "drops": "A uses the phrase 'Make sure you...' which is a slightly stronger directive than B's 'give...'",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 41,
+  "grade_court": 21.3,
+  "grade_plain": 8.1,
+  "words_court": 49,
+  "words_plain": 49
+ },
+ "pubAddrFill": {
+  "sig": "3d9a9e7ccfbf",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 42,
+  "grade_court": 11.1,
+  "grade_plain": 9.1,
+  "words_court": 20,
+  "words_plain": 16
+ },
+ "notSecret": {
+  "sig": "784708f31a20",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds that the statement is based on 'instructions'.",
+    "drops": "B drops the direct address 'you' and the explicit 'so' connecting the lack of secrecy to the advice.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 43,
+  "grade_court": 9.3,
+  "grade_plain": 6.7,
+  "words_court": 20,
+  "words_plain": 19
+ },
+ "confAddr": {
+  "sig": "84e2d5563ac5",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 44,
+  "grade_court": 7.6,
+  "grade_plain": 7.8,
+  "words_court": 13,
+  "words_plain": 12
+ },
+ "acp": {
+  "sig": "67f6595d3163",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“has been granted” in A becomes “grants” in B. This is a slight shift in tense but doesn't alter the core meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 45,
+  "grade_court": 15.9,
+  "grade_plain": 13.9,
+  "words_court": 26,
+  "words_plain": 23
+ },
+ "acpPhone": {
+  "sig": "235304176419",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "The instruction to call the ACP.",
+    "changes": "Turns a direction to call into a statement of the phone number.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 46,
+  "grade_court": -2.2,
+  "grade_plain": 0.5,
+  "words_court": 6,
+  "words_plain": 7
+ },
+ "onlyYou": {
+  "sig": "4b978752d56f",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the clarifying statement that 'the order protects only you' which is an implication of A but not explicitly stated.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 47,
+  "grade_court": 18.4,
+  "grade_plain": 9.3,
+  "words_court": 40,
+  "words_plain": 29
+ },
+ "affidavit": {
+  "sig": "70b3e74602b0",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the explanation that affidavits are 'sworn written statements' and clarifies 'personal knowledge' as 'first-hand knowledge'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 48,
+  "grade_court": 13.3,
+  "grade_plain": 12.9,
+  "words_court": 27,
+  "words_plain": 24
+ },
+ "sign": {
+  "sig": "56a88a22bc55",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 49,
+  "grade_court": 5.7,
+  "grade_plain": 2.3,
+  "words_court": 7,
+  "words_plain": 7
+ },
+ "forChild": {
+  "sig": "8f0e3555f78e",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'If you want to apply for' and 'proper' are removed.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 50,
+  "grade_court": 12.0,
+  "grade_plain": 8.8,
+  "words_court": 29,
+  "words_plain": 23
+ },
+ "indianaRegistry": {
+  "sig": "7b1a83ef6da9",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the possessive 's to 'Indiana's' implying ownership of the registry, which A does not.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 51,
+  "grade_court": 14.6,
+  "grade_plain": 13.1,
+  "words_court": 17,
+  "words_plain": 13
+ },
+ "carry": {
+  "sig": "e12cbe7de705",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“It is highly recommended you” changed to “The instructions strongly recommend”, which shifts the source of the recommendation from a direct address to the person to a statement about the instructions themselves.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 52,
+  "grade_court": 14.0,
+  "grade_plain": 13.1,
+  "words_court": 25,
+  "words_plain": 18
+ },
+ "dvSexual": {
+  "sig": "c3302cbc21e4",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the phrasing 'against their will', which clarifies that involuntary engagement means against the person's consent.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 53,
+  "grade_court": 14.2,
+  "grade_plain": 11.3,
+  "words_court": 19,
+  "words_plain": 23
+ },
+ "dvAnimal": {
+  "sig": "1ec946467e82",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the clarification that the animal must have a 'backbone'. B adds the phrase 'valid reason' to explain 'without justification'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 54,
+  "grade_court": 19.6,
+  "grade_plain": 17.7,
+  "words_court": 25,
+  "words_plain": 26
+ },
+ "socialMedia": {
+  "sig": "aeb2cecaac7f",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses 'when' which implies a condition for posting, while A uses a more descriptive 'if the post' structure. This is a subtle shift in emphasis but doesn't fundamentally alter the meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 55,
+  "grade_court": 6.0,
+  "grade_plain": 11.1,
+  "words_court": 23,
+  "words_plain": 21
+ },
+ "secondPetition": {
+  "sig": "9ce1a9003df2",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "the phrase 'that need protection' at the end of the second clause in A, which slightly clarifies *who* the separate order protects.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 56,
+  "grade_court": 16.7,
+  "grade_plain": 13.9,
+  "words_court": 32,
+  "words_plain": 23
+ },
+ "juvenile": {
+  "sig": "f4220eb8b2d8",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“transferred” in A becomes “moved” in B. While semantically similar, “moved” is less formal and could imply a simpler process than a legal “transfer.”",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 57,
+  "grade_court": 9.1,
+  "grade_plain": 8.7,
+  "words_court": 35,
+  "words_plain": 35
+ },
+ "lawComputer": {
+  "sig": "0ca8aaf5518a",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the idea that the information is *what you write* on the form, implying the respondent is the one filling it out. B also specifies 'other' law enforcement officers, broadening the category slightly.",
+    "drops": "A uses the parenthetical 'police, sheriff, etc.' which provides an example but doesn't limit the scope. B removes the explicit mention of it being an example.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 58,
+  "grade_court": 13.6,
+  "grade_plain": 11.1,
+  "words_court": 19,
+  "words_plain": 21
+ },
+ "keepNumber": {
+  "sig": "e7683ad40086",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the implication that the phone number is currently in use.",
+    "drops": "A specifies the legal role of the person requesting the order ('Petitioner'). A also explicitly states financial *responsibility* while B uses the simpler 'paying for it'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "'Paying for it' substitutes actual payment for financial responsibility.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 59,
+  "grade_court": 14.2,
+  "grade_plain": 3.6,
+  "words_court": 19,
+  "words_plain": 15
+ },
+ "lawyer": {
+  "sig": "504468e4faaa",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 60,
+  "grade_court": 10.5,
+  "grade_plain": 11.3,
+  "words_court": 24,
+  "words_plain": 23
+ },
+ "lawyer2": {
+  "sig": "8248f0dc6509",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds that the advice comes from 'the instructions'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B explicitly attributes the advice to the instructions.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 61,
+  "grade_court": 9.1,
+  "grade_plain": 9.1,
+  "words_court": 15,
+  "words_plain": 18
+ },
+ "everyDetail": {
+  "sig": "24761d34cb53",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds that the importance is stated in 'the instructions'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "Specifies neither that the petition seeks protection nor that it seeks an ex parte order.",
+    "changes": "Broadens the stated instruction from a particular petition to an unspecified petition.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 62,
+  "grade_court": 11.7,
+  "grade_plain": 10.4,
+  "words_court": 21,
+  "words_plain": 18
+ },
+ "denyFamily": {
+  "sig": "b9a0a61d2cae",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 63,
+  "grade_court": 12.3,
+  "grade_plain": 9.1,
+  "words_court": 15,
+  "words_plain": 16
+ },
+ "denyResidency": {
+  "sig": "52d6237fc834",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the clarifying phrase 'about living or working in the state,' which explains what the 'requirements' are.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 64,
+  "grade_court": 13.1,
+  "grade_plain": 9.1,
+  "words_court": 10,
+  "words_plain": 17
+ },
+ "denyDefs": {
+  "sig": "f18e2cc6cbab",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "A uses 'statutory, or legal' while B uses 'the law's'. This is a slight simplification, but doesn't alter the core meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 65,
+  "grade_court": 14.4,
+  "grade_plain": 11.1,
+  "words_court": 22,
+  "words_plain": 19
+ },
+ "denyAffidavit": {
+  "sig": "67af74868937",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'is' and the concluding phrase 'a failure to...' which implies a negative consequence not explicitly stated in B.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 66,
+  "grade_court": 11.5,
+  "grade_plain": 10.6,
+  "words_court": 24,
+  "words_plain": 16
+ },
+ "noService": {
+  "sig": "1bd590c17007",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the phrase 'the respondent is not served', clarifying *who* needs to be served. B also uses the more common term 'ex parte order' instead of 'Ex Parte Order'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 67,
+  "grade_court": 9.5,
+  "grade_plain": 10.9,
+  "words_court": 26,
+  "words_plain": 26
+ },
+ "copies": {
+  "sig": "25dc471d79c3",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B defines 'file-stamped' for the reader.",
+    "drops": "A specifies *who* should get the copies (you).",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B explains that file-stamped means bearing the clerk's office stamp showing the date the order was accepted for filing; A does not provide that definition.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 68,
+  "grade_court": 12.4,
+  "grade_plain": 10.1,
+  "words_court": 29,
+  "words_plain": 43
+ },
+ "hearingDate": {
+  "sig": "37321c263937",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds that the information about knowing the date and time comes from 'instructions'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B explicitly attributes the advice to the instructions.",
+    "drops": "B omits that the hearing is on the reader's petition.",
+    "changes": "B broadens the condition from a required hearing on your petition to any required hearing.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 69,
+  "grade_court": 10.1,
+  "grade_plain": 9.1,
+  "words_court": 28,
+  "words_plain": 26
+ },
+ "hearingPrep": {
+  "sig": "397401916c4b",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'on your Petition' which clarifies the hearing is specifically regarding the petitioner's request. The phrase 'any and all' is shortened to 'all'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 70,
+  "grade_court": 8.3,
+  "grade_plain": 5.3,
+  "words_court": 38,
+  "words_plain": 24
+ },
+ "defPetitioner": {
+  "sig": "54d2bf1580a8",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses the phrase 'person being protected' which is slightly more descriptive than A's 'protected person', but conveys the same meaning.",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 71,
+  "grade_court": 10.7,
+  "grade_plain": 9.7,
+  "words_court": 7,
+  "words_plain": 8
+ },
+ "defRespondent": {
+  "sig": "2b1f04c45a94",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses 'who is called' instead of 'called', which is a slight rephrasing but doesn't alter the meaning.",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 72,
+  "grade_court": 11.8,
+  "grade_plain": 11.7,
+  "words_court": 18,
+  "words_plain": 20
+ },
+ "defOrders": {
+  "sig": "781d7b1a949f",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The parenthetical clarification of the number 'two (2)' is dropped.",
+    "changes": "B uses 'can be issued' instead of 'may be issued'. While similar, 'may' implies permission while 'can' implies ability. This is a minor semantic shift.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 73,
+  "grade_court": 10.1,
+  "grade_plain": 7.2,
+  "words_court": 38,
+  "words_plain": 30
+ },
+ "defExParte": {
+  "sig": "40e3c4544bf5",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 74,
+  "grade_court": 4.4,
+  "grade_plain": 6.6,
+  "words_court": 6,
+  "words_plain": 4
+ },
+ "defExParte2": {
+  "sig": "a0cba2768010",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the phrase 'a case has been started' which is implied in A's 'legal action is being taken against them' but is more direct.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 75,
+  "grade_court": 9.0,
+  "grade_plain": 8.0,
+  "words_court": 39,
+  "words_plain": 34
+ },
+ "famLead": {
+  "sig": "958554d1b3c2",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the direct address \"You\" making it personal to the reader.",
+    "drops": "A drops nothing that affects understanding.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 76,
+  "grade_court": 11.9,
+  "grade_plain": 8.0,
+  "words_court": 10,
+  "words_plain": 11
+ },
+ "defSexOffense": {
+  "sig": "4f020ead8461",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses 'section' instead of '§', which is a minor stylistic change but doesn't alter the meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 77,
+  "grade_court": 9.3,
+  "grade_plain": 8.4,
+  "words_court": 16,
+  "words_plain": 15
+ },
+ "defPetition": {
+  "sig": "681eb1e433ce",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'if a hearing is required by law' is slightly less emphatic in B, potentially downplaying the conditional nature of the hearing request. A explicitly states this is *the* form, while B uses 'the form', which is less definitive.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 78,
+  "grade_court": 13.1,
+  "grade_plain": 10.3,
+  "words_court": 32,
+  "words_plain": 23
+ },
+ "defConfidential": {
+  "sig": "ed2a5e0d0c16",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'this is' and the explicit statement that the form is 'used by' both parties. This slightly softens the statement in B.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 79,
+  "grade_court": 12.6,
+  "grade_plain": 10.4,
+  "words_court": 25,
+  "words_plain": 18
+ },
+ "defService": {
+  "sig": "ede67d155689",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "A uses 'very important' while B uses 'matters'. While similar, 'very important' is a stronger statement of emphasis.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 80,
+  "grade_court": 6.0,
+  "grade_plain": 4.8,
+  "words_court": 20,
+  "words_plain": 21
+ },
+ "gAffidavit": {
+  "sig": "ae55ff57c83a",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the idea that the statement is 'given voluntarily,' which isn't explicitly stated in A, though implied by 'voluntary declaration.'",
+    "drops": "A specifies it is a 'declaration of facts' *written down*. B simply says 'written statement,' which could theoretically include other forms of written communication beyond a declaration.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "B leaves implicit that the person making the statement is the person who swears to it.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 81,
+  "grade_court": 9.9,
+  "grade_plain": 8.8,
+  "words_court": 15,
+  "words_plain": 12
+ },
+ "gEvidence": {
+  "sig": "44f57cbbe4cc",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the idea of 'claimed fact' which isn't explicitly in A, though strongly implied. B also adds the phrasing 'help show' which is less formal and more explanatory.",
+    "drops": "A uses the legal term 'alleged fact' which B replaces with 'claimed fact'. While similar, 'alleged' carries a specific legal weight that 'claimed' does not.",
+    "changes": "“Tend to prove or disprove” in A is softened to “help show whether…is true or not” in B. This is a shift in precision; 'tend to prove or disprove' suggests a legal standard of evidence, while 'help show' is more general.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 82,
+  "grade_court": 11.9,
+  "grade_plain": 9.8,
+  "words_court": 17,
+  "words_plain": 16
+ },
+ "gWitness": {
+  "sig": "854a4f113150",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds 'know in another way', expanding beyond just seeing or hearing.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses \"speaks under oath\" for \"testifies under oath\" and interprets \"or otherwise\" as knowledge obtained another way.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 83,
+  "grade_court": 5.8,
+  "grade_plain": 6.1,
+  "words_court": 12,
+  "words_plain": 16
+ },
+ "gTestimony": {
+  "sig": "4e6a58483ac0",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the clarifying phrase 'qualified witness' instead of 'competent witness', which, while similar, isn't precisely the same legal definition. B also adds that the evidence 'can be given' in these places, implying possibility rather than simply stating where it *is* given.",
+    "drops": "none",
+    "changes": "While 'competent' and 'qualified' are often used interchangeably, they have distinct legal meanings. 'Competent' refers to legal ability to testify, while 'qualified' can refer to expertise. This is a subtle shift.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "B omits the explicit characterization of the witness's statement as evidence.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 84,
+  "grade_court": 13.7,
+  "grade_plain": 7.9,
+  "words_court": 18,
+  "words_plain": 23
+ },
+ "gClerk": {
+  "sig": "23ff0738df09",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B uses the phrase 'appeals courts' instead of 'appellate courts', and uses 'one' instead of repeating 'a clerk'. B also uses 'the court's' which is slightly more conversational.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 85,
+  "grade_court": 5.4,
+  "grade_plain": 3.7,
+  "words_court": 21,
+  "words_plain": 20
+ },
+ "gProSe": {
+  "sig": "3bc27acd72ba",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit mention of 'himself or herself' – B uses 'themselves' which is inclusive but less specific in detailing the self-representation.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 86,
+  "grade_court": 11.7,
+  "grade_plain": 8.4,
+  "words_court": 21,
+  "words_plain": 16
+ },
+ "gAttorney": {
+  "sig": "edc8488e5787",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B uses 'people' instead of 'others', which is slightly more conversational but doesn't alter the meaning.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 87,
+  "grade_court": 9.3,
+  "grade_plain": 10.7,
+  "words_court": 14,
+  "words_plain": 12
+ },
+ "gPetition": {
+  "sig": "f17e7236f0c1",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 88,
+  "grade_court": 3.8,
+  "grade_plain": 4.0,
+  "words_court": 8,
+  "words_plain": 7
+ },
+ "gFileStamped": {
+  "sig": "dc2a9a354639",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 89,
+  "grade_court": 11.8,
+  "grade_plain": 9.1,
+  "words_court": 22,
+  "words_plain": 18
+ },
+ "gDeposition": {
+  "sig": "c8caafafebc1",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B clarifies that the testimony is *given* outside of court, which A only implies by stating it's 'out-of-court'. B also explicitly states the recording *happens* before any writing, clarifying the temporal order.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 90,
+  "grade_court": 11.9,
+  "grade_plain": 9.8,
+  "words_court": 17,
+  "words_plain": 19
+ },
+ "gDefendant": {
+  "sig": "1f926fb84b02",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 92,
+  "grade_court": 4.3,
+  "grade_plain": 4.2,
+  "words_court": 22,
+  "words_plain": 20
+ },
+ "gOrder": {
+  "sig": "712aed243722",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B reorders the phrases 'written or oral' and 'delivered by a court or judge' to 'written or spoken, from a court or judge'. This doesn't change the meaning, but alters the emphasis slightly.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 93,
+  "grade_court": 13.0,
+  "grade_plain": 10.5,
+  "words_court": 24,
+  "words_plain": 24
+ },
+ "gProsecutor": {
+  "sig": "002ed442d5f3",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“conduct” in A is replaced with “carry out” in B. While similar, “carry out” implies completion or execution of the prosecutions, while “conduct” is more neutral about the process.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 94,
+  "grade_court": 12.4,
+  "grade_plain": 12.3,
+  "words_court": 18,
+  "words_plain": 20
+ },
+ "gTrial": {
+  "sig": "b95c5b1b60cd",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 96,
+  "grade_court": 14.5,
+  "grade_plain": 8.5,
+  "words_court": 25,
+  "words_plain": 27
+ },
+ "petPublic": {
+  "sig": "5c5a1e96854d",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit warning 'IMPORTANT:'",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 97,
+  "grade_court": 5.0,
+  "grade_plain": 5.4,
+  "words_court": 27,
+  "words_plain": 20
+ },
+ "indefinite": {
+  "sig": "bacffb044480",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“indefinitely” and “no end date” have the same practical meaning in this context, but “indefinitely” is more formal legal language.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 98,
+  "grade_court": 13.1,
+  "grade_plain": 6.0,
+  "words_court": 15,
+  "words_plain": 15
+ },
+ "acpEmail": {
+  "sig": "a6c2c8f4be50",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 99,
+  "grade_court": 6.7,
+  "grade_plain": 6.3,
+  "words_court": 15,
+  "words_plain": 13
+ },
+ "present": {
+  "sig": "1b94c4149934",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'You must' is dropped, making the instruction less forceful.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 100,
+  "grade_court": 4.8,
+  "grade_plain": 3.8,
+  "words_court": 24,
+  "words_plain": 16
+ },
+ "expenses": {
+  "sig": "4c52ab9ca90b",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B requires writing the amounts; A says to specify them without expressly requiring a written form.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 101,
+  "grade_court": 9.8,
+  "grade_plain": 7.7,
+  "words_court": 19,
+  "words_plain": 17
+ },
+ "firearmsList": {
+  "sig": "9ce5a3b8666e",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the implication that you should only add another sheet if you *need* more room, while A simply states you can if necessary.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "The instruction to list the items below.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 102,
+  "grade_court": 10.4,
+  "grade_plain": 5.0,
+  "words_court": 13,
+  "words_plain": 14
+ },
+ "wireless": {
+  "sig": "952d64e4dcb5",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“wireless service provider” changed to “phone company” – while generally equivalent, this could be a slight narrowing of scope. A wireless service provider could be a company other than the direct phone service provider.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 103,
+  "grade_court": 14.3,
+  "grade_plain": 10.1,
+  "words_court": 16,
+  "words_plain": 14
+ },
+ "failAppear": {
+  "sig": "3df679f9753a",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the possibility of *both* the order being terminated *and* the case being dismissed, while A only presents these as separate possibilities connected by 'and/or'.",
+    "drops": "A uses the formal language 'I understand that' and 'fail to appear', which B omits. A also uses the legal term 'Ex Parte Order' without definition, while B simply calls it 'the ex parte order'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "The speaker's acknowledgment that they understand these consequences.",
+    "changes": "Turns a first-person acknowledgment into a direct explanation of the consequences.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 104,
+  "grade_court": 11.5,
+  "grade_plain": 7.4,
+  "words_court": 29,
+  "words_plain": 25
+ },
+ "beliefAff": {
+  "sig": "a8552540b4ae",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B defines 'affidavits' as 'sworn written statements'. B uses 'you' and 'your' making it directly address the petition filer. B uses 'first-hand' to clarify 'personal knowledge'.",
+    "drops": "A uses the legal term 'Petitioner' repeatedly, which B replaces with 'you' and 'your'.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B assumes the reader is the petitioner.",
+    "drops": "B does not explicitly identify the petitioner as the person whose information and belief trigger the requirement and who must attach the affidavits.",
+    "changes": "B substitutes the reader for the petitioner, making the statement depend on the reader's identity.",
+    "advice": "no",
+    "verdict": "different"
+   }
+  },
+  "n": 105,
+  "grade_court": 17.4,
+  "grade_plain": 14.3,
+  "words_court": 31,
+  "words_plain": 28
+ },
+ "lawOnly": {
+  "sig": "cd74159c113d",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B specifies that this is a 'form', which A does not.",
+    "drops": "A explicitly states *who* should not use the document (the general public), while B only states who *may* use it. This omission could lead someone to believe they are allowed to use it if not specifically excluded.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "different"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 106,
+  "grade_court": 11.7,
+  "grade_plain": 9.1,
+  "words_court": 12,
+  "words_plain": 15
+ },
+ "nonProtected": {
+  "sig": "e038f775c7b2",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B uses the more common phrasing \"being protected\" instead of the legal term \"PROTECTED parties.\"",
+    "drops": "A specifies \"household\" while B uses \"home\". While often interchangeable, \"household\" can have a broader legal meaning.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 107,
+  "grade_court": 11.6,
+  "grade_plain": 8.5,
+  "words_court": 23,
+  "words_plain": 22
+ },
+ "notifyQ": {
+  "sig": "126d91cd24fa",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 108,
+  "grade_court": 9.8,
+  "grade_plain": 7.5,
+  "words_court": 16,
+  "words_plain": 22
+ },
+ "notifyMatch": {
+  "sig": "4ee831506c6b",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the explanation that the 'fields' refer to how the person chose to be notified.",
+    "drops": "none",
+    "changes": "“data” in A is less specific than “fill in the fields” in B. While both convey the need for information, B is more action-oriented and clarifies *how* to provide the information.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B assumes the reader chose the notification method and is the person to be notified.",
+    "drops": "none",
+    "changes": "A requires data matching the selected notification method without identifying the notification recipient; B makes it notification of the reader.",
+    "advice": "no",
+    "verdict": "different"
+   }
+  },
+  "n": 109,
+  "grade_court": 9.8,
+  "grade_plain": 4.7,
+  "words_court": 16,
+  "words_plain": 16
+ },
+ "textFees": {
+  "sig": "ddb02c2320a2",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B adds the concept of a 'phone plan' as the source of the charges, making it more relatable to a general audience.",
+    "drops": "A uses the more formal term 'user,' while B uses 'you,' which is less formal but doesn't change the meaning. A specifies 'standard' text-messaging fees, B does not.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Attributes the standard charges specifically to the user's phone plan.",
+    "drops": "none",
+    "changes": "Recasts a definite statement that fees will be incurred as application of the plan's usual charges, which could be zero.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "n": 110,
+  "grade_court": 12.3,
+  "grade_plain": 7.6,
+  "words_court": 11,
+  "words_plain": 14
+ },
+ "keepUpdated": {
+  "sig": "ac5c22d1ef50",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "B uses the phrase 'It is up to you' which implies personal responsibility and agency, not explicitly stated in A.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 111,
+  "grade_court": 14.1,
+  "grade_plain": 8.5,
+  "words_court": 26,
+  "words_plain": 24
+ },
+ "excluded": {
+  "sig": "8afb1cde80da",
+  "readings": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“is to remain” becomes “must stay” – a slight shift in phrasing from passive future to more direct present/future obligation, but functionally equivalent in this context.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "n": 112,
+  "grade_court": 15.3,
+  "grade_plain": 15.4,
+  "words_court": 17,
+  "words_plain": 15
+ }
+}

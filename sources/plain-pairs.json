@@ -1,0 +1,662 @@
+[
+ {
+  "n": 1,
+  "key": "notice",
+  "court": "In order to file a case, you must have the Respondent's correct name.",
+  "plain": "To file a case, you need the respondent's correct name."
+ },
+ {
+  "n": 2,
+  "key": "registry",
+  "court": "Unless the Petitioner provides the Respondent's date of birth or social security number, the protection order cannot be entered into the national Protection Order Registry.",
+  "plain": "The order can go into the national registry only if you give the respondent's date of birth or Social Security number."
+ },
+ {
+  "n": 3,
+  "key": "stillValid",
+  "court": "Even if your protection order cannot be entered into the national Protection Order Registry, it will be valid and enforceable throughout the United States.",
+  "plain": "An order that is not in the national registry is still valid, and can still be enforced, anywhere in the United States."
+ },
+ {
+  "n": 4,
+  "key": "otherRelief",
+  "court": "The Respondent's current address may also be necessary for the Court to grant certain forms of other relief.",
+  "plain": "The court may also need the respondent's current address to grant some other types of help requested in a petition (the form calls this help \"relief\")."
+ },
+ {
+  "n": 5,
+  "key": "duration",
+  "court": "Orders for Protection normally last 2 years, unless the Judge decides on a different duration.",
+  "plain": "An order usually lasts 2 years. The judge can decide on a different length of time."
+ },
+ {
+  "n": 6,
+  "key": "dvDef",
+  "court": "\"Domestic or family violence\" means a family or household member committed one or more of the following acts:",
+  "plain": "\"Domestic or family violence\" means a family or household member did one or more of these things:"
+ },
+ {
+  "n": 7,
+  "key": "dvActs",
+  "court": "attempting to cause, threatening to cause, or actually causing physical harm to another family or household member;",
+  "plain": "trying to physically harm, threatening to physically harm, or physically harming another family or household member;"
+ },
+ {
+  "n": 8,
+  "key": "dvFear",
+  "court": "placing a family or household member in fear of physical harm;",
+  "plain": "making a family or household member afraid of being physically harmed;"
+ },
+ {
+  "n": 9,
+  "key": "notHousehold",
+  "court": "Stalking, sex offenses and harassment are subject to a Protection Order whether or not committed by a household member.",
+  "plain": "A protection order can cover stalking, sex offenses and harassment by anyone, not only by a household member."
+ },
+ {
+  "n": 10,
+  "key": "spouse",
+  "court": "The Petitioner and Respondent are now married to each other or used to be married to each other (\"current or former spouse\");",
+  "plain": "You and the respondent are married to each other now, or used to be."
+ },
+ {
+  "n": 11,
+  "key": "dating",
+  "court": "The Petitioner and Respondent are now dating each other or used to date each other;",
+  "plain": "You and the respondent are dating now, or used to date."
+ },
+ {
+  "n": 12,
+  "key": "child",
+  "court": "The Petitioner and the Respondent have a child in common;",
+  "plain": "You and the respondent have a child together."
+ },
+ {
+  "n": 13,
+  "key": "stalking",
+  "court": "A knowing or intentional course of conduct involving repeated or continuing harassment of another person that would cause a reasonable person to feel terrorized, frightened, intimidated, or threatened and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened.",
+  "plain": "Stalking is knowingly or intentionally harassing another person, repeatedly or continuously, in a way that would make a reasonable person feel terrorized, frightened, intimidated or threatened, and that does make the victim feel that way."
+ },
+ {
+  "n": 14,
+  "key": "course",
+  "court": "The term \"course of conduct\" means two (2) or more incidents.",
+  "plain": "A \"course of conduct\" means 2 or more incidents."
+ },
+ {
+  "n": 15,
+  "key": "harassment",
+  "court": "Conduct directed toward a victim that includes but is not limited to repeated or continuing impermissible contact that would cause a reasonable person to suffer emotional distress and that actually causes the victim to suffer emotional distress.",
+  "plain": "Harassment is conduct aimed at a person, including repeated or continuing contact that is not allowed, that would cause a reasonable person emotional distress and that does cause the victim emotional distress."
+ },
+ {
+  "n": 16,
+  "key": "impermissible",
+  "court": "(1) Following or pursuing the victim; (2) Communicating with the victim in person, in writing, by telephone, by telegraph, or through electronic means;",
+  "plain": "Contact that is not allowed includes (1) following or pursuing the victim, and (2) communicating with the victim in person, in writing, by phone, by telegraph, or electronically."
+ },
+ {
+  "n": 17,
+  "key": "noCharges",
+  "court": "In order for a person to ask for an Order for Protection because they were a victim of stalking or a sex offense, it is not necessary for criminal charges to actually be filed.",
+  "plain": "A person can ask for an order because of stalking or a sex offense even if no criminal charges were filed."
+ },
+ {
+  "n": 18,
+  "key": "lifetime",
+  "court": "If you were the victim of a criminal sex offense where the defendant was convicted and required to register as a sexual or violent offender for life, the protection order may be issued for life.",
+  "plain": "If the respondent was convicted of a criminal sex offense against you and must register as a sexual or violent offender for life, the order may last for life."
+ },
+ {
+  "n": 19,
+  "key": "convInfo",
+  "court": "You will need to provide the Court with the information on the case and conviction.",
+  "plain": "You will need to give the court the details of that case and conviction."
+ },
+ {
+  "n": 20,
+  "key": "judgeDecides",
+  "court": "The judicial officer will decide who will be protected from the names listed on the Petition in Paragraph 9 and the names listed on the Confidential Form.",
+  "plain": "The judge decides who is protected, choosing from the names in Paragraph 9 of the petition and the names on the Confidential Form."
+ },
+ {
+  "n": 21,
+  "key": "nine",
+  "court": "Please be advised that IDACS/NCIC will only allow 9 protected household members per order.",
+  "plain": "The law enforcement databases (IDACS/NCIC) allow only 9 protected household members on one order."
+ },
+ {
+  "n": 22,
+  "key": "oneResp",
+  "court": "The Clerk has to create a new and different court case for each Respondent--there can be only one Respondent per case.",
+  "plain": "Each respondent needs a separate court case. A case can have only one respondent."
+ },
+ {
+  "n": 23,
+  "key": "confidential",
+  "court": "The only people who will have access to it are law enforcement officers, prosecutors, and court and clerk staff.",
+  "plain": "Only law enforcement officers, prosecutors, and court and clerk staff can see it."
+ },
+ {
+  "n": 24,
+  "key": "exclusion",
+  "court": "This Notice informs anyone reviewing the Court file that the Confidential Form, a document excluded from public access under Indiana law, has been filed with the Court.",
+  "plain": "This notice tells anyone reading the court file that a Confidential Form has been filed and that Indiana law keeps that form out of public view."
+ },
+ {
+  "n": 25,
+  "key": "harassAlone",
+  "court": "Petitions based on harassment alone require notice to Respondent and a hearing within thirty (30) days before ANY relief may be granted.",
+  "plain": "If a petition is based only on harassment, the respondent must be notified and a hearing must be held within 30 days. The judge cannot grant anything in the petition before that."
+ },
+ {
+  "n": 26,
+  "key": "askHearing",
+  "court": "Remember, the Petitioner or Respondent can ask for a hearing, at any time after service of the Ex Parte Order or modification request.",
+  "plain": "You or the respondent can ask for a hearing at any time after the ex parte order, or a request to change it, has been served (formally delivered)."
+ },
+ {
+  "n": 27,
+  "key": "tier1",
+  "court": "Things that don't require a hearing unless the Respondent asks for one:",
+  "plain": "These do not need a hearing unless the respondent asks for one:"
+ },
+ {
+  "n": 28,
+  "key": "tier2",
+  "court": "Things that can be ordered by the Judge right away, but that require a hearing to be held within 30 days:",
+  "plain": "The judge can order these right away, but a hearing must then be held within 30 days:"
+ },
+ {
+  "n": 29,
+  "key": "tier3",
+  "court": "Things that can only be ordered by the Judge once a hearing has been held:",
+  "plain": "The judge can order these only after a hearing:"
+ },
+ {
+  "n": 30,
+  "key": "clerk",
+  "court": "The Clerk, the Court, and other court staff are prohibited from giving you legal advice.",
+  "plain": "The clerk, the court and other court staff are not allowed to give you legal advice."
+ },
+ {
+  "n": 31,
+  "key": "notAuto",
+  "court": "Court orders are not issued just because a person asks for one.",
+  "plain": "Asking for a court order does not mean the court will issue one."
+ },
+ {
+  "n": 32,
+  "key": "detail",
+  "court": "The Judge who reviews the Petition will carefully examine the information in the Petition to determine if the situation meets the statutory, or legal, requirements for an ex parte order.",
+  "plain": "The judge reads the petition closely to decide whether the situation meets the legal requirements for an ex parte order."
+ },
+ {
+  "n": 33,
+  "key": "vague",
+  "court": "The allegations are vague. They lack a clear and understandable description of the time, place, or acts of the incident.",
+  "plain": "The description is too vague: it does not clearly say when or where the incident happened, or what was done."
+ },
+ {
+  "n": 34,
+  "key": "noFees",
+  "court": "There are no fees associated with this kind of case.",
+  "plain": "This kind of case has no fees."
+ },
+ {
+  "n": 35,
+  "key": "service",
+  "court": "A correct, current address is helpful so that the Respondent can be served with copies of the court's orders and other papers. If the Respondent is not served with those copies, they may not be held responsible for violating the order.",
+  "plain": "A correct, current address helps the court serve the respondent, which means formally delivering copies of its orders and other papers. A respondent who is not served with those copies may not be held responsible for violating the order."
+ },
+ {
+  "n": 36,
+  "key": "public",
+  "court": "The Petition is a public document. A copy of the Petition will be kept in the Court's file.",
+  "plain": "The petition is public. The court keeps a copy in its file."
+ },
+ {
+  "n": 37,
+  "key": "sentToResp",
+  "court": "Also, if an Ex Parte Order for Protection is granted or if the case is set for a hearing, a copy of the Petition will be sent to the Respondent.",
+  "plain": "If the judge grants an ex parte order, or sets a hearing, a copy of the petition is sent to the respondent."
+ },
+ {
+  "n": 38,
+  "key": "names",
+  "court": "Fill in your name and the Respondent's full name.",
+  "plain": "Write your name and the respondent's full name."
+ },
+ {
+  "n": 39,
+  "key": "county",
+  "court": "Fill in the name of the county where the case will be filed and the court name.",
+  "plain": "Write the county where the case will be filed, and the name of the court."
+ },
+ {
+  "n": 40,
+  "key": "residency",
+  "court": "there is no minimum residency requirement for filing a Petition.",
+  "plain": "You can file a petition no matter how long you have lived here. There is no minimum time."
+ },
+ {
+  "n": 41,
+  "key": "cases",
+  "court": "Make sure you list all the requested information about every court case in Paragraph 4 involving the Respondent, any child you may have with the Respondent, or yourself and note if you are in school with the Respondent, along with the school corporation so the school can be notified.",
+  "plain": "In Paragraph 4, give all the requested information about every court case involving you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so and name the school corporation. That is so the school can be notified."
+ },
+ {
+  "n": 42,
+  "key": "pubAddrFill",
+  "court": "If you are not represented by an attorney, fill in your public mailing address in Paragraph 6 of the Petition.",
+  "plain": "If you have no attorney, write your public mailing address in Paragraph 6 of the petition."
+ },
+ {
+  "n": 43,
+  "key": "notSecret",
+  "court": "This address will NOT be kept secret, so you should use a mailing address that you feel comfortable having public.",
+  "plain": "This address is not kept secret. The instructions say to use a mailing address you are comfortable having public."
+ },
+ {
+  "n": 44,
+  "key": "confAddr",
+  "court": "The address you place on the Confidential Form, PO-0104 will be kept confidential.",
+  "plain": "The address you write on the Confidential Form (PO-0104) is kept confidential."
+ },
+ {
+  "n": 45,
+  "key": "acp",
+  "court": "If the order has been granted by the court, you may be eligible to obtain a confidential address through the Attorney General's Address Confidentiality Program (ACP).",
+  "plain": "If the court grants the order, you may be able to get a confidential address through the Attorney General's Address Confidentiality Program (ACP)."
+ },
+ {
+  "n": 46,
+  "key": "acpPhone",
+  "court": "Call the ACP at: (317) 232-4747",
+  "plain": "The ACP's phone number is (317) 232-4747."
+ },
+ {
+  "n": 47,
+  "key": "onlyYou",
+  "court": "If you do not list the names of other family or household members you want protected in Paragraph 9 (and also list those people on the Confidential Form), you will be the only person protected by the Order for Protection.",
+  "plain": "Only people you name are protected. If you do not list other family or household members in Paragraph 9 and on the Confidential Form, the order protects only you."
+ },
+ {
+  "n": 48,
+  "key": "affidavit",
+  "court": "you must attach to the Petition affidavits by the people who do have personal knowledge of the facts that support the granting of an Order for Protection.",
+  "plain": "You must attach to the petition sworn written statements (affidavits) from people who have first-hand knowledge of the facts that support granting the order."
+ },
+ {
+  "n": 49,
+  "key": "sign",
+  "court": "Remember to sign and date the Petition.",
+  "plain": "Sign the petition and write the date."
+ },
+ {
+  "n": 50,
+  "key": "forChild",
+  "court": "If you want to apply for an Order for Protection on behalf of a child, please ask the Clerk of the Court for the proper Instruction booklet and Petition.",
+  "plain": "To ask for an order on behalf of a child, ask the clerk of the court for the right instruction booklet and petition."
+ },
+ {
+  "n": 51,
+  "key": "indianaRegistry",
+  "court": "Even without this information, the protection order will still be included in the Indiana Protection Order Registry.",
+  "plain": "Without this information, the order still goes into Indiana's own protection order registry."
+ },
+ {
+  "n": 52,
+  "key": "carry",
+  "court": "It is highly recommended you carry your Order For Protection with you at all times, especially if you are traveling outside the State of Indiana.",
+  "plain": "The instructions strongly recommend carrying your order with you at all times, especially when you travel outside Indiana."
+ },
+ {
+  "n": 53,
+  "key": "dvSexual",
+  "court": "causing a family or household member to involuntarily engage in sexual activity by force, threat of force, or duress",
+  "plain": "making a family or household member take part in sexual activity against their will, by force, by threat of force, or by duress"
+ },
+ {
+  "n": 54,
+  "key": "dvAnimal",
+  "court": "beating, torturing, mutilating, or killing a vertebrate animal without justification with an intent to threaten, intimidate, coerce, harass or terrorize a family or household member.",
+  "plain": "beating, torturing, mutilating or killing an animal with a backbone, without a valid reason, to threaten, intimidate, coerce, harass or terrorize a family or household member."
+ },
+ {
+  "n": 55,
+  "key": "socialMedia",
+  "court": "(3) Posting on social media, if the post: (A) is directed to the victim; or (B) refers to the victim, directly or indirectly.",
+  "plain": "(3) Posting on social media, when the post is aimed at the victim or refers to the victim, directly or indirectly."
+ },
+ {
+  "n": 56,
+  "key": "secondPetition",
+  "court": "If you have more than 9 household members who need protection, a second petition must be filed, and a separate order must grant protection for the additional household members that need protection.",
+  "plain": "If more than 9 household members need protection, a second petition must be filed, and a separate order must protect the additional members."
+ },
+ {
+  "n": 57,
+  "key": "juvenile",
+  "court": "If the Respondent is under 18 and still lives at home (is not \"emancipated\"), any court of record can hear the Petition. If a hearing is set, the case may be transferred to juvenile court.",
+  "plain": "If the respondent is under 18 and still lives at home (is not \"emancipated\"), any court of record can hear the petition. If a hearing is set, the case may be moved to juvenile court."
+ },
+ {
+  "n": 58,
+  "key": "lawComputer",
+  "court": "The information on this form is entered into a computer that law enforcement officers (police, sheriff, etc.) can access.",
+  "plain": "What you write on this form goes into a computer system that police, sheriffs and other law enforcement officers can use."
+ },
+ {
+  "n": 59,
+  "key": "keepNumber",
+  "court": "Allow Petitioner or a child to continue to use a telephone number for which Petitioner will be financially responsible.",
+  "plain": "Let you or a child keep using a phone number, with you paying for it."
+ },
+ {
+  "n": 60,
+  "key": "lawyer",
+  "court": "In general, you have the right to file a Petition and to defend against one and go to court with or without an attorney.",
+  "plain": "In general, you have the right to file a petition, defend against a petition, and go to court with or without an attorney."
+ },
+ {
+  "n": 61,
+  "key": "lawyer2",
+  "court": "Because your situation may involve unique problems, you may want to consult with an attorney.",
+  "plain": "The instructions say your situation may involve unique problems, so you may want to talk with an attorney."
+ },
+ {
+  "n": 62,
+  "key": "everyDetail",
+  "court": "It is important to pay attention to every detail in filling out your Petition for an Ex Parte Order for Protection.",
+  "plain": "The instructions say it is important to pay attention to every detail when you fill out the petition."
+ },
+ {
+  "n": 63,
+  "key": "denyFamily",
+  "court": "The parties do not fit the statutory, or legal, definition of \"family or household member.\"",
+  "plain": "The people in the case do not fit the law's definition of \"family or household member.\""
+ },
+ {
+  "n": 64,
+  "key": "denyResidency",
+  "court": "The parties do not meet Indiana residency or employment requirements.",
+  "plain": "The people in the case do not meet Indiana's requirements about living or working in the state."
+ },
+ {
+  "n": 65,
+  "key": "denyDefs",
+  "court": "The factual allegations do not meet the statutory, or legal, definitions of \"domestic or family violence,\" \"stalking,\" or of a \"sex offense.\"",
+  "plain": "The facts described do not meet the law's definitions of \"domestic or family violence,\" \"stalking,\" or a \"sex offense.\""
+ },
+ {
+  "n": 66,
+  "key": "denyAffidavit",
+  "court": "If you are relying solely on what another person saw or told you, a failure to have a sworn affidavit from that other person.",
+  "plain": "Relying only on what another person saw or told you, without having that person's sworn affidavit."
+ },
+ {
+  "n": 67,
+  "key": "noService",
+  "court": "Without service, there will not be a court hearing (if one has been set) and your Ex Parte Order will expire unless the Judge extends it.",
+  "plain": "If the respondent is not served, any hearing that was set will not happen, and your ex parte order will expire unless the judge extends it."
+ },
+ {
+  "n": 68,
+  "key": "copies",
+  "court": "If you get an Ex Parte Order for Protection, make sure you get several copies from the clerk that are file-stamped and that have the judge's signature on them.",
+  "plain": "If you get an ex parte order for protection, the instructions say to get several copies from the clerk. Each copy should be file-stamped (it has the clerk's office stamp showing the date it was accepted for filing) and have the judge's signature."
+ },
+ {
+  "n": 69,
+  "key": "hearingDate",
+  "court": "If the court must hold a hearing on your Petition, make sure you know the correct date and time of the hearing before you leave the Clerk's office.",
+  "plain": "If the court must hold a hearing, the instructions say to make sure you know the correct date and time before you leave the clerk's office."
+ },
+ {
+  "n": 70,
+  "key": "hearingPrep",
+  "court": "If the court holds a hearing on your Petition, go to the court hearing with any and all evidence you might have. If there are any witnesses to the Respondent's conduct, they must also be at the hearing.",
+  "plain": "If there is a hearing, bring all the evidence you have. Anyone who witnessed what the respondent did must be at the hearing too."
+ },
+ {
+  "n": 71,
+  "key": "defPetitioner",
+  "court": "The protected person is called the \"Petitioner.\"",
+  "plain": "The person being protected is called the \"petitioner.\""
+ },
+ {
+  "n": 72,
+  "key": "defRespondent",
+  "court": "The Petitioner must file a Petition in a court of record, against the other person, called the \"Respondent.\"",
+  "plain": "The petitioner must file a petition in a court of record against the other person, who is called the \"respondent.\""
+ },
+ {
+  "n": 73,
+  "key": "defOrders",
+  "court": "These court orders are called \"Orders for Protection\". There are two (2) kinds of Orders for Protection--an Ex Parte Order for Protection, which may be issued without a hearing, and an Order for Protection Issued After a Hearing.",
+  "plain": "These court orders are called \"Orders for Protection.\" There are 2 kinds: an ex parte order, which can be issued without a hearing, and an order issued after a hearing."
+ },
+ {
+  "n": 74,
+  "key": "defExParte",
+  "court": "The term ex parte means one-sided.",
+  "plain": "\"Ex parte\" means one-sided."
+ },
+ {
+  "n": 75,
+  "key": "defExParte2",
+  "court": "An ex parte order is contrary to this principle. It is issued after the judge has only heard one side of the case, and before the opposing side even has notice that legal action is being taken against them.",
+  "plain": "An ex parte order goes against this principle. The judge issues it after hearing only one side, before the other side has even been given notice that a case has been started against them."
+ },
+ {
+  "n": 76,
+  "key": "famLead",
+  "court": "The Petitioner and Respondent are \"family or household members\" if:",
+  "plain": "You and the respondent count as \"family or household members\" if:"
+ },
+ {
+  "n": 77,
+  "key": "defSexOffense",
+  "court": "A \"sex offense\" means one of the following crimes under Indiana law (Indiana Code § 35-42-4):",
+  "plain": "A \"sex offense\" means one of these crimes under Indiana law (Indiana Code section 35-42-4):"
+ },
+ {
+  "n": 78,
+  "key": "defPetition",
+  "court": "this is the form used by the Petitioner to ask the Judge to issue an Order for Protection and also to ask for a hearing, if a hearing is required by law.",
+  "plain": "The form the petitioner uses to ask the judge for an Order for Protection, and for a hearing when the law requires one."
+ },
+ {
+  "n": 79,
+  "key": "defConfidential",
+  "court": "this is the form used by the Petitioner and the Clerk of the court to record important information about the people involved in the case.",
+  "plain": "The form the petitioner and the clerk use to record important information about the people in the case."
+ },
+ {
+  "n": 80,
+  "key": "defService",
+  "court": "Service is very important. It tells the Respondent about the order and about the hearing (if one has been set).",
+  "plain": "Service matters. It is how the respondent is told about the order, and about the hearing if one has been set."
+ },
+ {
+  "n": 81,
+  "key": "gAffidavit",
+  "court": "A voluntary declaration of facts written down and sworn to by the declarant under oath.",
+  "plain": "A written statement of facts, given voluntarily and sworn to be true."
+ },
+ {
+  "n": 82,
+  "key": "gEvidence",
+  "court": "Testimony, documents, and tangible objects that tend to prove or disprove the existence of an alleged fact.",
+  "plain": "Testimony, documents, and physical objects that help show whether a claimed fact is true or not."
+ },
+ {
+  "n": 83,
+  "key": "gWitness",
+  "court": "One who testifies under oath to what he/she saw, heard, or otherwise.",
+  "plain": "A person who speaks under oath about what they saw, heard, or know in another way."
+ },
+ {
+  "n": 84,
+  "key": "gTestimony",
+  "court": "Evidence that a competent witness under oath or affirmation gives at a trial or deposition, or by affidavit.",
+  "plain": "What a qualified witness says under oath or affirmation. It can be given at a trial, in a deposition, or in an affidavit."
+ },
+ {
+  "n": 85,
+  "key": "gClerk",
+  "court": "Court official who keeps court records and, official files. Each county has a clerk and the appellate courts have a clerk.",
+  "plain": "The court official who keeps the court's records and files. Each county has one, and so do the appeals courts."
+ },
+ {
+  "n": 86,
+  "key": "gProSe",
+  "court": "A Latin term to describe a person, not represented by an attorney, who is representing himself or herself in a case.",
+  "plain": "A Latin term for a person who has no attorney and represents themselves in a case."
+ },
+ {
+  "n": 87,
+  "key": "gAttorney",
+  "court": "A person who has been trained and licensed to represent others in legal matters.",
+  "plain": "A person trained and licensed to represent other people in legal matters."
+ },
+ {
+  "n": 88,
+  "key": "gPetition",
+  "court": "A formal written request made to a court.",
+  "plain": "A formal written request to a court."
+ },
+ {
+  "n": 89,
+  "key": "gFileStamped",
+  "court": "A document that has the official stamp of a clerk's office indicating the date on which a document was accepted for filing.",
+  "plain": "A document with the clerk's office stamp on it, showing the date the document was accepted for filing."
+ },
+ {
+  "n": 90,
+  "key": "gDeposition",
+  "court": "A witness's recorded out-of-court testimony that may later be reduced to writing for later use in court.",
+  "plain": "Testimony a witness gives outside court that is recorded, and may later be written down for use in court."
+ },
+ {
+  "n": 92,
+  "key": "gDefendant",
+  "court": "In a criminal case, the person who is charged with a crime; in a civil case, the person sued by the plaintiff.",
+  "plain": "In a criminal case, the person charged with a crime. In a civil case, the person sued by the plaintiff."
+ },
+ {
+  "n": 93,
+  "key": "gOrder",
+  "court": "A written or oral command or direction delivered by a court or judge that resolves a matter and/or directs the parties to do something.",
+  "plain": "A command or direction from a court or judge, written or spoken, that settles a matter, tells the parties to do something, or both."
+ },
+ {
+  "n": 94,
+  "key": "gProsecutor",
+  "court": "The public official elected in each county to conduct criminal prosecutions on behalf of the state or people.",
+  "plain": "The public official elected in each county to carry out criminal prosecutions on behalf of the state or the people."
+ },
+ {
+  "n": 96,
+  "key": "gTrial",
+  "court": "Proceedings in open court where evidence is presented and arguments are made before a judge and sometimes a jury, concluding with a verdict or judgment.",
+  "plain": "A proceeding in open court where evidence is presented and arguments are made before a judge, and sometimes a jury. It ends with a verdict or judgment."
+ },
+ {
+  "n": 97,
+  "key": "petPublic",
+  "court": "IMPORTANT: This is a public document and a copy of it will be placed in the Court's file. A copy may also be sent to the Respondent.",
+  "plain": "This document is public. A copy goes into the court's file, and a copy may be sent to the respondent."
+ },
+ {
+  "n": 98,
+  "key": "indefinite",
+  "court": "For this reason, any order of protection entered in this case should be effective indefinitely.",
+  "plain": "For this reason, any order of protection in this case should have no end date."
+ },
+ {
+  "n": 99,
+  "key": "acpEmail",
+  "court": "Email the ACP at: confidential@atg.state.in.us to get information on how to participate in that program.",
+  "plain": "To find out how to join that program, email the ACP at confidential@atg.state.in.us."
+ },
+ {
+  "n": 100,
+  "key": "present",
+  "court": "List the names of all of the people who were present during the incident. You must include your own name if you were present:",
+  "plain": "List everyone who was there during the incident. If you were there, include your own name."
+ },
+ {
+  "n": 101,
+  "key": "expenses",
+  "court": "specify the amount for each expense and bring documentation of the expense with you to Court for the Hearing",
+  "plain": "Write the amount of each expense, and bring documents showing each expense to court for the hearing."
+ },
+ {
+  "n": 102,
+  "key": "firearmsList",
+  "court": "list each item below and attach an additional sheet of paper if necessary",
+  "plain": "List each item, and add another sheet of paper if you need more room."
+ },
+ {
+  "n": 103,
+  "key": "wireless",
+  "court": "A wireless service provider's normal requirements for setting up a new cellular telephone account still apply.",
+  "plain": "The phone company's usual requirements for opening a new cell phone account still apply."
+ },
+ {
+  "n": 104,
+  "key": "failAppear",
+  "court": "I understand that if a Hearing is set, and if I fail to appear for the Hearing, the Court may terminate the Ex Parte Order and/or dismiss the case.",
+  "plain": "If a hearing is set and you do not come to it, the court may end the ex parte order, dismiss the case, or both."
+ },
+ {
+  "n": 105,
+  "key": "beliefAff",
+  "court": "If this Petition is made solely on the basis of Petitioner's information and belief, Petitioner must attach affidavits by one or more persons who have personal knowledge of the facts stated.",
+  "plain": "If the petition is based only on your information and belief, you must attach affidavits (sworn written statements) from one or more people who know the facts first-hand."
+ },
+ {
+  "n": 106,
+  "key": "lawOnly",
+  "court": "For use by Court, Clerk, Prosecuting Attorney, and Law Enforcement Personnel ONLY",
+  "plain": "Only the court, the clerk, the prosecuting attorney and law enforcement may use this form."
+ },
+ {
+  "n": 107,
+  "key": "nonProtected",
+  "court": "List the name(s), age, race, and sex of any person(s) residing at the household of the protected person who are NOT PROTECTED parties.",
+  "plain": "List the name, age, race and sex of each person who lives in the protected person's home and is not being protected."
+ },
+ {
+  "n": 108,
+  "key": "notifyQ",
+  "court": "Do you wish to receive notifications when the order is issued, served, and about to expire?",
+  "plain": "Do you want to be told when the order is issued, when it is served, and when it is about to expire?"
+ },
+ {
+  "n": 109,
+  "key": "notifyMatch",
+  "court": "You must provide data in the proper fields above to match the Method of notification chosen.",
+  "plain": "You must fill in the fields above that match the way you chose to be notified."
+ },
+ {
+  "n": 110,
+  "key": "textFees",
+  "court": "The user will incur standard text-messaging fees for any messages received.",
+  "plain": "Your phone plan's usual charges for text messages apply to any message you get."
+ },
+ {
+  "n": 111,
+  "key": "keepUpdated",
+  "court": "The user is responsible to notify the Clerk's office of any changes to their contact information which may include their cell phone number and email address.",
+  "plain": "It is up to you to tell the clerk's office when your contact details change, such as your cell phone number or email address."
+ },
+ {
+  "n": 112,
+  "key": "excluded",
+  "court": "the confidential information is to remain excluded from public access in accordance with the authority listed below",
+  "plain": "The confidential information must stay excluded from public access, under the legal authority listed below."
+ }
+]

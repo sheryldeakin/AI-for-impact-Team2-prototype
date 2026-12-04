@@ -1,0 +1,2422 @@
+{
+ "notice": {
+  "sig": "b54f40bdd65e",
+  "n": 1,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "registry": {
+  "sig": "5e46fc005828",
+  "n": 2,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "stillValid": {
+  "sig": "9f1fde83493c",
+  "n": 3,
+  "readings": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "otherRelief": {
+  "sig": "bab81665bd4c",
+  "n": 4,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "duration": {
+  "sig": "04d629879cda",
+  "n": 5,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvDef": {
+  "sig": "64211576d691",
+  "n": 6,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvActs": {
+  "sig": "829fa0165552",
+  "n": 7,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvFear": {
+  "sig": "c59dd2a2aaa7",
+  "n": 8,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notHousehold": {
+  "sig": "9c61ca040580",
+  "n": 9,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "spouse": {
+  "sig": "a8acce339ddb",
+  "n": 10,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dating": {
+  "sig": "78e09a14bf04",
+  "n": 11,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "child": {
+  "sig": "96333827fffd",
+  "n": 12,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "stalking": {
+  "sig": "ae4fe1bc37d5",
+  "n": 13,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "knowingly or intentionally harassing another person, repeatedly or continuously, in a way that would make",
+    "better": "Stalking means knowingly or intentionally harassing another person repeatedly or continuously. The harassment must both make the victim feel terrorized, frightened, intimidated or threatened and be something that would make a reasonable person feel that way."
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "interprets",
+    "why": "B replaces 'course of conduct' with 'harassing', narrowing the definition and potentially excluding conduct that isn't traditionally considered harassment but still meets the statutory definition.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "course": {
+  "sig": "632d940d537f",
+  "n": 14,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "harassment": {
+  "sig": "a878db14f11a",
+  "n": 15,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "including repeated or continuing contact that is not allowed, that would cause",
+    "better": "Harassment is conduct aimed at a person that would cause a reasonable person emotional distress and actually causes the victim emotional distress. This includes repeated or continuing contact that is not allowed."
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "interprets",
+    "why": "B replaces “impermissible contact” with “contact that is not allowed,” narrowing the scope of what constitutes harassment by implying any unwanted contact is automatically impermissible.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "impermissible": {
+  "sig": "b11e2f96afaa",
+  "n": 16,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "noCharges": {
+  "sig": "218367a4ce60",
+  "n": 17,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lifetime": {
+  "sig": "34f5a0096a96",
+  "n": 18,
+  "readings": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "convInfo": {
+  "sig": "cc7e6edf98aa",
+  "n": 19,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "judgeDecides": {
+  "sig": "e041356050f6",
+  "n": 20,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "nine": {
+  "sig": "4ad41c5d2e25",
+  "n": 21,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "oneResp": {
+  "sig": "897843c9258d",
+  "n": 22,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "confidential": {
+  "sig": "04b556b18283",
+  "n": 23,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "exclusion": {
+  "sig": "37696233ac54",
+  "n": 24,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "harassAlone": {
+  "sig": "2cc792128d35",
+  "n": 25,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "askHearing": {
+  "sig": "9c830080547d",
+  "n": 26,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "tier1": {
+  "sig": "8af9536e841b",
+  "n": 27,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "tier2": {
+  "sig": "270ba5b268b7",
+  "n": 28,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "tier3": {
+  "sig": "97b805d7c96b",
+  "n": 29,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "clerk": {
+  "sig": "20f4697fd945",
+  "n": 30,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notAuto": {
+  "sig": "676fc99dfec4",
+  "n": 31,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "detail": {
+  "sig": "3b78621f61c0",
+  "n": 32,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "vague": {
+  "sig": "790d24f8663e",
+  "n": 33,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "noFees": {
+  "sig": "88540058a527",
+  "n": 34,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "service": {
+  "sig": "60984b8d05ea",
+  "n": 35,
+  "readings": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "public": {
+  "sig": "cf6336bf5d97",
+  "n": 36,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "sentToResp": {
+  "sig": "2bff2fde81a7",
+  "n": 37,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "names": {
+  "sig": "8696fa4b4c2c",
+  "n": 38,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "county": {
+  "sig": "d45ec1f8a475",
+  "n": 39,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "residency": {
+  "sig": "e726e82b4126",
+  "n": 40,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "cases": {
+  "sig": "0251b99b4d81",
+  "n": 41,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "That is so the school can be notified.",
+    "better": "In Paragraph 4, give all the requested information about every court case involving you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so and name the school corporation so the school can be notified."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "directs",
+    "why": "B tells the reader *how* to fulfill the requirement in A ('give all the requested information', 'say so') rather than simply stating the requirement.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "pubAddrFill": {
+  "sig": "3d9a9e7ccfbf",
+  "n": 42,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notSecret": {
+  "sig": "784708f31a20",
+  "n": 43,
+  "readings": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "confAddr": {
+  "sig": "84e2d5563ac5",
+  "n": 44,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "acp": {
+  "sig": "67f6595d3163",
+  "n": 45,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "acpPhone": {
+  "sig": "235304176419",
+  "n": 46,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "onlyYou": {
+  "sig": "4b978752d56f",
+  "n": 47,
+  "readings": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "affidavit": {
+  "sig": "70b3e74602b0",
+  "n": 48,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "the facts that support granting the order",
+    "better": "You must attach sworn written statements (affidavits) to the petition. These must come from people who have first-hand knowledge of facts that support the request for the order."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "sign": {
+  "sig": "56a88a22bc55",
+  "n": 49,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "directs",
+    "why": "B tells the reader *how* to complete the petition, going beyond simply reminding them to do it.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "forChild": {
+  "sig": "8f0e3555f78e",
+  "n": 50,
+  "readings": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "indianaRegistry": {
+  "sig": "7b1a83ef6da9",
+  "n": 51,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "carry": {
+  "sig": "e12cbe7de705",
+  "n": 52,
+  "readings": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvSexual": {
+  "sig": "c3302cbc21e4",
+  "n": 53,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "by duress",
+    "better": "making a family or household member take part in sexual activity against their will through force, a threat of force, or duress (coercion)"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvAnimal": {
+  "sig": "1ec946467e82",
+  "n": 54,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "interprets",
+    "why": "B replaces legal justification with a valid reason, which can change which acts the definition covers.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "interprets",
+    "why": "B interprets 'justification' as 'valid reason', potentially narrowing what the law considers justifiable.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "socialMedia": {
+  "sig": "aeb2cecaac7f",
+  "n": 55,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "secondPetition": {
+  "sig": "9ce1a9003df2",
+  "n": 56,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "juvenile": {
+  "sig": "f4220eb8b2d8",
+  "n": 57,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "any court of record",
+    "better": "If the respondent is under 18 and still lives at home (is not \"emancipated\"), any court of record—a court that keeps an official record of its proceedings—can hear the petition. If a hearing is set, the case may be moved to juvenile court."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lawComputer": {
+  "sig": "0ca8aaf5518a",
+  "n": 58,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "keepNumber": {
+  "sig": "e7683ad40086",
+  "n": 59,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lawyer": {
+  "sig": "504468e4faaa",
+  "n": 60,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lawyer2": {
+  "sig": "8248f0dc6509",
+  "n": 61,
+  "readings": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "everyDetail": {
+  "sig": "24761d34cb53",
+  "n": 62,
+  "readings": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "denyFamily": {
+  "sig": "b9a0a61d2cae",
+  "n": 63,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "denyResidency": {
+  "sig": "52d6237fc834",
+  "n": 64,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "denyDefs": {
+  "sig": "f18e2cc6cbab",
+  "n": 65,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "denyAffidavit": {
+  "sig": "67af74868937",
+  "n": 66,
+  "readings": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "Relying only on what another person saw or told you, without having that person's sworn affidavit.",
+    "better": "You rely only on what another person saw or told you without having that person's sworn affidavit."
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "noService": {
+  "sig": "1bd590c17007",
+  "n": 67,
+  "readings": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "copies": {
+  "sig": "25dc471d79c3",
+  "n": 68,
+  "readings": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "hearingDate": {
+  "sig": "37321c263937",
+  "n": 69,
+  "readings": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "hearingPrep": {
+  "sig": "397401916c4b",
+  "n": 70,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defPetitioner": {
+  "sig": "54d2bf1580a8",
+  "n": 71,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defRespondent": {
+  "sig": "2b1f04c45a94",
+  "n": 72,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "in a court of record",
+    "better": "The petitioner must file a petition against the other person, who is called the \"respondent.\" The petition must be filed in a court of record—a court that keeps an official record of its proceedings."
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defOrders": {
+  "sig": "781d7b1a949f",
+  "n": 73,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defExParte": {
+  "sig": "40e3c4544bf5",
+  "n": 74,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defExParte2": {
+  "sig": "a0cba2768010",
+  "n": 75,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "famLead": {
+  "sig": "958554d1b3c2",
+  "n": 76,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defSexOffense": {
+  "sig": "4f020ead8461",
+  "n": 77,
+  "readings": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defPetition": {
+  "sig": "681eb1e433ce",
+  "n": 78,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defConfidential": {
+  "sig": "ed2a5e0d0c16",
+  "n": 79,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defService": {
+  "sig": "ede67d155689",
+  "n": 80,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gAffidavit": {
+  "sig": "ae55ff57c83a",
+  "n": 81,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gEvidence": {
+  "sig": "44f57cbbe4cc",
+  "n": 82,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gWitness": {
+  "sig": "854a4f113150",
+  "n": 83,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "know in another way",
+    "better": "A person who speaks under oath about what they saw, heard, or otherwise know."
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gTestimony": {
+  "sig": "4e6a58483ac0",
+  "n": 84,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "under oath or affirmation",
+    "better": "What a qualified witness says under oath or affirmation (a formal promise to tell the truth). The witness can give this information at a trial, in a deposition (formal questioning outside court), or in an affidavit (a written statement sworn to be true)."
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gClerk": {
+  "sig": "23ff0738df09",
+  "n": 85,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gProSe": {
+  "sig": "3bc27acd72ba",
+  "n": 86,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gAttorney": {
+  "sig": "edc8488e5787",
+  "n": 87,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gPetition": {
+  "sig": "f17e7236f0c1",
+  "n": 88,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gFileStamped": {
+  "sig": "dc2a9a354639",
+  "n": 89,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gDeposition": {
+  "sig": "c8caafafebc1",
+  "n": 90,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "Testimony a witness gives outside court that is recorded",
+    "better": "Recorded testimony that a witness gives outside court and that may later be written down for use in court."
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gDefendant": {
+  "sig": "1f926fb84b02",
+  "n": 92,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gOrder": {
+  "sig": "712aed243722",
+  "n": 93,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gProsecutor": {
+  "sig": "002ed442d5f3",
+  "n": 94,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gTrial": {
+  "sig": "b95c5b1b60cd",
+  "n": 96,
+  "readings": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "petPublic": {
+  "sig": "5c5a1e96854d",
+  "n": 89,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "indefinite": {
+  "sig": "bacffb044480",
+  "n": 90,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "court's recommendation",
+    "line": "interprets",
+    "why": "B interprets 'indefinitely' as 'no end date', choosing one meaning and potentially limiting the scope of what 'indefinitely' could cover.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "acpEmail": {
+  "sig": "a6c2c8f4be50",
+  "n": 91,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "present": {
+  "sig": "1b94c4149934",
+  "n": 92,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "expenses": {
+  "sig": "4c52ab9ca90b",
+  "n": 93,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "firearmsList": {
+  "sig": "9ce5a3b8666e",
+  "n": 94,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "wireless": {
+  "sig": "952d64e4dcb5",
+  "n": 95,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "failAppear": {
+  "sig": "3df679f9753a",
+  "n": 96,
+  "readings": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "beliefAff": {
+  "sig": "a8552540b4ae",
+  "n": 97,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "based only on your information and belief",
+    "better": "If the petition is based only on your information and belief (what you understand to be true, without first-hand knowledge), you must attach affidavits (sworn written statements) from one or more people who know the facts first-hand."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lawOnly": {
+  "sig": "cd74159c113d",
+  "n": 98,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "nonProtected": {
+  "sig": "e038f775c7b2",
+  "n": 99,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notifyQ": {
+  "sig": "126d91cd24fa",
+  "n": 100,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notifyMatch": {
+  "sig": "4ee831506c6b",
+  "n": 101,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "textFees": {
+  "sig": "ddb02c2320a2",
+  "n": 102,
+  "readings": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "keepUpdated": {
+  "sig": "ac5c22d1ef50",
+  "n": 103,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "excluded": {
+  "sig": "8afb1cde80da",
+  "n": 104,
+  "readings": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "stay excluded from public access, under",
+    "better": "The confidential information must remain excluded from public access under the legal authority listed below."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ }
+}
