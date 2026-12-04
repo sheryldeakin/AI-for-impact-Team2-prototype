@@ -142,6 +142,12 @@ The switch at the top of the petition pages shows what the court says in two wor
 | Codex: same meaning, a small difference, a different meaning | {CODEX_SAME}, {CODEX_MINOR}, {CODEX_DIFF} |
 | Gemma 3: same meaning, a small difference, a different meaning | {GEMMA_SAME}, {GEMMA_MINOR}, {GEMMA_DIFF} |
 
++++ See all {PLAIN_FLAGGED} sentences a reader marked, with what each reader said
+Each row is one court sentence, its simpler version, and each reader's verdict with its own notes. The notes are shown as the AI models wrote them: "A" is the court's sentence and "B" is the simpler one. Rows marked "a different meaning" come first.
+
+{PLAIN_FLAGGED_ROWS}
++++
+
 The sentences a reader marked as different are kept as they are, for two reasons a person can check. Three say "you" where the court says "the Petitioner", which is a choice we made because the person filling in the petition is the petitioner. The fourth adds the words "this form" to a sentence about who may use a document.
 
 ## What is not simplified, and why

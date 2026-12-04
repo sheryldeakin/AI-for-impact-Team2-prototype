@@ -173,6 +173,36 @@ def plain_counts():
     for mark, who in (("CODEX", "codex"), ("GEMMA", "local gemma3:27b")):
         for name, verdict in (("SAME", "same"), ("MINOR", "minor"), ("DIFF", "different")):
             out["%s_%s" % (mark, name)] = tally(who, verdict)
+
+    # Every shown pair that either reader marked as a small difference or a different meaning, as table rows for
+    # the page: the two sentences, then each reader's verdict and its own notes. A reading saved for an older
+    # wording of either sentence is refused, so a note can never sit beside a sentence it was not written about.
+    import hashlib
+    court = {k: t for k, _, t in petition_quotes()}
+    stale = [k for k in shown if check[k].get("sig") != hashlib.sha1((court[k] + "|" + plain[k]).encode("utf-8")).hexdigest()[:12]]
+    if stale:
+        sys.exit("build refused: the saved check is for an older wording of " + ", ".join(stale) + ". Run tools/plain_verify.py.")
+    words = {"same": "Same meaning", "minor": "A small difference", "different": "A different meaning"}
+    rank = {"different": 0, "minor": 1, "same": 2}
+
+    def cell(s):
+        return re.sub(r"\s+", " ", str(s).replace("|", "/").replace("*", "").replace("[", "(").replace("]", ")").replace("{", "(").replace("}", ")")).strip()
+
+    def said(r):
+        v = r["verdict"].lower()
+        if v == "same":
+            return words[v]
+        notes = ["%s: %s" % (label, cell(r[f]).rstrip(".")) for f, label in (("adds", "Adds"), ("drops", "Drops"), ("changes", "Changes")) if cell(r[f]).lower().rstrip(".") != "none"]
+        return "**%s.** %s" % (words[v], ". ".join(notes) + "." if notes else "No note given.")
+
+    flagged = [k for k in shown if any(r["verdict"].lower() != "same" for r in check[k]["readings"].values())]
+    flagged.sort(key=lambda k: (min(rank[r["verdict"].lower()] for r in check[k]["readings"].values()), shown.index(k)))
+    lines = ["| The court's exact sentence | The simpler sentence | What Codex said | What Gemma 3 said |", "|---|---|---|---|"]
+    for k in flagged:
+        rd = check[k]["readings"]
+        lines.append("| %s | %s | %s | %s |" % (cell(court[k]), cell(plain[k]), said(rd["codex"]), said(rd["local gemma3:27b"])))
+    out["PLAIN_FLAGGED"] = len(flagged)
+    out["PLAIN_FLAGGED_ROWS"] = "\n".join(lines)
     return out
 
 

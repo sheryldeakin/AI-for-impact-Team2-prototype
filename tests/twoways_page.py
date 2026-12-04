@@ -107,8 +107,22 @@ with sync_playwright() as p:
     page4 = pg.locator("#gd-3")
     text = page4.inner_text() if page4.is_visible() else ""
     check("How the simpler language is written and checked" in text and "Why we did not use a ready-made rewriting tool" in text and "It is not a legal review" in text, "the link opens the page on how the simpler language is written and checked", "the link did not open the page on the simpler language")
-    figures = pg.evaluate("Array.from(document.querySelectorAll('#gd-3 table td:last-child')).map(function (c) { return c.textContent.trim(); })")
+    figures = pg.evaluate("Array.from(document.querySelectorAll('#gd-3 > .bg-table td:last-child, #gd-3 :not(details) > .bg-table td:last-child')).map(function (c) { return c.textContent.trim(); })")
     check(len(figures) == 8 and all(f and "{" not in f for f in figures), "every figure on that page is filled in by the build (%s)" % "; ".join(figures), "a figure on that page is missing: %s" % figures)
+    # the sentences a reader marked: closed until asked for, then one row each, in a box that scrolls
+    more = pg.locator("#gd-3 details.bg-more").first
+    said = more.locator("summary").inner_text()
+    closed = not more.locator("table").is_visible()
+    more.locator("summary").click()
+    pg.wait_for_timeout(200)
+    rows = more.locator("tbody tr").count()
+    marked = sum(int(n) for f in figures[6:8] for n in f.split(", ")[1:])
+    check(closed and more.locator("table").is_visible() and rows > 0 and str(rows) in said and rows <= marked, "the %d sentences a reader marked are closed at first and open as a table, one row each" % rows, "the table of marked sentences is wrong: summary %r, %d rows, closed at first %s, %d marks in the figures" % (said, rows, closed, marked))
+    cells = more.locator("tbody tr").first.locator("th, td").all_inner_texts()
+    heads = more.locator("thead th").all_inner_texts()
+    check(len(cells) == 4 and len(heads) == 4 and all(c.strip() for c in cells) and "A different meaning" in " ".join(cells), "each row has the court's sentence, the simpler one and both readers' words, the different-meaning rows first", "a row of the marked sentences is incomplete: %s" % cells)
+    box2 = more.locator(".bg-table").evaluate("function (e) { return [e.scrollHeight > e.clientHeight, e.clientHeight <= window.innerHeight]; }")
+    check(all(box2), "the table scrolls inside its own box", "the table of marked sentences does not scroll in its own box: %s" % box2)
 
     pg.goto(PAGE)
     pg.wait_for_timeout(400)
