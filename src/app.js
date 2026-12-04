@@ -373,7 +373,10 @@
     rootEl.classList.add("role-" + r);
     document.getElementById("who").textContent = "Signed in as " + ROLES[r].who;
     show(r === "clerk" ? "clerk" : (wired ? "track" : "prep"));
+    if (r === "clerk") queue.load();
   }
+  /* The clerk's filing queue (queue.js): the sample filings in the database, loaded on entering as the clerk. */
+  var queue = QUEUE.create({ root: document.getElementById("clerk-queue"), config: window.DB_CONFIG, off: /[?&]controls=1\b/.test(location.search) });
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-back").addEventListener("click", goHome);
   document.getElementById("logout").addEventListener("click", goHome);

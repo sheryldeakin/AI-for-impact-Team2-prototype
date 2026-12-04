@@ -227,6 +227,16 @@ const SUPABASE = `
   const selfRole = await as("authenticated", { sub: PET_B.sub, user_metadata: { role: "clerk" } }, () => count("filings"));
   check(selfRole === 0, "a role in user_metadata (which users can set) gives no staff access");
 
+  /* The demo clerk's queue: open to the public key, sample filings only, four columns only. */
+  await db.query("update filings set is_sample = false where filing_number = 'T-11'");
+  const dq = await as("anon", null, () => rows("select * from demo_queue()"));
+  const want = (await rows("select filing_number from filings where is_sample and submitted_at is not null order by submitted_at, filing_number")).map((r) => r.filing_number);
+  const got = denied(dq) ? [] : dq.map((r) => r.filing_number);
+  check(!denied(dq) && got.length === want.length && got.every((n) => want.includes(n)) && !got.includes("T-11") && got.length > 0,
+    "demo queue: not signed in, lists every sent sample filing and no other" + (denied(dq) ? " (" + dq.denied + ")" : " (" + got.length + " of " + want.length + ")"));
+  check(!denied(dq) && Object.keys(dq[0]).sort().join() === "county,filing_number,status,submitted_at", "demo queue: only number, county, status and time sent");
+  check(denied(await as("anon", null, () => count("filings"))), "demo queue: the filings table itself stays closed to the public key");
+
   /* Clerk. */
   check(await as("authenticated", CLERK, () => count("filings")) === 13, "clerk: sees every filing");
   check(await as("authenticated", CLERK, () => count("confidential_text")) > 0, "clerk: can read the confidential form");

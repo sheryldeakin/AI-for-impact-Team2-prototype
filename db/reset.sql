@@ -13,6 +13,7 @@ begin;
 drop view if exists option_counts, step_quality, redacted_for_review cascade;
 drop function if exists redact_text(uuid, text) cascade;
 drop function if exists make_redacted_samples(uuid) cascade;
+drop function if exists demo_queue() cascade;
 
 -- Tables, children before parents. cascade also removes their indexes, triggers and access rules.
 drop table if exists
