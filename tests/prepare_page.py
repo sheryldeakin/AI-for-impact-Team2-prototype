@@ -267,7 +267,7 @@ with sync_playwright() as p:
     check(foot == 0 and plain.locator("#quick-exit").is_visible(), "the footer's outside links are https in a new tab, and Quick exit is there", "%d footer links are not https in a new tab, or Quick exit is missing" % foot)
 
     # How this site works: the full steps for each role, what the site is, and the Background list
-    plain.locator(".hero-link").click()
+    plain.locator(".hero-link[data-page='info']").click()
     check(shown("#info") and not shown("#home") and plain.locator("#info .steps-n li").count() == 8 and plain.locator("#info [data-enter]").count() == 2, "How this site works shows four steps for each role and two ways in", "the information page is wrong")
     check(shown(".navrow") and plain.locator(".info-tabs [aria-current='page']").inner_text() == "How this site works", "the nav row marks the information page", "the nav row does not mark the information page")
 
@@ -385,12 +385,27 @@ with sync_playwright() as p:
     # Log out returns to the home page; the clerk then sees Clerk review only
     plain.locator("#logout").click()
     check(shown("#home") and not shown("#tab-track"), "Log out returns to the home page", "Log out did not return to the home page")
+    # Since 3 December 2026 (court staff's walkthrough): the first page has one card, for a petitioner; court staff
+    # sign in from a plain link under "How this site works", drawn the same way, and it opens the same sign-in.
+    links = plain.evaluate("Array.from(document.querySelectorAll('#home .hero-links .hero-link')).map(function (b) { var r = b.getBoundingClientRect(), s = getComputedStyle(b); return [b.textContent.trim(), Math.round(r.left), Math.round(r.top), s.fontSize + ' ' + s.fontWeight + ' ' + s.textDecorationLine]; })")
+    check(len(links) == 2 and links[0][0].startswith("How this site works") and links[1][0].startswith("Court staff sign in") and links[0][1] == links[1][1] and links[1][2] > links[0][2] and links[0][3] == links[1][3],
+          "Court staff sign in is a link under How this site works, drawn the same way", "the first page's two links are %s" % links)
+    check(plain.locator("#home .pick").count() == 1 and plain.locator("#home [data-enter='clerk']").count() == 1 and plain.locator("#home .btn[data-enter='clerk']").count() == 0 and "I work at a court" not in plain.locator("#home").inner_text(),
+          "the first page has one card, for a petitioner, and no court staff button", "the first page still has a court staff card or button")
     plain.locator("#home [data-enter='clerk']").click()
     check("Court staff" in plain.locator("#si-t").inner_text(), "the clerk's sign-in page is titled for court staff", "the clerk's sign-in page has the wrong title")
+    check(not plain.locator("#si-noemail").is_visible(), "the clerk's sign-in page does not offer a way in without an email", "the clerk's sign-in page offers a way in without an email")
     check(plain.locator("#si-other").inner_text() == "Petitioner sign in", "the clerk's sign-in page links to the petitioner's", "the clerk's sign-in page does not link to the petitioner's")
     plain.locator("#si-other").click()
     check("your filing" in plain.locator("#si-t").inner_text() and plain.locator("#si-other").inner_text() == "Court staff sign in", "the two sign-in pages link to each other", "the sign-in pages do not link to each other")
-    plain.locator("#si-other").click()
+    # The petitioner's sign-in page offers a way in without an email, says the petition still asks for a name,
+    # and that way in opens the same petitioner pages.
+    noemail = plain.locator("#si-noemail").inner_text()
+    check(plain.locator("#si-noemail").is_visible() and "still asks for your name" in noemail and plain.locator("#si-anon").inner_text() == "Continue without an email", "the petitioner's sign-in page offers a way in without an email and says the petition still asks for a name", "the petitioner's sign-in page lacks the way in without an email: " + noemail[:160])
+    plain.locator("#si-anon").click()
+    check(shown("#tab-prep") and shown("#tab-track") and not shown("#tab-clerk") and "demo petitioner" in plain.locator("#who").inner_text(), "Continue without an email opens the petitioner's pages", "Continue without an email did not open the petitioner's pages")
+    plain.locator("#logout").click()
+    plain.locator("#home [data-enter='clerk']").click()
     plain.locator("#si-go").click()
     check(shown("#tab-clerk") and not shown("#tab-prep") and not shown("#tab-track") and shown("#clerk-root"), "a clerk sees Clerk review, not the petitioner's tabs", "a clerk sees the wrong tabs")
 

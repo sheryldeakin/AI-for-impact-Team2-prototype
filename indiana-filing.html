@@ -810,6 +810,13 @@ main.front{padding:0}
 .hero h1{margin:0;font-size:clamp(52px,5.6vw,96px);line-height:1.04;font-weight:600;letter-spacing:-.025em}
 .hero-lead{margin:0;font-size:clamp(19px,1.45vw,24px);line-height:1.55;color:var(--ink-2);max-width:44ch}
 .hero-link{align-self:flex-start;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.hero-links{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hero-link:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* On the petitioner's sign-in page: a way in for someone who would rather not use an email. */
+.si-noemail{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-top:1px solid var(--line);margin-top:8px;padding-top:20px}
+.si-noemail[hidden]{display:none}
+.si-noemail h2{margin:0;font-size:18px;line-height:26px}
+.si-noemail p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
 .hero-r{display:flex;flex-direction:column;gap:12px}
 .hero-pick{margin:0;font-size:14px;line-height:20px;font-weight:600;color:var(--muted)}
 .pick{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
@@ -1601,17 +1608,15 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
         <span class="goldbar" aria-hidden="true"></span>
         <h1 id="home-t" class="serif">Prepare and track a petition for an order for protection</h1>
         <p class="hero-lead">This site helps you get a petition ready, shows what is missing before you file, and tells you where your filing is afterward.</p>
-        <button type="button" class="hero-link" data-page="info">How this site works →</button>
+        <div class="hero-links">
+          <button type="button" class="hero-link" data-page="info">How this site works →</button>
+          <button type="button" class="hero-link" data-enter="clerk">Court staff sign in →</button>
+        </div>
       </div>
       <div class="hero-r">
-        <p class="hero-pick">Choose how you are here</p>
         <div class="pick pick-main">
           <span><b>I am asking for a protection order</b><span>Get ready, answer the questions, check what is missing, then send and follow it.</span></span>
           <button type="button" class="btn" data-enter="filer">Sign in to start</button>
-        </div>
-        <div class="pick">
-          <span><b>I work at a court</b><span>Open a filing, decide, record each step, and see the counts.</span></span>
-          <button type="button" class="btn ghost" data-enter="clerk">Court staff sign in</button>
         </div>
       </div>
     </div>
@@ -1734,6 +1739,12 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
         <div class="fld"><label for="si-pass">Password</label><input id="si-pass" type="password" disabled></div>
         <p class="si-note">Accounts are not set up in this demonstration, so these boxes are switched off. Nothing is checked or stored.</p>
         <div class="si-acts"><button type="button" class="btn" id="si-go">Continue</button><button type="button" class="link" id="si-back">Back</button></div>
+        <div class="si-noemail" id="si-noemail">
+          <h2>Would you rather not use your email?</h2>
+          <p>That is understandable. Someone else may read your email or see your phone. You can prepare your petition here without an account.</p>
+          <button type="button" class="btn ghost" id="si-anon">Continue without an email</button>
+          <p class="si-note">The petition itself still asks for your name, because the court needs it. Without an account, your answers stay in this browser tab and are gone when you close it.</p>
+        </div>
       </div>
       <div class="si-side">
         <div class="box911">
@@ -4938,6 +4949,8 @@ window.PLAIN = {
     var o = document.getElementById("si-other");
     o.textContent = r === "clerk" ? "Petitioner sign in" : "Court staff sign in";
     o.setAttribute("data-signin", other);
+    /* A way in without an email is offered to a petitioner only; court staff sign in with their account. */
+    document.getElementById("si-noemail").hidden = r !== "filer";
     publicPage("signin");
     document.getElementById("si-go").focus();
   }
@@ -4955,6 +4968,7 @@ window.PLAIN = {
      Off in the test mode (?controls=1) and during a walkthrough (?tour=), whose stops are placed on the page as it was. */
   var queue = QUEUE.create({ root: document.getElementById("clerk-queue"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
+  document.getElementById("si-anon").addEventListener("click", function () { enter("filer"); });
   document.getElementById("si-back").addEventListener("click", goHome);
   document.getElementById("logout").addEventListener("click", function () { signedRole = null; goHome(); });
   /* Quick exit puts a weather page in this page's place, so Back does not return here. */

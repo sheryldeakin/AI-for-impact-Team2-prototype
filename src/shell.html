@@ -81,17 +81,15 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
         <span class="goldbar" aria-hidden="true"></span>
         <h1 id="home-t" class="serif">Prepare and track a petition for an order for protection</h1>
         <p class="hero-lead">This site helps you get a petition ready, shows what is missing before you file, and tells you where your filing is afterward.</p>
-        <button type="button" class="hero-link" data-page="info">How this site works →</button>
+        <div class="hero-links">
+          <button type="button" class="hero-link" data-page="info">How this site works →</button>
+          <button type="button" class="hero-link" data-enter="clerk">Court staff sign in →</button>
+        </div>
       </div>
       <div class="hero-r">
-        <p class="hero-pick">Choose how you are here</p>
         <div class="pick pick-main">
           <span><b>I am asking for a protection order</b><span>Get ready, answer the questions, check what is missing, then send and follow it.</span></span>
           <button type="button" class="btn" data-enter="filer">Sign in to start</button>
-        </div>
-        <div class="pick">
-          <span><b>I work at a court</b><span>Open a filing, decide, record each step, and see the counts.</span></span>
-          <button type="button" class="btn ghost" data-enter="clerk">Court staff sign in</button>
         </div>
       </div>
     </div>
@@ -214,6 +212,12 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
         <div class="fld"><label for="si-pass">Password</label><input id="si-pass" type="password" disabled></div>
         <p class="si-note">Accounts are not set up in this demonstration, so these boxes are switched off. Nothing is checked or stored.</p>
         <div class="si-acts"><button type="button" class="btn" id="si-go">Continue</button><button type="button" class="link" id="si-back">Back</button></div>
+        <div class="si-noemail" id="si-noemail">
+          <h2>Would you rather not use your email?</h2>
+          <p>That is understandable. Someone else may read your email or see your phone. You can prepare your petition here without an account.</p>
+          <button type="button" class="btn ghost" id="si-anon">Continue without an email</button>
+          <p class="si-note">The petition itself still asks for your name, because the court needs it. Without an account, your answers stay in this browser tab and are gone when you close it.</p>
+        </div>
       </div>
       <div class="si-side">
         <div class="box911">

@@ -129,7 +129,7 @@ def main():
               "after the walkthrough the petition is empty and at its first page", "the walkthrough left answers or a filing behind")
         # The entry links.
         pg.goto(PAGE)
-        pg.locator(".hero-link").click()
+        pg.locator(".hero-link[data-page='info']").click()
         ways = pg.evaluate("Array.from(document.querySelectorAll('#info .info-steps .way')).map(w => [w.querySelector('h3').textContent, w.querySelector('p:not(.eyebrow)').textContent.length > 40, Array.from(w.querySelectorAll('.bg-links > *')).filter(e => e.getBoundingClientRect().height > 20).map(e => e.tagName + ' ' + (e.getAttribute('href') || ''))])")
         check(ways == [["Step-by-step guide, with pictures", True, ["BUTTON ", "BUTTON "]], ["Interactive walkthrough", True, ["A ?tour=filer", "A ?tour=clerk"]]],
               "How this site works shows two ways to learn the site, each named, described and linked for both roles", "the two ways are %s" % ways)

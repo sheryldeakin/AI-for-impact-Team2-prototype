@@ -407,6 +407,8 @@
     var o = document.getElementById("si-other");
     o.textContent = r === "clerk" ? "Petitioner sign in" : "Court staff sign in";
     o.setAttribute("data-signin", other);
+    /* A way in without an email is offered to a petitioner only; court staff sign in with their account. */
+    document.getElementById("si-noemail").hidden = r !== "filer";
     publicPage("signin");
     document.getElementById("si-go").focus();
   }
@@ -424,6 +426,7 @@
      Off in the test mode (?controls=1) and during a walkthrough (?tour=), whose stops are placed on the page as it was. */
   var queue = QUEUE.create({ root: document.getElementById("clerk-queue"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
+  document.getElementById("si-anon").addEventListener("click", function () { enter("filer"); });
   document.getElementById("si-back").addEventListener("click", goHome);
   document.getElementById("logout").addEventListener("click", function () { signedRole = null; goHome(); });
   /* Quick exit puts a weather page in this page's place, so Back does not return here. */

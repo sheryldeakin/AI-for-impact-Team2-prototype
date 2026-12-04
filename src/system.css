@@ -156,6 +156,13 @@ main.front{padding:0}
 .hero h1{margin:0;font-size:clamp(52px,5.6vw,96px);line-height:1.04;font-weight:600;letter-spacing:-.025em}
 .hero-lead{margin:0;font-size:clamp(19px,1.45vw,24px);line-height:1.55;color:var(--ink-2);max-width:44ch}
 .hero-link{align-self:flex-start;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.hero-links{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hero-link:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* On the petitioner's sign-in page: a way in for someone who would rather not use an email. */
+.si-noemail{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-top:1px solid var(--line);margin-top:8px;padding-top:20px}
+.si-noemail[hidden]{display:none}
+.si-noemail h2{margin:0;font-size:18px;line-height:26px}
+.si-noemail p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
 .hero-r{display:flex;flex-direction:column;gap:12px}
 .hero-pick{margin:0;font-size:14px;line-height:20px;font-weight:600;color:var(--muted)}
 .pick{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}

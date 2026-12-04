@@ -165,7 +165,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(300)
         pg.add_script_tag(path=AXE)
         scan(pg, theme, "Landing page")
-        pg.locator(".hero-link").click()
+        pg.locator(".hero-link[data-page='info']").click()
         scan(pg, theme, "How this site works")
         for n in ("0", "1"):
             pg.locator("#info [data-doc='st'][data-n='%s']" % n).click() if n == "0" else pg.locator("#st-nav [data-doc='st'][data-n='1']").click()
