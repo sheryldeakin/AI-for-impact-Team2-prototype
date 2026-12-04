@@ -48,6 +48,27 @@ cd deploy/indiana-filing-prototype && vercel deploy --prod --yes
 
 Deploy only that folder.
 
+## Database
+
+`db/` holds the PostgreSQL schema for filings, answers and statistics (runs as-is in Supabase's SQL editor). Synthetic data only.
+
+1. Run `db/schema.sql`, then `db/catalog.sql`, then `db/words.sql` (common English words for redaction).
+   On a project that already has an earlier schema, run `db/reset.sql` first. It deletes every table, view and
+   function the schema makes, with all their rows (so only on made-up data), and keeps the storage bucket.
+2. Run `db/storage.sql` for the private PDF bucket and its rules: files live at `<filing id>/<form>.pdf`; a petitioner reads their own filing's files and, while it is open, adds or removes their own `upload….pdf`; clerks and judges read every file; only server code writes the court's forms. To try it with data, run `db/samples.sql`: ten made-up filings.
+   The samples are written as CSV in `db/samples/` (one file per answer table, filing ids 1–10, the confidential
+   form's typed answers in their own file). `node tools/make_samples.js` checks every question and option
+   against `db/codebook.csv`, moves confidential choices to `confidential_choices`, gives each filing a fixed id
+   and a made-up filing number, and rewrites `db/samples.sql`; `--check` fails if it is out of date.
+3. After changing a question or option in `src/petition-data.js`, run `node tools/make_db.js` to rewrite `db/catalog.sql` and `db/codebook.csv`. `node tools/make_db.js --check` fails if they are out of date.
+4. `npm install` once, then `node tests/test_db.js` loads the schema into an in-memory Postgres and checks that nothing typed reaches the statistics views, that counts under 10 are hidden, that hidden-name examples stay unreadable until reviewed, that confidential answers stay in their own tables, and that the access rules hold for someone not signed in, petitioners, a clerk and an analyst, and that the sample filings load. Both checks run in `tests/run_all.py`.
+
+Every checkbox, radio button and dropdown is a row in `options` with a fixed numeric id (kept in `db/option-ids.json`, never reused). An answer is a `(filing, option)` row in `answer_choices`. Typed answers go in `answer_text`. Answers to questions on the confidential form (PO-0104), such as sex and how the court should notify the petitioner, go in `confidential_choices` and `confidential_text` instead; a trigger refuses them anywhere else. `form_quality` records per page whether it was answered, left blank or marked "I don't know", the time spent and word counts, with no answers. Statistics read the `option_counts` and `step_quality` views, never the answer tables, and leave out the confidential form. Any count from 1 to 9 comes out empty with `fewer_than_10 = true`, and a page seen by fewer than 10 filings shows no figures.
+
+Hidden-name examples: `make_redacted_samples(filing_id)` copies a filing's free-text answers into `redacted_samples` with every name, address, phone, email, date and number replaced by a label (`[RESPONDENT] came to [ADDRESS] on [DATE]`). Dates are caught in any common form (`3/15/94`, `1994-03-15`, `March 15, 1994`), and names the petition never gave become `[NAME OR PLACE]`: a name after a relationship ("my brother Mike"), a capitalised word mid-sentence, or a run of capitalised words such as a witness or a shop. Larger Indiana cities, counties, days, months and words like Police are kept; they are listed in the `redact_keep` table, which can be edited. A capitalised word that starts a sentence is taken for a name unless it is a common English word (`db/words/common-words.txt`, from the SCOWL word lists, rebuilt with `node tools/make_words.js`), so "Mike came over" is caught too. Still missed: a name that is also an ordinary word ("Hope", "Rose") given nowhere else in the petition, which is why a person checks every example. Examples carry no filing id and only the week, and stay unreadable until a person marks them `reviewed`, because a name that appears only in the story is not caught. Reviewers read the `redacted_for_review` view; each opening goes in `redacted_access_log`.
+
+Access: the website uses the public key, so every table has row-level security and its own grants, set at the end of `db/schema.sql`. Anyone can read the questions and options; only the service key changes them. A petitioner (signed in, no staff role) reads only their own filing and changes its answers until it is sent or after it is returned. Court staff (`clerk`, `judge`) read every filing, the confidential form included. An `analyst` reads the statistics views and checked hidden-name examples, never an answer. The staff role is `app_metadata.role` in the Supabase sign-in token, which only server code can set. The statistics views read the tables themselves and return rows only to staff, so an analyst never needs to read answers row by row.
+
 ## What is where
 
 | File | What it is |
