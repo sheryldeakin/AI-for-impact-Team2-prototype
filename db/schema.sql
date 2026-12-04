@@ -684,5 +684,19 @@ create policy analyst_adds on redacted_access_log for insert to authenticated
 -- check for a staff role themselves (see above). None is open to anon.
 grant select on redacted_for_review, option_counts, step_quality to authenticated;
 
+-- The demo clerk's queue (src/queue.js). The demo clerk has no account, so this is the one way the
+-- website's public key reads filings: only sample filings that have been sent, and only their number,
+-- county, status and time sent. No name, answer or real filing comes out of it.
+create function demo_queue()
+returns table (filing_number text, county text, status text, submitted_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select f.filing_number, f.county, f.status, f.submitted_at
+  from public.filings f
+  where f.is_sample and f.submitted_at is not null
+  order by f.submitted_at
+$$;
+revoke all on function demo_queue() from public;
+grant execute on function demo_queue() to anon, authenticated;
+
 -- Functions in public (redact_text, make_redacted_samples) were taken back from everyone above:
 -- only the service key (Supabase dashboard, server code) can call them.

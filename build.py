@@ -302,7 +302,17 @@ def main():
     parts.append("window.ICONS = " + json.dumps(petition_icons()) + ";")
     parts.append(read(os.path.join(SRC, "clerk-asks.js")))
     parts.append("window.DASH_SAMPLE = " + json.dumps(json.loads(read(os.path.join(SRC, "dashboard-sample.json"))), ensure_ascii=False) + ";")
-    for name in ("guide.js", "terms.js", "catalog.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "app.js"):
+    # The Supabase library, pinned in package.json and copied in so the page loads nothing from elsewhere.
+    supa = os.path.join(HERE, "node_modules", "@supabase", "supabase-js", "dist", "umd", "supabase.js")
+    if not os.path.exists(supa):
+        sys.exit("build refused: the Supabase library is missing. Run npm install in the project folder.")
+    parts.append(read(supa))
+    # The database the clerk queue reads. The anon key is meant to be public; the database's access rules protect the data.
+    cfg = json.loads(read(os.path.join(SRC, "supabase-config.json")))
+    if set(cfg) != {"url", "anonKey"} or "service_role" in json.dumps(cfg):
+        sys.exit("build refused: src/supabase-config.json must hold only url and anonKey (never the service key)")
+    parts.append("window.DB_CONFIG = " + json.dumps(cfg) + ";")
+    for name in ("guide.js", "terms.js", "catalog.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "queue.js", "app.js"):
         parts.append(read(os.path.join(SRC, name)))
     style = "\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css"))
     page = read(os.path.join(SRC, "shell.html"))

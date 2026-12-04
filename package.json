@@ -3,6 +3,7 @@
   "private": true,
   "description": "Only used by the checks: tests/test_db.js loads db/schema.sql into an in-memory Postgres.",
   "devDependencies": {
-    "@electric-sql/pglite": "0.2.17"
+    "@electric-sql/pglite": "0.2.17",
+    "@supabase/supabase-js": "2.120.0"
   }
 }
