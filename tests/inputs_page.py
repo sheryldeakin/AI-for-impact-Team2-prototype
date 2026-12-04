@@ -4,8 +4,8 @@
 
 The county can be typed or picked from all 92 and is tidied; a county that is not one gets a note
 and does not block; a phone number is tidied; a note appearing does not move the Next button; the
-tidied address is offered while the person is still in the field, is applied only when chosen,
-and is not offered again once refused; the quick choices for the best times add to and take from
+home address is five boxes, the State box offers the states, and a short ZIP code gets a note that
+does not block; the quick choices for the best times add to and take from
 what is typed; the private email is compared with the public one; no field of a known kind lets
 the browser offer saved answers. Exit 1 on any fault.
 """
@@ -101,28 +101,21 @@ with sync_playwright() as p:
         check(len(opts) == 10 and "Allen Superior Court 9" in opts and "Allen Circuit Court" in opts, "Allen County offers its circuit court and nine superior courts", "Allen County offered: %s" % opts)
         check(pg.locator("#prep-root [data-nav='skip']").count() == 1, "and the court question can be skipped", "the court question cannot be skipped")
 
-    # The home address: the tidied form is offered, not applied.
+    # The home address is five answers: the State box offers the state list, a short ZIP code gets a note and never blocks.
     if go_to(pg, "What is your home address"):
-        t = "#prep-root textarea[data-as='address']"
-        pg.locator(t).click()
-        pg.keyboard.type("1 main st, indianapolis, in 46204")
-        check(pg.locator("#prep-root .fmt-offer").count() == 0, "nothing is offered while the address is being typed", "an offer appeared while typing")
-        pg.wait_for_timeout(1600)
-        check(pg.locator("#prep-root .fmt-offer").count() == 1 and "Indianapolis, IN 46204" in pg.locator("#prep-root .fmt-offer-a").inner_text(), "the tidied address is offered once typing stops", "no tidied address was offered")
-        check(pg.input_value(t) == "1 main st, indianapolis, in 46204", "and nothing is changed until it is chosen", "the address was changed without being chosen")
-        pg.locator("[data-usefmt]").click()
-        check(pg.input_value(t) == "1 Main St\nIndianapolis, IN 46204", "“Use this” puts the tidied address in", "“Use this” left %r" % pg.input_value(t))
-        check(pg.locator("#prep-root .fmt-offer").count() == 0, "and the offer goes", "the offer stayed after it was used")
-        pg.fill(t, "the blue house past the church, gary")
-        pg.wait_for_timeout(1600)
-        if pg.locator("[data-keepfmt]").count():
-            pg.locator("[data-keepfmt]").click()
-        check(pg.input_value(t) == "the blue house past the church, gary", "“Keep what I typed” leaves the address alone", "“Keep what I typed” changed the address")
+        n = pg.locator("#prep-root input[type=text], #prep-root textarea").count()
+        check(n == 5, "the home address step shows five boxes", "the home address step shows %s boxes" % n)
+        st = "#prep-root input[data-f='phomeState']"
+        n = pg.evaluate("(function () { var f = document.querySelector(\"#prep-root input[data-f='phomeState']\"); var l = f && document.getElementById(f.getAttribute('list')); return l ? l.options.length : 0; })()")
+        check(pg.locator(st).count() == 1 and n == 51, "the State box offers the 51 states", "the State box offered %s states" % n)
+        z = "#prep-root input[data-f='phomeZip']"
+        pg.fill(z, "4680")
         pg.keyboard.press("Tab")
-        pg.wait_for_timeout(200)
-        check(pg.locator("#prep-root .fmt-offer").count() == 0, "and it is not offered again", "the offer came back after it was refused")
-        check("no ZIP code" in note(pg, t), "an address with no ZIP code says so", "no note for a missing ZIP code: " + note(pg, t))
-        check(pg.locator(NEXT).is_enabled(), "and Next still works", "the address note blocked Next")
+        check("A ZIP code has 5 digits." in note(pg, z), "a ZIP code typed as 4680 gets a note", "no note for 4680: " + note(pg, z))
+        check(pg.locator(NEXT).is_enabled(), "and Next still works", "the ZIP note blocked Next")
+        pg.fill(z, "46802")
+        pg.keyboard.press("Tab")
+        check(note(pg, z) == "", "46802 gets no note", "46802 got a note: " + note(pg, z))
 
     # The two emails are compared.
     if go_to(pg, "Which email should be printed"):

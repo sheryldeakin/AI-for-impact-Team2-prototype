@@ -9,6 +9,10 @@
    answers, and it holds no reference to the form or the filing. */
 (function () {
   "use strict";
+  /* Whether a finished petition's page results (results.js) are sent to the class database. Off until
+     three things are true: the page tells people it happens, the database has been reloaded with the
+     current db/schema.sql, and the Supabase project allows sign-in without an account. */
+  var SEND_PAGE_RESULTS = false;
   var REG = JSON.parse(document.getElementById("register").textContent);
   var URLS = JSON.parse(document.getElementById("petition-urls").textContent);
   var D = window.TRACKER_DATA, PET = window.PETITION3, esc = TRACKER.esc, LOOKUP = window.TRACKER_LOOKUP;
@@ -297,7 +301,15 @@
     root: document.getElementById("prep-root"),
     onAsk: function (o) { push({ q: o.q, kind: "answer", entry: o.nodef ? { q: o.q, nodef: true, refs: [] } : { q: o.q, intro: o.intro || "The court documents say:", refs: (o.quotes || []).map(function (k) { return "P:" + k; }) } }); setOpen(true); },
     onSection: function () { if (prep && view === "prep") drawLog(); },
-    onSubmit: function () { var fl = prep.flags(), ch = chosenChannels(); metrics.sent(fl, ch); startFiling(ch, fl); show("track"); }
+    onSubmit: function () {
+      var fl = prep.flags(), ch = chosenChannels(); metrics.sent(fl, ch); startFiling(ch, fl); show("track");
+      /* What happened on each page (never what was typed), kept for the checks to read, and sent to the
+         class database only when SEND_PAGE_RESULTS is on and this is not a test or walkthrough run. */
+      var pages = prep.results();
+      window.LAST_PAGE_RESULTS = pages;
+      RESULTS.send({ on: SEND_PAGE_RESULTS && !/[?&](controls=1|tour=)/.test(location.search), lib: window.supabase, config: window.DB_CONFIG, rows: pages })
+        .then(function (r) { window.LAST_PAGE_RESULTS_SENT = r; });
+    }
   });
   trk = TRACKER.create({
     D: D,

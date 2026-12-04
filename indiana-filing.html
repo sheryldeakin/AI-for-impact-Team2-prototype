@@ -231,10 +231,6 @@ h1{font-size:34px;line-height:42px;font-weight:700;margin:0;color:var(--ink);let
 .body>.fld{max-width:560px}
 /* Under a field of a known kind: one line kept for a note about the answer's shape, so a note appearing does not move the buttons below. */
 .fmt{margin:0;min-height:20px;font-size:13.5px;line-height:20px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px}
-.fmt-offer{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);margin-top:4px}
-.fmt-offer-a{font-size:15px;line-height:22px;color:var(--ink);font-weight:600}
-.fmt-offer-b{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.fmt-offer-b .link{margin-top:0}
 .btn.sm{font-size:13.5px;padding:5px 14px}
 .picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .pick{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
@@ -403,6 +399,12 @@ table.set td{text-align:center}
 .step .nav{margin-top:28px;align-items:center}
 .step .nav .link{font-size:15px;margin-top:0}
 .unk-note{margin:12px 0 0;font-size:14.5px;color:var(--ink-2)}
+/* "I'm not sure about this answer": a tick under a question's answer (owner: prepare.js unsureHtml). */
+.unsure{appearance:none;display:inline-flex;align-items:center;gap:10px;margin:14px 0 0;padding:4px 0;min-height:32px;border:0;background:none;font:inherit;font-size:15px;line-height:22px;color:var(--ink);text-align:left;cursor:pointer}
+.unsure i{width:20px;height:20px;flex:none;border:2px solid var(--ink);border-radius:4px;background:var(--card);position:relative}
+.unsure.on i{background:var(--ink)}
+.unsure.on i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--card);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.unsure:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .care{margin:16px 0 0;padding:12px 16px;border-left:4px solid #FEB903;background:var(--gold-soft);border-radius:8px;font-size:15px;line-height:23px;color:var(--ink-2)}
 .chips-hint{margin:18px 0 6px;font-size:13.5px;color:var(--muted)}
 .step .row{margin-top:0}
@@ -2062,6 +2064,8 @@ window.PETITION3 = (function () {
   const has = (a, k, v) => (a[k] || []).includes(v);
   const anyRelief = (a, ...v) => (a.relief || []).some(x => v.includes(x));
   const sexOpts = [{ v: 'male', l: 'Male' }, { v: 'female', l: 'Female' }];
+  /* An address is five answers, each its own data field: <base>Street, Unit, City, State, Zip. */
+  const addr = base => [{ id: base + 'Street', label: 'Street address', wide: true }, { id: base + 'Unit', label: 'Apartment or unit, if any' }, { id: base + 'City', label: 'City' }, { id: base + 'State', label: 'State', as: 'state' }, { id: base + 'Zip', label: 'ZIP code', as: 'zip' }];
   const yn = [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No' }];
 
   const STEPS = [
@@ -2091,10 +2095,10 @@ window.PETITION3 = (function () {
         { v: 'stalking', l: 'Stalking' }, { v: 'sex', l: 'A sex offense' }, { v: 'harassment', l: 'Repeated acts of harassment', cost: 'harassAlone' }] } },
 
     { id: 'pname', section: 3, title: 'What is your full legal name?', help: 'This goes on the petition as the petitioner.', helpQuote: 'names', helpLabel: 'What does the form say?', icon: 'pname',
-      field: { type: 'group', items: [{ id: 'pname', label: 'Full legal name', wide: true }, { id: 'psuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'ptitle', label: 'Title, if any', as: 'title' }] } },
+      field: { type: 'group', items: [{ id: 'pfirst', label: 'First name' }, { id: 'pmiddle', label: 'Middle name, if any' }, { id: 'plast', label: 'Last name' }, { id: 'psuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'ptitle', label: 'Title, if any', as: 'title' }] } },
     { id: 'pident', section: 3, title: 'Your date of birth, sex, and race', help: 'These go on the confidential form only.', helpQuote: 'confidential', icon: 'rdob',
       field: { type: 'group', items: [{ id: 'pdob', label: 'Date of birth', as: 'dob' }, { id: 'psex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'prace', label: 'Race', as: 'race' }] } },
-    { id: 'phome', section: 3, title: 'What is your home address?', help: 'This goes on the confidential form, not the petition. The address printed on the petition comes later.', helpQuote: 'confAddr', icon: 'raddr', field: { type: 'textarea', as: 'address' } },
+    { id: 'phome', section: 3, title: 'What is your home address?', help: 'This goes on the confidential form, not the petition. The address printed on the petition comes later.', helpQuote: 'confAddr', icon: 'raddr', field: { type: 'group', items: addr('phome') } },
     { id: 'pubEmail', section: 3, title: 'Which email should be printed on the petition?', help: 'Printed on the petition, which is public and is sent to the respondent.', helpQuote: 'sentToResp', icon: 'pubEmail', optional: true, field: { type: 'text', as: 'email' } },
     { id: 'privEmail', section: 3, title: 'Where can the court reach you privately?', help: 'Use an email the respondent cannot access. It goes on the confidential form.', helpQuote: 'confidential', icon: 'privEmail', field: { type: 'text', as: 'email', notSameAs: 'pubEmail', same: 'This is the same email you chose to print on the petition, which is sent to the respondent.' } },
     { id: 'pphones', section: 3, title: 'Which phone numbers can the court use, and when?', help: 'Confidential form only. Leave out any number they can see.', icon: 'rssn',
@@ -2107,19 +2111,19 @@ window.PETITION3 = (function () {
     { id: 'others', section: 4, title: 'Do you want anyone else in your home protected?', help: 'Only the people you name can be covered by the order.',
       field: { type: 'choice', options: [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No, only me', cost: 'onlyYou' }] } },
     { id: 'hhPeople', section: 4, show: a => a.others === 'yes', title: 'Who else do you want protected?', help: 'Their names go on the petition. Date of birth, sex, and race go on the confidential form.', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'dob', label: 'Date of birth', as: 'dob' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
+      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, items: [{ id: 'first', label: 'First name' }, { id: 'middle', label: 'Middle name, if any' }, { id: 'last', label: 'Last name' }, { id: 'dob', label: 'Date of birth', as: 'dob' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
     { id: 'nonProt', section: 4, title: 'Does anyone else live with you who will not be protected?', help: 'The confidential form asks for everyone in your home.', helpQuote: 'nonProtected', field: { type: 'choice', options: yn } },
     { id: 'npPeople', section: 4, show: a => a.nonProt === 'yes', title: 'Who else lives with you?', help: 'Confidential form only.', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
+      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', items: [{ id: 'first', label: 'First name' }, { id: 'middle', label: 'Middle name, if any' }, { id: 'last', label: 'Last name' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
 
     { id: 'rname', section: 5, title: 'What is the respondent\'s full name?', help: 'Required to file.', helpQuote: 'notice', icon: 'rname',
-      field: { type: 'group', items: [{ id: 'rname', label: 'Full name', wide: true }, { id: 'rsuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'rtitle', label: 'Title, if any', as: 'title' }] } },
+      field: { type: 'group', items: [{ id: 'rfirst', label: 'First name' }, { id: 'rmiddle', label: 'Middle name, if any' }, { id: 'rlast', label: 'Last name' }, { id: 'rsuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'rtitle', label: 'Title, if any', as: 'title' }] } },
     { id: 'rdob', section: 5, title: 'What is their date of birth?', help: 'Needed, with or instead of their Social Security number, for the national registry.', helpQuote: 'registry', icon: 'rdob', optional: true, field: { type: 'text', as: 'dob' } },
     { id: 'rage', section: 5, show: a => !(a.rdob || '').trim(), title: 'About how old are they?', help: 'The petition asks for their age. If you gave their date of birth, it is worked out for you.', icon: 'rdob', optional: true, field: { type: 'text', as: 'years', placeholder: 'Years' } },
     { id: 'rssn', section: 5, title: 'What is their Social Security number?', help: 'Can be given instead of their date of birth. Confidential form only.', icon: 'rssn', optional: true, field: { type: 'text', as: 'ssn' } },
-    { id: 'raddr', section: 5, title: 'What is their current address?', help: 'Used to serve them with the order.', helpQuote: 'service', icon: 'raddr', optional: true, field: { type: 'textarea', as: 'address' } },
+    { id: 'raddr', section: 5, title: 'What is their current address?', help: 'Used to serve them with the order.', helpQuote: 'service', icon: 'raddr', optional: true, field: { type: 'group', items: addr('raddr') } },
     { id: 'rdesc', section: 5, title: 'What do they look like?', help: 'Law enforcement officers can look this up. It goes on the confidential form.', helpQuote: 'lawComputer', icon: 'rname', optional: true,
-      field: { type: 'group', items: [{ id: 'rsex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'rrace', label: 'Race', as: 'race' }, { id: 'rhair', label: 'Hair color', as: 'hair' }, { id: 'reyes', label: 'Eye color', as: 'eyes' }, { id: 'rheight', label: 'Height' }, { id: 'rweight', label: 'Weight' }, { id: 'rmark', label: 'Kind of mark, if any', as: 'mark' }, { id: 'rscars', label: 'Scars or tattoos, and where', wide: true }] } },
+      field: { type: 'group', items: [{ id: 'rsex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'rrace', label: 'Race', as: 'race' }, { id: 'rhair', label: 'Hair color', as: 'hair' }, { id: 'reyes', label: 'Eye color', as: 'eyes' }, { id: 'rheightFt', label: 'Height: feet', as: 'feet' }, { id: 'rheightIn', label: 'inches', as: 'inches' }, { id: 'rweight', label: 'Weight in pounds', as: 'pounds' }, { id: 'rmark', label: 'Kind of mark, if any', as: 'mark' }, { id: 'rscars', label: 'Scars or tattoos, and where', wide: true }] } },
     { id: 'rcontact', section: 5, title: 'How can they be reached?', help: 'Confidential form only. Leave blank anything you don\'t know.', icon: 'pubEmail', optional: true,
       field: { type: 'group', items: [{ id: 'rcell', label: 'Cell', as: 'phone' }, { id: 'rhomePh', label: 'Home', as: 'phone' }, { id: 'rworkPh', label: 'Work', as: 'phone' }, { id: 'remail', label: 'Email', as: 'email' }] } },
     { id: 'rplaces', section: 5, title: 'Where do they work, or where are they usually found?', help: 'Helps an officer find them to serve the order.', icon: 'raddr', optional: true, field: { type: 'textarea' } },
@@ -2163,12 +2167,12 @@ window.PETITION3 = (function () {
           { v: 'attorney', l: 'Pay my attorney fees' }, { v: 'rent', l: 'Pay rent for my home' }, { v: 'mortgage', l: 'Make mortgage payments for my home' }, { v: 'childSupport', l: 'Pay child support' }, { v: 'maintenance', l: 'Pay support or maintenance for me' },
           { v: 'reimburse', l: 'Repay my medical, counseling, shelter, property, or case costs' }, { v: 'firearmsBan', l: 'No firearms, ammunition, or deadly weapons' }, { v: 'firearmsSurrender', l: 'Surrender their firearms, ammunition, or deadly weapons' }, { v: 'phone', l: 'Transfer a phone number to me' }] }] } },
     { id: 'stayPlace', section: 10, show: a => anyRelief(a, 'stayaway'), title: 'Which place should they stay away from?', icon: 'raddr',
-      field: { type: 'group', items: [{ id: 'stayKind', label: 'Kind of place', kind: 'choice', options: [{ v: 'residence', l: 'Home' }, { v: 'school', l: 'School' }, { v: 'work', l: 'Work' }, { v: 'other', l: 'Other' }] }, { id: 'stayAddr', label: 'Address', as: 'address', wide: true }] } },
+      field: { type: 'group', items: [{ id: 'stayKind', label: 'Kind of place', kind: 'choice', options: [{ v: 'residence', l: 'Home' }, { v: 'school', l: 'School' }, { v: 'work', l: 'Work' }, { v: 'other', l: 'Other' }] }, ...addr('stayAddr')] } },
     { id: 'stayHH', section: 10, show: a => anyRelief(a, 'stayawayHH'), title: 'Which places do your household members go?', help: 'A home, school, or workplace.', icon: 'hhNames', field: { type: 'textarea' } },
     { id: 'owners', section: 10, show: a => (a.relief || []).length > 0, title: 'Who owns your home or signs its lease?', help: 'The petition asks this whenever relief is requested.', icon: 'raddr', field: { type: 'textarea' } },
-    { id: 'evictAddr', section: 10, show: a => anyRelief(a, 'evict'), title: 'What is the address of the home they should leave?', icon: 'raddr', field: { type: 'textarea', as: 'address' } },
+    { id: 'evictAddr', section: 10, show: a => anyRelief(a, 'evict'), title: 'What is the address of the home they should leave?', icon: 'raddr', field: { type: 'group', items: addr('evictAddr') } },
     { id: 'possess', section: 10, show: a => anyRelief(a, 'possess'), title: 'What should you be given the use of?', help: 'Fill in only what applies.', icon: 'relief',
-      field: { type: 'group', items: [{ id: 'possHome', label: 'Home address', as: 'address', wide: true }, { id: 'possCar', label: 'Vehicle, described', wide: true }, { id: 'possItems', label: 'Personal items, described', wide: true }] } },
+      field: { type: 'group', items: [...addr('possHome'),{ id: 'possCar', label: 'Vehicle, described', wide: true }, { id: 'possItems', label: 'Personal items, described', wide: true }] } },
     { id: 'animals', section: 10, show: a => anyRelief(a, 'animalProtect', 'animalCustody'), title: 'Which animals?', help: 'For example: Max, 9 year old dog, large black lab, pink collar.', icon: 'hhNames',
       field: { type: 'records', itemLabel: 'Animal', addLabel: 'Add an animal', items: [{ id: 'name', label: 'Name' }, { id: 'type', label: 'Age and type' }, { id: 'breed', label: 'Size and breed' }, { id: 'color', label: 'Color and description' }, { id: 'order', label: 'Which order', kind: 'choice', wide: true, options: [{ v: 'protect', l: 'Protect from harm' }, { v: 'custody', l: 'Give me custody' }, { v: 'both', l: 'Both' }] }] } },
     { id: 'otherReliefText', section: 10, show: a => anyRelief(a, 'otherRelief'), title: 'What other relief are you asking for?', help: 'In your own words. The guide cannot write this for you.', icon: 'relief', field: { type: 'textarea' } },
@@ -2183,12 +2187,12 @@ window.PETITION3 = (function () {
     { id: 'agencies', section: 11, title: 'Which cities or counties should get a copy of the order?', help: 'Where you live, work, or go to school. The portal puts only the first five on the confidential form, so list the most important first.', icon: 'pubEmail',
       field: { type: 'records', itemLabel: 'Place', addLabel: 'Add a place', items: [{ id: 'place', label: 'City or county', wide: true }] } },
 
-    { id: 'pubAddr', section: 12, title: 'What mailing address should the court print on the petition?', help: 'Read this first: the address you enter here is public.', explain: ['notSecret', 'confAddr', 'acp'], acp: true, icon: 'address', field: { type: 'textarea', as: 'address' } },
+    { id: 'pubAddr', section: 12, title: 'What mailing address should the court print on the petition?', help: 'Read this first: the address you enter here is public.', explain: ['notSecret', 'confAddr', 'acp'], acp: true, icon: 'address', field: { type: 'group', items: addr('pubAddr') } },
 
     { id: 'basis', section: 13, title: 'How do you know what this petition says?', help: 'You swear to this under penalty of perjury when you sign.', icon: 'pname',
       field: { type: 'choice', options: [{ v: 'personal', l: 'I saw or experienced it myself' }, { v: 'belief', l: 'I was told, and I believe it is true', cost: 'beliefAff' }] } },
     { id: 'affiants', section: 13, show: a => a.basis === 'belief', title: 'Who has given you an affidavit?', help: 'They may also need to testify at a hearing.', helpQuote: 'affidavit', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Affidavit', addLabel: 'Add an affidavit', items: [{ id: 'name', label: 'Name of the person', wide: true }] } },
+      field: { type: 'records', itemLabel: 'Affidavit', addLabel: 'Add an affidavit', items: [{ id: 'first', label: 'First name' }, { id: 'last', label: 'Last name' }] } },
     { id: 'understand', section: 13, title: 'Before you sign, the petition asks you to confirm this.', icon: 'review', explainTitle: 'From the petition', explain: ['failAppear'],
       field: { type: 'multi', options: [{ v: 'ok', l: 'I have read this' }] } },
     { id: 'signature', section: 13, title: 'Sign and date the petition', help: 'Type your full name. This is your signature.', helpQuote: 'sign', helpLabel: 'What does the form say?', icon: 'pname',
@@ -2209,15 +2213,15 @@ window.PETITION3 = (function () {
     if (reason === 'stalking' && !hasA('facts', 'repeat')) add('reason', { text: 'Stalking requires a course of conduct, meaning two or more incidents. None of your answers to the previous question describe repeated conduct.', quote: 'course' });
     if (reason === 'harassment' && !hasA('facts', 'repeat')) add('reason', { text: 'Harassment requires repeated or continuing impermissible contact. None of your answers to the previous question describe repeated contact.', quote: 'harassment' });
     if (reason === 'dv' && !['hurt', 'fear', 'sexual', 'animal'].some(v => hasA('facts', v))) add('reason', { text: 'Domestic or family violence requires one of the listed acts. None of your answers to the previous question match one.', quote: 'dvDef' });
-    if (!t('pname')) add('pname', { level: 'block', text: 'Your name is required on the petition.', quote: 'names' });
+    if (!t('pfirst') || !t('plast')) add('pname', { level: 'block', text: 'Your name is required on the petition.', quote: 'names' });
     if (a.notify === 'yes' && a.notifyMethod === 'email' && !t('privEmail')) add('notifyMethod', { text: 'You chose email, and no private email is given.', quote: 'notifyMatch' });
     if (a.notify === 'yes' && a.notifyMethod === 'text' && !t('pcell')) add('notifyMethod', { text: 'You chose text, and no cell number is given.', quote: 'notifyMatch' });
     const hh = filledRecs('hhPeople');
     if (a.others === 'yes' && hh.length === 0) add('hhPeople', { text: 'You said others should be protected, but no one is named. Only named people can be covered.', quote: 'onlyYou' });
     if (hh.length > 9) add('hhPeople', { text: 'More than nine people need a second petition.', quote: 'nine' });
-    if (!t('rname')) add('rname', { level: 'block', text: 'The respondent\'s correct name is required to file.', quote: 'notice' });
+    if (!t('rfirst') && !t('rlast')) add('rname', { level: 'block', text: 'The respondent\'s correct name is required to file.', quote: 'notice' });
     if (!t('rdob') && !t('rssn')) add('rssn', { level: 'narrow', text: 'Without their date of birth or Social Security number, the order cannot be entered into the national registry.', quote: 'registry' });
-    if (!t('raddr')) add('raddr', { level: 'narrow', text: 'Without their current address they may not be served.', quote: 'service' });
+    if (!t('raddrStreet')) add('raddr', { level: 'narrow', text: 'Without their current address they may not be served.', quote: 'service' });
     const rel = (a.rel || []).filter(v => v !== 'none' && v !== 'conviction');
     if (reason === 'dv' && rel.length === 0) add('rel', { text: 'Domestic or family violence requires the respondent to be a family or household member. None of the relationships you chose qualify.', quote: 'dvDef' });
     if (hasA('rel', 'conviction') && !(t('convCause') && t('convDate'))) add('conv', { text: 'The cause number and date of conviction are not both given.', quote: 'convInfo' });
@@ -2233,12 +2237,12 @@ window.PETITION3 = (function () {
     });
     if (filled.length === 0) add('inc', { text: 'No incident is described yet.', quote: 'vague' });
     if (reason === 'stalking' && filled.length === 1) add('inc', { text: 'You chose stalking, which requires two or more incidents. One is described.', quote: 'course' });
-    if ((a.relief || []).some(v => v === 'evict' || v === 'possess') && !t('raddr')) add('relief', { level: 'narrow', text: 'You asked for relief involving the home or property, and their current address is blank.', quote: 'otherRelief' });
+    if ((a.relief || []).some(v => v === 'evict' || v === 'possess') && !t('raddrStreet')) add('relief', { level: 'narrow', text: 'You asked for relief involving the home or property, and their current address is blank.', quote: 'otherRelief' });
     if ((a.relief || []).includes('indefinite') && !hasA('rel', 'conviction')) add('relief', { text: 'An indefinite order is tied to a conviction requiring lifetime registration, and none is described under Relationship.', quote: 'indefinite' });
     if ((a.relief || []).includes('reimburse') && !['exMedical', 'exCounsel', 'exShelter', 'exRepair', 'exOther'].some(t)) add('expenses', { text: 'No amounts are given.', quote: 'expenses' });
     if ((a.relief || []).includes('firearmsSurrender') && filledRecs('firearms').length === 0) add('firearms', { text: 'No items are listed.', quote: 'firearmsList' });
     if (filledRecs('agencies').length > 5) add('agencies', { level: 'narrow', text: 'Only the first five places appear on the confidential form. Observed in the portal, 26 October 2026; not stated in the court documents.', quote: null });
-    if (!t('pubAddr')) add('pubAddr', { level: 'block', text: 'A public mailing address is required if you have no attorney.', quote: 'pubAddrFill' });
+    if (!t('pubAddrStreet')) add('pubAddr', { level: 'block', text: 'A public mailing address is required if you have no attorney.', quote: 'pubAddrFill' });
     if (a.basis === 'belief' && filledRecs('affiants').length === 0) add('affiants', { level: 'block', text: 'A petition made only on information and belief must attach affidavits.', quote: 'beliefAff' });
     if (!(t('signName') && t('signDate'))) add('signature', { level: 'block', text: 'The petition is not yet signed and dated.', quote: 'sign' });
     return R;
@@ -2676,7 +2680,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
    attributes the input carries (the keyboard a phone shows, a list to pick from), how the answer
    is tidied when the person leaves the field, and a note when it does not look like that kind of
    answer. A note never blocks: the person can leave the answer as typed and go on. Nothing here
-   says what the answer should be, and nothing is sent anywhere: an address is tidied on this
+   says what the answer should be, and nothing is sent anywhere: an answer is tidied on this
    page, not looked up, because the address of a person asking for protection must not leave the
    browser.
 
@@ -2754,28 +2758,6 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       .replace(/\b(Ne|Nw|Se|Sw)\b/g, function (w) { return w.toUpperCase(); }).replace(/\bP\.?\s?O\.?\s+Box\b/i, "PO Box");
   }
 
-  /* An address tidied on this page: spacing, capitals, the state's two letters, the ZIP code's
-     shape. It is not checked against any list of real addresses. */
-  function tidyAddress(v) {
-    var flat = squeeze(String(v == null ? "" : v).replace(/\s*\n\s*/g, ", ")).replace(/\s+,/g, ",").replace(/,+/g, ",").replace(/,$/, "");
-    var out = { text: flat, missing: [] };
-    if (!flat) return out;
-    var rest = flat, zip = "", st = null;
-    var z = rest.match(/[,\s]+(\d{5})(?:[-\s]?(\d{4}))?$/);
-    if (z) { zip = z[1] + (z[2] ? "-" + z[2] : ""); rest = rest.slice(0, z.index); } else out.missing.push("ZIP code");
-    var words = rest.split(/[,\s]+/);
-    for (var n = 3; n >= 1 && !st; n--) {
-      var tail = words.slice(-n).join(" "), hit = words.length > n ? state(tail) : null;
-      if (hit && (n > 1 || tail.length > 2 || tail === tail.toUpperCase() || z)) { st = hit; rest = rest.replace(new RegExp("[,\\s]+" + tail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "$"), ""); }
-    }
-    if (!st) out.missing.push("state");
-    var parts = rest.split(/\s*,\s*/).filter(Boolean).map(titleCase);
-    var last = [st ? st[0] : "", zip].filter(Boolean).join(" ");
-    if (parts.length >= 2) { var city = parts.pop(); out.text = parts.join(", ") + "\n" + city + (last ? ", " + last : ""); }
-    else out.text = parts.join("") + (last ? ", " + last : "");
-    return out;
-  }
-
   var KINDS = {
     county: { list: COUNTIES, placeholder: "Start typing, or pick from the list" },
     state: { list: STATES.map(function (s) { return s[1]; }), placeholder: "State" },
@@ -2796,7 +2778,10 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
     money: { inputmode: "decimal", maxlength: 12, placeholder: "0.00" },
     years: { inputmode: "numeric", maxlength: 3 },
     times: { picks: TIMES, placeholder: "Pick below, or type" },
-    address: { placeholder: "Street address\nCity, State ZIP" }
+    zip: { inputmode: "numeric", maxlength: 10, placeholder: "46204" },
+    feet: { inputmode: "numeric", maxlength: 1 },
+    inches: { inputmode: "numeric", maxlength: 2 },
+    pounds: { inputmode: "numeric", maxlength: 3 }
   };
 
   function attrs(kind) { return KINDS[kind] || {}; }
@@ -2804,7 +2789,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
   /* The answer as it is kept once the person leaves the field. An answer that does not parse is left alone. */
   function format(kind, v) {
     var s = squeeze(v), d, n;
-    if (!s) return kind === "address" ? String(v || "").trim() : s;
+    if (!s) return s;
     switch (kind) {
       case "county": return county(s) || s;
       case "state": d = state(s); return d ? d[1] : s;
@@ -2814,7 +2799,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       case "email": return s.replace(/\s+/g, "");
       case "ssn": n = digits(s); return n.length === 9 ? n.slice(0, 3) + "-" + n.slice(3, 5) + "-" + n.slice(5) : s;
       case "money": n = s.replace(/[$,\s]/g, ""); return /^\d+(\.\d{1,2})?$/.test(n) ? (+n).toFixed(2) : s;
-      case "address": return String(v).trim();
+      case "zip": n = digits(s); return /^[\d\s-]+$/.test(s) && (n.length === 5 || n.length === 9) ? (n.length === 9 ? n.slice(0, 5) + "-" + n.slice(5) : n) : s;
       default: return s;
     }
   }
@@ -2840,7 +2825,10 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       case "ssn": n = digits(s); return n.length === 9 ? "" : "A Social Security number has 9 digits. This one has " + n.length + ".";
       case "money": return /^\d+(\.\d{1,2})?$/.test(s.replace(/[$,\s]/g, "")) ? "" : "Write the amount in numbers, like 125.50.";
       case "years": return /^\d{1,3}$/.test(s) ? "" : "Write the age as a number.";
-      case "address": d = tidyAddress(v); return d.missing.length ? "This address has no " + d.missing.join(" and no ") + "." : "";
+      case "zip": n = digits(s); return n.length === 5 || n.length === 9 ? "" : "A ZIP code has 5 digits.";
+      case "feet": return /^\d+$/.test(s) && +s >= 3 && +s <= 8 ? "" : "Height in feet is usually a number from 3 to 8.";
+      case "inches": return /^\d+$/.test(s) && +s <= 11 ? "" : "Inches go from 0 to 11.";
+      case "pounds": return /^\d+$/.test(s) && +s >= 40 && +s <= 700 ? "" : "Weight in pounds is a number, such as 160.";
       default: return "";
     }
   }
@@ -2854,7 +2842,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
   }
   function hasPick(v, pick) { return squeeze(v).split(/\s*,\s*/).some(function (x) { return x.toLowerCase() === pick.toLowerCase(); }); }
 
-  var API = { KINDS: KINDS, COUNTIES: COUNTIES, STATES: STATES, TIMES: TIMES, RACES: RACES, HAIR: HAIR, EYES: EYES, CHOICES: CHOICES, attrs: attrs, format: format, note: note, tidyAddress: tidyAddress, togglePick: togglePick, hasPick: hasPick };
+  var API = { KINDS: KINDS, COUNTIES: COUNTIES, STATES: STATES, TIMES: TIMES, RACES: RACES, HAIR: HAIR, EYES: EYES, CHOICES: CHOICES, attrs: attrs, format: format, note: note, togglePick: togglePick, hasPick: hasPick };
   root.INPUTS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);
@@ -2880,7 +2868,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   /* The kinds of answer (inputs.js). A test that loads this file alone gets fields with no kind. */
-  var IN = root.INPUTS || { attrs: function () { return {}; }, note: function () { return ""; }, format: function (k, v) { return v; }, tidyAddress: function (v) { return { text: v, missing: [] }; }, hasPick: function () { return false; }, togglePick: function (v) { return v; } };
+  var IN = root.INPUTS || { attrs: function () { return {}; }, note: function () { return ""; }, format: function (k, v) { return v; }, hasPick: function () { return false; }, togglePick: function (v) { return v; } };
 
   /* Which options carry an "Explain" button, and the stored question each one asks. */
   var OPTION_HELP = {
@@ -2913,8 +2901,12 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
 
   function create(opts) {
     var P = opts.P, el = opts.root, urls = opts.urls || {}, icons = opts.icons || {}, ask = opts.onAsk, sectionHook = opts.onSection, submitHook = opts.onSubmit, openGuide = opts.onOpenGuide || function () {};
-    var a, stepId, attempted, touched, submitted, unknown, incAt, paused;
-    function reset() { a = { inc: [{ date: "", place: "", what: "", present: "" }] }; stepId = P.STEPS[0].id; attempted = {}; touched = {}; unknown = {}; submitted = false; incAt = { i: 0, j: 0 }; paused = false; }
+    /* Three different things can be true of a question with no firm answer, and the review keeps them apart:
+       unknown  the person pressed "I don't know yet" (no answer, and they said so);
+       unsure   the person answered and ticked "I'm not sure about this answer";
+       neither  left blank, which may be on purpose or may be a question they missed. */
+    var a, stepId, attempted, touched, submitted, unknown, unsure, skipped, incAt, paused;
+    function reset() { a = { inc: [{ date: "", place: "", what: "", present: "" }] }; stepId = P.STEPS[0].id; attempted = {}; touched = {}; unknown = {}; unsure = {}; skipped = {}; submitted = false; incAt = { i: 0, j: 0 }; paused = false; }
     reset();
 
     /* The incidents step asks about one incident at a time, in four short questions. The petition has one
@@ -3096,10 +3088,28 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
     }
 
     /* The review lists every unmet requirement, grouped by section, with a way back to the question. */
+    /* The tick that says an answer may be wrong. It is offered on every question a person answers, and never
+       on the opening page or the review, documents and submitted pages. */
+    function asksSomething(s, i) { return i > 0 && SPECIAL.indexOf(s.field.type) < 0 && s.field.type !== "ready"; }
+    function unsureHtml(s, i) {
+      if (!asksSomething(s, i)) return "";
+      /* A press-on, press-off button, not a checkbox: on this page a checkbox is always one of the answers. */
+      return '<button type="button" class="unsure' + (unsure[s.id] ? " on" : "") + '" data-unsure="1" aria-pressed="' + (unsure[s.id] ? "true" : "false") + '"><i aria-hidden="true"></i><span>I’m not sure about this answer</span></button>';
+    }
+    function pointerList(list) {
+      return '<ul class="reqs">' + list.map(function (s) {
+        return '<li class="warn"><b>' + esc(s.title) + '</b><button type="button" class="link" data-go="' + esc(s.id) + '">Go to question</button></li>';
+      }).join("") + "</ul>";
+    }
     function reviewHtml() {
       var R = P.reqs(a), steps = visible(), groups = [];
+      var asked = steps.filter(function (s, i) { return asksSomething(s, i); });
+      var us = asked.filter(function (s) { return unsure[s.id] && answered(s); });
+      var bl = asked.filter(function (s) { return !answered(s) && !unknown[s.id]; });
+      var usHtml = us.length ? '<div class="rv-g" data-rv="unsure"><div class="rv-h"><b>Answers you marked “not sure”</b></div>' + pointerList(us) + "</div>" : "";
+      var blHtml = bl.length ? '<div class="rv-g" data-rv="blank"><div class="rv-h"><b>Questions left blank</b></div><p class="note">You may have skipped these on purpose, or missed them.</p>' + pointerList(bl) + "</div>" : "";
       var dk = steps.filter(function (s) { return unknown[s.id] && !answered(s); });
-      var dkHtml = dk.length ? '<div class="rv-g"><div class="rv-h"><b>Questions you marked “I don’t know yet”</b></div><p class="note">Find these out before you file. The court’s requirement for each, where the forms give one, is listed below.</p><ul class="reqs">' + dk.map(function (s) {
+      var dkHtml = dk.length ? '<div class="rv-g" data-rv="unknown"><div class="rv-h"><b>Questions you marked “I don’t know yet”</b></div><p class="note">Find these out before you file. The court’s requirement for each, where the forms give one, is listed below.</p><ul class="reqs">' + dk.map(function (s) {
         return '<li class="warn"><b>' + esc(s.title) + '</b><button type="button" class="link" data-go="' + esc(s.id) + '">Go to question</button></li>';
       }).join("") + "</ul></div>" : "";
       P.SECTIONS.forEach(function (name, sec) {
@@ -3107,6 +3117,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
         steps.forEach(function (s) { if (s.section === sec && R[s.id]) R[s.id].forEach(function (r) { items.push({ s: s, r: r }); }); });
         if (items.length) groups.push({ name: name, items: items });
       });
+      dkHtml = usHtml + dkHtml + blHtml;
       if (!groups.length) return dkHtml + '<p class="note">Every requirement this flow checks is met.</p>';
       var total = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
       var sum = '<p class="rv-sum"><b>' + total + "</b><span>" + (total === 1 ? "requirement not met" : "requirements not met") + " in " + esc(groups.map(function (g) { return g.name; }).join(", ")) + ".</span></p>";
@@ -3158,7 +3169,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       }
       return '<div class="nav"><button type="button" class="btn ghost" data-nav="back"' + (i === 0 ? " disabled" : "") + ">Back</button>" +
         '<span class="nav-r">' + (canSkip ? '<button type="button" class="link" data-nav="skip">Skip for now</button>' : "") +
-        (!s.optional && !last && i > 0 && !answered(s) && !special && !unknown[s.id] ? '<button type="button" class="link" data-nav="unknown">I don’t know yet</button>' : "") +
+        (!last && i > 0 && !answered(s) && !special && !unknown[s.id] ? '<button type="button" class="link" data-nav="unknown">I don’t know yet</button>' : "") +
         (s.field.type === "submitted" || last ? "" : '<button type="button" class="btn" data-nav="' + (s.field.type === "documents" ? "submit" : "next") + '"' + (ok ? "" : " disabled") + ">" + label + "</button>") + "</span></div>";
     }
 
@@ -3242,7 +3253,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
         (chips ? '<div class="askrow"><span class="ask-l">Ask the guide:</span>' + chips + "</div>" : "") +
         (s.notice && !isInc ? '<div class="callout"><span>' + esc(s.notice.text) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
         explain + banner +
-        '<div class="body">' + field(s) + "</div>" + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
+        '<div class="body">' + field(s) + "</div>" + unsureHtml(s, i) + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
         '<div id="nav-slot">' + navHtml(s, i, v) + "</div>" +
         '<p class="ask-foot">Questions? <button type="button" class="link" data-openguide="1">Ask about this step</button>, or contact your county clerk’s office about where and how to file. Court staff cannot give legal advice.</p></section>';
       if (sectionHook) sectionHook(s.section, s);
@@ -3274,42 +3285,21 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       store(t);
       /* A note about the answer's shape goes away as soon as the answer is being changed. */
       if (t.dataset.as) { var n = t.closest(".fld").querySelector(".fmt"); if (n && n.firstChild) n.textContent = ""; }
-      /* The tidied address is offered once the typing has stopped, while the person is still in the
-         field. Offering it only on the way out would move the Next button as it is being pressed. */
-      if (t.dataset.as === "address") { clearTimeout(idle); idle = setTimeout(function () { if (document.activeElement === t) settle(t); }, 1200); }
       touch(); refreshDynamic();
     });
-    var idle = null;
 
     /* Leaving a field of a known kind: the answer is tidied (a phone number's brackets, a date's
        slashes, a county's capital letter), and a note is shown if it does not look like that kind
-       of answer. An address is never rewritten for the person: the tidied form is offered, and
-       they choose it or keep their own. */
+       of answer. */
     function settle(t) {
       var kind = t.dataset.as, slot = t.closest(".fld").querySelector(".fmt"); if (!kind || !slot) return;
       var spec = t.dataset.other ? { notSameAs: t.dataset.other, same: (P.STEPS.filter(function (s) { return s.id === t.dataset.f; })[0] || { field: {} }).field.same } : null;
-      if (kind === "address") {
-        var tidy = IN.tidyAddress(t.value), offer = t.tagName === "TEXTAREA" ? tidy.text : tidy.text.replace(/\n/g, ", ");
-        if (offer && offer !== t.value.trim() && t.dataset.kept !== t.value) {
-          slot.innerHTML = '<span class="fmt-offer"><span class="ql-t">The same address, tidied</span><span class="fmt-offer-a">' + esc(offer).replace(/\n/g, "<br>") + '</span><span class="fmt-offer-b"><button type="button" class="btn ghost sm" data-usefmt="1">Use this</button><button type="button" class="link" data-keepfmt="1">Keep what I typed</button></span>' +
-            "<span>This only tidies spacing, capitals and the ZIP code. It is not checked against a list of real addresses.</span></span>" + (tidy.missing.length ? "<span>" + esc(IN.note("address", t.value)) + "</span>" : "");
-          slot._offer = offer;
-          return;
-        }
-        slot.textContent = IN.note("address", t.value);
-        return;
-      }
       var tidied = IN.format(kind, t.value);
       if (tidied !== t.value) { t.value = tidied; store(t); refreshDynamic(); }
       slot.textContent = noteFor(kind, t.value, spec);
     }
     el.addEventListener("focusout", function (e) {
       var t = e.target; if (!t.dataset || !t.dataset.as) return;
-      /* Choosing "Use this" moves focus out of the field; the offer must still be there to be clicked. */
-      var to = e.relatedTarget;
-      if (to && to.closest && to.closest(".fmt")) return;
-      /* On the way to Back, Next or Skip nothing new is put on the page, so the button stays where it is. */
-      if (t.dataset.as === "address" && to && to.dataset && to.dataset.nav) return;
       settle(t);
     });
     el.addEventListener("change", function (e) {
@@ -3323,12 +3313,12 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
     function go(id) { stepId = id; render(); window.scrollTo(0, 0); }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.q != null) { ask(ASKS[+b.dataset.q]); return; }
-      if (b.dataset.usefmt || b.dataset.keepfmt) {
-        var fld = b.closest(".fld"), box = fld.querySelector("[data-as]"), slot = fld.querySelector(".fmt");
-        if (b.dataset.usefmt) { box.value = slot._offer; store(box); touch(); refreshDynamic(); } else box.dataset.kept = box.value;
-        slot.textContent = IN.note("address", box.value); box.focus(); return;
+      if (b.dataset.unsure) {
+        unsure[stepId] = !unsure[stepId];
+        b.classList.toggle("on", !!unsure[stepId]); b.setAttribute("aria-pressed", unsure[stepId] ? "true" : "false");
+        return;
       }
+      if (b.dataset.q != null) { ask(ASKS[+b.dataset.q]); return; }
       if (b.dataset.timepick) {
         var tf = b.closest(".fld").querySelector("[data-as]");
         tf.value = IN.togglePick(tf.value, b.dataset.timepick); store(tf); touch();
@@ -3360,7 +3350,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       }
       if (n === "back" && i > 0) go(v[i - 1].id);
       else if (n === "unknown") { unknown[stepId] = true; attempted[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
-      else if (n === "next" || n === "skip") { attempted[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
+      else if (n === "next" || n === "skip") { attempted[stepId] = true; if (n === "skip") skipped[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
       else if (n === "submit" && !submitted) { submitted = true; if (i < v.length - 1) stepId = v[i + 1].id; render(); if (submitHook) submitHook(); }
     });
 
@@ -3374,12 +3364,31 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
         var rs = R[s.id] || [];
         rs.forEach(function (r, k) { out.push({ id: s.id + ":" + k, title: s.title, text: r.text, level: r.level || "warn" }); });
         if (!rs.length && !s.optional && !answered(s)) out.push({ id: s.id, title: s.title, text: unknown[s.id] ? "The filer marked this “I don’t know yet”." : "Not answered.", level: "warn" });
+        else if (!rs.length && s.optional && !answered(s) && unknown[s.id]) out.push({ id: s.id, title: s.title, text: "The filer marked this “I don’t know yet”.", level: "warn" });
+        if (unsure[s.id] && answered(s)) out.push({ id: s.id + ":unsure", title: s.title, text: "The filer answered this and marked the answer “not sure”.", level: "warn" });
       });
       return out;
     }
 
+    /* What happened on each page, with nothing a person typed or chose: one word per page. This is what
+       the database's form_quality table holds (db/schema.sql) and what results.js sends.
+         not_shown  the question did not apply, so it was never offered
+         answered   answered
+         not_sure   answered, and marked "I'm not sure about this answer"
+         dont_know  not answered, and marked "I don't know yet"
+         skipped    not answered, and passed with "Skip for now"
+         blank      not answered and nothing said: jumped past, so it may have been missed */
+    function results() {
+      var R = P.reqs(a), on = {};
+      visible().forEach(function (s) { on[s.id] = 1; });
+      return P.STEPS.filter(function (s) { return SPECIAL.indexOf(s.field.type) < 0 && s.field.type !== "ready"; }).map(function (s) {
+        var r = !on[s.id] ? "not_shown" : answered(s) ? (unsure[s.id] ? "not_sure" : "answered") : unknown[s.id] ? "dont_know" : skipped[s.id] ? "skipped" : "blank";
+        return { step_id: s.id, result: r, failed_check: !!(on[s.id] && R[s.id] && R[s.id].length) };
+      });
+    }
+
     render();
-    return { flags: flags, render: render, current: cur, answers: function () { return a; }, restart: function () { reset(); render(); } };
+    return { flags: flags, results: results, render: render, current: cur, answers: function () { return a; }, restart: function () { reset(); render(); } };
   }
 
   root.PREPARE = { create: create, OPTION_HELP: OPTION_HELP, answeredIn: answeredIn };
@@ -4279,6 +4288,55 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
   root.QUEUE = { create: create };
 })(window);
 
+/* Sends what happened on each page of a finished petition to the class database (db/schema.sql,
+   table form_quality): for each page, whether it was answered, answered and marked "not sure",
+   marked "I don't know yet", skipped, left blank, or never shown, and whether a requirement on it
+   was unmet. Nothing a person typed or chose is in what is sent: a row is a page's id and one of
+   those words. The statistics the court staff see are counts of these rows.
+
+   The database lets a signed-in petitioner write to a filing of their own that has not been sent
+   yet. This page has no accounts, so it asks the database for a sign-in with no name, email or
+   password (Supabase's anonymous sign-in), opens a filing with a made-up number, writes the rows,
+   marks the filing sent, and signs out. If any step fails the person sees nothing and loses
+   nothing: send() never throws, it reports. */
+(function (root) {
+  "use strict";
+  var RESULTS = ["answered", "not_sure", "blank", "dont_know", "skipped", "not_shown"];
+
+  /* Only these three things about a page may leave: its id, one word from RESULTS, and yes or no. */
+  function clean(rows) {
+    return (rows || []).filter(function (r) { return r && typeof r.step_id === "string" && RESULTS.indexOf(r.result) >= 0; })
+      .map(function (r) { return { step_id: r.step_id, result: r.result, failed_check: !!r.failed_check }; });
+  }
+  function number(now) {
+    var t = (now || new Date()).toISOString().replace(/[^0-9]/g, "").slice(2, 14);
+    return "WEB-" + t + "-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+  }
+  function fail(r, what) { if (r && r.error) throw new Error(what + ": " + (r.error.message || r.error)); return r; }
+
+  function send(opts) {
+    var cfg = opts.config || {}, lib = opts.lib, rows = clean(opts.rows), now = opts.now || new Date();
+    if (!opts.on) return Promise.resolve({ sent: false, why: "sending is switched off" });
+    if (!lib || !lib.createClient || !cfg.url || !cfg.anonKey) return Promise.resolve({ sent: false, why: "no database is set up for this page" });
+    if (!rows.length) return Promise.resolve({ sent: false, why: "there is nothing to send" });
+    var c, id;
+    try { c = lib.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }); }
+    catch (e) { return Promise.resolve({ sent: false, why: String(e.message || e) }); }
+    return Promise.resolve()
+      .then(function () { return c.auth.signInAnonymously(); })
+      .then(function (r) { fail(r, "could not sign in without an account"); return c.from("filings").insert({ filing_number: number(now), route: "guided" }).select("id").single(); })
+      .then(function (r) { fail(r, "could not open a filing"); id = r.data.id; return c.from("form_quality").insert(rows.map(function (x) { return { filing_id: id, step_id: x.step_id, result: x.result, failed_check: x.failed_check }; })); })
+      .then(function (r) { fail(r, "could not write the page results"); return c.from("filings").update({ submitted_at: now.toISOString() }).eq("id", id); })
+      .then(function (r) { fail(r, "could not mark the filing sent"); return c.auth.signOut(); })
+      .then(function () { return { sent: true, pages: rows.length }; })
+      .catch(function (e) { return { sent: false, why: String(e && e.message || e) }; });
+  }
+
+  var api = { send: send, clean: clean, RESULTS: RESULTS };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.RESULTS = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
 /* The security levels demo, at the top of Clerk review. Made-up data: the ten sample filings in the
    class's Supabase database (db/demo.sql).
 
@@ -4449,6 +4507,10 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
    answers, and it holds no reference to the form or the filing. */
 (function () {
   "use strict";
+  /* Whether a finished petition's page results (results.js) are sent to the class database. Off until
+     three things are true: the page tells people it happens, the database has been reloaded with the
+     current db/schema.sql, and the Supabase project allows sign-in without an account. */
+  var SEND_PAGE_RESULTS = false;
   var REG = JSON.parse(document.getElementById("register").textContent);
   var URLS = JSON.parse(document.getElementById("petition-urls").textContent);
   var D = window.TRACKER_DATA, PET = window.PETITION3, esc = TRACKER.esc, LOOKUP = window.TRACKER_LOOKUP;
@@ -4737,7 +4799,15 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
     root: document.getElementById("prep-root"),
     onAsk: function (o) { push({ q: o.q, kind: "answer", entry: o.nodef ? { q: o.q, nodef: true, refs: [] } : { q: o.q, intro: o.intro || "The court documents say:", refs: (o.quotes || []).map(function (k) { return "P:" + k; }) } }); setOpen(true); },
     onSection: function () { if (prep && view === "prep") drawLog(); },
-    onSubmit: function () { var fl = prep.flags(), ch = chosenChannels(); metrics.sent(fl, ch); startFiling(ch, fl); show("track"); }
+    onSubmit: function () {
+      var fl = prep.flags(), ch = chosenChannels(); metrics.sent(fl, ch); startFiling(ch, fl); show("track");
+      /* What happened on each page (never what was typed), kept for the checks to read, and sent to the
+         class database only when SEND_PAGE_RESULTS is on and this is not a test or walkthrough run. */
+      var pages = prep.results();
+      window.LAST_PAGE_RESULTS = pages;
+      RESULTS.send({ on: SEND_PAGE_RESULTS && !/[?&](controls=1|tour=)/.test(location.search), lib: window.supabase, config: window.DB_CONFIG, rows: pages })
+        .then(function (r) { window.LAST_PAGE_RESULTS_SENT = r; });
+    }
   });
   trk = TRACKER.create({
     D: D,
