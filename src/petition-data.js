@@ -198,6 +198,8 @@ window.PETITION3 = (function () {
   const has = (a, k, v) => (a[k] || []).includes(v);
   const anyRelief = (a, ...v) => (a.relief || []).some(x => v.includes(x));
   const sexOpts = [{ v: 'male', l: 'Male' }, { v: 'female', l: 'Female' }];
+  /* An address is five answers, each its own data field: <base>Street, Unit, City, State, Zip. */
+  const addr = base => [{ id: base + 'Street', label: 'Street address', wide: true }, { id: base + 'Unit', label: 'Apartment or unit, if any' }, { id: base + 'City', label: 'City' }, { id: base + 'State', label: 'State', as: 'state' }, { id: base + 'Zip', label: 'ZIP code', as: 'zip' }];
   const yn = [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No' }];
 
   const STEPS = [
@@ -227,10 +229,10 @@ window.PETITION3 = (function () {
         { v: 'stalking', l: 'Stalking' }, { v: 'sex', l: 'A sex offense' }, { v: 'harassment', l: 'Repeated acts of harassment', cost: 'harassAlone' }] } },
 
     { id: 'pname', section: 3, title: 'What is your full legal name?', help: 'This goes on the petition as the petitioner.', helpQuote: 'names', helpLabel: 'What does the form say?', icon: 'pname',
-      field: { type: 'group', items: [{ id: 'pname', label: 'Full legal name', wide: true }, { id: 'psuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'ptitle', label: 'Title, if any', as: 'title' }] } },
+      field: { type: 'group', items: [{ id: 'pfirst', label: 'First name' }, { id: 'pmiddle', label: 'Middle name, if any' }, { id: 'plast', label: 'Last name' }, { id: 'psuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'ptitle', label: 'Title, if any', as: 'title' }] } },
     { id: 'pident', section: 3, title: 'Your date of birth, sex, and race', help: 'These go on the confidential form only.', helpQuote: 'confidential', icon: 'rdob',
       field: { type: 'group', items: [{ id: 'pdob', label: 'Date of birth', as: 'dob' }, { id: 'psex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'prace', label: 'Race', as: 'race' }] } },
-    { id: 'phome', section: 3, title: 'What is your home address?', help: 'This goes on the confidential form, not the petition. The address printed on the petition comes later.', helpQuote: 'confAddr', icon: 'raddr', field: { type: 'textarea', as: 'address' } },
+    { id: 'phome', section: 3, title: 'What is your home address?', help: 'This goes on the confidential form, not the petition. The address printed on the petition comes later.', helpQuote: 'confAddr', icon: 'raddr', field: { type: 'group', items: addr('phome') } },
     { id: 'pubEmail', section: 3, title: 'Which email should be printed on the petition?', help: 'Printed on the petition, which is public and is sent to the respondent.', helpQuote: 'sentToResp', icon: 'pubEmail', optional: true, field: { type: 'text', as: 'email' } },
     { id: 'privEmail', section: 3, title: 'Where can the court reach you privately?', help: 'Use an email the respondent cannot access. It goes on the confidential form.', helpQuote: 'confidential', icon: 'privEmail', field: { type: 'text', as: 'email', notSameAs: 'pubEmail', same: 'This is the same email you chose to print on the petition, which is sent to the respondent.' } },
     { id: 'pphones', section: 3, title: 'Which phone numbers can the court use, and when?', help: 'Confidential form only. Leave out any number they can see.', icon: 'rssn',
@@ -243,19 +245,19 @@ window.PETITION3 = (function () {
     { id: 'others', section: 4, title: 'Do you want anyone else in your home protected?', help: 'Only the people you name can be covered by the order.',
       field: { type: 'choice', options: [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No, only me', cost: 'onlyYou' }] } },
     { id: 'hhPeople', section: 4, show: a => a.others === 'yes', title: 'Who else do you want protected?', help: 'Their names go on the petition. Date of birth, sex, and race go on the confidential form.', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'dob', label: 'Date of birth', as: 'dob' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
+      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, items: [{ id: 'first', label: 'First name' }, { id: 'middle', label: 'Middle name, if any' }, { id: 'last', label: 'Last name' }, { id: 'dob', label: 'Date of birth', as: 'dob' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
     { id: 'nonProt', section: 4, title: 'Does anyone else live with you who will not be protected?', help: 'The confidential form asks for everyone in your home.', helpQuote: 'nonProtected', field: { type: 'choice', options: yn } },
     { id: 'npPeople', section: 4, show: a => a.nonProt === 'yes', title: 'Who else lives with you?', help: 'Confidential form only.', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
+      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', items: [{ id: 'first', label: 'First name' }, { id: 'middle', label: 'Middle name, if any' }, { id: 'last', label: 'Last name' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
 
     { id: 'rname', section: 5, title: 'What is the respondent\'s full name?', help: 'Required to file.', helpQuote: 'notice', icon: 'rname',
-      field: { type: 'group', items: [{ id: 'rname', label: 'Full name', wide: true }, { id: 'rsuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'rtitle', label: 'Title, if any', as: 'title' }] } },
+      field: { type: 'group', items: [{ id: 'rfirst', label: 'First name' }, { id: 'rmiddle', label: 'Middle name, if any' }, { id: 'rlast', label: 'Last name' }, { id: 'rsuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'rtitle', label: 'Title, if any', as: 'title' }] } },
     { id: 'rdob', section: 5, title: 'What is their date of birth?', help: 'Needed, with or instead of their Social Security number, for the national registry.', helpQuote: 'registry', icon: 'rdob', optional: true, field: { type: 'text', as: 'dob' } },
     { id: 'rage', section: 5, show: a => !(a.rdob || '').trim(), title: 'About how old are they?', help: 'The petition asks for their age. If you gave their date of birth, it is worked out for you.', icon: 'rdob', optional: true, field: { type: 'text', as: 'years', placeholder: 'Years' } },
     { id: 'rssn', section: 5, title: 'What is their Social Security number?', help: 'Can be given instead of their date of birth. Confidential form only.', icon: 'rssn', optional: true, field: { type: 'text', as: 'ssn' } },
-    { id: 'raddr', section: 5, title: 'What is their current address?', help: 'Used to serve them with the order.', helpQuote: 'service', icon: 'raddr', optional: true, field: { type: 'textarea', as: 'address' } },
+    { id: 'raddr', section: 5, title: 'What is their current address?', help: 'Used to serve them with the order.', helpQuote: 'service', icon: 'raddr', optional: true, field: { type: 'group', items: addr('raddr') } },
     { id: 'rdesc', section: 5, title: 'What do they look like?', help: 'Law enforcement officers can look this up. It goes on the confidential form.', helpQuote: 'lawComputer', icon: 'rname', optional: true,
-      field: { type: 'group', items: [{ id: 'rsex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'rrace', label: 'Race', as: 'race' }, { id: 'rhair', label: 'Hair color', as: 'hair' }, { id: 'reyes', label: 'Eye color', as: 'eyes' }, { id: 'rheight', label: 'Height' }, { id: 'rweight', label: 'Weight' }, { id: 'rmark', label: 'Kind of mark, if any', as: 'mark' }, { id: 'rscars', label: 'Scars or tattoos, and where', wide: true }] } },
+      field: { type: 'group', items: [{ id: 'rsex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'rrace', label: 'Race', as: 'race' }, { id: 'rhair', label: 'Hair color', as: 'hair' }, { id: 'reyes', label: 'Eye color', as: 'eyes' }, { id: 'rheightFt', label: 'Height: feet', as: 'feet' }, { id: 'rheightIn', label: 'inches', as: 'inches' }, { id: 'rweight', label: 'Weight in pounds', as: 'pounds' }, { id: 'rmark', label: 'Kind of mark, if any', as: 'mark' }, { id: 'rscars', label: 'Scars or tattoos, and where', wide: true }] } },
     { id: 'rcontact', section: 5, title: 'How can they be reached?', help: 'Confidential form only. Leave blank anything you don\'t know.', icon: 'pubEmail', optional: true,
       field: { type: 'group', items: [{ id: 'rcell', label: 'Cell', as: 'phone' }, { id: 'rhomePh', label: 'Home', as: 'phone' }, { id: 'rworkPh', label: 'Work', as: 'phone' }, { id: 'remail', label: 'Email', as: 'email' }] } },
     { id: 'rplaces', section: 5, title: 'Where do they work, or where are they usually found?', help: 'Helps an officer find them to serve the order.', icon: 'raddr', optional: true, field: { type: 'textarea' } },
@@ -299,12 +301,12 @@ window.PETITION3 = (function () {
           { v: 'attorney', l: 'Pay my attorney fees' }, { v: 'rent', l: 'Pay rent for my home' }, { v: 'mortgage', l: 'Make mortgage payments for my home' }, { v: 'childSupport', l: 'Pay child support' }, { v: 'maintenance', l: 'Pay support or maintenance for me' },
           { v: 'reimburse', l: 'Repay my medical, counseling, shelter, property, or case costs' }, { v: 'firearmsBan', l: 'No firearms, ammunition, or deadly weapons' }, { v: 'firearmsSurrender', l: 'Surrender their firearms, ammunition, or deadly weapons' }, { v: 'phone', l: 'Transfer a phone number to me' }] }] } },
     { id: 'stayPlace', section: 10, show: a => anyRelief(a, 'stayaway'), title: 'Which place should they stay away from?', icon: 'raddr',
-      field: { type: 'group', items: [{ id: 'stayKind', label: 'Kind of place', kind: 'choice', options: [{ v: 'residence', l: 'Home' }, { v: 'school', l: 'School' }, { v: 'work', l: 'Work' }, { v: 'other', l: 'Other' }] }, { id: 'stayAddr', label: 'Address', as: 'address', wide: true }] } },
+      field: { type: 'group', items: [{ id: 'stayKind', label: 'Kind of place', kind: 'choice', options: [{ v: 'residence', l: 'Home' }, { v: 'school', l: 'School' }, { v: 'work', l: 'Work' }, { v: 'other', l: 'Other' }] }, ...addr('stayAddr')] } },
     { id: 'stayHH', section: 10, show: a => anyRelief(a, 'stayawayHH'), title: 'Which places do your household members go?', help: 'A home, school, or workplace.', icon: 'hhNames', field: { type: 'textarea' } },
     { id: 'owners', section: 10, show: a => (a.relief || []).length > 0, title: 'Who owns your home or signs its lease?', help: 'The petition asks this whenever relief is requested.', icon: 'raddr', field: { type: 'textarea' } },
-    { id: 'evictAddr', section: 10, show: a => anyRelief(a, 'evict'), title: 'What is the address of the home they should leave?', icon: 'raddr', field: { type: 'textarea', as: 'address' } },
+    { id: 'evictAddr', section: 10, show: a => anyRelief(a, 'evict'), title: 'What is the address of the home they should leave?', icon: 'raddr', field: { type: 'group', items: addr('evictAddr') } },
     { id: 'possess', section: 10, show: a => anyRelief(a, 'possess'), title: 'What should you be given the use of?', help: 'Fill in only what applies.', icon: 'relief',
-      field: { type: 'group', items: [{ id: 'possHome', label: 'Home address', as: 'address', wide: true }, { id: 'possCar', label: 'Vehicle, described', wide: true }, { id: 'possItems', label: 'Personal items, described', wide: true }] } },
+      field: { type: 'group', items: [...addr('possHome'),{ id: 'possCar', label: 'Vehicle, described', wide: true }, { id: 'possItems', label: 'Personal items, described', wide: true }] } },
     { id: 'animals', section: 10, show: a => anyRelief(a, 'animalProtect', 'animalCustody'), title: 'Which animals?', help: 'For example: Max, 9 year old dog, large black lab, pink collar.', icon: 'hhNames',
       field: { type: 'records', itemLabel: 'Animal', addLabel: 'Add an animal', items: [{ id: 'name', label: 'Name' }, { id: 'type', label: 'Age and type' }, { id: 'breed', label: 'Size and breed' }, { id: 'color', label: 'Color and description' }, { id: 'order', label: 'Which order', kind: 'choice', wide: true, options: [{ v: 'protect', l: 'Protect from harm' }, { v: 'custody', l: 'Give me custody' }, { v: 'both', l: 'Both' }] }] } },
     { id: 'otherReliefText', section: 10, show: a => anyRelief(a, 'otherRelief'), title: 'What other relief are you asking for?', help: 'In your own words. The guide cannot write this for you.', icon: 'relief', field: { type: 'textarea' } },
@@ -319,12 +321,12 @@ window.PETITION3 = (function () {
     { id: 'agencies', section: 11, title: 'Which cities or counties should get a copy of the order?', help: 'Where you live, work, or go to school. The portal puts only the first five on the confidential form, so list the most important first.', icon: 'pubEmail',
       field: { type: 'records', itemLabel: 'Place', addLabel: 'Add a place', items: [{ id: 'place', label: 'City or county', wide: true }] } },
 
-    { id: 'pubAddr', section: 12, title: 'What mailing address should the court print on the petition?', help: 'Read this first: the address you enter here is public.', explain: ['notSecret', 'confAddr', 'acp'], acp: true, icon: 'address', field: { type: 'textarea', as: 'address' } },
+    { id: 'pubAddr', section: 12, title: 'What mailing address should the court print on the petition?', help: 'Read this first: the address you enter here is public.', explain: ['notSecret', 'confAddr', 'acp'], acp: true, icon: 'address', field: { type: 'group', items: addr('pubAddr') } },
 
     { id: 'basis', section: 13, title: 'How do you know what this petition says?', help: 'You swear to this under penalty of perjury when you sign.', icon: 'pname',
       field: { type: 'choice', options: [{ v: 'personal', l: 'I saw or experienced it myself' }, { v: 'belief', l: 'I was told, and I believe it is true', cost: 'beliefAff' }] } },
     { id: 'affiants', section: 13, show: a => a.basis === 'belief', title: 'Who has given you an affidavit?', help: 'They may also need to testify at a hearing.', helpQuote: 'affidavit', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Affidavit', addLabel: 'Add an affidavit', items: [{ id: 'name', label: 'Name of the person', wide: true }] } },
+      field: { type: 'records', itemLabel: 'Affidavit', addLabel: 'Add an affidavit', items: [{ id: 'first', label: 'First name' }, { id: 'last', label: 'Last name' }] } },
     { id: 'understand', section: 13, title: 'Before you sign, the petition asks you to confirm this.', icon: 'review', explainTitle: 'From the petition', explain: ['failAppear'],
       field: { type: 'multi', options: [{ v: 'ok', l: 'I have read this' }] } },
     { id: 'signature', section: 13, title: 'Sign and date the petition', help: 'Type your full name. This is your signature.', helpQuote: 'sign', helpLabel: 'What does the form say?', icon: 'pname',
@@ -345,15 +347,15 @@ window.PETITION3 = (function () {
     if (reason === 'stalking' && !hasA('facts', 'repeat')) add('reason', { text: 'Stalking requires a course of conduct, meaning two or more incidents. None of your answers to the previous question describe repeated conduct.', quote: 'course' });
     if (reason === 'harassment' && !hasA('facts', 'repeat')) add('reason', { text: 'Harassment requires repeated or continuing impermissible contact. None of your answers to the previous question describe repeated contact.', quote: 'harassment' });
     if (reason === 'dv' && !['hurt', 'fear', 'sexual', 'animal'].some(v => hasA('facts', v))) add('reason', { text: 'Domestic or family violence requires one of the listed acts. None of your answers to the previous question match one.', quote: 'dvDef' });
-    if (!t('pname')) add('pname', { level: 'block', text: 'Your name is required on the petition.', quote: 'names' });
+    if (!t('pfirst') || !t('plast')) add('pname', { level: 'block', text: 'Your name is required on the petition.', quote: 'names' });
     if (a.notify === 'yes' && a.notifyMethod === 'email' && !t('privEmail')) add('notifyMethod', { text: 'You chose email, and no private email is given.', quote: 'notifyMatch' });
     if (a.notify === 'yes' && a.notifyMethod === 'text' && !t('pcell')) add('notifyMethod', { text: 'You chose text, and no cell number is given.', quote: 'notifyMatch' });
     const hh = filledRecs('hhPeople');
     if (a.others === 'yes' && hh.length === 0) add('hhPeople', { text: 'You said others should be protected, but no one is named. Only named people can be covered.', quote: 'onlyYou' });
     if (hh.length > 9) add('hhPeople', { text: 'More than nine people need a second petition.', quote: 'nine' });
-    if (!t('rname')) add('rname', { level: 'block', text: 'The respondent\'s correct name is required to file.', quote: 'notice' });
+    if (!t('rfirst') && !t('rlast')) add('rname', { level: 'block', text: 'The respondent\'s correct name is required to file.', quote: 'notice' });
     if (!t('rdob') && !t('rssn')) add('rssn', { level: 'narrow', text: 'Without their date of birth or Social Security number, the order cannot be entered into the national registry.', quote: 'registry' });
-    if (!t('raddr')) add('raddr', { level: 'narrow', text: 'Without their current address they may not be served.', quote: 'service' });
+    if (!t('raddrStreet')) add('raddr', { level: 'narrow', text: 'Without their current address they may not be served.', quote: 'service' });
     const rel = (a.rel || []).filter(v => v !== 'none' && v !== 'conviction');
     if (reason === 'dv' && rel.length === 0) add('rel', { text: 'Domestic or family violence requires the respondent to be a family or household member. None of the relationships you chose qualify.', quote: 'dvDef' });
     if (hasA('rel', 'conviction') && !(t('convCause') && t('convDate'))) add('conv', { text: 'The cause number and date of conviction are not both given.', quote: 'convInfo' });
@@ -369,12 +371,12 @@ window.PETITION3 = (function () {
     });
     if (filled.length === 0) add('inc', { text: 'No incident is described yet.', quote: 'vague' });
     if (reason === 'stalking' && filled.length === 1) add('inc', { text: 'You chose stalking, which requires two or more incidents. One is described.', quote: 'course' });
-    if ((a.relief || []).some(v => v === 'evict' || v === 'possess') && !t('raddr')) add('relief', { level: 'narrow', text: 'You asked for relief involving the home or property, and their current address is blank.', quote: 'otherRelief' });
+    if ((a.relief || []).some(v => v === 'evict' || v === 'possess') && !t('raddrStreet')) add('relief', { level: 'narrow', text: 'You asked for relief involving the home or property, and their current address is blank.', quote: 'otherRelief' });
     if ((a.relief || []).includes('indefinite') && !hasA('rel', 'conviction')) add('relief', { text: 'An indefinite order is tied to a conviction requiring lifetime registration, and none is described under Relationship.', quote: 'indefinite' });
     if ((a.relief || []).includes('reimburse') && !['exMedical', 'exCounsel', 'exShelter', 'exRepair', 'exOther'].some(t)) add('expenses', { text: 'No amounts are given.', quote: 'expenses' });
     if ((a.relief || []).includes('firearmsSurrender') && filledRecs('firearms').length === 0) add('firearms', { text: 'No items are listed.', quote: 'firearmsList' });
     if (filledRecs('agencies').length > 5) add('agencies', { level: 'narrow', text: 'Only the first five places appear on the confidential form. Observed in the portal, 26 October 2026; not stated in the court documents.', quote: null });
-    if (!t('pubAddr')) add('pubAddr', { level: 'block', text: 'A public mailing address is required if you have no attorney.', quote: 'pubAddrFill' });
+    if (!t('pubAddrStreet')) add('pubAddr', { level: 'block', text: 'A public mailing address is required if you have no attorney.', quote: 'pubAddrFill' });
     if (a.basis === 'belief' && filledRecs('affiants').length === 0) add('affiants', { level: 'block', text: 'A petition made only on information and belief must attach affidavits.', quote: 'beliefAff' });
     if (!(t('signName') && t('signDate'))) add('signature', { level: 'block', text: 'The petition is not yet signed and dated.', quote: 'sign' });
     return R;

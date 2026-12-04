@@ -33,10 +33,10 @@ function check(ok, what) { console.log((ok ? "ok   " : "FAIL ") + what); if (!ok
 
 /* Made-up identifying values. Each is distinctive so a leak is easy to spot. */
 const SECRET = {
-  pname: "Zelphira Quandt", rname: "Orlando Vexmoor", "hhPeople.name": "Tamsin Quandt",
-  pubAddr: "4417 Brindlewood Court", pubEmail: "zq.public@example.org"
+  pfirst: "Zelphira", plast: "Quandt", rfirst: "Orlando", rlast: "Vexmoor", "hhPeople.first": "Tamsin", "hhPeople.last": "Ostrander",
+  pubAddrStreet: "4417 Brindlewood Court", pubAddrZip: "46802", pubEmail: "zq.public@example.org"
 };
-const CONF = { phome: "88 Larkspur Hollow", raddr: "902 Fennimore Way", rssn: "555-12-3456", privEmail: "zq.private@example.org" };
+const CONF = { phomeStreet: "88 Larkspur Hollow", raddrStreet: "902 Fennimore Way", rssn: "555-12-3456", privEmail: "zq.private@example.org" };
 const STORY = "Orlando Vexmoor came to 4417 Brindlewood Court and shouted at Zelphira and Tamsin.";
 
 /* What every Supabase project has, made up here: the website's two roles, and auth.uid() / auth.jwt()
@@ -78,6 +78,8 @@ const SUPABASE = `
     await db.query("insert into answer_text values ($1, 'inc.what', 0, $2)", [f, STORY]);
     await db.query("insert into form_quality (filing_id, step_id, result, seconds_spent, word_count) values ($1, 'inc', 'answered', $2, 15)", [f, 100 + i]);
     if (i < 4) await db.query("insert into form_quality (filing_id, step_id, result, seconds_spent) values ($1, 'rdob', 'dont_know', 20)", [f]);
+    // the respondent's name: answered by all 12, and 5 of them marked the answer "not sure"
+    await db.query("insert into form_quality (filing_id, step_id, result, seconds_spent) values ($1, 'rname', $2, 30)", [f, i < 5 ? "not_sure" : "answered"]);
   }
 
   /* The statistics show figures only to staff: read them as an analyst. */
@@ -99,7 +101,7 @@ const SUPABASE = `
   }
   const ALLOWED = {
     option_counts: ["step_id", "question_id", "option_id", "code", "label", "tier", "filings", "fewer_than_10"],
-    step_quality: ["step_id", "section_id", "title", "shown", "fewer_than_10", "blank", "dont_know", "failed_check", "median_seconds", "avg_words"]
+    step_quality: ["step_id", "section_id", "title", "shown", "fewer_than_10", "blank", "dont_know", "not_sure", "failed_check", "median_seconds", "avg_words"]
   };
   for (const v of views) {
     const cols = (await db.query("select column_name from information_schema.columns where table_name = $1 order by ordinal_position", [v])).rows.map((r) => r.column_name);
@@ -117,6 +119,12 @@ const SUPABASE = `
   const inc = await sq("inc"), rdob = await sq("rdob");
   check(Number(inc.shown) === 12 && inc.median_seconds !== null && Number(inc.avg_words) === 15, "page seen by 12 filings shows its figures");
   check(rdob.shown === null && rdob.fewer_than_10 === true && rdob.dont_know === null && rdob.median_seconds === null, "page seen by 4 filings shows no figures, marked fewer than 10");
+  const rnm = await sq("rname");
+  check(Number(rnm.shown) === 12 && Number(rnm.not_sure) === 5 && Number(rnm.dont_know) === 0 && Number(rnm.blank) === 0, "an answer marked \"not sure\" is counted apart from \"I don't know\" and from blank (got: " + JSON.stringify([rnm.shown, rnm.not_sure, rnm.dont_know, rnm.blank]) + ")");
+  check(rdob.not_sure === null, "a page seen by fewer than 10 filings shows no \"not sure\" count either");
+  let tookBad = true;
+  try { await db.query("insert into form_quality (filing_id, step_id, result) values ($1, 'county', 'maybe')", [ids[0]]); } catch (e) { tookBad = false; }
+  check(!tookBad, "a page result outside the list is refused");
 
   /* 3. Hidden-name examples. */
   await db.query("select make_redacted_samples($1)", [ids[0]]);
@@ -127,6 +135,12 @@ const SUPABASE = `
   check(Number((await db.query("select count(*) from redacted_for_review")).rows[0].count) === 0, "unreviewed examples cannot be read");
   /* What the patterns catch in a story, whatever the filing gave elsewhere. */
   const red = async (t) => (await db.query("select redact_text($1, $2) as v", [ids[0], t])).rows[0].v;
+  {
+    /* a person's name is three answers (first, middle, last); a full name in a story is one label, not one per part */
+    const v = await red("Orlando Vexmoor told Zelphira to leave. Tamsin Ostrander agreed.");
+    const want = "[RESPONDENT] told [PETITIONER] to leave. [PERSON] agreed.";
+    check(v === want, "a full name in a story becomes one label, not one per name part" + (v === want ? "" : " (got: " + v + ")"));
+  }
   for (const d of ["1994-03-15", "03-15-1994", "3/15/94", "3.15.94", "March 15, 1994", "15 March 1994", "Mar. 15", "november 2026"]) {
     const v = await red("On " + d + " it began.");
     check(v === "On [DATE] it began.", "a date written " + d + " is hidden" + (v === "On [DATE] it began." ? "" : " (got: " + v + ")"));
@@ -175,8 +189,8 @@ const SUPABASE = `
   check(await refused("insert into answer_choices (filing_id, option_id) values ($1, $2)", [ids[0], PSEX]), "answer_choices refuses a confidential choice (sex)");
   check(await refused("insert into answer_choices (filing_id, option_id) values ($1, $2)", [ids[0], NOTIFY]), "answer_choices refuses a confidential choice (notification)");
   check(await refused("insert into confidential_choices (filing_id, option_id) values ($1, $2)", [ids[0], STALK]), "confidential_choices refuses a public choice");
-  check(await refused("insert into answer_text values ($1, 'phome', 0, 'x')", [ids[0]]), "answer_text refuses a confidential typed answer (home address)");
-  check(await refused("insert into confidential_text values ($1, 'pname', 1, 'x')", [ids[0]]), "confidential_text refuses a public typed answer");
+  check(await refused("insert into answer_text values ($1, 'phomeStreet', 0, 'x')", [ids[0]]), "answer_text refuses a confidential typed answer (home address)");
+  check(await refused("insert into confidential_text values ($1, 'pfirst', 1, 'x')", [ids[0]]), "confidential_text refuses a public typed answer");
   for (let i = 0; i < 12; i++) await db.query("insert into confidential_choices (filing_id, option_id) values ($1, $2)", [ids[i], PSEX]);
   const confInCounts = (await db.query("select o.question_id from option_counts o join questions q on q.id = o.question_id where q.confidential")).rows;
   check(!confInCounts.length, "option_counts leaves out every question on the confidential form" + (confInCounts.length ? " (found: " + [...new Set(confInCounts.map((r) => r.question_id))].join(", ") + ")" : ""));
@@ -212,7 +226,10 @@ const SUPABASE = `
   check(denied(await as("authenticated", PET_A, () => db.query("update questions set confidential = false where id = 'psex'"))), "petitioner: cannot switch off questions.confidential");
   check(await as("authenticated", PET_A, () => count("filings")) === 1, "petitioner: sees only their own filing, not the other 12");
   check(!denied(await as("authenticated", PET_A, () => db.query("insert into answer_choices (filing_id, option_id) values ($1, $2)", [mine, STALK]))), "petitioner: can answer on their own filing");
-  check(!denied(await as("authenticated", PET_A, () => db.query("insert into confidential_choices (filing_id, option_id) values ($1, $2)", [mine, PSEX]))), "petitioner: can give a confidential answer on their own filing");
+  // What the page sends when a petition is finished (src/results.js): one word per page, on the petitioner's own filing.
+  check(!denied(await as("authenticated", PET_A, () => db.query("insert into form_quality (filing_id, step_id, result, failed_check) values ($1, 'county', 'not_sure', false), ($1, 'court', 'dont_know', false), ($1, 'pubEmail', 'skipped', false), ($1, 'rdesc', 'blank', false)", [mine]))), "petitioner: can record a page as not sure, don't know, skipped or blank on their own filing");
+  check(denied(await as("authenticated", PET_B, () => db.query("insert into form_quality (filing_id, step_id, result) values ($1, 'phome', 'not_sure')", [mine]))), "petitioner: cannot record a page result on someone else's filing");
+  check(denied(await as("anon", null, () => db.query("insert into form_quality (filing_id, step_id, result) values ($1, 'phome', 'not_sure')", [mine]))), "a visitor who is not signed in cannot record a page result");  check(!denied(await as("authenticated", PET_A, () => db.query("insert into confidential_choices (filing_id, option_id) values ($1, $2)", [mine, PSEX]))), "petitioner: can give a confidential answer on their own filing");
   check(denied(await as("authenticated", PET_A, () => db.query("insert into answer_choices (filing_id, option_id) values ($1, $2)", [ids[0], DV]))), "petitioner: cannot answer on someone else's filing");
   check(await as("authenticated", PET_A, () => count("confidential_text")) === 0, "petitioner: cannot read anyone else's confidential answers");
   check(denied(await as("authenticated", PET_A, () => db.query("update filings set stage = 9 where id = $1", [mine]))), "petitioner: cannot move their filing to another stage");
@@ -242,7 +259,7 @@ const SUPABASE = `
   check(await as("authenticated", CLERK, () => count("confidential_text")) > 0, "clerk: can read the confidential form");
   check(!denied(await as("authenticated", CLERK, () => db.query("update filings set stage = 3 where id = $1", [mine]))), "clerk: can move a filing to another stage");
   check(denied(await as("authenticated", CLERK, () => db.query("update questions set label = 'x' where id = 'psex'"))), "clerk: cannot change the catalog");
-  check(denied(await as("authenticated", CLERK, () => db.query("insert into answer_text values ($1, 'pname', 5, 'x')", [mine]))), "clerk: cannot write a petitioner's answers");
+  check(denied(await as("authenticated", CLERK, () => db.query("insert into answer_text values ($1, 'pfirst', 5, 'x')", [mine]))), "clerk: cannot write a petitioner's answers");
 
   /* Analyst. */
   check(await as("authenticated", ANALYST, () => count("option_counts")) > 0, "analyst: reads the statistics");
