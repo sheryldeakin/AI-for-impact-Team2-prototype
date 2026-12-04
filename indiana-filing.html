@@ -3785,7 +3785,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
     now = now || function () { return Date.now(); };
 
     var S, cur, t0;
-    var currentFormMs, formActive, lastFormPart;
+    var currentFormMs, formActive, lastFormPart, firstFormStep;
 
     function reset() {
       S = {
@@ -3820,6 +3820,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       currentFormMs = 0;
       formActive = false;
       lastFormPart = null;
+      firstFormStep = null;
     }
 
     function flush() {
@@ -3858,6 +3859,7 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       currentFormMs = 0;
       formActive = false;
       lastFormPart = null;
+      firstFormStep = null;
       cur = null;
       t0 = null;
     }
@@ -3884,22 +3886,29 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       stopForm: endIncompleteForm,
 
       // Record starting section and latest section
-      part: function (k) {
+      part: function (k, stepId) {
         if (!Number.isInteger(k) || k < 0 || k > 5) {
           return;
         }
-
+        
+        // Use actual petition step IDs.
+        var pageId = typeof stepId === "string"
+          ? stepId
+          : String(k);
+        
         if (!formActive) {
           formActive = true;
           currentFormMs = 0;
+          firstFormStep = pageId;
           S.formsStarted += 1;
-          bump(S.startParts, k);
+          bump(S.startParts, pageId);
         }
-
-        lastFormPart = k;
-
+        
+        lastFormPart = pageId;
+        
+        // Preserve existing section-level timing.
         if (k === cur) return;
-
+        
         flush();
         cur = k;
         t0 = now();
@@ -3973,6 +3982,16 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
         S.returned += 1;
       },
 
+      // Return the current individual run before it ends.
+      currentRun: function () {
+        flush();
+        if (!formActive) return null;
+        return {
+          first_step_id: firstFormStep,
+          last_step_id: lastFormPart,
+          seconds_spent: Math.round(currentFormMs / 1000)
+        };
+      },
       // Return statistics for the dashboard
       snapshot: function () {
         flush();
@@ -4379,15 +4398,32 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
       var m = o.metrics.snapshot();
       var parts = PARTS.map(function (p, k) { return [p.name, m.partSeconds[k]]; });
       // Usability testing: starting and stopping sections
-      var startRows = m.startParts.map(function (r) {
-        return [PARTS[Number(r[0])].name, r[1]];
-      });
-      
-      var stopRows = m.stopParts.map(function (r) {
-        return [PARTS[Number(r[0])].name, r[1]];
-      });
-      
-      var any = m.sent || m.totalSeconds || m.help ||
+      // Convert petition step IDs into readable page names.
+      function usabilityPageName(id) {
+  var steps = window.PETITION3.STEPS;
+
+  var step = steps.find(function (s) {
+    return s.id === id;
+  });
+
+  if (step) return step.title || step.id;
+
+  if (/^[0-5]$/.test(id) && PARTS[Number(id)]) {
+    return PARTS[Number(id)].name;
+  }
+
+  return String(id);
+}
+
+var startRows = m.startParts.map(function (r) {
+  return [usabilityPageName(r[0]), r[1]];
+});
+
+var stopRows = m.stopParts.map(function (r) {
+  return [usabilityPageName(r[0]), r[1]];
+});
+
+var any = m.sent || m.totalSeconds || m.help ||
           m.back || m.unknownTotal || m.formsStarted;
       return '<p class="dz-banner"><span class="dz-tag live">Counted here</span> Counted in this browser tab since it was opened, and gone when it closes. Only counts are kept: no answer, name or typed text reaches this page.</p>' +
         (any ? "" : empty("Nothing has been counted yet.", "Log out, sign in as the demo petitioner, answer a few questions and send the petition, then come back.")) +
@@ -4410,11 +4446,11 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
         tile("times Back was pressed", String(m.back)) +
         "</div>" +
         '<div class="dz-grid two even">' +
-        card("Where users start", "Starting section of each petition attempt",
+        card("Where users start", "Starting page of each petition attempt",
           ranked(startRows, "attempts") ||
           empty("No attempts started yet.", "It fills when a demo petitioner begins.")) +
           
-        card("Where users stop", "Last section reached before an incomplete attempt ends",
+        card("Where users stop", "Last page reached before an incomplete attempt ends",
           ranked(stopRows, "attempts") ||
           empty("No incomplete attempts yet.", "It fills when a petitioner restarts or logs out before submitting.")) +
         card("Time spent on each part", "Each column is one part of the petition", m.totalSeconds ? columns(parts, mins) : empty("No time on the petition yet.", "It fills as the demo petitioner answers questions.")) +
@@ -4567,6 +4603,137 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
   var view = "prep", prep, trk, filing, clerk, dash, wired = false, LOG = {};
   var VIEWS = ["prep", "track", "clerk", "dash"];
   var metrics = METRICS.create();
+  // Usability testing: Supabase integration
+  var usabilityClient = null;
+  
+  var usabilityParams = new URLSearchParams(
+    window.location.search
+  );
+  
+  var usabilitySource =
+  usabilityParams.get("source") === "automated"
+  ? "automated"
+  : "person";
+  
+  function getUsabilityClient() {
+    if (!usabilityClient) {
+      if (!window.supabase || !window.DB_CONFIG) {
+        return null;
+      }
+      
+      usabilityClient = window.supabase.createClient(
+        window.DB_CONFIG.url,
+        window.DB_CONFIG.anonKey,
+        {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+          }
+        }
+      );
+    }
+    return usabilityClient;
+  }
+  
+  // Calculate numerical incident statistics for one run.
+  
+  function usabilityIncidentStats() {
+  var result = {
+    incident_count: 0,
+    incident_words: 0,
+    incident_chars: 0
+  };
+  
+  if (!prep) return result;
+
+  var incidents = prep.answers().inc || [];
+
+  incidents.forEach(function (incident) {
+    var description = String(
+      incident.what || ""
+    ).trim();
+
+    if (!description.length) return;
+
+    result.incident_count += 1;
+    result.incident_words +=
+      description.split(/\s+/).length;
+    result.incident_chars += description.length;
+  });
+
+  return result;
+}
+
+// Save one completed or incomplete usability run.
+async function saveUsabilityRun(completed) {
+  var run = metrics.currentRun();
+
+  if (!run) return;
+
+  // Do not record scripted application walkthroughs.
+  if (usabilityParams.has("tour")) return;
+
+  var validStep = function (id) {
+    return PET.STEPS.some(function (step) {
+      return step.id === id;
+    });
+  };
+
+  if (!validStep(run.first_step_id) ||
+      (!completed && !validStep(run.last_step_id))) {
+    console.warn("Invalid usability step ID");
+    return;
+  }
+
+  var incidentStats = usabilityIncidentStats();
+
+  var payload = {
+    completed: completed,
+    first_step_id: run.first_step_id,
+    last_step_id: completed
+      ? "submitted"
+      : run.last_step_id,
+    seconds_spent: run.seconds_spent,
+    incident_count: incidentStats.incident_count,
+    incident_words: incidentStats.incident_words,
+    incident_chars: incidentStats.incident_chars,
+    source: usabilitySource
+  };
+
+  try {
+    var client = getUsabilityClient();
+
+    if (!client) {
+      console.error("Supabase client unavailable");
+      return;
+    }
+
+    var result = await client.rpc(
+      "record_usability_run",
+      payload
+    );
+
+    if (result.error) {
+      console.error(
+        "USABILITY DATABASE ERROR:",
+        result.error.message
+      );
+      return;
+    }
+
+    console.log(
+      "USABILITY RUN SAVED:",
+      payload
+    );
+
+  } catch (error) {
+    console.error(
+      "USABILITY DATABASE ERROR:",
+      error.message
+    );
+  }
+}
   var layout = document.querySelector(".layout"), logEl = document.getElementById("log"), suggEl = document.getElementById("sugg"), draft = document.getElementById("draft");
   var mobile = window.matchMedia("(max-width:1000px)");
   function setOpen(open) { layout.classList.toggle("collapsed", !open); if (open && mobile.matches) draft.focus(); }
@@ -4620,24 +4787,35 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
      Back and "I don't know yet" buttons. Nothing typed is read. ---- */
   var prepRoot = document.getElementById("prep-root");
   function countPart() {
-  // Usability testing: exclude paused and hidden sessions
-  if (document.hidden || prepRoot.querySelector("[data-resume]")) {
+  if (
+    document.hidden ||
+    view !== "prep" ||
+    document.documentElement.classList.contains("at-home") ||
+    prepRoot.querySelector("[data-resume]")
+  ) {
     metrics.pause();
     return;
   }
 
-  var k = prepRoot.querySelector(".kicker"),
-      m = k && /Part (\d+) of/.exec(k.textContent);
+  if (!prep) return;
 
-  if (m && view === "prep" &&
-      !document.documentElement.classList.contains("at-home")) {
-    metrics.part(+m[1] - 1);
+  var currentStep = prep.current();
+
+  if (!currentStep ||
+      currentStep.id === "submitted") {
+    return;
   }
+
+  metrics.part(
+    currentStep.section,
+    currentStep.id
+  );
 }
   new MutationObserver(countPart).observe(prepRoot, { childList: true, subtree: true });
   // Usability testing: handle restart and browser visibility
 prepRoot.addEventListener("click", function (e) {
   if (e.target.closest("[data-restart]")) {
+    saveUsabilityRun(false);  
     metrics.restartForm();
   }
 }, true);
@@ -4876,6 +5054,7 @@ document.addEventListener("visibilitychange", function () {
       });
 
       // Existing petition submission workflow
+      saveUsabilityRun(true);
       metrics.sent(fl, ch);
       startFiling(ch, fl);
       show("track");
@@ -4990,14 +5169,26 @@ document.addEventListener("visibilitychange", function () {
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-back").addEventListener("click", goHome);
   document.getElementById("logout").addEventListener("click", function () {
-  // Usability testing: end an incomplete petitioner attempt
-    if (signedRole === "filer") {
-      metrics.stopForm();
-    }
-    
-    signedRole = null;
-    goHome();
-  });
+
+  // Save an incomplete petitioner attempt.
+  if (signedRole === "filer") {
+    saveUsabilityRun(false);
+    metrics.stopForm();
+  }
+
+  signedRole = null;
+  goHome();
+});
+
+// Best-effort saving when the page is closed.
+window.addEventListener("pagehide", function (event) {
+  if (event.persisted) return;
+
+  if (metrics.currentRun()) {
+    saveUsabilityRun(false);
+    metrics.stopForm();
+  }
+});
   /* Quick exit puts a weather page in this page's place, so Back does not return here. */
   document.getElementById("quick-exit").addEventListener("click", function () { window.location.replace("https://weather.com/"); });
 

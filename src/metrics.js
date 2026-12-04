@@ -10,7 +10,7 @@
     now = now || function () { return Date.now(); };
 
     var S, cur, t0;
-    var currentFormMs, formActive, lastFormPart;
+    var currentFormMs, formActive, lastFormPart, firstFormStep;
 
     function reset() {
       S = {
@@ -45,6 +45,7 @@
       currentFormMs = 0;
       formActive = false;
       lastFormPart = null;
+      firstFormStep = null;
     }
 
     function flush() {
@@ -83,6 +84,7 @@
       currentFormMs = 0;
       formActive = false;
       lastFormPart = null;
+      firstFormStep = null;
       cur = null;
       t0 = null;
     }
@@ -109,22 +111,29 @@
       stopForm: endIncompleteForm,
 
       // Record starting section and latest section
-      part: function (k) {
+      part: function (k, stepId) {
         if (!Number.isInteger(k) || k < 0 || k > 5) {
           return;
         }
-
+        
+        // Use actual petition step IDs.
+        var pageId = typeof stepId === "string"
+          ? stepId
+          : String(k);
+        
         if (!formActive) {
           formActive = true;
           currentFormMs = 0;
+          firstFormStep = pageId;
           S.formsStarted += 1;
-          bump(S.startParts, k);
+          bump(S.startParts, pageId);
         }
-
-        lastFormPart = k;
-
+        
+        lastFormPart = pageId;
+        
+        // Preserve existing section-level timing.
         if (k === cur) return;
-
+        
         flush();
         cur = k;
         t0 = now();
@@ -198,6 +207,16 @@
         S.returned += 1;
       },
 
+      // Return the current individual run before it ends.
+      currentRun: function () {
+        flush();
+        if (!formActive) return null;
+        return {
+          first_step_id: firstFormStep,
+          last_step_id: lastFormPart,
+          seconds_spent: Math.round(currentFormMs / 1000)
+        };
+      },
       // Return statistics for the dashboard
       snapshot: function () {
         flush();
