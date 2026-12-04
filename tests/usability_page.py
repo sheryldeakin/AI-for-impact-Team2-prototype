@@ -5,8 +5,15 @@ Uses synthetic information only.
 
 from playwright.sync_api import sync_playwright, expect
 from pathlib import Path
+import os
 import re
+import sys
 import time
+
+# Chrome: the first argument, else CHROME_PATH, else the default Windows install. Anywhere else with
+# neither, Playwright's own browser.
+CHROME = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("CHROME_PATH")) or (
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" if os.name == "nt" else None)
 
 PAGE = (
     Path(__file__).resolve().parent.parent
@@ -41,7 +48,7 @@ def metric(page, label):
 
 with sync_playwright() as p:
 
-    browser = p.chromium.launch(headless=True)
+    browser = p.chromium.launch(headless=True, executable_path=CHROME)
 
     # TEST 1: Complete a fictional petition
     page = browser.new_page()

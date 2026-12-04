@@ -106,6 +106,11 @@ async function saveUsabilityRun(completed) {
   // Do not record scripted application walkthroughs.
   if (usabilityParams.has("tour")) return;
 
+  // Do not record the browser tests (?controls=1): they would be saved as people and change the
+  // completion rate and times. A test that checks this recording adds ?source=automated, so its runs
+  // are saved and labeled as automated.
+  if (usabilityParams.get("controls") === "1" && usabilitySource !== "automated") return;
+
   var validStep = function (id) {
     return PET.STEPS.some(function (step) {
       return step.id === id;

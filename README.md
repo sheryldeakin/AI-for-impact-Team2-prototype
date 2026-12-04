@@ -31,9 +31,12 @@ python -I tests/terms_page.py   # bold underlined defined words, "What does ... 
 python -I tests/a11y_page.py    # axe-core scan against WCAG 2.1 A and AA on every step and tab, both themes, plus keyboard focus
 python -I tests/settings_page.py # accessibility settings: each setting, where it is kept, no sideways scroll at any text size, axe in high contrast, read aloud
 python -I tests/tour_page.py    # the walkthrough: every stop at three widths, Back, keyboard, accessibility scan
+python -I tests/usability_page.py # usability runs reach the class database, labeled automated (needs the network)
 ```
 
-The browser tests need Python with Playwright and a local Chrome (pass its path as the first argument if it is not in the default Windows location). The accessibility scan is automated only; it does not replace a pass with a screen reader.
+The browser tests need Python with Playwright. They use the Chrome given as the first argument, else the one at `CHROME_PATH`, else the default Windows install on Windows, else Playwright's own browser (`python -m playwright install chromium` once). `run_all.py` passes no argument, so set `CHROME_PATH` to choose a browser for all of them. The accessibility scan is automated only; it does not replace a pass with a screen reader.
+
+`tests/usability_page.py` saves two runs to the class database, labeled `automated`, so it needs the network. The other browser tests open the page with `?controls=1`, and in that mode the page saves no usability run, so they never add runs counted as people.
 
 Set `PAGE_URL` to run the browser tests against a deployed copy (`run_all.py` then skips the build and the two node checks).
 
@@ -47,7 +50,7 @@ cp indiana-filing.html deploy/indiana-filing-prototype/index.html
 cd deploy/indiana-filing-prototype && vercel deploy --prod --yes
 ```
 
-Deploy only that folder.
+Deploy only that folder. The copy in `deploy/` is committed, so copy the build into it in the same commit as any change to `src/`; otherwise the folder, and the site deployed from it, stays on the older page.
 
 ## Database
 

@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "file:///" + os.path.join(HERE, "indiana-filing.html").replace("\\", "/")
 OUT = os.path.join(HERE, "src", "shots")
-CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe"
+CHROME = (os.environ.get("CHROME_PATH") or ("C:/Program Files/Google/Chrome/Application/chrome.exe" if os.name == "nt" else None))
 
 
 def main():

@@ -22,7 +22,7 @@ LIVE = "--live" in sys.argv
 PAGE = "file:///" + os.path.join(HERE, "ai-tools-story-live.html" if LIVE else "ai-tools-story.html").replace("\\", "/")
 AXE = os.path.join(os.path.dirname(HERE), "tests", "vendor", "axe.min.js")
 _args = [a for a in sys.argv[1:] if not a.startswith("--")]
-CHROME = _args[0] if _args else "C:/Program Files/Google/Chrome/Application/chrome.exe"
+CHROME = _args[0] if _args else (os.environ.get("CHROME_PATH") or ("C:/Program Files/Google/Chrome/Application/chrome.exe" if os.name == "nt" else None))
 ORDER = ["meet", "think1", "define", "sentence", "think2", "swap", "rewrite", "think3", "advise", "line", "object", "reply", "time", "rem"]
 fails = []
 

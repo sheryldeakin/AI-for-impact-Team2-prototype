@@ -4,8 +4,11 @@
     PAGE_URL=https://... python -I tests/run_all.py   checks a deployed copy (skips the build)
 
 qa_page.py is run last and reported separately: it clicks every button and its browser page has
-been crashing (see BACKLOG), so a crash there is shown as "crashed" and does not hide the others.
+been crashing, so a crash there is shown as "crashed" and does not hide the others.
 Exit 1 if any check other than a qa_page crash fails.
+
+The browser checks use Chrome at CHROME_PATH if it is set, else the default Windows install on
+Windows, else Playwright's own browser.
 """
 import os
 import subprocess
@@ -30,6 +33,7 @@ steps += [
     ("database sample filings match db/samples/", ["node", os.path.join(ROOT, "tools", "make_samples.js"), "--check"]),
     ("database: nothing typed reaches the statistics, fewer than 10, hidden-name examples, confidential tables, access rules, sample filings", ["node", os.path.join(HERE, "test_db.js")]),
     ("page results sent to the database: one word per page, nothing typed, off unless switched on, failures reported", ["node", os.path.join(HERE, "test_results.js")]),
+    ("usability counts: incident words and characters, time to finish, where runs start and stop", ["node", os.path.join(HERE, "test_usability.js")]),
     ("smoke: every stage, every step, no overflow, no errors", [sys.executable, "-I", os.path.join(HERE, "smoke_page.py")]),
     ("flow: intake, return, fix, accept, court events", [sys.executable, "-I", os.path.join(HERE, "flow_page.py")]),
     ("petition: gating, skip, review, rail, start over", [sys.executable, "-I", os.path.join(HERE, "prepare_page.py")]),
@@ -39,6 +43,7 @@ steps += [
     ("accessibility: WCAG 2.1 A and AA scan of every step and tab, keyboard focus", [sys.executable, "-I", os.path.join(HERE, "a11y_page.py")]),
     ("accessibility settings: panel, each setting, storage, read aloud", [sys.executable, "-I", os.path.join(HERE, "settings_page.py")]),
     ("walkthrough: every stop lit and in view at three widths, Back, keyboard, accessibility", [sys.executable, "-I", os.path.join(HERE, "tour_page.py")]),
+    ("usability runs saved to the class database, labeled automated (needs the network)", [sys.executable, "-I", os.path.join(HERE, "usability_page.py")]),
 ]
 if live:
     steps = [s for s in steps if s[1][0] != "node"]  # the node checks read the source, not the deployed page

@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = "file:///" + os.path.join(HERE, "who-can-tell-you-what.html").replace("\\", "/")
 AXE = os.path.join(os.path.dirname(HERE), "tests", "vendor", "axe.min.js")
-CHROME = sys.argv[1] if len(sys.argv) > 1 else "C:/Program Files/Google/Chrome/Application/chrome.exe"
+CHROME = sys.argv[1] if len(sys.argv) > 1 else (os.environ.get("CHROME_PATH") or ("C:/Program Files/Google/Chrome/Application/chrome.exe" if os.name == "nt" else None))
 fails = []
 
 

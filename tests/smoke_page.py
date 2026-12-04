@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.environ.get("PAGE_URL") or ("file:///" + os.path.join(HERE, "..", "indiana-filing.html").replace("\\", "/"))
 PAGE_PLAIN = PAGE
 PAGE += ("&" if "?" in PAGE else "?") + "controls=1"  # the tests use the demo controls, which are hidden without this
-CHROME = sys.argv[1] if len(sys.argv) > 1 else "C:/Program Files/Google/Chrome/Application/chrome.exe"
+CHROME = sys.argv[1] if len(sys.argv) > 1 else (os.environ.get("CHROME_PATH") or ("C:/Program Files/Google/Chrome/Application/chrome.exe" if os.name == "nt" else None))
 faults = []
 
 
@@ -62,6 +62,9 @@ with sync_playwright() as p:
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.on("console", lambda m: errors.append(m.text) if m.type == "error" and "fonts.g" not in m.text else None)
+    # In test mode (?controls=1) no usability run may be saved: it would be counted as a person's run.
+    usability_calls = []
+    pg.on("request", lambda r: usability_calls.append(r.url) if "record_usability_run" in r.url else None)
     pg.goto(PAGE)
     pg.wait_for_timeout(800)
 
@@ -164,6 +167,13 @@ with sync_playwright() as p:
         fault("console or page errors: " + " | ".join(sorted(set(errors))[:4]))
     else:
         ok("no console or page errors")
+
+    pg.goto("about:blank")  # leaving the page also tries to save an unfinished run
+    pg.wait_for_timeout(300)
+    if usability_calls:
+        fault("test mode saved %d usability run(s) to the database" % len(usability_calls))
+    else:
+        ok("test mode saved no usability runs")
     b.close()
 
 print("%d fault(s)" % len(faults))

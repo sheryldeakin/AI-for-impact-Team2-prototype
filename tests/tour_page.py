@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.environ.get("PAGE_URL") or "file:///" + os.path.join(HERE, "indiana-filing.html").replace("\\", "/")
-CHROME = sys.argv[1] if len(sys.argv) > 1 else "C:/Program Files/Google/Chrome/Application/chrome.exe"
+CHROME = sys.argv[1] if len(sys.argv) > 1 else (os.environ.get("CHROME_PATH") or ("C:/Program Files/Google/Chrome/Application/chrome.exe" if os.name == "nt" else None))
 EXPECT = {"filer": 17, "clerk": 11}
 fails = []
 

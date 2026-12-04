@@ -23,7 +23,7 @@ WANT = ({"file": "ai-tools-lesson.html", "steps": 9, "parts": 7, "tall": 3.0, "q
         {"file": "legal-help-lesson.html", "steps": 10, "parts": 8, "tall": 2.0, "quiz": 9, "items": 5, "links": ["ai-tools-lesson.html", "legal-help-storyboard.html", "who-can-tell-you-what.html"]})
 PAGE = "file:///" + os.path.join(HERE, WANT["file"]).replace("\\", "/")
 AXE = os.path.join(os.path.dirname(HERE), "tests", "vendor", "axe.min.js")
-CHROME = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "C:/Program Files/Google/Chrome/Application/chrome.exe"
+CHROME = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else (os.environ.get("CHROME_PATH") or ("C:/Program Files/Google/Chrome/Application/chrome.exe" if os.name == "nt" else None))
 spec = importlib.util.spec_from_file_location("check_walk", os.path.join(HERE, "check_walk.py"))
 cw = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cw)
