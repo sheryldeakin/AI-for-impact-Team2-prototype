@@ -22,9 +22,9 @@ var STEP = {}; P.STEPS.forEach(function (s) { STEP[s.id] = s; });
 /* A petition with nothing missing. Each case below breaks one thing in it. */
 function base() {
   return {
-    county: "Marion", facts: ["hurt", "repeat"], reason: "dv", pfirst: "Ann", plast: "Doe", notify: "no", others: "no", nonProt: "no",
-    rfirst: "Bob", rlast: "Doe", rdob: "01/01/1980", raddrStreet: "1 Main St", rel: ["spouse"], hasCases: "no", school: "no",
-    inc: [{ date: "1 Jan 2026", place: "home", what: "He hit me", present: "Me" }], relief: [], pubAddrStreet: "PO Box 1", basis: "personal", signName: "Ann Doe", signDate: "01/02/2026"
+    county: "Marion", filedBecause: ["me"], facts: ["hurt", "repeat"], reason: "dv", pfirst: "Ann", plast: "Doe", phomeStreet: "2 Elm St", notify: "no", others: "no", nonProt: "no",
+    rfirst: "Bob", rlast: "Doe", rdob: "01/01/1980", raddrStreet: "1 Main St", rel: ["spouse"], hasCases: "no", school: "no", acts: ["caused"],
+    inc: [{ date: "1 Jan 2026", place: "home", what: "He hit me", present: "Me" }], relief: [], pubAddrStreet: "PO Box 1", basis: "personal", understand: ["ok"], signName: "Ann Doe", signDate: "01/02/2026"
   };
 }
 function mod(fn) { var a = base(); fn(a); return a; }
@@ -45,7 +45,9 @@ var CASES = [
   ["chose email notice, no private email", mod(function (a) { a.notify = "yes"; a.notifyMethod = "email"; a.privEmail = ""; }), "notifyMethod"],
   ["chose text notice, no cell number", mod(function (a) { a.notify = "yes"; a.notifyMethod = "text"; a.pcell = ""; }), "notifyMethod"],
   ["others to protect, none named", mod(function (a) { a.others = "yes"; a.hhPeople = [{}]; }), "hhPeople"],
-  ["more than nine others named", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 10; i++) a.hhPeople.push({ first: "P" + i }); }), "hhPeople"],
+  ["people named to protect, their relief option not chosen", mod(function (a) { a.others = "yes"; a.hhPeople = [{ first: "Kim", last: "Doe" }]; }), "relief", undefined, "didn't choose the option that protects them"],
+  ["relief chosen for household members, nobody named", mod(function (a) { a.relief = ["noviolenceHH"]; }), "relief", undefined, "didn't name anyone to protect"],
+  ["relief chosen for household members, said yes but left the names blank", mod(function (a) { a.others = "yes"; a.hhPeople = [{ first: " ", last: "", age: "6" }]; a.relief = ["noviolenceHH"]; }), "relief", undefined, "didn't name anyone to protect"],
   ["no respondent name", mod(function (a) { a.rfirst = ""; a.rlast = ""; }), "rname", "block"],
   ["no date of birth or Social Security number", mod(function (a) { a.rdob = ""; a.rssn = ""; }), "rssn", "narrow"],
   ["no respondent address", mod(function (a) { a.raddrStreet = ""; }), "raddr", "narrow"],
@@ -64,8 +66,21 @@ var CASES = [
   ["more than five places for the order", mod(function (a) { a.agencies = []; for (var i = 0; i < 6; i++) a.agencies.push({ place: "C" + i }); }), "agencies", "narrow"],
   ["no public mailing address", mod(function (a) { a.pubAddrStreet = ""; }), "pubAddr", "block"],
   ["told by others, no affidavits", mod(function (a) { a.basis = "belief"; a.affiants = [{}]; }), "affiants", "block"],
-  ["not signed", mod(function (a) { a.signDate = ""; }), "signature", "block"]
+  ["not signed", mod(function (a) { a.signDate = ""; }), "signature", "block"],
+  ["no reason for filing in this county", mod(function (a) { a.filedBecause = []; }), "filedBecause"],
+  ["no kind of order chosen", mod(function (a) { a.reason = ""; }), "reason", undefined, "No kind of order"],
+  ["no home address", mod(function (a) { a.phomeStreet = "  "; }), "phome"],
+  ["asked to be notified, no method chosen", mod(function (a) { a.notify = "yes"; }), "notifyMethod", undefined, "no method"],
+  ["no relationship answer", mod(function (a) { a.rel = []; }), "rel", undefined, "None of these"],
+  ["no act chosen", mod(function (a) { a.acts = []; }), "acts"],
+  ["how you know is not answered", mod(function (a) { a.basis = ""; }), "basis"],
+  ["the confirmation is not ticked", mod(function (a) { delete a.understand; }), "understand"],
+  ["a second incident with a date but no description", mod(function (a) { a.inc.push({ date: "3 Jan 2026", place: "", what: "", present: "" }); }), "inc", undefined, "“What happened” is blank"],
+  ["a second incident with a place but no description", mod(function (a) { a.inc.push({ date: "", place: "his car", what: " ", present: "" }); }), "inc", undefined, "“What happened” is blank"]
 ];
+check((P.reqs(mod(function (a) { a.inc.push({ date: "3 Jan 2026", what: "" }); })).inc || []).every(function (r) { return r.idx === 1 && r.quote === "vague"; }),
+  "an incident with a date and no description: the message sits on that incident and quotes the vague-allegations reason");
+eq(P.reqs(mod(function (a) { a.rel = []; })).rel.length, 1, "no relationship answer on a domestic violence petition: one message, not also the qualifying-relationship one");
 CASES.forEach(function (c) {
   var R = P.reqs(c[1]), got = R[c[2]];
   check(!!got, c[0] + ": raises a requirement on " + c[2] + " (got " + JSON.stringify(Object.keys(R)) + ")");
@@ -83,6 +98,12 @@ none("notify no", mod(function (a) { a.notify = "no"; }), "notifyMethod");
 none("respondent first name only", mod(function (a) { a.rlast = ""; }), "rname");
 none("respondent last name only", mod(function (a) { a.rfirst = ""; }), "rname");
 none("exactly nine others", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 9; i++) a.hhPeople.push({ first: "P" + i }); }), "hhPeople");
+none("people named and their relief option chosen", mod(function (a) { a.others = "yes"; a.hhPeople = [{ first: "Kim", last: "Doe" }]; a.relief = ["noviolenceHH"]; }), "relief");
+none("nobody named and the option not chosen", base(), "relief");
+none("names left over from an earlier Yes, now No, option not chosen", mod(function (a) { a.others = "no"; a.hhPeople = [{ first: "Kim", last: "Doe" }]; }), "relief");
+check(load("src/petition-data.js").slice(src0(), src1()).indexOf("> 9") < 0, "no requirement counts past nine: the list itself stops at nine");
+function src0() { return load("src/petition-data.js").indexOf("function reqs(a)"); }
+function src1() { return load("src/petition-data.js").indexOf("const REFUSAL"); }
 none("stalking with repeated conduct", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.inc.push({ date: "d", place: "p", what: "again", present: "Me" }); }), "reason");
 none("stalking with two incidents", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.inc.push({ date: "d", place: "p", what: "again", present: "Me" }); }), "inc");
 none("a date of birth given in place of a Social Security number", mod(function (a) { a.rssn = ""; }), "rssn");
@@ -91,6 +112,13 @@ none("exactly five places", mod(function (a) { a.agencies = []; for (var i = 0; 
 none("an indefinite order with a conviction", mod(function (a) { a.relief = ["indefinite"]; a.rel = ["spouse", "conviction"]; a.convCause = "49D01"; a.convDate = "2019"; }), "relief");
 none("harassment with repeated contact", mod(function (a) { a.reason = "harassment"; a.facts = ["repeat"]; }), "reason");
 none("domestic violence through a relationship that qualifies", mod(function (a) { a.rel = ["dating"]; }), "rel");
+none("notify yes with a method chosen", mod(function (a) { a.notify = "yes"; a.notifyMethod = "text"; a.pcell = "555"; }), "notifyMethod");
+none("notify no and no method", mod(function (a) { a.notify = "no"; delete a.notifyMethod; }), "notifyMethod");
+none("only None of these chosen on a stalking petition", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.rel = ["none"]; }), "rel");
+none("told by others, with an affidavit", mod(function (a) { a.basis = "belief"; a.affiants = [{ first: "Kim", last: "Doe" }]; }), "basis");
+none("one reason for filing in this county is enough", mod(function (a) { a.filedBecause = ["incident"]; }), "filedBecause");
+none("an empty extra incident (no date, place or description)", mod(function (a) { a.inc.push({ date: "", place: "", what: "", present: "" }); }), "inc");
+none("one act is enough", mod(function (a) { a.acts = ["harass"]; }), "acts");
 none("a stalking petition needs no family relationship", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.rel = ["none"]; a.inc.push({ date: "d", place: "p", what: "x", present: "Me" }); }), "rel");
 
 /* A requirement may name only a step that exists, and only a quotation the page holds. */
@@ -184,6 +212,109 @@ check(!ans("incidents", [{ what: "" , date: "d"}]), "incidents: a date alone is 
 check(ans("incidents", [{ what: "He hit me" }]), "incidents: a description is answered");
 ["review", "documents", "submitted"].forEach(function (t) { check(ans(t, undefined), t + " is always passable"); });
 check(ans("text", 0), "a zero value counts as an answer");
+
+/* ---- the help list, "What the judge looks for" and the four kinds of order side by side ---- */
+/* Every quotation these show is one the build has matched in the court's text, so each key must be in QUOTES. */
+function hasQuote(k, label) { check(!!P.QUOTES[k], label + ": quotation " + k + " is in QUOTES"); }
+eq(P.HELP.contacts.map(function (c) { return c.name.split(" ")[0]; }), ["Indiana", "Indiana", "Indiana", "Indiana"], "help list has four contacts");
+check(/ICADV/.test(P.HELP.contacts[0].name) && P.HELP.contacts[0].phone === "1-800-332-7385", "help list starts with the ICADV 24-hour line");
+check(/Legal Services/.test(P.HELP.contacts[1].name), "Indiana Legal Services is second");
+check(P.HELP.contacts[1].phone === "1-844-243-8570" && (P.HELP.contacts[1].links || []).some(function (l) { return l.url === "https://www.indianalegalservices.org/applyonline/"; }),
+  "Indiana Legal Services: intake number and ILS's own application page");
+check(/Getting Legal Help/.test(P.HELP.contacts[2].name), "the courts' Getting Legal Help page is third");
+check(/Free Legal Answers/.test(P.HELP.contacts[3].name) && /Not for emergencies/.test(P.HELP.contacts[3].text), "Free Legal Answers is last, marked not for emergencies");
+check(/legal-info-guide/.test(P.HELP.guide.url), "the Legal Information vs. Legal Advice guide is linked");
+P.HELP.contacts.forEach(function (c) {
+  (c.links || []).concat(c.src ? [{ url: c.src.url }] : []).forEach(function (l) { check(/^https:\/\//.test(l.url), c.name + ": link is https"); });
+});
+check(!/pending from client/i.test(load("src/petition-data.js")), "no placeholder contact is left");
+check(load("src/app.js").indexOf("CONTACTS") < 0, "app.js draws contacts only from HELP");
+P.LOOKFOR.quotes.forEach(function (k) { hasQuote(k, "looks for"); });
+P.LOOKFOR.items.forEach(function (it) { if (it.q) hasQuote(it.q, "looks for " + it.l); else check(/^https:\/\//.test(it.url) && !!it.src, "looks for " + it.l + ": names its source"); });
+eq(P.COMPARE.types.map(function (t) { return t.v; }), STEP.reason.field.options.map(function (o) { return o.v; }), "the comparison has one column per kind of order, in the question's order");
+P.COMPARE.types.forEach(function (t) {
+  P.COMPARE.rows.forEach(function (r) { var c = t[r.k]; if (c) (c.q || []).forEach(function (k) { hasQuote(k, "compare " + t.v + " " + r.k); }); });
+  ["def", "family", "count", "hearing"].forEach(function (k) { check(!!t[k], "compare " + t.v + " answers " + k); });
+});
+check(P.COMPARE.types.filter(function (t) { return t.crimes; }).map(function (t) { return t.v; }).join() === "sex", "only the sex offense column lists crimes");
+eq(P.SEX_OFFENSES.length, 14, "the fourteen crimes the instructions list");
+
+/* ---- the household-member steps, drawn in Node with a stand-in for the page element ---- */
+new Function(load("src/terms.js"))();
+global.scrollTo = function () {};
+function page() {
+  var handlers = {};
+  var root = { innerHTML: "", addEventListener: function (t, f) { (handlers[t] = handlers[t] || []).push(f); }, querySelector: function () { return null; }, querySelectorAll: function () { return []; } };
+  var prep = PREP.create({ P: P, root: root, urls: {}, icons: {}, onAsk: function () {} });
+  return {
+    a: prep.answers(),
+    go: function (id) { var btn = { dataset: { go: id } }; (handlers.click || []).forEach(function (f) { f({ target: { closest: function () { return btn; } }, preventDefault: function () {} }); }); },
+    text: function () { return root.innerHTML.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/\s+/g, " "); },
+    html: function () { return root.innerHTML; }
+  };
+}
+var pg = page();
+pg.a.others = "yes"; pg.a.hhPeople = [];
+for (var n = 0; n < 8; n++) pg.a.hhPeople.push({ first: "Person", last: String(n) });
+pg.go("hhPeople");
+check(/data-add="hhPeople"/.test(pg.html()) && !/max-note/.test(pg.html()), "eight people listed: Add a person is offered, no limit note");
+check(pg.text().indexOf(P.QUOTES.judgeDecides.text) >= 0, "the hhPeople step shows that the judicial officer decides who is protected");
+check(/go on both the petition and the confidential form/.test(pg.text()) && /confidential form only/.test(pg.text()), "the hhPeople help says names go on both forms, the details on the confidential form only");
+pg.a.hhPeople.push({ first: "Person", last: "8" });
+pg.go("hhPeople");
+check(!/data-add="hhPeople"/.test(pg.html()), "nine people listed: Add a person is gone");
+check(/max-note/.test(pg.html()) && /You have listed 9 people/.test(pg.text()), "nine people listed: a note says why the list stops");
+check(pg.text().indexOf(P.QUOTES.nine.text) >= 0 && pg.text().indexOf(P.QUOTES.secondPetition.text) >= 0, "the note quotes the IDACS/NCIC limit and the second-petition sentence in full");
+pg.go("review");
+check(/didn't choose the option that protects them/.test(pg.text()) && /data-go="relief"/.test(pg.html()), "the review page lists the missing relief choice, with a way to the relief step");
+pg.go("others");
+check(/family or household members protected\?/.test(pg.text()), "the others question uses the court's term");
+check(/class="help"[^>]*>[\s\S]*?family or household member/.test(pg.html()), "the others question offers the court's definition of family or household member");
+
+/* ---- the acts step: an Explain on every option, and "What this choice means" boxes from court text ---- */
+/* Every quotation the page holds is in the saved court text, word for word (the same test build.py applies,
+   repeated here so this file fails on its own). Saved texts may be UTF-8 or Windows-1252. */
+function readDoc(p) { var raw = fs.readFileSync(path.join(root, p)); try { return new TextDecoder("utf-8", { fatal: true }).decode(raw); } catch (e) { return new TextDecoder("windows-1252").decode(raw); } }
+function normT(s) { return String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim(); }
+var SAVED = { po0100: "sources/court-forms/PO-0100-petition.txt", po0102: "sources/court-forms/PO-0102-instructions.txt", po0104: "sources/court-forms/PO-0104-confidential-form.txt", pnw0102: "sources/court-forms/PNW-0102.txt", glossary: "sources/indiana-glossary.txt" };
+var BODY = {}; Object.keys(SAVED).forEach(function (d) { BODY[d] = normT(readDoc(SAVED[d])); });
+Object.keys(P.QUOTES).forEach(function (k) { var q = P.QUOTES[k]; check(BODY[q.doc].indexOf(normT(q.text)) >= 0, "quotation " + k + " is word for word in the saved " + q.doc + " text"); });
+
+var ACTS = STEP.acts.field.options;
+eq(ACTS.length, 9, "the acts step has nine options");
+ACTS.forEach(function (o) {
+  var q = PREP.OPTION_HELP.acts[o.v];
+  check(!!q && !!asked[q], "acts: " + o.v + " has an Explain that asks a stored question");
+  check(Array.isArray(o.means) && o.means.length > 0, "acts: " + o.v + " has a What this choice means box");
+  (o.means || []).forEach(function (b) {
+    b.q.forEach(function (it) { check(!!P.QUOTES[it.k], "acts: " + o.v + " box quotes " + it.k + ", a stored quotation"); });
+    (b.list || []).forEach(function (k) { check(!!P.QUOTES[k], "acts: " + o.v + " box lists " + k + ", a stored quotation"); });
+  });
+});
+check(STEP.acts.field.options.filter(function (o) { return o.v === "harass"; })[0].cost === "harassAlone", "acts: the harassment hearing box is kept");
+var keysOf = function (v) { var o = ACTS.filter(function (x) { return x.v === v; })[0]; return [].concat.apply([], o.means.map(function (b) { return b.q.map(function (it) { return it.k; }).concat(b.list || []); })); };
+eq(keysOf("sex").slice(1), P.SEX_OFFENSES, "acts: the sex offense box lists the fourteen crimes");
+["stalk", "harass"].forEach(function (v) {
+  var ks = keysOf(v);
+  check(ks.indexOf("harassment") >= 0 && ks.indexOf("impermLead") < ks.indexOf("impermissible") && ks.indexOf("harassment") < ks.indexOf("impermLead"), "acts: " + v + " shows the harassment definition, then the impermissible-contact list with its lead line");
+});
+check(/includes \(but is not limited to\)/.test(P.QUOTES.impermLead.text) && /includes but is not limited to/.test(P.QUOTES.harassment.text), "both 'not limited to' wordings are in the quotations shown");
+
+var pa = page();
+pa.go("acts");
+check(!/class="cost means"/.test(pa.html()), "acts, nothing ticked: no definition boxes");
+check(/What this choice means/.test(pa.html()) && pa.text().indexOf(P.QUOTES.harassAlone.text) >= 0, "acts: the harassment hearing box still shows");
+var askrow = (/<div class="askrow">([\s\S]*?)<\/div>/.exec(pa.html()) || [])[1] || "";
+check(askrow.indexOf("What is impermissible contact?") < 0, "acts: the impermissible-contact question is not in the chip row");
+check(/stalking/i.test(askrow) && /sex offense/i.test(askrow), "acts: the chip row keeps the stalking and sex offense definition chips");
+check((pa.html().match(/data-explain="acts:/g) || []).length === 9, "acts: nine Explain buttons on the page");
+pa.a.acts = ["stalk", "harass", "sex"]; pa.go("acts");
+var boxes = pa.html().match(/class="cost means"/g) || [];
+eq(boxes.length, 5, "acts, three ticked: stalking (2), harassment (2) and sex offense (1) boxes");
+var at = pa.text();
+check(at.indexOf(normT(P.QUOTES.impermLead.text).replace(/"/g, "")) >= 0 || /Impermissible contact.? includes \(but is not limited to\):/.test(at), "acts: the impermissible-contact lead line is visible");
+check(at.indexOf("Serious sex offender entering school property") >= 0, "acts: the sex offense box shows the list of crimes");
+check(/<\/label><div class="means-set">/.test(pa.html()), "acts: boxes sit after the option's label, not inside it");
 
 console.log((fails ? "FAIL  " : "ok    ") + fails + " failing check(s), " + passed + " passing");
 process.exit(fails ? 1 : 0);

@@ -1,0 +1,154 @@
+filing_id,question_id,row_index,value
+11,county,0,Vanderburgh
+11,pname,0,Shaniqua Dawn Porter
+11,hhPeople.name,0,Marcus Porter Jr
+11,rname,0,Marcus Anthony Porter
+11,stayAddr,0,my house
+11,evictAddr,0,"1517 Lincoln Ave, Evansville, IN 47714"
+11,owners,0,"me, the lease is only in my name"
+11,parenting,0,he can see MJ on saturdays at his moms house but not overnight
+11,pubAddr,0,"PO Box 3381, Evansville, IN 47733"
+11,signName,0,Shaniqua D Porter
+11,inc.date,0,2026-11-29
+11,inc.place,0,our house
+11,inc.what,0,"Marcus came home drunk around midnight and started going through my phone. When I tried to take it back he choked me against the fridge until I couldnt breathe and said if I ever left he would find me. MJ woke up and came in the kitchen and he let go. I have marks on my neck, my sister took pictures the next morning. He has put his hands on me before but never like this."
+11,inc.present,0,my son MJ (10)
+12,county,0,Vigo
+12,pname,0,Dolores Jean Whitfield
+12,rname,0,Gary Lee Whitfield
+12,caseRecords.name,0,State of Indiana v. Gary Whitfield
+12,caseRecords.no,0,84D01-2609-CM-002271
+12,caseRecords.where,0,"Vigo County, Indiana"
+12,stayAddr,0,"2210 N 9th St, Terre Haute, IN 47804"
+12,evictAddr,0,"2210 N 9th St, Terre Haute, IN 47804"
+12,owners,0,"I own the house, it is paid off"
+12,exRepair,0,450.00
+12,pubAddr,0,"c/o Council on Domestic Abuse, PO Box 392, Terre Haute, IN 47808"
+12,signName,0,Dolores Jean Whitfield
+12,signDate,0,2026-11-18
+12,inc.date,0,"September and again November 14, 2026"
+12,inc.place,0,My home
+12,inc.what,0,"My son Gary moved back in with me two years ago after he lost his job. He takes money from my purse and my checking account. In September he pushed me down when I would not give him my debit card and I broke my wrist, he was arrested for that but he came back after he got out. On November 14 he threw the TV off the stand and broke it and told me I better not testify against him or I will be sorry. My daughter Janet stays with me now some nights because I am afraid to be alone with him. I am 77 and I just want to live in my own house in peace."
+12,inc.present,0,My daughter Janet was there on November 14
+13,county,0,Delaware
+13,pname,0,Kayla Jo Simmons
+13,rname,0,Tyler (dont know last name)
+13,rage,0,mid 20s
+13,stayAddr,0,my apartment
+13,pubAddr,0,"PO Box 2210, Muncie, IN 47307"
+13,signName,0,Kayla Simmons
+13,signDate,0,12/1/2026
+13,inc.date,0,idk the last few weeks
+13,inc.place,0,muncie
+13,inc.what,0,he keeps texting me and showing up at my job and my apartment I told him stop
+13,inc.present,0,nobody
+14,county,0,Clark
+14,pname,0,Guadalupe Reyes Ortiz
+14,hhPeople.name,0,Sofia Ortiz Reyes
+14,rname,0,Javier Ortiz Medina
+14,stayAddr,0,our house
+14,evictAddr,0,"our house, Jeffersonville"
+14,owners,0,"we rent, both names on lease"
+14,signName,0,Guadalupe Reyes Ortiz
+14,signDate,0,2026-12-02
+14,inc.date,0,2026-11-28
+14,inc.place,0,our house in Jeffersonville
+14,inc.what,0,"My husband Javier he drink every weekend and when he drink he get very angry. Friday night 28 of November he come home late and the food was cold and he start to yell me. He take my arm very hard and push me to the wall and slap my face two times. My daughter Sofia she see everything and she cry and he tell her go to your room. He say if I call police he will take Sofia to Mexico and I will never see her again. Before this one, in the summer he hit me too but I dont call nobody because I was afraid. I dont work so I dont have money for to leave. I want he leave the house and I stay with my daughter. Sorry for my english."
+14,inc.present,0,my daughter Sofia 11 years
+15,county,0,Elkhart
+15,pname,0,Luis Fernando Castillo
+15,pubEmail,0,lcastillo.filings@example.com
+15,rname,0,Dale Raymond Hostetler
+15,stayAddr,0,"Forest River plant, County Rd 6, Elkhart, IN"
+15,pubAddr,0,"PO Box 1188, Goshen, IN 46527"
+15,signName,0,Luis F. Castillo
+15,signDate,0,2026-11-20
+15,inc.date,0,"Started in August, worst on Nov 3 and Nov 17"
+15,inc.place,0,Work and online
+15,inc.what,0,"Dale has made comments about me and my family since August, calling us illegals and saying we should go back. HR moved him to another line but it didnt stop. Nov 3 he waited at my car after shift and said he knows where I live and what my wife drives. Nov 17 he made a fake facebook page with my picture and posted that I steal from the company, my coworkers sent it to me. I reported to HR again and they said it is outside work so they cant do anything. I dont want to fight him, I just want him to leave me alone."
+15,inc.present,0,Coworker Ray Mullins saw him at my car on Nov 3
+16,county,0,Porter
+16,pname,0,Ethan James Kowalski
+16,rname,0,Brianna Nicole Strand
+16,schoolName,0,Valparaiso University
+16,schoolCorp,0,Valparaiso University
+16,stayAddr,0,"Valparaiso University campus, 1700 Chapel Dr, Valparaiso, IN 46383"
+16,pubAddr,0,"1509 Chapel Dr, Box 2290, Valparaiso, IN 46383"
+16,signName,0,Ethan Kowalski
+16,signDate,0,2026-11-24
+16,inc.date,0,11/9
+16,inc.place,0,her dorm
+16,inc.what,0,we broke up and when I went to get my stuff she threw my laptop at my head and scratched my face. I didnt hit her back. her roommate saw
+16,inc.present,0,her roommate
+16,inc.date,1,nov 10 to now
+16,inc.place,1,campus + insta
+16,inc.what,1,she made like 6 fake instagram accounts to message me after I blocked her. she shows up outside my classes. she told my friends she would make sure I get kicked out of school. people dont take it serious because Im a guy but I dont feel safe
+16,inc.present,1,friends have seen the messages
+17,county,0,Madison
+17,pname,0,Rebecca Lynn Hart
+17,pubEmail,0,rhart.legal@example.com
+17,rname,0,Steven Michael Hart
+17,caseRecords.name,0,In re the Marriage of Hart
+17,caseRecords.no,0,48C03-2503-DC-000417
+17,caseRecords.where,0,"Madison County, IN"
+17,stayAddr,0,"Community Hospital Anderson, 1515 N Madison Ave, Anderson, IN 46011"
+17,firearms.item,0,"Several hunting rifles and at least one pistol, kept at his house"
+17,pubAddr,0,"PO Box 911, Anderson, IN 46015"
+17,signName,0,Rebecca L. Hart
+17,signDate,0,2026-11-26
+17,inc.date,0,2026-10-30
+17,inc.place,0,Hospital parking garage
+17,inc.what,0,Our divorce was final in June. Since then Steven has shown up places he has no reason to be. On October 30 I came out after my night shift and he was sitting on the hood of my car in the employee garage. He said he was just checking on me. He doesnt work there and the garage needs a badge.
+17,inc.present,0,Security guard came over after
+17,inc.date,1,"Around Nov 15, maybe the 16th"
+17,inc.place,1,My house
+17,inc.what,1,I found a GPS tracker under my rear bumper. My mechanic found it when I had my tires done. The only person who has been near my car is Steven. He has also texted me pictures of my house from the street at night with no words. He owns a lot of guns and he knows my schedule better than I do. I am scared he is building up to something.
+17,inc.present,1,My mechanic found the tracker
+18,county,0,Howard
+18,pname,0,Megan Elise Turner
+18,pubEmail,0,m.turner.notices@example.com
+18,rname,0,Cody Allen Pruitt
+18,caseRecords.name,0,State of Indiana v. Cody Pruitt
+18,caseRecords.no,0,34D01-2611-F4-001902
+18,caseRecords.where,0,"Howard County, Indiana"
+18,stayAddr,0,Petitioner residence (address on confidential form)
+18,exMedical,0,1240.00
+18,exCounsel,0,600.00
+18,pubAddr,0,"c/o Family Service Association, 527 W Jefferson St, Kokomo, IN 46901"
+18,signName,0,Megan Elise Turner
+18,signDate,0,2026-11-19
+18,inc.date,0,2026-11-07
+18,inc.place,0,"Respondent's residence, Kokomo, IN"
+18,inc.what,0,"On the night of November 7, 2026, Respondent offered to drive me home from a friend's birthday gathering. Instead he drove to his residence. Inside, he forced me to engage in sexual intercourse despite my repeated refusals. I reported the assault to Kokomo Police the following morning and completed a forensic exam at the hospital. Respondent has since been charged. Since the charges were filed, mutual acquaintances have told me Respondent is saying I will regret going to the police. I am requesting protection from any further contact."
+18,inc.present,0,No witnesses to the assault; friends present at the gathering beforehand
+19,county,0,Johnson
+19,pname,0,Amanda Rose Feld
+19,rname,0,Bradley Scott Feld
+19,stayAddr,0,"apartment I am moving to, address on confidential form"
+19,possCar,0,"2021 Subaru Outback, blue"
+19,possItems,0,"my clothes, my grandmothers ring, my work badge and laptop"
+19,animals.name,0,Pepper
+19,animals.type,0,3 year old cat
+19,animals.breed,0,"small, domestic shorthair"
+19,animals.color,0,black with white paws
+19,phones.num,0,"my cell, used by me"
+19,phones.provider,0,T-Mobile
+19,phones.holder,0,Bradley Feld (family plan)
+19,pubAddr,0,"PO Box 77, Greenwood, IN 46142"
+19,signDate,0,2026-11-27
+19,inc.date,0,Nov 22 2026
+19,inc.place,0,our house on Sheek Rd
+19,inc.what,0,I told Brad I wanted a separation. He got really quiet and then picked up Pepper (my cat) by the neck and held her over the balcony and said this is how it feels to lose something. He put her down after I begged. Then he took my car keys and phone and told me I wasnt going anywhere. I left the next morning when he was in the shower and went to my brothers. Pepper is still there and I am scared what he will do to her. He also controls my phone on his plan and I think he is reading my texts.
+19,inc.present,0,nobody
+20,county,0,Hendricks
+20,pname,0,Jasmine Imani Brooks
+20,rname,0,Andre Lamont Wells
+20,rage,0,29 or 30
+20,stayAddr,0,my home and my job at Plainfield Walmart
+20,pubAddr,0,"PO Box 405, Plainfield, IN 46168"
+20,signName,0,Jasmine Brooks
+20,signDate,0,11-28-2026
+20,inc.date,0,this month
+20,inc.place,0,texts + my job
+20,inc.what,0,we only dated like 3 months. since I ended it he sends me 50+ texts a day saying he will kill himself or kill me. came to my job twice and the manager made him leave. I have screenshots of everything. I just want him to stop
+20,inc.present,0,my manager the 2nd time
