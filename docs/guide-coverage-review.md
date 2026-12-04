@@ -81,6 +81,7 @@ The guide refuses in the right places. Where it falls short is what happens arou
 **What it does**
 - `reqs()` ([petition-data.js:334-376](../src/petition-data.js#L334-L376)) checks:
   - that the county, both names, the public mailing address, and the signature and date are present
+  - that why you are filing in this county, the kind of order, the relationship, the acts, your home address, how you know, and the confirmation before signing are answered, and that a notification method is chosen when you asked to be notified (your date of birth and sex are not checked yet)
   - affidavits when the petitioner knows only from someone else
   - conviction details
   - school details
