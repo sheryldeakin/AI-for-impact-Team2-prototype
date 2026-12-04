@@ -72,8 +72,12 @@ var CASES = [
   ["no relationship answer", mod(function (a) { a.rel = []; }), "rel", undefined, "None of these"],
   ["no act chosen", mod(function (a) { a.acts = []; }), "acts"],
   ["how you know is not answered", mod(function (a) { a.basis = ""; }), "basis"],
-  ["the confirmation is not ticked", mod(function (a) { delete a.understand; }), "understand"]
+  ["the confirmation is not ticked", mod(function (a) { delete a.understand; }), "understand"],
+  ["a second incident with a date but no description", mod(function (a) { a.inc.push({ date: "3 Jan 2026", place: "", what: "", present: "" }); }), "inc", undefined, "“What happened” is blank"],
+  ["a second incident with a place but no description", mod(function (a) { a.inc.push({ date: "", place: "his car", what: " ", present: "" }); }), "inc", undefined, "“What happened” is blank"]
 ];
+check((P.reqs(mod(function (a) { a.inc.push({ date: "3 Jan 2026", what: "" }); })).inc || []).every(function (r) { return r.idx === 1 && r.quote === "vague"; }),
+  "an incident with a date and no description: the message sits on that incident and quotes the vague-allegations reason");
 eq(P.reqs(mod(function (a) { a.rel = []; })).rel.length, 1, "no relationship answer on a domestic violence petition: one message, not also the qualifying-relationship one");
 CASES.forEach(function (c) {
   var R = P.reqs(c[1]), got = R[c[2]];
@@ -109,6 +113,7 @@ none("notify no and no method", mod(function (a) { a.notify = "no"; delete a.not
 none("only None of these chosen on a stalking petition", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.rel = ["none"]; }), "rel");
 none("told by others, with an affidavit", mod(function (a) { a.basis = "belief"; a.affiants = [{ name: "Kim Doe" }]; }), "basis");
 none("one reason for filing in this county is enough", mod(function (a) { a.filedBecause = ["incident"]; }), "filedBecause");
+none("an empty extra incident (no date, place or description)", mod(function (a) { a.inc.push({ date: "", place: "", what: "", present: "" }); }), "inc");
 none("one act is enough", mod(function (a) { a.acts = ["harass"]; }), "acts");
 none("a stalking petition needs no family relationship", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.rel = ["none"]; a.inc.push({ date: "d", place: "p", what: "x", present: "Me" }); }), "rel");
 

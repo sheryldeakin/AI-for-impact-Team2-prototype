@@ -87,7 +87,7 @@ The guide refuses in the right places. Where it falls short is what happens arou
   - school details
   - that the notification method matches a contact given
   - the nine-person limit on protected household members
-  - the incident date, place and witnesses
+  - the incident date, place and witnesses, and a "What happened" for an incident that has a date or place
   - the respondent's date of birth or SSN, and the respondent's address
   - expense amounts, the firearms list, and the five-place limit on agencies
 - Each problem carries a level ("Required to file" or "Narrower protection") and, usually, the court quotation behind it.

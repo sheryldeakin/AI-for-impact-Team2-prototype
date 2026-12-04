@@ -423,7 +423,10 @@ window.PETITION3 = (function () {
     const inc = a.inc || [];
     const filled = inc.filter(i => (i.what || '').trim());
     inc.forEach((i, idx) => {
-      if (!(i.what || '').trim()) return;
+      if (!(i.what || '').trim()) {
+        if ((i.date || '').trim() || (i.place || '').trim()) add('inc', { idx, text: 'This incident has a date or place, and “What happened” is blank.', quote: 'vague' });
+        return;
+      }
       const miss = ['date', 'place'].filter(k => !(i[k] || '').trim());
       if (miss.length) add('inc', { idx, text: 'This incident has no ' + miss.join(' or ') + '.', quote: 'vague' });
       if (!(i.present || '').trim()) add('inc', { idx, text: 'No one is listed as present.', quote: 'present' });
