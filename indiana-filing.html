@@ -4343,61 +4343,331 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
   root.CLERK = { create: create, REASONS: REASONS, NEXT: NEXT, phaseOf: phaseOf, canReturn: canReturn };
 })(typeof window !== "undefined" ? window : this);
 
-/* Counts of what happens on the page, for the clerk dashboard. Counts only: it never receives an
-   answer, a name or any text a filer typed. It holds the counts in memory, like the answers, so
-   they are gone when the tab closes. */
+/* Privacy-preserving analytics for the clerk dashboard.
+   Only numerical statistics and predefined question labels
+   are collected. No incident narratives or personal
+   information are stored in the analytics. */
+
 (function (root) {
   "use strict";
+
   function create(now) {
     now = now || function () { return Date.now(); };
+
     var S, cur, t0;
+    var currentFormMs, formActive, lastFormPart, firstFormStep;
+
     function reset() {
-      S = { partMs: {}, help: 0, back: 0, unknown: {}, sent: 0, sentClean: 0, flagged: {}, returned: 0, channel: { email: 0, text: 0, none: 0 } };
-      cur = null; t0 = null;
+      S = {
+        // Existing dashboard statistics
+        partMs: {},
+        help: 0,
+        back: 0,
+        unknown: {},
+        sent: 0,
+        sentClean: 0,
+        flagged: {},
+        returned: 0,
+        channel: { email: 0, text: 0, none: 0 },
+
+        // Task 1: Incident description length
+        incidentCount: 0,
+        incidentWords: 0,
+        incidentChars: 0,
+
+        // Task 2: Form completion time
+        completedForms: 0,
+        completionTotalMs: 0,
+
+        // Task 3: Starting and stopping points
+        formsStarted: 0,
+        startParts: {},
+        stopParts: {}
+      };
+
+      cur = null;
+      t0 = null;
+      currentFormMs = 0;
+      formActive = false;
+      lastFormPart = null;
+      firstFormStep = null;
     }
+
     function flush() {
-      if (cur !== null && t0 !== null) S.partMs[cur] = (S.partMs[cur] || 0) + Math.max(0, now() - t0);
-      t0 = cur !== null ? now() : null;
+      var timeNow = now();
+
+      if (cur !== null && t0 !== null) {
+        var elapsed = Math.max(0, timeNow - t0);
+
+        S.partMs[cur] =
+          (S.partMs[cur] || 0) + elapsed;
+
+        if (formActive) {
+          currentFormMs += elapsed;
+        }
+      }
+
+      t0 = cur !== null ? timeNow : null;
     }
-    function bump(map, key) { map[key] = (map[key] || 0) + 1; }
+
+    function bump(map, key) {
+      map[key] = (map[key] || 0) + 1;
+    }
+
     function ranked(map) {
-      return Object.keys(map).map(function (k) { return [k, map[k]]; }).sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
+      return Object.keys(map)
+        .map(function (k) {
+          return [k, map[k]];
+        })
+        .sort(function (a, b) {
+          return b[1] - a[1] ||
+            (a[0] < b[0] ? -1 : 1);
+        });
     }
+
+    function clearAttempt() {
+      currentFormMs = 0;
+      formActive = false;
+      lastFormPart = null;
+      firstFormStep = null;
+      cur = null;
+      t0 = null;
+    }
+
+    function endIncompleteForm() {
+      flush();
+
+      if (formActive && lastFormPart !== null) {
+        bump(S.stopParts, lastFormPart);
+      }
+
+      clearAttempt();
+    }
+
     reset();
+
     return {
       reset: reset,
-      /* The filer is now on this part (0 to 5). Time is kept per part, not per question. */
-      part: function (k) { if (k === cur) return; flush(); cur = k; t0 = now(); },
-      /* The filer left the petition (another tab, the home page). The clock stops. */
-      pause: function () { flush(); cur = null; t0 = null; },
-      help: function () { S.help += 1; },
-      back: function () { S.back += 1; },
-      unknown: function (title) { bump(S.unknown, title); },
-      /* A petition was sent. flags: what the automatic check listed (title only is kept). */
-      sent: function (flags, prefs) {
-        S.sent += 1;
-        if (!flags || !flags.length) S.sentClean += 1;
-        (flags || []).forEach(function (f) { bump(S.flagged, f.title); });
-        bump(S.channel, prefs && prefs.email ? "email" : prefs && prefs.text ? "text" : "none");
+
+      // End an incomplete attempt when starting over
+      restartForm: endIncompleteForm,
+
+      // Explicitly end an incomplete testing attempt
+      stopForm: endIncompleteForm,
+
+      // Record starting section and latest section
+      part: function (k, stepId) {
+        if (!Number.isInteger(k) || k < 0 || k > 5) {
+          return;
+        }
+
+        // Use actual petition step IDs.
+        var pageId = typeof stepId === "string"
+          ? stepId
+          : String(k);
+
+        if (!formActive) {
+          formActive = true;
+          currentFormMs = 0;
+          firstFormStep = pageId;
+          S.formsStarted += 1;
+          bump(S.startParts, pageId);
+        }
+
+        lastFormPart = pageId;
+
+        // Preserve existing section-level timing.
+        if (k === cur) return;
+
+        flush();
+        cur = k;
+        t0 = now();
       },
-      returned: function () { S.returned += 1; },
+
+      // Pause timing without ending the attempt
+      pause: function () {
+        flush();
+        cur = null;
+        t0 = null;
+      },
+
+      // Existing behavior counters
+      help: function () {
+        S.help += 1;
+      },
+
+      back: function () {
+        S.back += 1;
+      },
+
+      unknown: function (title) {
+        bump(S.unknown, title);
+      },
+
+      // Record numerical incident lengths only
+      recordIncident: function (words, chars) {
+        if (!Number.isInteger(words) || words <= 0 ||
+            !Number.isInteger(chars) || chars <= 0) {
+          return;
+        }
+
+        S.incidentCount += 1;
+        S.incidentWords += words;
+        S.incidentChars += chars;
+      },
+
+      // Record submitted petitions
+      sent: function (flags, prefs) {
+        flush();
+
+        if (formActive) {
+          S.completedForms += 1;
+          S.completionTotalMs += currentFormMs;
+        }
+
+        clearAttempt();
+
+        // Preserve the original submission statistics
+        S.sent += 1;
+
+        if (!flags || !flags.length) {
+          S.sentClean += 1;
+        }
+
+        (flags || []).forEach(function (f) {
+          bump(S.flagged, f.title);
+        });
+
+        bump(
+          S.channel,
+          prefs && prefs.email
+            ? "email"
+            : prefs && prefs.text
+              ? "text"
+              : "none"
+        );
+      },
+
+      returned: function () {
+        S.returned += 1;
+      },
+
+      // Return the current individual run before it ends.
+      currentRun: function () {
+        flush();
+        if (!formActive) return null;
+        return {
+          first_step_id: firstFormStep,
+          last_step_id: lastFormPart,
+          seconds_spent: Math.round(currentFormMs / 1000)
+        };
+      },
+      // Return statistics for the dashboard
       snapshot: function () {
         flush();
-        var parts = [0, 1, 2, 3, 4, 5].map(function (k) { return Math.round((S.partMs[k] || 0) / 1000); });
+
+        var parts = [0, 1, 2, 3, 4, 5]
+          .map(function (k) {
+            return Math.round(
+              (S.partMs[k] || 0) / 1000
+            );
+          });
+
+        var incompleteForms = Object.keys(S.stopParts)
+          .reduce(function (total, key) {
+            return total + S.stopParts[key];
+          }, 0);
+
         return {
-          partSeconds: parts, totalSeconds: parts.reduce(function (a, b) { return a + b; }, 0),
-          help: S.help, back: S.back, unknown: ranked(S.unknown), unknownTotal: ranked(S.unknown).reduce(function (a, r) { return a + r[1]; }, 0),
-          sent: S.sent, sentClean: S.sentClean, flagged: ranked(S.flagged), returned: S.returned,
-          channel: [["Email", S.channel.email], ["Text message", S.channel.text], ["No updates chosen", S.channel.none]]
+          // Task 1: Incident description statistics
+          incidentCount: S.incidentCount,
+          incidentWords: S.incidentWords,
+          incidentChars: S.incidentChars,
+
+          avgIncidentWords: S.incidentCount > 0
+            ? Math.round(
+                S.incidentWords / S.incidentCount
+              )
+            : 0,
+
+          avgIncidentChars: S.incidentCount > 0
+            ? Math.round(
+                S.incidentChars / S.incidentCount
+              )
+            : 0,
+
+          // Task 2: Average completion time
+          completedForms: S.completedForms,
+
+          avgCompletionSeconds: S.completedForms > 0
+            ? Math.round(
+                S.completionTotalMs /
+                S.completedForms / 1000
+              )
+            : 0,
+
+          // Task 3: Starting and stopping points
+          formsStarted: S.formsStarted,
+          incompleteForms: incompleteForms,
+          activeForms: formActive ? 1 : 0,
+
+          startParts: ranked(S.startParts),
+          stopParts: ranked(S.stopParts),
+
+          lastFormPart: lastFormPart,
+
+          completionRate:
+            S.completedForms + incompleteForms > 0
+              ? Math.round(
+                  S.completedForms /
+                  (S.completedForms + incompleteForms)
+                  * 100
+                )
+              : 0,
+
+          // Existing dashboard statistics
+          partSeconds: parts,
+
+          totalSeconds: parts.reduce(
+            function (a, b) {
+              return a + b;
+            }, 0
+          ),
+
+          help: S.help,
+          back: S.back,
+          unknown: ranked(S.unknown),
+
+          unknownTotal: ranked(S.unknown).reduce(
+            function (a, r) {
+              return a + r[1];
+            }, 0
+          ),
+
+          sent: S.sent,
+          sentClean: S.sentClean,
+          flagged: ranked(S.flagged),
+          returned: S.returned,
+
+          channel: [
+            ["Email", S.channel.email],
+            ["Text message", S.channel.text],
+            ["No updates chosen", S.channel.none]
+          ]
         };
       }
     };
   }
-  var api = { create: create };
-  root.METRICS = api;
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-})(typeof window !== "undefined" ? window : this);
 
+  var api = { create: create };
+
+  root.METRICS = api;
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+
+})(typeof window !== "undefined" ? window : this);
 /* The clerk dashboard. Two views behind one switch: a sample view drawn from made-up figures
    (dashboard-sample.json), labeled as such, and this session's counts from this browser tab
    (metrics.js). Every figure is a count. No answer or name is shown.
@@ -4697,7 +4967,34 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
     function sessionHtml() {
       var m = o.metrics.snapshot();
       var parts = PARTS.map(function (p, k) { return [p.name, m.partSeconds[k]]; });
-      var any = m.sent || m.totalSeconds || m.help || m.back || m.unknownTotal;
+      // Usability testing: starting and stopping sections
+      // Convert petition step IDs into readable page names.
+      function usabilityPageName(id) {
+  var steps = window.PETITION3.STEPS;
+
+  var step = steps.find(function (s) {
+    return s.id === id;
+  });
+
+  if (step) return step.title || step.id;
+
+  if (/^[0-5]$/.test(id) && PARTS[Number(id)]) {
+    return PARTS[Number(id)].name;
+  }
+
+  return String(id);
+}
+
+var startRows = m.startParts.map(function (r) {
+  return [usabilityPageName(r[0]), r[1]];
+});
+
+var stopRows = m.stopParts.map(function (r) {
+  return [usabilityPageName(r[0]), r[1]];
+});
+
+var any = m.sent || m.totalSeconds || m.help ||
+          m.back || m.unknownTotal || m.formsStarted;
       return '<p class="dz-banner"><span class="dz-tag live">Counted here</span> Counted in this browser tab since it was opened, and gone when it closes. Only counts are kept: no answer, name or typed text reaches this page.</p>' +
         (any ? "" : empty("Nothing has been counted yet.", "Log out, sign in as the demo petitioner, answer a few questions and send the petition, then come back.")) +
         '<div class="dz-tiles">' +
@@ -4705,11 +5002,27 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
         tile("passed the automatic check the first time", m.sent ? pctN(m.sentClean, m.sent) + "%" : "None yet", m.sent ? m.sentClean + " of " + m.sent : "") +
         tile("returned for correction", String(m.returned)) +
         tile("spent on the petition", mins(m.totalSeconds)) +
+        tile("average form completion time", m.completedForms ? mins(m.avgCompletionSeconds) : "None yet") +
+        tile("forms started", String(m.formsStarted)) +
+        tile("forms completed", String(m.completedForms)) +
+        tile("incomplete forms", String(m.incompleteForms)) +
+        tile("forms in progress", String(m.activeForms)) +
+        tile("completion rate", m.completedForms + m.incompleteForms > 0 ? m.completionRate + "%" : "None yet") +
+        tile("incident descriptions recorded", String(m.incidentCount)) +
+        tile("average incident description length", m.incidentCount ? m.avgIncidentWords + " words" : "None yet") +
+        tile("average incident character count", m.incidentCount ? m.avgIncidentChars + " chars" : "None yet") +
         tile("times a help button was opened", String(m.help)) +
         tile("“I don’t know yet” answers", String(m.unknownTotal)) +
         tile("times Back was pressed", String(m.back)) +
         "</div>" +
         '<div class="dz-grid two even">' +
+        card("Where users start", "Starting page of each petition attempt",
+          ranked(startRows, "attempts") ||
+          empty("No attempts started yet.", "It fills when a demo petitioner begins.")) +
+          
+        card("Where users stop", "Last page reached before an incomplete attempt ends",
+          ranked(stopRows, "attempts") ||
+          empty("No incomplete attempts yet.", "It fills when a petitioner restarts or logs out before submitting.")) +
         card("Time spent on each part", "Each column is one part of the petition", m.totalSeconds ? columns(parts, mins) : empty("No time on the petition yet.", "It fills as the demo petitioner answers questions.")) +
         card("What the automatic check listed", "Each bar is one item, by times listed", ranked(m.flagged, "times") || empty("No petition has been sent yet.", "It fills when the demo petitioner sends one.")) +
         card("Questions marked “I don’t know yet”", "Each bar is one question, by times marked", ranked(m.unknown, "times") || empty("No question has been marked yet.", "It fills when a question is marked “I don’t know yet”.")) +
@@ -5072,6 +5385,137 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
   var view = "prep", prep, trk, filing, clerk, dash, wired = false, LOG = {};
   var VIEWS = ["prep", "track", "clerk", "dash"];
   var metrics = METRICS.create();
+  // Usability testing: Supabase integration
+  var usabilityClient = null;
+
+  var usabilityParams = new URLSearchParams(
+    window.location.search
+  );
+
+  var usabilitySource =
+  usabilityParams.get("source") === "automated"
+  ? "automated"
+  : "person";
+
+  function getUsabilityClient() {
+    if (!usabilityClient) {
+      if (!window.supabase || !window.DB_CONFIG) {
+        return null;
+      }
+
+      usabilityClient = window.supabase.createClient(
+        window.DB_CONFIG.url,
+        window.DB_CONFIG.anonKey,
+        {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+          }
+        }
+      );
+    }
+    return usabilityClient;
+  }
+
+  // Calculate numerical incident statistics for one run.
+
+  function usabilityIncidentStats() {
+  var result = {
+    incident_count: 0,
+    incident_words: 0,
+    incident_chars: 0
+  };
+
+  if (!prep) return result;
+
+  var incidents = prep.answers().inc || [];
+
+  incidents.forEach(function (incident) {
+    var description = String(
+      incident.what || ""
+    ).trim();
+
+    if (!description.length) return;
+
+    result.incident_count += 1;
+    result.incident_words +=
+      description.split(/\s+/).length;
+    result.incident_chars += description.length;
+  });
+
+  return result;
+}
+
+// Save one completed or incomplete usability run.
+async function saveUsabilityRun(completed) {
+  var run = metrics.currentRun();
+
+  if (!run) return;
+
+  // Do not record scripted application walkthroughs.
+  if (usabilityParams.has("tour")) return;
+
+  var validStep = function (id) {
+    return PET.STEPS.some(function (step) {
+      return step.id === id;
+    });
+  };
+
+  if (!validStep(run.first_step_id) ||
+      (!completed && !validStep(run.last_step_id))) {
+    console.warn("Invalid usability step ID");
+    return;
+  }
+
+  var incidentStats = usabilityIncidentStats();
+
+  var payload = {
+    completed: completed,
+    first_step_id: run.first_step_id,
+    last_step_id: completed
+      ? "submitted"
+      : run.last_step_id,
+    seconds_spent: run.seconds_spent,
+    incident_count: incidentStats.incident_count,
+    incident_words: incidentStats.incident_words,
+    incident_chars: incidentStats.incident_chars,
+    source: usabilitySource
+  };
+
+  try {
+    var client = getUsabilityClient();
+
+    if (!client) {
+      console.error("Supabase client unavailable");
+      return;
+    }
+
+    var result = await client.rpc(
+      "record_usability_run",
+      payload
+    );
+
+    if (result.error) {
+      console.error(
+        "USABILITY DATABASE ERROR:",
+        result.error.message
+      );
+      return;
+    }
+
+    console.log(
+      "USABILITY RUN SAVED:",
+      payload
+    );
+
+  } catch (error) {
+    console.error(
+      "USABILITY DATABASE ERROR:",
+      error.message
+    );
+  }
+}
   var layout = document.querySelector(".layout"), logEl = document.getElementById("log"), suggEl = document.getElementById("sugg"), draft = document.getElementById("draft");
   var mobile = window.matchMedia("(max-width:1000px)");
   function setOpen(open) { layout.classList.toggle("collapsed", !open); if (open && mobile.matches) draft.focus(); }
@@ -5125,10 +5569,46 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
      Back and "I don't know yet" buttons. Nothing typed is read. ---- */
   var prepRoot = document.getElementById("prep-root");
   function countPart() {
-    var k = prepRoot.querySelector(".kicker"), m = k && /Part (\d+) of/.exec(k.textContent);
-    if (m && view === "prep" && !document.documentElement.classList.contains("at-home")) metrics.part(+m[1] - 1);
+  if (
+    document.hidden ||
+    view !== "prep" ||
+    document.documentElement.classList.contains("at-home") ||
+    prepRoot.querySelector("[data-resume]")
+  ) {
+    metrics.pause();
+    return;
   }
+
+  if (!prep) return;
+
+  var currentStep = prep.current();
+
+  if (!currentStep ||
+      currentStep.id === "submitted") {
+    return;
+  }
+
+  metrics.part(
+    currentStep.section,
+    currentStep.id
+  );
+}
   new MutationObserver(countPart).observe(prepRoot, { childList: true, subtree: true });
+  // Usability testing: handle restart and browser visibility
+prepRoot.addEventListener("click", function (e) {
+  if (e.target.closest("[data-restart]")) {
+    saveUsabilityRun(false);
+    metrics.restartForm();
+  }
+}, true);
+
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) {
+    metrics.pause();
+  } else {
+    countPart();
+  }
+});
   prepRoot.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-nav], .help") : null;
     if (!t) return;
@@ -5359,13 +5839,43 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
     onAsk: function (o) { push({ q: o.q, kind: "answer", entry: o.nodef ? { q: o.q, nodef: true, refs: [] } : { q: o.q, intro: o.intro || "The court documents say:", refs: (o.quotes || []).map(function (k) { return "P:" + k; }) } }); setOpen(true); },
     onSection: function () { if (prep && view === "prep") drawLog(); },
     onSubmit: function () {
-      var fl = prep.flags(), ch = chosenChannels(); metrics.sent(fl, ch); startFiling(ch, fl); show("track");
-      /* What happened on each page (never what was typed), kept for the checks to read, and sent to the
-         class database only when SEND_PAGE_RESULTS is on and this is not a test or walkthrough run. */
+      var fl = prep.flags(), ch = chosenChannels();
+
+      // Usability testing: calculate incident description lengths
+      var incidents = prep.answers().inc || [];
+
+      incidents.forEach(function (incident) {
+        var description = String(incident.what || "").trim();
+
+        if (description.length > 0) {
+          var words = description.split(/\s+/).length;
+          var chars = description.length;
+
+          metrics.recordIncident(words, chars);
+        }
+      });
+
+      // Save individual usability run to Supabase.
+      saveUsabilityRun(true);
+
+      // Existing petition submission workflow.
+      metrics.sent(fl, ch);
+      startFiling(ch, fl);
+      show("track");
+
+      // Preserve teammates' page-quality reporting.
       var pages = prep.results();
       window.LAST_PAGE_RESULTS = pages;
-      RESULTS.send({ on: SEND_PAGE_RESULTS && !/[?&](controls=1|tour=)/.test(location.search), lib: window.supabase, config: window.DB_CONFIG, rows: pages })
-        .then(function (r) { window.LAST_PAGE_RESULTS_SENT = r; });
+
+      RESULTS.send({
+        on: SEND_PAGE_RESULTS &&
+          !/[?&](controls=1|tour=)/.test(location.search),
+        lib: window.supabase,
+        config: window.DB_CONFIG,
+        rows: pages
+      }).then(function (r) {
+        window.LAST_PAGE_RESULTS_SENT = r;
+      });
     }
   });
   trk = TRACKER.create({
@@ -5478,7 +5988,27 @@ window.DB_CONFIG = {"url": "https://gveewmvwznepbfoijvbb.supabase.co", "anonKey"
   var demoLevels = DEMO_LEVELS.create({ root: document.getElementById("demo-levels"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-back").addEventListener("click", goHome);
-  document.getElementById("logout").addEventListener("click", function () { signedRole = null; goHome(); });
+  document.getElementById("logout").addEventListener("click", function () {
+
+  // Save an incomplete petitioner attempt.
+  if (signedRole === "filer") {
+    saveUsabilityRun(false);
+    metrics.stopForm();
+  }
+
+  signedRole = null;
+  goHome();
+});
+
+// Best-effort saving when the page is closed.
+window.addEventListener("pagehide", function (event) {
+  if (event.persisted) return;
+
+  if (metrics.currentRun()) {
+    saveUsabilityRun(false);
+    metrics.stopForm();
+  }
+});
   /* Quick exit puts a weather page in this page's place, so Back does not return here. */
   document.getElementById("quick-exit").addEventListener("click", function () { window.location.replace("https://weather.com/"); });
 

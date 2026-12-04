@@ -35,6 +35,137 @@
   var view = "prep", prep, trk, filing, clerk, dash, wired = false, LOG = {};
   var VIEWS = ["prep", "track", "clerk", "dash"];
   var metrics = METRICS.create();
+  // Usability testing: Supabase integration
+  var usabilityClient = null;
+
+  var usabilityParams = new URLSearchParams(
+    window.location.search
+  );
+
+  var usabilitySource =
+  usabilityParams.get("source") === "automated"
+  ? "automated"
+  : "person";
+
+  function getUsabilityClient() {
+    if (!usabilityClient) {
+      if (!window.supabase || !window.DB_CONFIG) {
+        return null;
+      }
+
+      usabilityClient = window.supabase.createClient(
+        window.DB_CONFIG.url,
+        window.DB_CONFIG.anonKey,
+        {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+          }
+        }
+      );
+    }
+    return usabilityClient;
+  }
+
+  // Calculate numerical incident statistics for one run.
+
+  function usabilityIncidentStats() {
+  var result = {
+    incident_count: 0,
+    incident_words: 0,
+    incident_chars: 0
+  };
+
+  if (!prep) return result;
+
+  var incidents = prep.answers().inc || [];
+
+  incidents.forEach(function (incident) {
+    var description = String(
+      incident.what || ""
+    ).trim();
+
+    if (!description.length) return;
+
+    result.incident_count += 1;
+    result.incident_words +=
+      description.split(/\s+/).length;
+    result.incident_chars += description.length;
+  });
+
+  return result;
+}
+
+// Save one completed or incomplete usability run.
+async function saveUsabilityRun(completed) {
+  var run = metrics.currentRun();
+
+  if (!run) return;
+
+  // Do not record scripted application walkthroughs.
+  if (usabilityParams.has("tour")) return;
+
+  var validStep = function (id) {
+    return PET.STEPS.some(function (step) {
+      return step.id === id;
+    });
+  };
+
+  if (!validStep(run.first_step_id) ||
+      (!completed && !validStep(run.last_step_id))) {
+    console.warn("Invalid usability step ID");
+    return;
+  }
+
+  var incidentStats = usabilityIncidentStats();
+
+  var payload = {
+    completed: completed,
+    first_step_id: run.first_step_id,
+    last_step_id: completed
+      ? "submitted"
+      : run.last_step_id,
+    seconds_spent: run.seconds_spent,
+    incident_count: incidentStats.incident_count,
+    incident_words: incidentStats.incident_words,
+    incident_chars: incidentStats.incident_chars,
+    source: usabilitySource
+  };
+
+  try {
+    var client = getUsabilityClient();
+
+    if (!client) {
+      console.error("Supabase client unavailable");
+      return;
+    }
+
+    var result = await client.rpc(
+      "record_usability_run",
+      payload
+    );
+
+    if (result.error) {
+      console.error(
+        "USABILITY DATABASE ERROR:",
+        result.error.message
+      );
+      return;
+    }
+
+    console.log(
+      "USABILITY RUN SAVED:",
+      payload
+    );
+
+  } catch (error) {
+    console.error(
+      "USABILITY DATABASE ERROR:",
+      error.message
+    );
+  }
+}
   var layout = document.querySelector(".layout"), logEl = document.getElementById("log"), suggEl = document.getElementById("sugg"), draft = document.getElementById("draft");
   var mobile = window.matchMedia("(max-width:1000px)");
   function setOpen(open) { layout.classList.toggle("collapsed", !open); if (open && mobile.matches) draft.focus(); }
@@ -88,10 +219,46 @@
      Back and "I don't know yet" buttons. Nothing typed is read. ---- */
   var prepRoot = document.getElementById("prep-root");
   function countPart() {
-    var k = prepRoot.querySelector(".kicker"), m = k && /Part (\d+) of/.exec(k.textContent);
-    if (m && view === "prep" && !document.documentElement.classList.contains("at-home")) metrics.part(+m[1] - 1);
+  if (
+    document.hidden ||
+    view !== "prep" ||
+    document.documentElement.classList.contains("at-home") ||
+    prepRoot.querySelector("[data-resume]")
+  ) {
+    metrics.pause();
+    return;
   }
+
+  if (!prep) return;
+
+  var currentStep = prep.current();
+
+  if (!currentStep ||
+      currentStep.id === "submitted") {
+    return;
+  }
+
+  metrics.part(
+    currentStep.section,
+    currentStep.id
+  );
+}
   new MutationObserver(countPart).observe(prepRoot, { childList: true, subtree: true });
+  // Usability testing: handle restart and browser visibility
+prepRoot.addEventListener("click", function (e) {
+  if (e.target.closest("[data-restart]")) {
+    saveUsabilityRun(false);
+    metrics.restartForm();
+  }
+}, true);
+
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) {
+    metrics.pause();
+  } else {
+    countPart();
+  }
+});
   prepRoot.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-nav], .help") : null;
     if (!t) return;
@@ -322,13 +489,43 @@
     onAsk: function (o) { push({ q: o.q, kind: "answer", entry: o.nodef ? { q: o.q, nodef: true, refs: [] } : { q: o.q, intro: o.intro || "The court documents say:", refs: (o.quotes || []).map(function (k) { return "P:" + k; }) } }); setOpen(true); },
     onSection: function () { if (prep && view === "prep") drawLog(); },
     onSubmit: function () {
-      var fl = prep.flags(), ch = chosenChannels(); metrics.sent(fl, ch); startFiling(ch, fl); show("track");
-      /* What happened on each page (never what was typed), kept for the checks to read, and sent to the
-         class database only when SEND_PAGE_RESULTS is on and this is not a test or walkthrough run. */
+      var fl = prep.flags(), ch = chosenChannels();
+
+      // Usability testing: calculate incident description lengths
+      var incidents = prep.answers().inc || [];
+
+      incidents.forEach(function (incident) {
+        var description = String(incident.what || "").trim();
+
+        if (description.length > 0) {
+          var words = description.split(/\s+/).length;
+          var chars = description.length;
+
+          metrics.recordIncident(words, chars);
+        }
+      });
+
+      // Save individual usability run to Supabase.
+      saveUsabilityRun(true);
+
+      // Existing petition submission workflow.
+      metrics.sent(fl, ch);
+      startFiling(ch, fl);
+      show("track");
+
+      // Preserve teammates' page-quality reporting.
       var pages = prep.results();
       window.LAST_PAGE_RESULTS = pages;
-      RESULTS.send({ on: SEND_PAGE_RESULTS && !/[?&](controls=1|tour=)/.test(location.search), lib: window.supabase, config: window.DB_CONFIG, rows: pages })
-        .then(function (r) { window.LAST_PAGE_RESULTS_SENT = r; });
+
+      RESULTS.send({
+        on: SEND_PAGE_RESULTS &&
+          !/[?&](controls=1|tour=)/.test(location.search),
+        lib: window.supabase,
+        config: window.DB_CONFIG,
+        rows: pages
+      }).then(function (r) {
+        window.LAST_PAGE_RESULTS_SENT = r;
+      });
     }
   });
   trk = TRACKER.create({
@@ -441,7 +638,27 @@
   var demoLevels = DEMO_LEVELS.create({ root: document.getElementById("demo-levels"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-back").addEventListener("click", goHome);
-  document.getElementById("logout").addEventListener("click", function () { signedRole = null; goHome(); });
+  document.getElementById("logout").addEventListener("click", function () {
+
+  // Save an incomplete petitioner attempt.
+  if (signedRole === "filer") {
+    saveUsabilityRun(false);
+    metrics.stopForm();
+  }
+
+  signedRole = null;
+  goHome();
+});
+
+// Best-effort saving when the page is closed.
+window.addEventListener("pagehide", function (event) {
+  if (event.persisted) return;
+
+  if (metrics.currentRun()) {
+    saveUsabilityRun(false);
+    metrics.stopForm();
+  }
+});
   /* Quick exit puts a weather page in this page's place, so Back does not return here. */
   document.getElementById("quick-exit").addEventListener("click", function () { window.location.replace("https://weather.com/"); });
 
