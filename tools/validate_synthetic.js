@@ -361,8 +361,13 @@ for (const [id, f] of byFiling) {
 const COUNTY_RE = countyNames.size ? new RegExp("(?<!\\p{L})(" + [...countyNames].sort(byLength).map(escRe).join("|") + ") county(?!\\p{L})", "gu") : null;
 const CITY_RE = cityCounties.size ? new RegExp("(?<!\\p{L})(" + [...cityCounties.keys()].sort(byLength).map(escRe).join("|") + ")(?!\\p{L})", "gu") : null;
 const PLACE_WORDS = new Set([...countyNames, ...cityCounties.keys()].flatMap((p) => p.split(/\s+/)));
+/* Street names that contain a city's name and are not that city. */
+const KNOWN_STREETS = [
+  "indianapolis blvd"                                       /* Indianapolis Boulevard, a street in East Chicago */
+];
+const STREET_RE = new RegExp("(?<!\\p{L})(" + KNOWN_STREETS.map(escRe).join("|") + ")(?!\\p{L})", "gu");
 function placesIn(text) {
-  let t = fold(text);
+  let t = fold(text).replace(STREET_RE, (m) => " ".repeat(m.length));
   const counties = [], cities = [];
   if (COUNTY_RE) t = t.replace(COUNTY_RE, (m, c) => { counties.push(c); return " ".repeat(m.length); });
   if (CITY_RE) t.replace(CITY_RE, (m) => { cities.push(m); return m; });
@@ -394,9 +399,49 @@ for (const [id, f] of byFiling) {
   });
 }
 
+/* ---------------------------------------------------------------- copies: every name accounted for */
+
+/* copies.json (written by tools/make_synthetic_v3.js) names each generated copy's source filing and the words the
+   copy step can write. In a copy, every capitalised word must be accounted for:
+     name fields and "who was there"   a name from the generator's pools, or a word it keeps (Jr, Neighbor ...)
+     every other answer                one of those names, a place or word the generator writes, or a word of
+                                       the source filing that is not a name (street names, shops, "Walmart")
+   A word still matching a name in the source filing was left behind; anything else, "Omarán", was garbled.
+   Initials and other all-capital words are not checked. Compared without accents or case. */
+const COPY_NAME_FIELDS = new Set([...NAME_FIELDS, "phones.holder", "animals.name", "inc.present"]);
+const capWords = (s) => (s.match(/\p{Lu}[\p{L}\p{M}'’-]*[\p{L}\p{M}]/gu) || []).map((t) => t.replace(/['’]s$/, ""))
+  .filter((t) => t.length >= 2 && t !== t.toUpperCase()).map((t) => ({ shown: t, key: fold(t) }));
+const manifestFile = path.join(DIR, "copies.json");
+if (fs.existsSync(manifestFile)) {
+  const man = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+  const V = (k) => new Set(((man.vocabulary || {})[k] || []).map(fold));
+  const vNames = V("names"), vSafe = new Set([...V("places"), ...V("words"), ...V("kept")]);
+  for (const [copy, src] of Object.entries(man.copies || {})) {
+    const C = byFiling.get(copy), S = byFiling.get(src);
+    if (!C || !S) { report("error", "copies.json", "copies", "a copy or its source filing has no answers", null, copy + " from " + src); continue; }
+    const keysOf = (texts) => new Set(texts.flatMap((t) => capWords(t.r.value).map((x) => x.key)));
+    const sName = keysOf(S.texts.filter((t) => COPY_NAME_FIELDS.has(t.q.id)));
+    const sOther = new Set([...keysOf(S.texts)].filter((k) => !sName.has(k)));
+    const own = keysOf(C.texts.filter((t) => COPY_NAME_FIELDS.has(t.q.id)));
+    C.texts.forEach(({ r, q, file }) => {
+      const nameField = COPY_NAME_FIELDS.has(q.id);
+      const where = "copy " + copy + ", " + q.id + (r.record_no && r.record_no !== "0" ? " #" + r.record_no : "") + ": ";
+      const seen = new Set();
+      capWords(r.value).forEach(({ shown, key }) => {
+        if (seen.has(key) || vSafe.has(key)) return;
+        seen.add(key);
+        if (nameField ? vNames.has(key) && !sName.has(key) : own.has(key) || sOther.has(key)) return;
+        if (sName.has(key)) report("error", file, "copies", "a name in a copy is left over from its source filing", r._line, where + "\"" + shown + "\"");
+        else if (!nameField && vNames.has(key)) report("error", file, "copies", "a name in a copy's answer is not one of the copy's own names", r._line, where + "\"" + shown + "\"");
+        else report("error", file, "copies", "a word in a copy is not from its own names, its source filing or the generator's lists (garbled?)", r._line, where + "\"" + shown + "\"");
+      });
+    });
+  }
+}
+
 /* ---------------------------------------------------------------- report */
 
-const order = ["columns", "types", "allowed", "keys", "codebook", "confidential", "records", "branches", "leaks", "incidents"];
+const order = ["columns", "types", "allowed", "keys", "codebook", "confidential", "records", "copies", "branches", "leaks", "incidents"];
 const all = [...findings.values()].sort((x, y) => (x.level === y.level ? 0 : x.level === "error" ? -1 : 1) || order.indexOf(x.check) - order.indexOf(y.check) || (x.file < y.file ? -1 : 1));
 const span = (ls) => { const u = [...new Set(ls)].sort((p, q) => p - q); return u.length > 8 ? u.slice(0, 8).join(", ") + " ... (" + u.length + " rows)" : u.join(", "); };
 console.log("Checked " + files.join(", ") + " in " + path.relative(ROOT, DIR) + " against db/schema.sql and db/codebook.csv\n");

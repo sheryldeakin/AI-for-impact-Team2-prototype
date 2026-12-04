@@ -16,7 +16,8 @@
    record_no for row_index, an optional route column in filings.csv (guided or pdf_upload; a filled one is
    kept, e.g. so a planted fault gets page rows), and an optional confidential_choices.csv (same columns as answer_choices.csv),
    whose rows join answer_choices. A timestamp with no zone is read as UTC. Other files in a source
-   folder (scenarios_key.csv, generator_source.zip) are not read.
+   folder (scenarios_key.csv) are not read. The CSVs in a source folder are its source of truth: edit them
+   directly (see CHANGELOG.md on data/synthetic_filings_daymian_v4).
 
    Deterministic: the same sources and flags give the same files (uuids are name-based, randomness seeded).
      filings          uuid ids (a source id that is already a uuid is kept); filing numbers like 49D02-2611-PO-004201, numbered in submission order
@@ -32,7 +33,11 @@
      copies           --count and --abandoned make copies of the source filings with another county (and its
                       cities, ZIP codes, area code), names that fit each person's recorded race and sex,
                       shifted dates, a changed relief choice and reworded incident narratives. A value that
-                      repeats inside a filing changes the same way everywhere, so the leaks survive.
+                      repeats inside a filing changes the same way everywhere, so the leaks survive. Names are
+                      matched whole with accents ("María") and without ("Maria"), and before 's; places in any
+                      case ("muncie"), written as the county table spells them.
+     copies.json      not a table: each copy's source filing and the words the copy step can write, read by
+                      tools/validate_synthetic.js to check every name in every copy
      abandoned        each abandoned copy stops on one page (more often a hard one: incidents, relief, the
                       respondent's details, the public address); its answers are not kept */
 "use strict";
@@ -137,6 +142,7 @@ for (const dir of SRCS) {
 }
 const SOURCE_KEYS = new Set(filings.map((f) => f.filing_id));
 const NOT_FILINGS = new Set(filings.filter((f) => ["in_progress", "abandoned"].includes(f.status)).map((f) => f.filing_id));
+const copySource = new Map();                               /* copy key -> the source filing it was made from */
 const templates = filings.filter((f) => !NOT_FILINGS.has(f.filing_id)).sort((a, b) => Date.parse(a.submitted_at) - Date.parse(b.submitted_at) || (a.filing_id < b.filing_id ? -1 : 1));
 if (!templates.length) throw new Error("no submitted filings in " + SRCS.join(", "));
 
@@ -214,8 +220,16 @@ const NOT_NAMES = new Set(["A", "I", "N", "No", "None", "Nobody", "My", "Her", "
   "Witnesses", "Son", "Daughter", "Mom", "Dad", "Sister", "Brother", "Aunt", "Uncle", "Community", "Hospital", "University", "College", "County",
   "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",
   "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec",
-  "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
-const NAME_TOKEN = /[A-Z][A-Za-z'’-]+/g;
+  "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+  "Our", "Other", "Coworkers", "Minor", "Apt", "Kroger", "Petitioner", "Mi", "Mis", "Nadie"]);
+/* Unicode-aware, so "María" and "Héctor" are one token each, not "Mar" and nothing. */
+const NAME_TOKEN = /\p{Lu}[\p{L}\p{M}'’-]+/gu;
+/* Not part of a name on either side; a following 's or ’s (possessive) still counts as the name's end. */
+const NAME_BEFORE = "(?<![\\p{L}\\p{M}\\p{N}'’-])", NAME_AFTER = "(?=['’]s(?![\\p{L}\\p{M}])|(?![\\p{L}\\p{M}\\p{N}'’-]))";
+/* Without accents, for e-mail addresses ("maria.gomez@...") and comparisons. */
+const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "");
+/* Places that are also ordinary words: matched only when capitalised ("I hope" is not Hope, Indiana). */
+const PLACE_ALSO_A_WORD = new Set(["hope", "fishers", "portage", "franklin"]);
 
 /* ---------------------------------------------------------------- dates */
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -276,6 +290,7 @@ const DAY = 86400000;
 const NAME_FIELDS = ["pname", "rname", "hhPeople.name", "npPeople.name", "affiants.name", "phones.holder"];
 function makeCopy(vid, seed, tpl) {
   const src = tpl.filing_id, r = rng(seed);
+  copySource.set(vid, src);
   const tch = choices.filter((x) => x.filing_id === src), ttx = texts.filter((x) => x.filing_id === src), tcf = conf.filter((x) => x.filing_id === src);
   const all = ttx.concat(tcf);
   const val = (q, rec) => (all.find((x) => x.question_id === q && (rec == null || x.row_index === String(rec))) || {}).value || "";
@@ -304,10 +319,13 @@ function makeCopy(vid, seed, tpl) {
 
   /* who: name tokens from the name fields and from "who was there", each given a name from the pool
      for that person's recorded race and sex. A word that ends any full name is a family name everywhere. */
-  const used = new Set(all.flatMap((x) => x.value.match(NAME_TOKEN) || []));
+  const used = new Set(all.flatMap((x) => (x.value.match(NAME_TOKEN) || []).map((n) => fold(n).toLowerCase())));
   const nameMap = new Map(), surnameRace = new Map();
-  const fresh = (pool) => { const free = pool.filter((n) => !used.has(n)); const n = pickFrom(r, free.length ? free : pool); used.add(n); return n; };
-  const tokensOf = (value) => (value.match(NAME_TOKEN) || []).filter((t) => !NOT_NAMES.has(t) && t.length > 1 && t !== t.toUpperCase());
+  /* Compared without accents or case, so "Hector" is never picked to replace a source's "Héctor". */
+  const usedKey = (n) => fold(n).toLowerCase();
+  const fresh = (pool) => { const free = pool.filter((n) => !used.has(usedKey(n))); const n = pickFrom(r, free.length ? free : pool); used.add(usedKey(n)); return n; };
+  const tokensOf = (value) => (value.match(NAME_TOKEN) || []).map((t) => t.replace(/['’]s$/, "").replace(/['’-]+$/, ""))
+    .filter((t) => !NOT_NAMES.has(t) && t.length > 1 && t !== t.toUpperCase());
   const familyNames = new Set(all.filter((x) => NAME_FIELDS.includes(x.question_id)).map((x) => tokensOf(x.value.replace(/\(.*\)/, ""))).filter((t) => t.length > 1).map((t) => t[t.length - 1]));
   const petRace = raceKey(val("prace"));
   const addName = (value, sex, race) => {
@@ -324,10 +342,12 @@ function makeCopy(vid, seed, tpl) {
   all.filter((x) => x.question_id === "hhPeople.name").forEach((x) => addName(x.value, sexOf("hhPeople.sex", x.row_index), raceKey(val("hhPeople.race", x.row_index)) || petRace));
   all.filter((x) => x.question_id === "npPeople.name").forEach((x) => addName(x.value, sexOf("npPeople.sex", x.row_index), raceKey(val("npPeople.race", x.row_index))));
   all.filter((x) => ["affiants.name", "phones.holder"].includes(x.question_id)).forEach((x) => addName(x.value.replace(/\(.*\)/, ""), null, null));
-  /* "Who was there" lists several people: one name per piece between commas, semicolons and "and". */
-  all.filter((x) => x.question_id === "inc.present").forEach((x) => x.value.replace(/\([^)]*\)/g, "").split(/[,;.]|\band\b/).forEach((p) => addName(p, null, null)));
+  /* "Who was there" lists several people: one name per piece between commas, semicolons, "and" and "y". */
+  all.filter((x) => x.question_id === "inc.present").forEach((x) => x.value.replace(/\([^)]*\)/g, "").split(/[,;.]|\band\b|\by\b/).forEach((p) => addName(p, null, null)));
   all.filter((x) => x.question_id === "animals.name").forEach((x) => { if (!nameMap.has(x.value)) nameMap.set(x.value, fresh(PETS)); });
   places.flatMap(([f]) => f.split(" ")).forEach((w) => nameMap.delete(w));
+  /* The same name typed without its accents ("Lucia Chavez" under "Lucía Chávez") changes the same way. */
+  [...nameMap].forEach(([from, to]) => { const bare = fold(from); if (bare !== from && !nameMap.has(bare)) nameMap.set(bare, to); });
 
   /* numbers that identify: house numbers, phone suffixes, SSNs, each changed the same way everywhere in the filing */
   const numMap = new Map(), once = (k, make) => { if (!numMap.has(k)) numMap.set(k, make()); return numMap.get(k); };
@@ -339,10 +359,13 @@ function makeCopy(vid, seed, tpl) {
     /* places and names through placeholders, so a new value is never replaced again */
     const hold = [];
     const put = (s) => { hold.push(s); return "\u0000" + (hold.length - 1) + "\u0000"; };
-    places.slice().sort((a, b) => b[0].length - a[0].length).forEach(([from, to]) => { t = t.replace(new RegExp("\\b" + esc(from) + "\\b", "g"), () => put(to)); });
+    /* Places in any case ("muncie" too); the replacement is written as the table spells it. */
+    places.slice().sort((a, b) => b[0].length - a[0].length).forEach(([from, to]) => {
+      t = t.replace(new RegExp("(?<![\\p{L}\\p{N}])" + esc(from) + "(?![\\p{L}\\p{N}])", "giu"), (m) => (m !== from && PLACE_ALSO_A_WORD.has(m) ? m : put(to)));
+    });
     [...nameMap.keys()].sort((a, b) => b.length - a.length).forEach((from) => {
-      t = t.replace(new RegExp("(?<![A-Za-z'’-])" + esc(from) + "(?![A-Za-z'’-])", "g"), () => put(nameMap.get(from)));
-      if (t.includes("@")) t = t.replace(new RegExp("(?<![a-z])" + esc(from.toLowerCase()) + "(?![a-z])", "g"), () => put(nameMap.get(from).toLowerCase().replace(/[^a-z]/g, "")));
+      t = t.replace(new RegExp(NAME_BEFORE + esc(from) + NAME_AFTER, "gu"), () => put(nameMap.get(from)));
+      if (t.includes("@")) t = t.replace(new RegExp("(?<![a-z])" + esc(fold(from).toLowerCase()) + "(?![a-z])", "g"), () => put(fold(nameMap.get(from)).toLowerCase().replace(/[^a-z]/g, "")));
     });
     t = t.replace(/\u0000(\d+)\u0000/g, (m, k) => hold[+k]);
     t = t.replace(/\bIN (\d{3})(\d{2})\b/g, (m, a, b) => "IN " + zip3 + b);
@@ -556,6 +579,25 @@ write("answer_text.csv", ["filing_id", "question_id", "record_no", "value"], out
 write("confidential_text.csv", ["filing_id", "question_id", "record_no", "value"], outConf);
 write("form_quality.csv", ["filing_id", "step_id", "result", "failed_check", "times_changed", "times_back", "seconds_spent", "help_opened", "word_count"], outQuality);
 write("abandoned_sessions.csv", ["id", "last_step_id", "seconds_spent", "route", "at"], outAbandoned);
+/* copies.json: not a table (the loader and validator read only .csv). Which filing each copy was made from,
+   and every word the copy step can write, so tools/validate_synthetic.js can tell a name the copy step chose
+   from one it garbled or left behind. */
+const vocabWords = (s) => s.split(/[^\p{L}\p{M}'’-]+/u).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1));
+const uniq = (list) => [...new Set(list)].sort();
+const copyMap = Object.fromEntries([...copySource].filter(([vid]) => !NOT_FILINGS.has(vid)).map(([vid, src]) => [idOf[vid], idOf[src]]));
+const vocabulary = {
+  names: uniq(Object.values(POOLS).flatMap((p) => p.f.concat(p.m, p.s)).concat(PETS)),
+  places: uniq(Object.entries(COUNTIES).flatMap(([k, v]) => vocabWords(k + " " + v[1] + " " + v[2])).concat(["County"],
+    Object.values(EXTRA_PLACES).flatMap((list) => list.flatMap(([, to]) => vocabWords(to(["", ""])))))),
+  kept: uniq([...NOT_NAMES]),
+  words: uniq(MONTHS.concat(ABBR_OUT, Object.values(SWAPS).flatMap(vocabWords), OPENINGS.flatMap(vocabWords), CLOSINGS.flatMap(vocabWords)))
+};
+fs.writeFileSync(path.join(OUT, "copies.json"), JSON.stringify({
+  about: "Written by tools/make_synthetic_v3.js; not a table. copies: copy filing id -> the source filing it was made from. " +
+    "vocabulary: the names, places and other words the copy step can write.",
+  copies: copyMap, vocabulary
+}, null, 1) + "\n");
+console.log("  copies.json: " + Object.keys(copyMap).length + " copies");
 
 const tally = (rows, k) => { const t = {}; rows.forEach((f) => { t[f[k]] = (t[f[k]] || 0) + 1; }); return JSON.stringify(t); };
 const orig = outFilings.filter((f) => SOURCE_KEYS.has(f._src));
