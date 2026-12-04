@@ -158,6 +158,16 @@ with sync_playwright() as p:
         fault("a required question has no I don't know yet")
     pg.locator("#prep-root input[type=text], #prep-root textarea").first.fill("x")
 
+    # Since the magistrates' redesign (4 December 2026): the first question after Before you begin asks for the petitioner's name
+    check(title(pg) == "What is your full legal name?", "the first question after Before you begin asks for the petitioner's name",
+          "the first question after Before you begin is not the petitioner's name: " + title(pg))
+    names = ["The people", "What happened", "What you are asking for", "How the court reaches you", "Where you are filing", "Sign and review"]
+    labels = pg.locator(".phases button[data-phase]").evaluate_all("els => els.map(e => e.getAttribute('aria-label'))")
+    check(len(labels) == 6 and all(lb.startswith("Part %d, %s," % (k + 1, names[k])) for k, lb in enumerate(labels)),
+          "the bar of parts shows the six names in order: " + ", ".join(names), "the bar of parts is not the six names in order: %s" % labels)
+    check(pg.locator(".kicker").inner_text().strip().lower() == "part 1 of 6" and pg.locator(".parts-n").inner_text().strip() == "The people",
+          "the first question is in part 1, The people", "the first question is not in part 1: %s" % pg.locator(".kicker").inner_text())
+
     # Parts bar: six parts, the current one marked
     if pg.locator(".phases button[data-phase]").count() == 6:
         ok("the top bar has six parts")
@@ -174,7 +184,7 @@ with sync_playwright() as p:
 
     # Walk to the reason step: illustrations and help buttons
     advance(pg)
-    for _ in range(5):
+    for _ in range(40):  # the kind of order now comes after the people, so it is further in than it was
         if "kind of protection order" in title(pg):
             break
         advance(pg)
@@ -208,11 +218,14 @@ with sync_playwright() as p:
         fault("the top bar shows no unmet count")
     seen_done = seen_started = False
     cite_seen = None
+    county_part = None
     for _ in range(100):
         if "Requirements not yet met" in title(pg):
             break
         if pg.locator(nxt).count() == 0:
             break
+        if county_part is None and "Which Indiana county" in title(pg):
+            county_part = (pg.locator(".kicker").inner_text().strip().lower(), pg.locator(".parts-n").inner_text().strip())
         seen_done = seen_done or pg.locator(".phases .ph.done svg").count() > 0
         seen_started = seen_started or pg.locator(".phases .ph.started").count() > 0
         if cite_seen is None and pg.locator("#prep-root .ql-c a:visible").count():
@@ -221,6 +234,7 @@ with sync_playwright() as p:
         advance(pg)
     check(cite_seen is not None and cite_seen[0].startswith("Where this comes from") and cite_seen[1] != "" and cite_seen[1] in cite_seen[2] and "#page=" in cite_seen[3] and cite_seen[4] == "_blank",
           "a citation on a petition page reads 'Where this comes from', carries the form and page in its title and hidden text, and keeps its page link", "the petition page citation is wrong: %s" % (cite_seen,))
+    check(county_part == ("part 5 of 6", "Where you are filing"), "the county question is in part 5, Where you are filing", "the county question is not in part 5: %s" % (county_part,))
     check(seen_done, "a finished part shows a tick", "no part ever showed a tick")
     check(seen_started, "a part in progress shows as started", "no part ever showed as in progress")
     if "Requirements not yet met" in title(pg):
@@ -551,7 +565,7 @@ with sync_playwright() as p:
     check("COUNTED HERE" in live.upper() and "128" not in live, "This session shows only what was counted in this tab", "the session view is not labeled or shows sample figures")
     check(tiles.get("“I don’t know yet” answers") == "1" and tiles.get("times Back was pressed") == "1" and tiles.get("times a help button was opened") == "1", "the dashboard counted one I don't know yet, one Back and one help button", "the dashboard's counts are wrong: %s" % tiles)
     check(tiles.get("spent on the petition", "0 sec") != "0 sec" and tiles.get("petitions sent") == "0", "it counted time on the petition and no petition sent", "time or petitions sent are wrong: %s" % tiles)
-    check("Getting started" in live and "Which Indiana county" in live, "the session charts name parts and questions, not answers", "the session charts are missing part or question names: %s" % live[:200])
+    check("The people" in live and "What is your full legal name" in live, "the session charts name parts and questions, not answers", "the session charts are missing part or question names: %s" % live[:200])
     plain.locator("#logout").click()
     check(shown("#home"), "the clerk's Log out returns to the home page", "the clerk's Log out did not return home")
     for w in (390, 820):

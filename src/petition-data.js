@@ -157,16 +157,17 @@ window.PETITION3 = (function () {
   };
   const SEX_OFFENSES = ['sx1', 'sx2', 'sx3', 'sx4', 'sx5', 'sx6', 'sx7', 'sx8', 'sx9', 'sx10', 'sx11', 'sx12', 'sx13', 'sx14'];
 
-  const SECTIONS = ['Before you begin', 'Where to file', 'Filing reason', 'Protected person', 'Household members', 'Respondent', 'Relationship', 'Cases', 'Committed acts', 'Incident details', 'Relief', 'Notifications', 'Public mailing address', 'Sign', 'Review', 'Documents'];
+  const SECTIONS = ['Before you begin', 'Protected person', 'Household members', 'Respondent', 'Relationship', 'Cases', 'Filing reason', 'Committed acts', 'Incident details', 'Relief', 'Your contact details', 'Notifications', 'Public mailing address', 'Where to file', 'Sign', 'Review', 'Documents'];
 
-  /* The sixteen sections grouped into six parts for the bar at the top of the page. */
+  /* The seventeen sections grouped into six parts for the bar at the top of the page. The order is the one two
+     magistrates asked for: the people and what happened first, where to file last. PANELS below is in section order. */
   const PHASES = [
-    { name: 'Getting started', sections: [0, 1, 2] },
-    { name: 'About you', sections: [3, 4] },
-    { name: 'The other person', sections: [5, 6, 7] },
-    { name: 'What happened', sections: [8, 9, 10] },
-    { name: 'Contact and signing', sections: [11, 12, 13] },
-    { name: 'Review and file', sections: [14, 15] }
+    { name: 'The people', sections: [0, 1, 2, 3, 4, 5] },
+    { name: 'What happened', sections: [6, 7, 8] },
+    { name: 'What you are asking for', sections: [9] },
+    { name: 'How the court reaches you', sections: [10, 11, 12] },
+    { name: 'Where you are filing', sections: [13] },
+    { name: 'Sign and review', sections: [14, 15, 16] }
   ];
 
   /* Shown on the first page only. Each figure was read in its source on 17 November 2026; the source's own
@@ -214,19 +215,20 @@ window.PETITION3 = (function () {
   const says = 'The instructions say:';
   const PANELS = [
     [ask('Do I need their correct name?', 'Yes. The instructions say:', ['notice']), ask('Does it cost anything?', says, ['noFees']), ask('Do I need a lawyer?', 'No, though the instructions suggest thinking about one:', ['lawyer', 'lawyer2']), ask('Can the clerk give me legal advice?', 'No, and it is not a brush-off. Court staff must stay neutral between both sides, and the line between information and advice is not clearly drawn, so they say less. The instructions say:', ['clerk']), ask('Can the clerk help me fill it in?', 'The instructions do not say whether the clerk helps with the form. What they do say is:', ['clerk']), ask('What if I am filing for a child?', 'That uses a different booklet and petition. The instructions say:', ['forChild'])],
-    [ask('Do I have to have lived here a while?', 'No. The instructions say', ['residency']), ask('Does it cost anything?', says, ['noFees'])],
-    [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('What counts as a sex offense?', 'The instructions list the crimes that count:', ['defSexOffense'].concat(SEX_OFFENSES)), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
     [ask('Who can see the petition?', says, ['public', 'sentToResp']), ask('Who sees the confidential form?', says, ['confidential']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees'])],
     [ask('Who decides who is protected?', says, ['judgeDecides']), ask('Is there a limit on how many?', 'Nine on one order. The instructions say:', ['nine', 'secondPetition']), ask('What if I leave someone off?', says, ['onlyYou']), ask('Who else do I list on the confidential form?', 'People who live with you and are not protected. The confidential form says:', ['nonProtected'])],
     [ask('What if I don\'t know their date of birth?', 'The order still applies. The instructions say:', ['registry', 'indianaRegistry', 'stillValid']), ask('Why does their address matter?', says, ['service']), ask('What if they cannot be served?', says, ['noService']), ask('Who sees their description?', 'It goes on the confidential form, which is marked:', ['lawOnly']), ask('What if there is more than one person?', 'Each person is a separate case. The instructions say:', ['oneResp']), ask('What if they are under 18?', says, ['juvenile']), ask('Will the respondent be told about the petition?', says, ['sentToResp', 'defService'])],
     [ask('What counts as a family or household member?', 'The instructions list several relationships, including:', ['spouse', 'dating', 'child']), ask('Do they have to be family?', 'Not for every kind of order. The instructions say:', ['notHousehold']), ask('What if they were convicted?', says, ['lifetime', 'convInfo'])],
     [ask('Which cases do I list?', says, ['cases']), ask('Why does the court ask about school?', 'So the school can be told. The instructions say:', ['cases'])],
+    [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('What counts as a sex offense?', 'The instructions list the crimes that count:', ['defSexOffense'].concat(SEX_OFFENSES)), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
     [ask('What counts as attempting, threatening or causing physical harm?', says, ['dvDef', 'dvActs']), ask('What counts as forced sexual activity?', says, ['dvDef', 'dvSexualFull']), ask('What counts as harming an animal?', says, ['dvDef', 'dvAnimal']),
       ask('What is impermissible contact?', says, ['impermLead', 'impermissible', 'socialMedia']), ask('Does harassment mean a hearing?', 'If harassment is the only basis, yes. The instructions say:', ['harassAlone'])],
     [ask('How much detail does the judge need?', says, ['everyDetail', 'vague']), ask('Why are petitions denied?', 'The instructions list these common reasons:', ['denyFamily', 'denyResidency', 'denyDefs', 'vague', 'denyAffidavit']), ask('Who do I list as present?', 'The petition says:', ['present']), ask('Will they see what I write?', 'Yes, if an order is granted or a hearing is set. The instructions say:', ['public', 'sentToResp']), refuse('Is one incident enough?')],
     [ask('Can I ask for a hearing myself?', says, ['askHearing']), ask('Do I need receipts?', 'The petition says to', ['expenses']), ask('Can I keep my phone number?', 'A judge can order this once a hearing has been held. The instructions list:', ['keepNumber', 'wireless']), ask('How long does an order last?', says, ['duration']), refuse('Will the judge grant all of these?')],
+    [ask('Who can see the petition?', says, ['public', 'sentToResp']), ask('Who sees the confidential form?', says, ['confidential']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees'])],
     [ask('What notifications can I get?', 'The confidential form asks:', ['notifyQ']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees']), ask('What if my phone or email changes?', 'The confidential form says:', ['keepUpdated'])],
     [ask('What is the Address Confidentiality Program?', 'The two court documents give different ways to contact it:', ['acp', 'acpPhone', 'acpEmail']), ask('Will this address be kept secret?', 'No. The instructions say:', ['notSecret']), ask('Is the address on the confidential form kept secret?', says, ['confAddr'])],
+    [ask('Do I have to have lived here a while?', 'No. The instructions say', ['residency']), ask('Does it cost anything?', says, ['noFees'])],
     [ask('What if I only know from someone else?', 'The petition says:', ['beliefAff']), ask('What happens if I miss the hearing?', 'The petition says:', ['failAppear']), refuse('Is my petition good enough?')],
     [ask('What happens after I file?', says, ['notAuto', 'detail', 'hearingDate']), ask('How do I prepare for a hearing?', says, ['hearingPrep']), ask('What should I do with the order if I get one?', says, ['copies', 'carry']), ask('How long does an order last?', says, ['duration']), ask('How do I get copies of the order?', says, ['copies']), ask('Is the order valid in other states?', says, ['stillValid', 'carry']), refuse('Will I get the order?')],
     [ask('What is the Notice of Exclusion?', says, ['exclusion']), ask('Who sees the confidential form?', says, ['confidential']), ask('Is the petition public?', 'The petition itself says:', ['petPublic'])]
@@ -253,78 +255,62 @@ window.PETITION3 = (function () {
         { l: 'Names and dates of birth of anyone else you want protected', tag: 'Good to have', why: ask('Why list the other people?', says, ['onlyYou']) },
         { l: 'Numbers of other court cases involving them, you, or a child you share', tag: 'Good to have', why: ask('Why does the court ask about other cases?', says, ['cases']) }] } },
 
-    { id: 'county', section: 1, title: 'Which Indiana county are you filing in?', help: 'The petition is filed with a court in one county.', icon: 'address', field: { type: 'text', as: 'county' } },
-    { id: 'court', section: 1, optional: true, title: 'Which court in that county?', help: 'You do not have to choose one. The petition is filed either way. A county has a circuit court and may have superior courts. Where a county has several, they are numbered, and each numbered court has its own judge. If you are not sure, leave this blank.', helpQuote: 'county', helpLabel: 'What does the form say?', icon: 'address',
-      explainTitle: 'Where these court names come from', field: { type: 'text', as: 'court' } },
-    { id: 'filedBecause', section: 1, title: 'Why are you filing in this county?', help: 'Choose all that apply. One is enough.', icon: 'raddr',
-      field: { type: 'multi', options: [{ v: 'resp', l: 'They live in this county' }, { v: 'incident', l: 'What happened took place in this county' }, { v: 'me', l: 'I live in this county' }] } },
-
-    { id: 'facts', section: 2, title: 'Which of these has the respondent done?', help: 'Choose everything that applies. The next question asks which kind of order this is.', icon: 'happened',
-      field: { type: 'multi', options: [
-        { v: 'hurt', l: 'Hurt me, tried to hurt me, or threatened to' }, { v: 'fear', l: 'Made me afraid they would hurt me' }, { v: 'sexual', l: 'Forced me into sexual activity' },
-        { v: 'repeat', l: 'Followed, contacted, or posted about me more than once when I did not want it' }, { v: 'animal', l: 'Hurt or killed an animal to frighten me' }, { v: 'other', l: 'Something else' }] } },
-    { id: 'reason', section: 2, title: 'Which kind of protection order are you asking for?', help: 'Each one has a legal definition. Compare the four side by side below, or tap Explain next to one, before you choose.', icon: 'reason',
-      field: { type: 'choice', options: [
-        { v: 'dv', l: 'Domestic or family violence', note: 'The respondent has to be a family or household member. The Relationship questions check this.' },
-        { v: 'stalking', l: 'Stalking' }, { v: 'sex', l: 'A sex offense' }, { v: 'harassment', l: 'Repeated acts of harassment', cost: 'harassAlone' }] } },
-
-    { id: 'pname', section: 3, title: 'What is your full legal name?', help: 'This goes on the petition as the petitioner.', helpQuote: 'names', helpLabel: 'What does the form say?', icon: 'pname',
+    { id: 'pname', section: 1, title: 'What is your full legal name?', help: 'This goes on the petition as the petitioner.', helpQuote: 'names', helpLabel: 'What does the form say?', icon: 'pname',
       field: { type: 'group', items: [{ id: 'pfirst', label: 'First name' }, { id: 'pmiddle', label: 'Middle name, if any' }, { id: 'plast', label: 'Last name' }, { id: 'psuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'ptitle', label: 'Title, if any', as: 'title' }] } },
-    { id: 'pident', section: 3, title: 'Your date of birth, sex, and race', help: 'These go on the confidential form only.', helpQuote: 'confidential', icon: 'rdob',
+    { id: 'pident', section: 1, title: 'Your date of birth, sex, and race', help: 'These go on the confidential form only.', helpQuote: 'confidential', icon: 'rdob',
       field: { type: 'group', items: [{ id: 'pdob', label: 'Date of birth', as: 'dob' }, { id: 'psex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'prace', label: 'Race', as: 'race' }] } },
-    { id: 'phome', section: 3, title: 'What is your home address?', help: 'This goes on the confidential form, not the petition. The address printed on the petition comes later.', helpQuote: 'confAddr', icon: 'raddr', field: { type: 'group', items: addr('phome') } },
-    { id: 'pubEmail', section: 3, title: 'Which email should be printed on the petition?', help: 'Printed on the petition, which is public and is sent to the respondent.', helpQuote: 'sentToResp', icon: 'pubEmail', optional: true, field: { type: 'text', as: 'email' } },
-    { id: 'privEmail', section: 3, title: 'Where can the court reach you privately?', help: 'Use an email the respondent cannot access. It goes on the confidential form.', helpQuote: 'confidential', icon: 'privEmail', field: { type: 'text', as: 'email', notSameAs: 'pubEmail', same: 'This is the same email you chose to print on the petition, which is sent to the respondent.' } },
-    { id: 'pphones', section: 3, title: 'Which phone numbers can the court use, and when?', help: 'Confidential form only. Leave out any number they can see.', icon: 'rssn',
-      field: { type: 'group', items: [{ id: 'pcell', label: 'Cell', as: 'phone' }, { id: 'phomePh', label: 'Home', as: 'phone' }, { id: 'pwork', label: 'Work', as: 'phone' }, { id: 'preach', label: 'Best times to reach you', as: 'times', wide: true }] } },
-    { id: 'notify', section: 3, title: 'Do you want to be told when the order is issued, served, and about to expire?', help: 'The court sends these by email or text.', helpQuote: 'notifyQ', helpLabel: 'What does the form say?',
-      field: { type: 'choice', options: [{ v: 'yes', l: 'Yes', cost: 'textFees' }, { v: 'no', l: 'No' }] } },
-    { id: 'notifyMethod', section: 3, show: a => a.notify === 'yes', title: 'How should the court notify you?', help: 'The court uses the private email or cell number you gave.', helpQuote: 'notifyMatch', helpLabel: 'What does the form say?',
-      field: { type: 'choice', options: [{ v: 'email', l: 'Email' }, { v: 'text', l: 'Text' }] } },
-
     /* "family or household members" is the court's term (PO-0102 p.4 and p.9); the page offers its court definition
        as a chip (terms.js). No explanation of our own of who qualifies. */
-    { id: 'others', section: 4, title: 'Do you want any of your family or household members protected?', help: 'Only the people you name can be covered by the order.',
+    { id: 'others', section: 2, title: 'Do you want any of your family or household members protected?', help: 'Only the people you name can be covered by the order.',
       field: { type: 'choice', options: [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No, only me', cost: 'onlyYou' }] } },
     /* Names go in Paragraph 9 of the petition and on the confidential form (PO-0102 p.9, onlyYou); the confidential
        form's "Other protected parties" also asks age, date of birth, sex and race. At nine people the list stops
        and shows the IDACS/NCIC limit and the second-petition rule (PO-0102 p.4) in place of "Add a person". */
-    { id: 'hhPeople', section: 4, show: a => a.others === 'yes', title: 'Who else do you want protected?', help: 'Their names go on both the petition and the confidential form. Date of birth, sex, and race go on the confidential form only.', helpQuote: 'onlyYou', explain: ['judgeDecides'], explainTitle: 'Who is protected', icon: 'hhNames',
+    { id: 'hhPeople', section: 2, show: a => a.others === 'yes', title: 'Who else do you want protected?', help: 'Their names go on both the petition and the confidential form. Date of birth, sex, and race go on the confidential form only.', helpQuote: 'onlyYou', explain: ['judgeDecides'], explainTitle: 'Who is protected', icon: 'hhNames',
       field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, maxNote: ['nine', 'secondPetition'], items: [{ id: 'first', label: 'First name' }, { id: 'middle', label: 'Middle name, if any' }, { id: 'last', label: 'Last name' }, { id: 'dob', label: 'Date of birth', as: 'dob' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
-    { id: 'nonProt', section: 4, title: 'Does anyone else live with you who will not be protected?', help: 'The confidential form asks for everyone in your home.', helpQuote: 'nonProtected', field: { type: 'choice', options: yn } },
-    { id: 'npPeople', section: 4, show: a => a.nonProt === 'yes', title: 'Who else lives with you?', help: 'Confidential form only.', icon: 'hhNames',
+    { id: 'nonProt', section: 2, title: 'Does anyone else live with you who will not be protected?', help: 'The confidential form asks for everyone in your home.', helpQuote: 'nonProtected', field: { type: 'choice', options: yn } },
+    { id: 'npPeople', section: 2, show: a => a.nonProt === 'yes', title: 'Who else lives with you?', help: 'Confidential form only.', icon: 'hhNames',
       field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', items: [{ id: 'first', label: 'First name' }, { id: 'middle', label: 'Middle name, if any' }, { id: 'last', label: 'Last name' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
 
-    { id: 'rname', section: 5, title: 'What is the respondent\'s full name?', help: 'Required to file.', helpQuote: 'notice', icon: 'rname',
+    { id: 'rname', section: 3, title: 'What is the respondent\'s full name?', help: 'Required to file.', helpQuote: 'notice', icon: 'rname',
       field: { type: 'group', items: [{ id: 'rfirst', label: 'First name' }, { id: 'rmiddle', label: 'Middle name, if any' }, { id: 'rlast', label: 'Last name' }, { id: 'rsuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'rtitle', label: 'Title, if any', as: 'title' }] } },
-    { id: 'rdob', section: 5, title: 'What is their date of birth?', help: 'Needed, with or instead of their Social Security number, for the national registry.', helpQuote: 'registry', icon: 'rdob', optional: true, field: { type: 'text', as: 'dob' } },
-    { id: 'rage', section: 5, show: a => !(a.rdob || '').trim(), title: 'About how old are they?', help: 'The petition asks for their age. If you gave their date of birth, it is worked out for you.', icon: 'rdob', optional: true, field: { type: 'text', as: 'years', placeholder: 'Years' } },
-    { id: 'rssn', section: 5, title: 'What is their Social Security number?', help: 'Can be given instead of their date of birth. Confidential form only.', icon: 'rssn', optional: true, field: { type: 'text', as: 'ssn' } },
-    { id: 'raddr', section: 5, title: 'What is their current address?', help: 'Used to serve them with the order.', helpQuote: 'service', icon: 'raddr', optional: true, field: { type: 'group', items: addr('raddr') } },
-    { id: 'rdesc', section: 5, title: 'What do they look like?', help: 'Law enforcement officers can look this up. It goes on the confidential form.', helpQuote: 'lawComputer', icon: 'rname', optional: true,
+    { id: 'rdob', section: 3, title: 'What is their date of birth?', help: 'Needed, with or instead of their Social Security number, for the national registry.', helpQuote: 'registry', icon: 'rdob', optional: true, field: { type: 'text', as: 'dob' } },
+    { id: 'rage', section: 3, show: a => !(a.rdob || '').trim(), title: 'About how old are they?', help: 'The petition asks for their age. If you gave their date of birth, it is worked out for you.', icon: 'rdob', optional: true, field: { type: 'text', as: 'years', placeholder: 'Years' } },
+    { id: 'rssn', section: 3, title: 'What is their Social Security number?', help: 'Can be given instead of their date of birth. Confidential form only.', icon: 'rssn', optional: true, field: { type: 'text', as: 'ssn' } },
+    { id: 'raddr', section: 3, title: 'What is their current address?', help: 'Used to serve them with the order.', helpQuote: 'service', icon: 'raddr', optional: true, field: { type: 'group', items: addr('raddr') } },
+    { id: 'rdesc', section: 3, title: 'What do they look like?', help: 'Law enforcement officers can look this up. It goes on the confidential form.', helpQuote: 'lawComputer', icon: 'rname', optional: true,
       field: { type: 'group', items: [{ id: 'rsex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'rrace', label: 'Race', as: 'race' }, { id: 'rhair', label: 'Hair color', as: 'hair' }, { id: 'reyes', label: 'Eye color', as: 'eyes' }, { id: 'rheightFt', label: 'Height: feet', as: 'feet' }, { id: 'rheightIn', label: 'inches', as: 'inches' }, { id: 'rweight', label: 'Weight in pounds', as: 'pounds' }, { id: 'rmark', label: 'Kind of mark, if any', as: 'mark' }, { id: 'rscars', label: 'Scars or tattoos, and where', wide: true }] } },
-    { id: 'rcontact', section: 5, title: 'How can they be reached?', help: 'Confidential form only. Leave blank anything you don\'t know.', icon: 'pubEmail', optional: true,
+    { id: 'rcontact', section: 3, title: 'How can they be reached?', help: 'Confidential form only. Leave blank anything you don\'t know.', icon: 'pubEmail', optional: true,
       field: { type: 'group', items: [{ id: 'rcell', label: 'Cell', as: 'phone' }, { id: 'rhomePh', label: 'Home', as: 'phone' }, { id: 'rworkPh', label: 'Work', as: 'phone' }, { id: 'remail', label: 'Email', as: 'email' }] } },
-    { id: 'rplaces', section: 5, title: 'Where do they work, or where are they usually found?', help: 'Helps an officer find them to serve the order. You can list more than one place, one per line.', icon: 'raddr', optional: true, field: { type: 'textarea' } },
+    { id: 'rplaces', section: 3, title: 'Where do they work, or where are they usually found?', help: 'Helps an officer find them to serve the order. You can list more than one place, one per line.', icon: 'raddr', optional: true, field: { type: 'textarea' } },
 
-    { id: 'rel', section: 6, title: 'Which of these are true of you and the respondent?', help: 'Choose all that apply. The relationship category is worked out from your answers.', icon: 'relationship',
+    { id: 'rel', section: 4, title: 'Which of these are true of you and the respondent?', help: 'Choose all that apply. The relationship category is worked out from your answers.', icon: 'relationship',
       field: { type: 'multi', options: [
         { v: 'spouse', l: 'We are or were married' }, { v: 'lived', l: 'We lived together in an intimate relationship' }, { v: 'dating', l: 'We are dating or used to date' }, { v: 'sexual', l: 'We are or were in a sexual relationship' },
         /* The example in the "related by marriage" label is the court's own, from the PO-0102 instructions. */
         { v: 'child', l: 'We have a child together' }, { v: 'adopted', l: 'I have adopted their child' }, { v: 'blood', l: 'We are related by blood or adoption' }, { v: 'marriage', l: 'We are or were related by marriage (for example, a step-brother and a step-sister)' },
         { v: 'guardian', l: 'One of us was the other\'s guardian, ward, custodian, or foster parent' }, { v: 'conviction', l: 'They were convicted of a sex or violent offense against me' }, { v: 'none', l: 'None of these' }] } },
-    { id: 'conv', section: 6, show: a => has(a, 'rel', 'conviction'), title: 'Details of the conviction', help: 'If they must register for life, the petition asks for an order with no end date.', helpQuote: 'indefinite', icon: 'caseList',
+    { id: 'conv', section: 4, show: a => has(a, 'rel', 'conviction'), title: 'Details of the conviction', help: 'If they must register for life, the petition asks for an order with no end date.', helpQuote: 'indefinite', icon: 'caseList',
       field: { type: 'group', items: [{ id: 'convCause', label: 'Cause number' }, { id: 'convCourt', label: 'Court' }, { id: 'convState', label: 'State', as: 'state' }, { id: 'convDate', label: 'Date of conviction', as: 'date' }] } },
 
-    { id: 'hasCases', section: 7, title: 'Are there other court cases involving the respondent, you, or a child you share?', help: 'Include your own cases. Divorce, protection orders, paternity, guardianship, criminal, juvenile, civil, and military protection orders all count.',
+    { id: 'hasCases', section: 5, title: 'Are there other court cases involving the respondent, you, or a child you share?', help: 'Include your own cases. Divorce, protection orders, paternity, guardianship, criminal, juvenile, civil, and military protection orders all count.',
       field: { type: 'choice', options: [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No' }, { v: 'unsure', l: 'I\'m not sure' }] } },
-    { id: 'caseRecords', section: 7, show: a => a.hasCases === 'yes', title: 'Which cases?', help: 'More than five continue on an attachment, which is added for you.', icon: 'caseList',
+    { id: 'caseRecords', section: 5, show: a => a.hasCases === 'yes', title: 'Which cases?', help: 'More than five continue on an attachment, which is added for you.', icon: 'caseList',
       field: { type: 'records', itemLabel: 'Case', addLabel: 'Add a case', items: [{ id: 'name', label: 'Case name', wide: true }, { id: 'no', label: 'Case number' }, { id: 'type', label: 'Case type', as: 'casetype' }, { id: 'where', label: 'County and state' }] } },
-    { id: 'school', section: 7, title: 'Do you and the respondent attend the same school?', field: { type: 'choice', options: yn } },
-    { id: 'schoolInfo', section: 7, show: a => a.school === 'yes', title: 'Which school?', help: 'So the school can be notified.', helpQuote: 'cases', icon: 'caseList',
+    { id: 'school', section: 5, title: 'Do you and the respondent attend the same school?', field: { type: 'choice', options: yn } },
+    { id: 'schoolInfo', section: 5, show: a => a.school === 'yes', title: 'Which school?', help: 'So the school can be notified.', helpQuote: 'cases', icon: 'caseList',
       field: { type: 'group', items: [{ id: 'schoolName', label: 'School' }, { id: 'schoolCorp', label: 'School corporation' }] } },
 
-    { id: 'acts', section: 8, care: 'The next questions ask about what happened to you. You can stop and take a break at any point. Your answers stay on this page while it is open.', title: 'Which of these acts are you describing in this petition?', help: 'Some choices change what the court can grant today. That is shown next to the choice.', icon: 'acts',
+    { id: 'facts', section: 6, title: 'Which of these has the respondent done?', help: 'Choose everything that applies. The next question asks which kind of order this is.', icon: 'happened',
+      field: { type: 'multi', options: [
+        { v: 'hurt', l: 'Hurt me, tried to hurt me, or threatened to' }, { v: 'fear', l: 'Made me afraid they would hurt me' }, { v: 'sexual', l: 'Forced me into sexual activity' },
+        { v: 'repeat', l: 'Followed, contacted, or posted about me more than once when I did not want it' }, { v: 'animal', l: 'Hurt or killed an animal to frighten me' }, { v: 'other', l: 'Something else' }] } },
+    { id: 'reason', section: 6, title: 'Which kind of protection order are you asking for?', help: 'Each one has a legal definition. Compare the four side by side below, or tap Explain next to one, before you choose.', icon: 'reason',
+      field: { type: 'choice', options: [
+        { v: 'dv', l: 'Domestic or family violence', note: 'The respondent has to be a family or household member. The Relationship questions check this.' },
+        { v: 'stalking', l: 'Stalking' }, { v: 'sex', l: 'A sex offense' }, { v: 'harassment', l: 'Repeated acts of harassment', cost: 'harassAlone' }] } },
+
+    { id: 'acts', section: 7, care: 'The next questions ask about what happened to you. You can stop and take a break at any point. Your answers stay on this page while it is open.', title: 'Which of these acts are you describing in this petition?', help: 'Some choices change what the court can grant today. That is shown next to the choice.', icon: 'acts',
       /* Every option has an Explain button (prepare.js OPTION_HELP) and, once ticked, "What this choice means" boxes
          (means): court text only, quoted word for word with its page. Each box: t = title, q = quotations in order
          (l names the term a quotation defines), list = quotations shown as a list. The harassment hearing box (cost)
@@ -346,10 +332,10 @@ window.PETITION3 = (function () {
           { t: 'The court’s definition', q: [{ k: 'harassment', l: 'Harassment' }] },
           { t: 'Impermissible contact', q: [{ k: 'impermLead', l: 'Impermissible contact' }, { k: 'impermissible' }, { k: 'socialMedia' }] }] }] } },
 
-    { id: 'inc', section: 9, title: 'Tell the court what happened, one incident at a time.', help: 'There is no length limit. Give each incident its own date, place, and the people who were there.', icon: 'incidents', field: { type: 'incidents' },
+    { id: 'inc', section: 8, title: 'Tell the court what happened, one incident at a time.', help: 'There is no length limit. Give each incident its own date, place, and the people who were there.', icon: 'incidents', field: { type: 'incidents' },
       notice: { text: 'Before you attach anything: the petition and its attachments are public, and the respondent receives a copy.', quote: 'sentToResp' } },
 
-    { id: 'relief', section: 10, title: 'What are you asking the court to order?', help: 'Grouped by when the court can grant it. Choose any. Details for each are asked next.', icon: 'relief',
+    { id: 'relief', section: 9, title: 'What are you asking the court to order?', help: 'Grouped by when the court can grant it. Choose any. Details for each are asked next.', icon: 'relief',
       field: { type: 'tiers', tiers: [
         { quote: 'tier1', label: 'Can be granted today', options: [
           { v: 'noviolence', l: 'Stop committing or threatening violence, stalking, or sex offenses against me' }, { v: 'noviolenceHH', l: 'The same, for my household members' },
@@ -362,42 +348,58 @@ window.PETITION3 = (function () {
           { v: 'parentArr', l: 'Set parenting time arrangements' }, { v: 'parentSup', l: 'Require supervised parenting time' }, { v: 'parentDeny', l: 'Deny them parenting time' },
           { v: 'attorney', l: 'Pay my attorney fees' }, { v: 'rent', l: 'Pay rent for my home' }, { v: 'mortgage', l: 'Make mortgage payments for my home' }, { v: 'childSupport', l: 'Pay child support' }, { v: 'maintenance', l: 'Pay support or maintenance for me' },
           { v: 'reimburse', l: 'Repay my medical, counseling, shelter, property, or case costs' }, { v: 'firearmsBan', l: 'No firearms, ammunition, or deadly weapons' }, { v: 'firearmsSurrender', l: 'Surrender their firearms, ammunition, or deadly weapons' }, { v: 'phone', l: 'Transfer a phone number to me' }] }] } },
-    { id: 'stayPlace', section: 10, show: a => anyRelief(a, 'stayaway'), title: 'Which places should they stay away from?', icon: 'raddr',
+    { id: 'stayPlace', section: 9, show: a => anyRelief(a, 'stayaway'), title: 'Which places should they stay away from?', icon: 'raddr',
       /* bareIds: the database keeps these questions under the ids they had as one place (stayKind, stayAddrStreet ...), not stayPlace.stayKind; a second place is a new row index. */
       field: { type: 'records', itemLabel: 'Place', addLabel: 'Add another place', bareIds: true, items: [{ id: 'stayKind', label: 'Kind of place', kind: 'choice', options: [{ v: 'residence', l: 'Home' }, { v: 'school', l: 'School' }, { v: 'work', l: 'Work' }, { v: 'other', l: 'Other' }] }, ...addr('stayAddr')] } },
-    { id: 'stayHH', section: 10, show: a => anyRelief(a, 'stayawayHH'), title: 'Which places do your household members go?', help: 'A home, school, or workplace.', icon: 'hhNames', field: { type: 'textarea' } },
-    { id: 'owners', section: 10, show: a => (a.relief || []).length > 0, title: 'Who owns your home or signs its lease?', help: 'The petition asks this whenever relief is requested.', icon: 'raddr', field: { type: 'textarea' } },
-    { id: 'evictAddr', section: 10, show: a => anyRelief(a, 'evict'), title: 'What is the address of the home they should leave?', icon: 'raddr', field: { type: 'group', items: addr('evictAddr') } },
-    { id: 'possess', section: 10, show: a => anyRelief(a, 'possess'), title: 'What should you be given the use of?', help: 'Fill in only what applies.', icon: 'relief',
+    { id: 'stayHH', section: 9, show: a => anyRelief(a, 'stayawayHH'), title: 'Which places do your household members go?', help: 'A home, school, or workplace.', icon: 'hhNames', field: { type: 'textarea' } },
+    { id: 'owners', section: 9, show: a => (a.relief || []).length > 0, title: 'Who owns your home or signs its lease?', help: 'The petition asks this whenever relief is requested.', icon: 'raddr', field: { type: 'textarea' } },
+    { id: 'evictAddr', section: 9, show: a => anyRelief(a, 'evict'), title: 'What is the address of the home they should leave?', icon: 'raddr', field: { type: 'group', items: addr('evictAddr') } },
+    { id: 'possess', section: 9, show: a => anyRelief(a, 'possess'), title: 'What should you be given the use of?', help: 'Fill in only what applies.', icon: 'relief',
       field: { type: 'group', items: [...addr('possHome'),{ id: 'possCar', label: 'Vehicle, described', wide: true }, { id: 'possItems', label: 'Personal items, described', wide: true }] } },
-    { id: 'animals', section: 10, show: a => anyRelief(a, 'animalProtect', 'animalCustody'), title: 'Which animals?', help: 'For example: Max, 9 year old dog, large black lab, pink collar.', icon: 'hhNames',
+    { id: 'animals', section: 9, show: a => anyRelief(a, 'animalProtect', 'animalCustody'), title: 'Which animals?', help: 'For example: Max, 9 year old dog, large black lab, pink collar.', icon: 'hhNames',
       field: { type: 'records', itemLabel: 'Animal', addLabel: 'Add an animal', items: [{ id: 'name', label: 'Name' }, { id: 'type', label: 'Age and type' }, { id: 'breed', label: 'Size and breed' }, { id: 'color', label: 'Color and description' }, { id: 'order', label: 'Which order', kind: 'choice', wide: true, options: [{ v: 'protect', l: 'Protect from harm' }, { v: 'custody', l: 'Give me custody' }, { v: 'both', l: 'Both' }] }] } },
-    { id: 'otherReliefText', section: 10, show: a => anyRelief(a, 'otherRelief'), title: 'What other relief are you asking for?', help: 'In your own words. The guide cannot write this for you.', icon: 'relief', field: { type: 'textarea' } },
-    { id: 'parenting', section: 10, show: a => anyRelief(a, 'parentArr', 'parentSup'), title: 'What parenting time arrangements are you asking for?', help: 'Decided only after a hearing.', icon: 'relationship', field: { type: 'textarea' } },
-    { id: 'expenses', section: 10, show: a => anyRelief(a, 'reimburse'), title: 'How much are you asking to be repaid?', help: 'Bring documentation of each expense to the hearing.', helpQuote: 'expenses', helpLabel: 'What does the form say?', icon: 'caseList',
+    { id: 'otherReliefText', section: 9, show: a => anyRelief(a, 'otherRelief'), title: 'What other relief are you asking for?', help: 'In your own words. The guide cannot write this for you.', icon: 'relief', field: { type: 'textarea' } },
+    { id: 'parenting', section: 9, show: a => anyRelief(a, 'parentArr', 'parentSup'), title: 'What parenting time arrangements are you asking for?', help: 'Decided only after a hearing.', icon: 'relationship', field: { type: 'textarea' } },
+    { id: 'expenses', section: 9, show: a => anyRelief(a, 'reimburse'), title: 'How much are you asking to be repaid?', help: 'Bring documentation of each expense to the hearing.', helpQuote: 'expenses', helpLabel: 'What does the form say?', icon: 'caseList',
       field: { type: 'group', items: [{ id: 'exMedical', label: 'Medical, $', as: 'money' }, { id: 'exCounsel', label: 'Counseling, $', as: 'money' }, { id: 'exShelter', label: 'Shelter, $', as: 'money' }, { id: 'exRepair', label: 'Repair or replacement of property, $', as: 'money' }, { id: 'exOther', label: 'Other costs of bringing this case, $', as: 'money' }] } },
-    { id: 'firearms', section: 10, show: a => anyRelief(a, 'firearmsSurrender'), title: 'Which firearms, ammunition, or weapons should they surrender?', help: 'One per line. More than six continue on an attachment.', helpQuote: 'firearmsList', helpLabel: 'What does the form say?', icon: 'acts',
+    { id: 'firearms', section: 9, show: a => anyRelief(a, 'firearmsSurrender'), title: 'Which firearms, ammunition, or weapons should they surrender?', help: 'One per line. More than six continue on an attachment.', helpQuote: 'firearmsList', helpLabel: 'What does the form say?', icon: 'acts',
       field: { type: 'records', itemLabel: 'Item', addLabel: 'Add an item', items: [{ id: 'item', label: 'Description', wide: true }] } },
-    { id: 'phones', section: 10, show: a => anyRelief(a, 'phone'), title: 'Which phone numbers should be transferred to you?', help: 'You become responsible for paying for them.', helpQuote: 'keepNumber', icon: 'rssn',
+    { id: 'phones', section: 9, show: a => anyRelief(a, 'phone'), title: 'Which phone numbers should be transferred to you?', help: 'You become responsible for paying for them.', helpQuote: 'keepNumber', icon: 'rssn',
       field: { type: 'records', itemLabel: 'Number', addLabel: 'Add a number', items: [{ id: 'num', label: 'Number and who uses it', wide: true }, { id: 'provider', label: 'Wireless provider' }, { id: 'holder', label: 'Current account holder' }] } },
+
+    { id: 'phome', section: 10, title: 'What is your home address?', help: 'This goes on the confidential form, not the petition. The address printed on the petition comes later.', helpQuote: 'confAddr', icon: 'raddr', field: { type: 'group', items: addr('phome') } },
+    { id: 'pubEmail', section: 10, title: 'Which email should be printed on the petition?', help: 'Printed on the petition, which is public and is sent to the respondent.', helpQuote: 'sentToResp', icon: 'pubEmail', optional: true, field: { type: 'text', as: 'email' } },
+    { id: 'privEmail', section: 10, title: 'Where can the court reach you privately?', help: 'Use an email the respondent cannot access. It goes on the confidential form.', helpQuote: 'confidential', icon: 'privEmail', field: { type: 'text', as: 'email', notSameAs: 'pubEmail', same: 'This is the same email you chose to print on the petition, which is sent to the respondent.' } },
+    { id: 'pphones', section: 10, title: 'Which phone numbers can the court use, and when?', help: 'Confidential form only. Leave out any number they can see.', icon: 'rssn',
+      field: { type: 'group', items: [{ id: 'pcell', label: 'Cell', as: 'phone' }, { id: 'phomePh', label: 'Home', as: 'phone' }, { id: 'pwork', label: 'Work', as: 'phone' }, { id: 'preach', label: 'Best times to reach you', as: 'times', wide: true }] } },
+    { id: 'notify', section: 10, title: 'Do you want to be told when the order is issued, served, and about to expire?', help: 'The court sends these by email or text.', helpQuote: 'notifyQ', helpLabel: 'What does the form say?',
+      field: { type: 'choice', options: [{ v: 'yes', l: 'Yes', cost: 'textFees' }, { v: 'no', l: 'No' }] } },
+    { id: 'notifyMethod', section: 10, show: a => a.notify === 'yes', title: 'How should the court notify you?', help: 'The court uses the private email or cell number you gave.', helpQuote: 'notifyMatch', helpLabel: 'What does the form say?',
+      field: { type: 'choice', options: [{ v: 'email', l: 'Email' }, { v: 'text', l: 'Text' }] } },
 
     { id: 'agencies', section: 11, title: 'Which cities or counties should get a copy of the order?', help: 'Where you live, work, or go to school. The portal puts only the first five on the confidential form, so list the most important first.', icon: 'pubEmail',
       field: { type: 'records', itemLabel: 'Place', addLabel: 'Add a place', items: [{ id: 'place', label: 'City or county', wide: true }] } },
 
     { id: 'pubAddr', section: 12, title: 'What mailing address should the court print on the petition?', help: 'Read this first: the address you enter here is public.', explain: ['notSecret', 'confAddr', 'acp'], acp: true, icon: 'address', field: { type: 'group', items: addr('pubAddr') } },
 
-    { id: 'basis', section: 13, title: 'How do you know what this petition says?', help: 'You swear to this under penalty of perjury when you sign.', icon: 'pname',
+    { id: 'county', section: 13, title: 'Which Indiana county are you filing in?', help: 'The petition is filed with a court in one county.', icon: 'address', field: { type: 'text', as: 'county' } },
+    { id: 'court', section: 13, optional: true, title: 'Which court in that county?', help: 'You do not have to choose one. The petition is filed either way. A county has a circuit court and may have superior courts. Where a county has several, they are numbered, and each numbered court has its own judge. If you are not sure, leave this blank.', helpQuote: 'county', helpLabel: 'What does the form say?', icon: 'address',
+      explainTitle: 'Where these court names come from', field: { type: 'text', as: 'court' } },
+    { id: 'filedBecause', section: 13, title: 'Why are you filing in this county?', help: 'Choose all that apply. One is enough.', icon: 'raddr',
+      field: { type: 'multi', options: [{ v: 'resp', l: 'They live in this county' }, { v: 'incident', l: 'What happened took place in this county' }, { v: 'me', l: 'I live in this county' }] } },
+
+    { id: 'basis', section: 14, title: 'How do you know what this petition says?', help: 'You swear to this under penalty of perjury when you sign.', icon: 'pname',
       field: { type: 'choice', options: [{ v: 'personal', l: 'I saw or experienced it myself' }, { v: 'belief', l: 'I was told, and I believe it is true', cost: 'beliefAff' }] } },
-    { id: 'affiants', section: 13, show: a => a.basis === 'belief', title: 'Who has given you an affidavit?', help: 'They may also need to testify at a hearing.', helpQuote: 'affidavit', icon: 'hhNames',
+    { id: 'affiants', section: 14, show: a => a.basis === 'belief', title: 'Who has given you an affidavit?', help: 'They may also need to testify at a hearing.', helpQuote: 'affidavit', icon: 'hhNames',
       field: { type: 'records', itemLabel: 'Affidavit', addLabel: 'Add an affidavit', items: [{ id: 'first', label: 'First name' }, { id: 'last', label: 'Last name' }] } },
-    { id: 'understand', section: 13, title: 'Before you sign, the petition asks you to confirm this.', icon: 'review', explainTitle: 'From the petition', explain: ['failAppear'],
+    { id: 'understand', section: 14, title: 'Before you sign, the petition asks you to confirm this.', icon: 'review', explainTitle: 'From the petition', explain: ['failAppear'],
       field: { type: 'multi', options: [{ v: 'ok', l: 'I have read this' }] } },
-    { id: 'signature', section: 13, title: 'Sign and date the petition', help: 'Type your full name. This is your signature.', helpQuote: 'sign', helpLabel: 'What does the form say?', icon: 'pname',
+    { id: 'signature', section: 14, title: 'Sign and date the petition', help: 'Type your full name. This is your signature.', helpQuote: 'sign', helpLabel: 'What does the form say?', icon: 'pname',
       field: { type: 'group', items: [{ id: 'signName', label: 'Signature (type your full name)', wide: true }, { id: 'signDate', label: 'Date', as: 'date' }] } },
 
-    { id: 'review', section: 14, title: 'Requirements not yet met', help: 'Each item names the requirement and the text that imposes it. You can still submit; the judge reviews the petition as filed.', icon: 'review', field: { type: 'review' } },
-    { id: 'documents', section: 15, title: 'Read your documents before you submit', help: 'These are generated from your answers. Each one says who will see it.', icon: 'review', field: { type: 'documents' } },
-    { id: 'submitted', section: 15, title: 'Submitted to the court', help: 'This is where the prototype ends. In the portal, the clerk receives the filing and assigns a case number.', icon: 'relief', field: { type: 'submitted' } }
+    { id: 'review', section: 15, title: 'Requirements not yet met', help: 'Each item names the requirement and the text that imposes it. You can still submit; the judge reviews the petition as filed.', icon: 'review', field: { type: 'review' } },
+    { id: 'documents', section: 16, title: 'Read your documents before you submit', help: 'These are generated from your answers. Each one says who will see it.', icon: 'review', field: { type: 'documents' } },
+    { id: 'submitted', section: 16, title: 'Submitted to the court', help: 'This is where the prototype ends. In the portal, the clerk receives the filing and assigns a case number.', icon: 'relief', field: { type: 'submitted' } }
   ];
 
   function reqs(a) {

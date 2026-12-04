@@ -347,5 +347,66 @@ pg2.a.stayPlace = [{}];
 pg2.go("review");
 check(pg2.text().indexOf("Which places should they stay away from?") >= 0, "an empty stay-away list is on the review page's blank list");
 
+/* ---- the order of the questions: six parts, the people and what happened first, where to file near the end ---- */
+eq(P.PHASES.map(function (p) { return p.name; }), ["The people", "What happened", "What you are asking for", "How the court reaches you", "Where you are filing", "Sign and review"], "the six parts, in order");
+eq(P.SECTIONS.length, 17, "seventeen sections");
+eq(P.SECTIONS.filter(function (n) { return n === "Protected person" || n === "Your contact details"; }), ["Protected person", "Your contact details"], "Protected person is split: who the petitioner is, and Your contact details");
+var ORDER = ("have pname pident others hhPeople nonProt npPeople rname rdob rage rssn raddr rdesc rcontact rplaces rel conv hasCases caseRecords school schoolInfo " +
+  "facts reason acts inc relief stayPlace stayHH owners evictAddr possess animals otherReliefText parenting expenses firearms phones " +
+  "phome pubEmail privEmail pphones notify notifyMethod agencies pubAddr county court filedBecause basis affiants understand signature review documents submitted").split(" ");
+eq(ids, ORDER, "the steps are in the order the magistrates' redesign asks for");
+var PARTS = [
+  "have pname pident others hhPeople nonProt npPeople rname rdob rage rssn raddr rdesc rcontact rplaces rel conv hasCases caseRecords school schoolInfo",
+  "facts reason acts inc",
+  "relief stayPlace stayHH owners evictAddr possess animals otherReliefText parenting expenses firearms phones",
+  "phome pubEmail privEmail pphones notify notifyMethod agencies pubAddr",
+  "county court filedBecause",
+  "basis affiants understand signature review documents submitted"];
+P.PHASES.forEach(function (ph, k) {
+  eq(P.STEPS.filter(function (s) { return ph.sections.indexOf(s.section) >= 0; }).map(function (s) { return s.id; }).join(" "), PARTS[k], "part " + (k + 1) + " (" + ph.name + ") holds these steps");
+});
+eq([].concat.apply([], P.PHASES.map(function (p) { return p.sections; })), P.SECTIONS.map(function (n, i) { return i; }), "every section is in exactly one part, in order");
+eq(P.STEPS.filter(function (s) { return s.section === P.SECTIONS.indexOf("Your contact details"); }).map(function (s) { return s.id; }), ["phome", "pubEmail", "privEmail", "pphones", "notify", "notifyMethod"], "Your contact details holds the six ways to reach the petitioner");
+eq(P.STEPS.filter(function (s) { return s.section === P.SECTIONS.indexOf("Protected person"); }).map(function (s) { return s.id; }), ["pname", "pident"], "Protected person keeps the petitioner's name and identity");
+var pos = function (id) { return ids.indexOf(id); };
+[["rage", "rdob"], ["notifyMethod", "notify"], ["hhPeople", "others"], ["npPeople", "nonProt"], ["conv", "rel"], ["caseRecords", "hasCases"], ["schoolInfo", "school"],
+  ["reason", "facts"], ["reason", "rel"], ["court", "county"], ["affiants", "basis"], ["stayHH", "hhPeople"],
+  ["stayPlace", "relief"], ["stayHH", "relief"], ["owners", "relief"], ["evictAddr", "relief"], ["possess", "relief"], ["animals", "relief"], ["otherReliefText", "relief"], ["parenting", "relief"], ["expenses", "relief"], ["firearms", "relief"], ["phones", "relief"]
+].forEach(function (p) { check(pos(p[0]) > pos(p[1]) && pos(p[1]) >= 0, p[0] + " comes after " + p[1]); });
+/* Which answer belongs to which step: a step's own id, and each box of a group. */
+var OWNER = {};
+P.STEPS.forEach(function (s, i) { OWNER[s.id] = i; (s.field.items || []).forEach(function (it) { if (s.field.type === "group") OWNER[it.id] = i; }); });
+/* Each step's show() is called with answers that record what it reads. None may read the answer of a step after it. */
+P.STEPS.forEach(function (s, i) {
+  if (!s.show) return;
+  var read = [], proxy = new Proxy({}, { get: function (t, k) { if (typeof k === "string") read.push(k); return undefined; } });
+  s.show(proxy);
+  check(read.length > 0, s.id + ": its show() reads at least one answer (so this check can see it)");
+  read.forEach(function (k) { check(OWNER[k] !== undefined && OWNER[k] < i, s.id + ": show() reads " + k + ", the answer of a step before it"); });
+});
+/* reqs() is one function for every step, so each add('step', ...) statement is read from its source: the answers named on that
+   statement's line (a.x, t('x'), hasA('x', ...), filledRecs('x')) and the variables built from answers (reason, hh, hhNamed, hhRelief, rel, inc, filled). */
+var VARS = { reason: ["reason"], hh: ["hhPeople"], hhNamed: ["others", "hhPeople"], hhRelief: ["relief"], rel: ["rel"], inc: ["inc"], filled: ["inc"] };
+var later = [], seenAdds = 0;
+body.split("\n").forEach(function (line) {
+  var tgt = /\badd\('(\w+)'/.exec(line); if (!tgt) return;
+  seenAdds++;
+  var keys = [], m, re;
+  [/\bt\('(\w+)'\)/g, /\bhasA\('(\w+)'/g, /\bfilledRecs\('(\w+)'\)/g, /'(ex[A-Z]\w+)'/g].forEach(function (r) { while ((m = r.exec(line))) keys.push(m[1]); });
+  var bare = line.replace(/'(?:[^'\\]|\\.)*'/g, "''");
+  re = /\ba\.(\w+)/g; while ((m = re.exec(bare))) keys.push(m[1]);
+  re = /(?:^|[^.\w'])(reason|hh|hhNamed|hhRelief|rel|inc|filled)\b/g; while ((m = re.exec(bare))) keys = keys.concat(VARS[m[1]]);
+  keys.forEach(function (k) { check(OWNER[k] !== undefined || k === "inc" || k === "relief" || k === "rel", "requirement on " + tgt[1] + " reads " + k + ", an answer the petition holds"); });
+  keys.forEach(function (k) { var o = k === "inc" ? pos("inc") : OWNER[k] !== undefined ? OWNER[k] : pos(k); if (o > pos(tgt[1]) && later.indexOf(tgt[1] + "<-" + k) < 0) later.push(tgt[1] + "<-" + k); });
+});
+check(seenAdds >= 35, "the requirement check read " + seenAdds + " add() statements from reqs()");
+/* One requirement reads a later answer, on purpose and known: the one on Relationship that says domestic or family violence needs a qualifying
+   relationship reads the kind of order chosen, which now comes after Relationship. At that step it does not fire (no kind chosen yet); on the review it does.
+   If this list changes, a requirement now reads an answer the filer has not given yet, and that is a decision, not an accident. */
+eq(later, ["rel<-reason"], "the only requirement that reads an answer from a later step");
+P.STEPS.forEach(function (s) { /* the text of a requirement that points back must point at a step that is still before it */
+  if (s.id === "reason") check(pos("facts") === pos("reason") - 1, "the previous question the kind-of-order messages point at (facts) is the step just before reason");
+});
+
 console.log((fails ? "FAIL  " : "ok    ") + fails + " failing check(s), " + passed + " passing");
 process.exit(fails ? 1 : 0);

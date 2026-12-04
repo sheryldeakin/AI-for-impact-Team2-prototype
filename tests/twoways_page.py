@@ -32,6 +32,21 @@ def check(cond, good, bad):
         faults.append(bad)
 
 
+def get_past(pg):
+    """Get past any question the way the other page tests do: Next, else skip, else tick the first choice, else type into the first box.
+    The county is now the last part but one, so the walk to it passes the people and what happened first."""
+    skip = pg.locator("#prep-root [data-nav='skip']")
+    if pg.locator(NEXT).is_enabled():
+        pg.locator(NEXT).click()
+    elif skip.count():
+        skip.click()
+    elif pg.locator("#prep-root input[data-pick]").count():
+        pg.locator("#prep-root input[data-pick]").first.check()
+    else:
+        pg.locator("#prep-root textarea, #prep-root input[type=text]").first.fill("x")
+    pg.wait_for_timeout(50)
+
+
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME)
     pg = b.new_page(viewport={"width": 1400, "height": 1000})
@@ -40,10 +55,10 @@ with sync_playwright() as p:
     pg.goto(PAGE)
     pg.wait_for_timeout(500)
     pg.locator(NEXT).click()
-    for _ in range(4):
+    for _ in range(120):
         if "Which Indiana county" in pg.locator("#st-t").inner_text():
             break
-        pg.locator(NEXT).click()
+        get_past(pg)
 
     # the switch itself
     sw = pg.locator(".navrow .words")
@@ -138,21 +153,14 @@ with sync_playwright() as p:
     pg.set_viewport_size({"width": 1400, "height": 1000})
     pg.goto(PAGE)
     pg.wait_for_timeout(400)
-    for _ in range(10):
+    for _ in range(120):  # the kind of order now comes after the people, so it is further in than it was
         if pg.locator("#prep-root details.compare").count():
             break
         if pg.locator(COUNTY).count():
             pg.fill(COUNTY, "Allen")
             pg.keyboard.press("Tab")
-        # get past any question the way the other page tests do: Next, else skip, else tick the first choice
-        skip = pg.locator("#prep-root [data-nav='skip']")
-        if pg.locator(NEXT).is_enabled():
-            pg.locator(NEXT).click()
-        elif skip.count():
-            skip.click()
-        else:
-            pg.locator("#prep-root input[data-pick]").first.check()
-        pg.wait_for_timeout(150)
+        get_past(pg)
+        pg.wait_for_timeout(100)
     cmp_box = pg.locator("#prep-root details.compare")
     if cmp_box.count():
         cmp_box.locator("summary").click()

@@ -243,8 +243,11 @@ async function saveUsabilityRun(completed) {
     return;
   }
 
+  /* metrics.js keeps its time per part (0 to 5), so the step's section is turned into the part that holds it. */
+  var partIndex = 0;
+  PET.PHASES.forEach(function (ph, k) { if (ph.sections.indexOf(currentStep.section) >= 0) partIndex = k; });
   metrics.part(
-    currentStep.section,
+    partIndex,
     currentStep.id
   );
 }

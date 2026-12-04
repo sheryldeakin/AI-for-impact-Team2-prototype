@@ -65,7 +65,7 @@ def main():
         pg.locator("#si-go").click()
         shot("s-ready")
         pg.locator(nxt).click()
-        for _ in range(12):
+        for _ in range(60):  # the kind of order comes after the people since the 4 December 2026 reorder
             if "kind of protection order" in title():
                 break
             step()

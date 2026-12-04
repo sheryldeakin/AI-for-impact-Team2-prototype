@@ -59,20 +59,20 @@
   ],
   "started": 187,
   "stopped": [
-    ["Getting started", 4],
-    ["About you", 3],
-    ["The other person", 17],
+    ["The people", 17],
     ["What happened", 21],
-    ["Contact and signing", 5],
-    ["Review and file", 9]
+    ["What you are asking for", 3],
+    ["How the court reaches you", 5],
+    ["Where you are filing", 4],
+    ["Sign and review", 9]
   ],
   "partMinutes": [
-    ["Getting started", 2],
-    ["About you", 4],
-    ["The other person", 9],
+    ["The people", 9],
     ["What happened", 14],
-    ["Contact and signing", 3],
-    ["Review and file", 5]
+    ["What you are asking for", 4],
+    ["How the court reaches you", 3],
+    ["Where you are filing", 2],
+    ["Sign and review", 5]
   ],
   "missing": [
     ["The other person's date of birth", 23],

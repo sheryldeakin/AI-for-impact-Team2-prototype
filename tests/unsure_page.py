@@ -72,6 +72,11 @@ with sync_playwright() as p:
     check(pg.locator("#prep-root [data-unsure]").count() == 0, "the opening page has no not-sure tick", "the opening page shows a not-sure tick")
     pg.locator(NEXT).click()
 
+    # Left blank: an optional question skipped with nothing said. Since the magistrates' redesign (4 December 2026) the
+    # public email comes before the county, so it is walked to first.
+    go_to(pg, "Which email should be printed")
+    pg.locator("#prep-root [data-nav='skip']").click()
+
     # Not sure: an answered question, ticked.
     go_to(pg, "Which Indiana county")
     pg.fill("#prep-root input[data-as='county']", "Allen")
@@ -91,10 +96,6 @@ with sync_playwright() as p:
     both = pg.locator("#prep-root [data-nav='skip']").count() == 1 and pg.locator("#prep-root [data-nav='unknown']").count() == 1
     check(both, "an optional question offers both Skip for now and I don't know yet", "an optional question does not offer both ways out")
     pg.locator("#prep-root [data-nav='unknown']").click()
-
-    # Left blank: an optional question skipped with nothing said.
-    go_to(pg, "Which email should be printed")
-    pg.locator("#prep-root [data-nav='skip']").click()
 
     if go_to(pg, "Requirements not yet met"):
         check(pg.locator("#prep-root [data-unsure]").count() == 0, "the review page has no not-sure tick", "the review page shows a not-sure tick")

@@ -50,8 +50,15 @@ def advance(pg):
     pg.locator(NEXT).click()
 
 
+def restart(pg):
+    """Back to the first question: the petition now asks the people and what happened first and the county last, so a
+    question the walk has already passed is reached again from the start."""
+    pg.locator("[data-restart]").click()
+    pg.locator(NEXT).click()
+
+
 def go_to(pg, words):
-    for _ in range(40):
+    for _ in range(90):
         if words in title(pg):
             return True
         advance(pg)
@@ -107,6 +114,7 @@ with sync_playwright() as p:
 
     # The home address is five answers: the State box offers the state list, a short ZIP code gets a note and never blocks.
     # The respondent's acts are asked in the filer's own voice, like the later list of acts.
+    restart(pg)
     if go_to(pg, "Which of these has the respondent done"):
         labels = pg.locator("#prep-root .card.step label").all_inner_texts()
         joined = " | ".join(labels)
@@ -171,6 +179,7 @@ with sync_playwright() as p:
         check(answers == 0, "no field of a known kind lets the browser offer saved answers", "%s fields let the browser offer saved answers" % answers)
 
     # Where the respondent can be found: one multi-line box that says more than one place can be listed.
+    restart(pg)
     if go_to(pg, "Where do they work"):
         rp = pg.locator("#prep-root textarea[data-f='rplaces']")
         check(rp.count() == 1, "the usual places question is a multi-line box", "the usual places question is not a textarea")
