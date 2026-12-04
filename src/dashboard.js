@@ -298,15 +298,32 @@
       var m = o.metrics.snapshot();
       var parts = PARTS.map(function (p, k) { return [p.name, m.partSeconds[k]]; });
       // Usability testing: starting and stopping sections
-      var startRows = m.startParts.map(function (r) {
-        return [PARTS[Number(r[0])].name, r[1]];
-      });
-      
-      var stopRows = m.stopParts.map(function (r) {
-        return [PARTS[Number(r[0])].name, r[1]];
-      });
-      
-      var any = m.sent || m.totalSeconds || m.help ||
+      // Convert petition step IDs into readable page names.
+      function usabilityPageName(id) {
+  var steps = window.PETITION3.STEPS;
+
+  var step = steps.find(function (s) {
+    return s.id === id;
+  });
+
+  if (step) return step.title || step.id;
+
+  if (/^[0-5]$/.test(id) && PARTS[Number(id)]) {
+    return PARTS[Number(id)].name;
+  }
+
+  return String(id);
+}
+
+var startRows = m.startParts.map(function (r) {
+  return [usabilityPageName(r[0]), r[1]];
+});
+
+var stopRows = m.stopParts.map(function (r) {
+  return [usabilityPageName(r[0]), r[1]];
+});
+
+var any = m.sent || m.totalSeconds || m.help ||
           m.back || m.unknownTotal || m.formsStarted;
       return '<p class="dz-banner"><span class="dz-tag live">Counted here</span> Counted in this browser tab since it was opened, and gone when it closes. Only counts are kept: no answer, name or typed text reaches this page.</p>' +
         (any ? "" : empty("Nothing has been counted yet.", "Log out, sign in as the demo petitioner, answer a few questions and send the petition, then come back.")) +
@@ -329,11 +346,11 @@
         tile("times Back was pressed", String(m.back)) +
         "</div>" +
         '<div class="dz-grid two even">' +
-        card("Where users start", "Starting section of each petition attempt",
+        card("Where users start", "Starting page of each petition attempt",
           ranked(startRows, "attempts") ||
           empty("No attempts started yet.", "It fills when a demo petitioner begins.")) +
           
-        card("Where users stop", "Last section reached before an incomplete attempt ends",
+        card("Where users stop", "Last page reached before an incomplete attempt ends",
           ranked(stopRows, "attempts") ||
           empty("No incomplete attempts yet.", "It fills when a petitioner restarts or logs out before submitting.")) +
         card("Time spent on each part", "Each column is one part of the petition", m.totalSeconds ? columns(parts, mins) : empty("No time on the petition yet.", "It fills as the demo petitioner answers questions.")) +

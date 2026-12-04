@@ -241,6 +241,44 @@ test("UT10 - Reset clears testing statistics", function () {
   assert.strictEqual(result.incompleteForms, 0);
 });
 
+
+// UT11: Actual petition page identifiers
+test("UT11 - Page-level usability tracking", function () {
+  const s = setup();
+
+  s.metrics.part(0, "county");
+  s.advance(2000);
+
+  s.metrics.part(3, "inc");
+  s.advance(3000);
+
+  const run = s.metrics.currentRun();
+
+  assert.strictEqual(run.first_step_id, "county");
+  assert.strictEqual(run.last_step_id, "inc");
+  assert.strictEqual(run.seconds_spent, 5);
+
+  s.metrics.stopForm();
+
+  const result = s.metrics.snapshot();
+
+  assert.deepStrictEqual(
+    result.startParts, [["county", 1]]
+  );
+
+  assert.deepStrictEqual(
+    result.stopParts, [["inc", 1]]
+  );
+
+  assert.strictEqual(
+    result.incompleteForms, 1
+  );
+
+  assert.strictEqual(
+    s.metrics.currentRun(), null
+  );
+});
+
 // Final testing report
 console.log("\n==============================");
 console.log("USABILITY ANALYTICS TEST REPORT");

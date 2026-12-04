@@ -47,7 +47,7 @@ with sync_playwright() as p:
     page = browser.new_page()
     page.set_default_timeout(10000)
 
-    page.goto(PAGE + "?controls=1")
+    page.goto(PAGE + "?controls=1&source=automated")
 
     descriptions = 0
     start = time.monotonic()
@@ -97,9 +97,40 @@ with sync_playwright() as p:
 
         next_button.click()
 
-    page.locator(
-        "#prep-root [data-nav='submit']"
-    ).click()
+    with page.expect_response(
+        lambda response:
+            "/rpc/record_usability_run" in response.url
+            and response.request.method == "POST",
+        timeout=30000
+    ) as database_response:
+
+        page.locator(
+            "#prep-root [data-nav='submit']"
+        ).click()
+
+    response = database_response.value
+
+    assert response.ok, (
+        "Supabase rejected completed run: "
+        + response.text()
+    )
+
+    payload = response.request.post_data_json
+
+    assert payload["completed"] is True
+    assert payload["last_step_id"] == "submitted"
+    assert payload["source"] == "automated"
+
+    assert payload["incident_count"] == 1
+    assert payload["incident_words"] == WORDS
+    assert payload["incident_chars"] == CHARS
+
+    assert isinstance(payload["first_step_id"], str)
+    assert not payload["first_step_id"].isdigit()
+    assert payload["seconds_spent"] >= 0
+
+    print("PASS: Completed run saved to Supabase")
+    print("Completed run statistics:", payload)
 
     elapsed = round(time.monotonic() - start)
 
@@ -138,7 +169,7 @@ with sync_playwright() as p:
     # TEST 2: Incomplete petition attempt
     page = browser.new_page()
     page.set_default_timeout(10000)
-    page.goto(PAGE)
+    page.goto(PAGE + "?source=automated")
 
     page.locator("[data-signin='filer']").first.click()
     page.locator("#si-go").click()
@@ -147,7 +178,37 @@ with sync_playwright() as p:
         "#prep-root [data-nav='next']"
     ).click()
 
-    page.locator("#logout").click()
+    with page.expect_response(
+        lambda response:
+            "/rpc/record_usability_run" in response.url
+            and response.request.method == "POST",
+        timeout=30000
+    ) as database_response:
+
+        page.locator("#logout").click()
+
+    response = database_response.value
+
+    assert response.ok, (
+        "Supabase rejected incomplete run: "
+        + response.text()
+    )
+
+    payload = response.request.post_data_json
+
+    assert payload["completed"] is False
+    assert payload["source"] == "automated"
+
+    assert isinstance(payload["first_step_id"], str)
+    assert isinstance(payload["last_step_id"], str)
+
+    assert not payload["first_step_id"].isdigit()
+    assert not payload["last_step_id"].isdigit()
+    assert payload["last_step_id"] != "submitted"
+    assert payload["seconds_spent"] >= 0
+
+    print("PASS: Incomplete run saved to Supabase")
+    print("Incomplete run statistics:", payload)
 
     page.locator("[data-enter='clerk']:visible").first.click()
     page.locator("#si-go").click()
