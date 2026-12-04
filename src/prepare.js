@@ -105,7 +105,7 @@
     function compareHtml(s) {
       var C = P.COMPARE, label = {};
       s.field.options.forEach(function (o) { label[o.v] = o.l; });
-      function quotes(keys) { return (keys || []).map(function (k) { return '<span class="cmp-q">“' + esc(P.QUOTES[k].text) + '”<span class="ql-c">' + cite(k) + "</span></span>"; }).join(""); }
+      function quotes(keys) { return (keys || []).map(function (k) { return '<span class="cmp-q">' + two(k, "<span>“" + esc(P.QUOTES[k].text) + "”</span>") + '<span class="ql-c">' + cite(k) + "</span></span>"; }).join(""); }
       function crimes(keys) { return quoteList(keys, "cmp-list"); }
       var head = '<tr><th scope="col"><span class="sr">Question</span></th>' + C.types.map(function (t) { return '<th scope="col">' + esc(label[t.v]) + "</th>"; }).join("") + "</tr>";
       var body = C.rows.map(function (r) {
@@ -132,7 +132,9 @@
     function meansHtml(list) {
       return '<div class="means-set">' + list.map(function (b) {
         return '<div class="cost means"><span class="ql-t">' + esc(b.t) + "</span>" + b.q.map(function (it) {
-          return (it.l ? '<span class="m-l">' + esc(it.l) + "</span>" : "") + '<span class="m-q">“' + TERMS.mark(P.QUOTES[it.k].text, esc, termSeen) + '”</span><span class="ql-c">' + cite(it.k) + "</span>";
+          /* Both wordings, where a simpler one exists; the switch in the section bar shows one (twoways.js). */
+          var m = root.TWOWAYS ? root.TWOWAYS.marked(it.k, P.QUOTES[it.k].text, termSeen, function (t, seen) { return TERMS.mark(t, esc, seen); }) : { exact: TERMS.mark(P.QUOTES[it.k].text, esc, termSeen), plain: "" };
+          return (it.l ? '<span class="m-l">' + esc(it.l) + "</span>" : "") + two(it.k, '<span class="m-q">“' + m.exact + "”</span>", m.plain ? '<span class="m-q">' + m.plain + "</span>" : "") + '<span class="ql-c">' + cite(it.k) + "</span>";
         }).join("") + (b.list ? quoteList(b.list, "m-list") : "") + "</div>";
       }).join("") + "</div>";
     }

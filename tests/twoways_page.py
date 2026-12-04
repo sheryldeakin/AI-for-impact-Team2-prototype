@@ -134,6 +134,36 @@ with sync_playwright() as p:
     check(over == 0 and side <= 1, "at a phone's width the quotations stay on the screen and the page does not scroll sideways", "%d parts of a quotation run past a phone's width; the page is %d pixels too wide" % (over, side))
     reach = pg.evaluate("(() => { const n = document.querySelector('.navrow'), w = document.querySelector('.words'); n.scrollLeft = n.scrollWidth; const r = w.getBoundingClientRect(); return r.width > 0 && r.right <= window.innerWidth + 1; })()")
     check(reach, "at a phone's width the switch can be reached in the section bar", "at a phone's width the switch cannot be brought onto the screen")
+    # The boxes added on 3 December (the four kinds of order side by side) follow the switch too.
+    pg.set_viewport_size({"width": 1400, "height": 1000})
+    pg.goto(PAGE)
+    pg.wait_for_timeout(400)
+    for _ in range(10):
+        if pg.locator("#prep-root details.compare").count():
+            break
+        if pg.locator(COUNTY).count():
+            pg.fill(COUNTY, "Allen")
+            pg.keyboard.press("Tab")
+        # get past any question the way the other page tests do: Next, else skip, else tick the first choice
+        skip = pg.locator("#prep-root [data-nav='skip']")
+        if pg.locator(NEXT).is_enabled():
+            pg.locator(NEXT).click()
+        elif skip.count():
+            skip.click()
+        else:
+            pg.locator("#prep-root input[data-pick]").first.check()
+        pg.wait_for_timeout(150)
+    cmp_box = pg.locator("#prep-root details.compare")
+    if cmp_box.count():
+        cmp_box.locator("summary").click()
+        pg.wait_for_timeout(150)
+        inside = "Array.from(document.querySelectorAll('#prep-root details.compare [data-tw]')).map(b => Array.from(b.querySelectorAll('[data-twpane]')).filter(p => p.getBoundingClientRect().height > 0).map(p => p.getAttribute('data-twpane')).join('+'))"
+        first = pg.evaluate(inside)
+        pg.locator(EXACT).click()
+        second = pg.evaluate(inside)
+        check(len(first) > 0 and all(s == "plain" for s in first) and all(s == "exact" for s in second), "the side-by-side table of orders follows the switch (%d quotations with a simpler version)" % len(first), "the side-by-side table does not follow the switch: %s then %s" % (first, second))
+    else:
+        check(False, "", "never reached the question with the side-by-side table of orders")
     check(not errors, "no script errors", "script errors: " + "; ".join(errors[:3]))
     b.close()
 

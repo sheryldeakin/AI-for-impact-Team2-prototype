@@ -41,7 +41,10 @@ def metric(page, label):
 
 with sync_playwright() as p:
 
-    browser = p.chromium.launch(headless=True)
+    # The installed Chrome, as the other page tests use, so this runs without Playwright's own browser download.
+    # A path given on the command line replaces it.
+    import sys
+    browser = p.chromium.launch(headless=True, executable_path=sys.argv[1] if len(sys.argv) > 1 else "C:/Program Files/Google/Chrome/Application/chrome.exe")
 
     # TEST 1: Complete a fictional petition
     page = browser.new_page()

@@ -31,6 +31,8 @@ steps += [
     ("database sample filings match db/samples/", ["node", os.path.join(ROOT, "tools", "make_samples.js"), "--check"]),
     ("database: nothing typed reaches the statistics, fewer than 10, hidden-name examples, confidential tables, access rules, sample filings", ["node", os.path.join(HERE, "test_db.js")]),
     ("page results sent to the database: one word per page, nothing typed, off unless switched on, failures reported", ["node", os.path.join(HERE, "test_results.js")]),
+    # tests/usability_page.py is left out on purpose: it saves two runs to the real database each time it is run.
+    ("usability runs: what a run records, averages, nothing typed", ["node", os.path.join(HERE, "test_usability.js")]),
     ("smoke: every stage, every step, no overflow, no errors", [sys.executable, "-I", os.path.join(HERE, "smoke_page.py")]),
     ("flow: intake, return, fix, accept, court events", [sys.executable, "-I", os.path.join(HERE, "flow_page.py")]),
     ("petition: gating, skip, review, rail, start over", [sys.executable, "-I", os.path.join(HERE, "prepare_page.py")]),
