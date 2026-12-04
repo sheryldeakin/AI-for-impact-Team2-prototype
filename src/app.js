@@ -155,6 +155,20 @@
   function chips(list) {
     return '<div class="chips">' + list.map(function (a) { return '<button class="chip" type="button" data-ask="' + esc(a.id) + '">' + esc(a.q) + "</button>"; }).join("") + "</div>";
   }
+  /* A typed question the router matched to a stored one worded differently: name the stored
+     question above the answer, so a wrong match shows. A tapped question is its own stored
+     question and gets no line. */
+  function answering(en) {
+    if (!en.entry || GUIDE.normalize(en.q) === GUIDE.normalize(en.entry.q)) return "";
+    return '<span class="answering">Answering: <b>' + esc(en.entry.q) + "</b></span>";
+  }
+  /* A typed question near more than one stored question, or not near enough to one: the guide
+     does not pick. It offers them, and "None of these" leads to the people who can answer. */
+  var NEAR = "I’m not sure which question you mean. These are the closest ones I can answer:";
+  function nearChips(list) {
+    return '<div class="chips">' + list.map(function (a) { return '<button class="chip" type="button" data-ask="' + esc(a.id) + '">' + esc(a.q) + "</button>"; }).join("") +
+      '<button class="chip chip-none" type="button" data-none="1">None of these</button></div>';
+  }
   function offered() { var sc = scope(); return CAT.filter(function (e) { return e.scope === sc; }); }
 
   function drawLog() {
@@ -172,7 +186,8 @@
       if (en.pending) { h += '<div class="msg"><div class="ava" aria-hidden="true">?</div><div class="dots" role="status" aria-label="Looking it up"><span></span><span></span><span></span></div></div>'; return; }
       if (en.kind === "row") h += bubble(rowAnswer(en));
       else if (en.kind === "quote") h += bubble("<span>The form says:</span>" + cards(["P:" + en.key]));
-      else if (en.kind === "answer") h += bubble(entryAnswer(en.entry));
+      else if (en.kind === "answer") h += bubble(answering(en) + entryAnswer(en.entry));
+      else if (en.kind === "suggest") h += bubble("<span>" + NEAR + "</span>" + nearChips(en.entries));
       else if (en.kind === "more") h += bubble("<span>More from the documents:</span>" + restOf(en.ids, en.shown).map(function (r) { return quoteCard(r.id, r.text); }).join(""));
       else if (en.kind === "limits") h += bubble("<span>What this source does not say:</span>" + limitLines(en.ids).map(function (l) { return "<span>" + esc(l) + "</span>"; }).join(""));
       else if (en.kind === "nosource") h += bubble('<span class="flag">No published document we hold explains this</span><span>' + esc(smart(NONE[en.entry.none] || "The passages we hold set no time for this.")) + "</span><span>Your county clerk’s office can tell you where your filing is.</span>");
@@ -204,8 +219,12 @@
   function sendTyped() {
     var t = draft.value.trim(); if (!t) return; draft.value = "";
     var r = GUIDE.route(t, CAT, { scope: scope() });
-    if (r.kind === "none") { var tm = TERMS.typed(t); if (tm) { askTerm(tm); return; } }
-    push({ q: t, kind: r.kind, entry: r.entry });
+    /* "What does hearing mean?" names one defined word: its definition (or the plain statement
+       that the documents have none) beats any stored question that merely mentions hearings.
+       A refusal, or a stored question typed exactly, still comes first. */
+    var exact = r.entry && GUIDE.normalize(r.entry.q) === GUIDE.normalize(t);
+    if (r.kind !== "refusal" && !exact) { var tm = TERMS.typed(t); if (tm) { askTerm(tm); return; } }
+    push({ q: t, kind: r.kind, entry: r.entry, entries: r.entries });
   }
   document.getElementById("sendbtn").addEventListener("click", sendTyped);
   draft.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sendTyped(); } });
@@ -221,7 +240,8 @@
       return;
     }
     var c = e.target.closest("[data-ask]");
-    if (c) { var en = CAT.filter(function (x) { return x.id === c.dataset.ask; })[0]; if (en) push({ q: en.q, kind: kindOf(en), entry: en }); }
+    if (c) { var en = CAT.filter(function (x) { return x.id === c.dataset.ask; })[0]; if (en) push({ q: en.q, kind: kindOf(en), entry: en }); return; }
+    if (e.target.closest("[data-none]")) push({ q: "None of these", kind: "none" });
   });
 
   /* ---- the filing, shared by Track and Clerk review ---- */

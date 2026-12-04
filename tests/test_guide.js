@@ -37,6 +37,28 @@ probes.answer.forEach(function (p) {
   check(ok, "answer  " + p.q + (ok ? "" : "   -> " + r.kind + (r.entry ? " " + r.entry.refs.join(",") : "")));
 });
 
+/* Questions in a person's own words. A direct answer must be the right one; when the router is
+   unsure it offers stored questions instead, and the right one must be among them. */
+function hasRef(e, refs) { return !!e && e.refs.some(function (r) { return refs.indexOf(r) >= 0; }); }
+function showRoute(r) {
+  if (r.kind === "suggest") return "suggest [" + r.entries.map(function (e) { return e.q; }).join(" | ") + "]";
+  return r.kind + (r.entry ? " \"" + r.entry.q + "\"" : "");
+}
+probes.typed.forEach(function (p) {
+  var r = GUIDE.route(p.q, built.catalog, { scope: p.scope }), ok;
+  if (p.notAnswer) ok = r.kind !== "answer";
+  else if (p.all) ok = r.kind === "suggest" && p.all.every(function (ref) { return r.entries.some(function (e) { return hasRef(e, [ref]); }); });
+  else ok = (r.kind === "answer" && hasRef(r.entry, p.offer)) || (r.kind === "suggest" && r.entries.some(function (e) { return hasRef(e, p.offer); }));
+  check(ok, "typed   " + p.q + "   -> " + showRoute(r));
+});
+/* A suggestion never lists a question that would be refused, and never lists the same answer twice. */
+probes.typed.concat(probes.answer).forEach(function (p) {
+  var r = GUIDE.route(p.q, built.catalog, { scope: p.scope });
+  if (r.kind !== "suggest") return;
+  var keys = r.entries.map(function (e) { return e.refs.join(",") || e.q; });
+  check(r.entries.length <= 3 && r.entries.every(function (e) { return !e.refuse; }) && keys.every(function (k, i) { return keys.indexOf(k) === i; }), "suggestions for '" + p.q + "' are at most three, none refused, no repeats");
+});
+
 /* Every offered question gets its own answer when typed exactly. */
 built.catalog.forEach(function (e) {
   var r = GUIDE.route(e.q, built.catalog, { scope: e.scope });

@@ -8,6 +8,10 @@ Refuses to write the page unless every quotation it can show is in the court's o
 
 A quote that is not found word for word stops the build and names it. Whitespace runs and
 curly quotes are normalized on both sides; nothing else is loosened.
+
+The text size setting (src/a11y.css, src/a11y-prefs.js) works because this build multiplies
+every font size and line height the stylesheets give in px by the custom property --ts (see
+scalable_text). The source CSS stays in plain px; at the default --ts of 1 nothing changes.
 """
 import io
 import json
@@ -292,6 +296,20 @@ def background_pages(fname="background.md", prefix="bg", label="Background", exp
     return "".join(links), "<ul>" + "".join(nav) + "</ul>", "".join(pages)
 
 
+def scalable_text(css):
+    """Multiply each px font size and line height by --ts, the text size setting.
+    font-size:15px becomes font-size:calc((15px) * var(--ts,1)); clamp() and the font shorthand
+    are wrapped the same way. Values with no px (inherit, 1.5, 0) are left alone."""
+    def wrap(m):
+        prop, val, imp = m.group(1), m.group(2).strip(), m.group(3) or ""
+        if "px" not in val:
+            return m.group(0)
+        return "%s:calc((%s) * var(--ts,1))%s" % (prop, val, imp)
+    css = re.sub(r"(?<![\w-])(font-size|line-height):([^;}!]+)(!important)?", wrap, css)
+    return re.sub(r"(?<![\w-])font:(\d+(?:\.\d+)?px)/(\d+(?:\.\d+)?px)",
+                  lambda m: "font:calc(%s * var(--ts,1))/calc(%s * var(--ts,1))" % (m.group(1), m.group(2)), css)
+
+
 def main():
     quotes, faults = check_petition()
     print("petition quotations: %d, %d not found" % (len(quotes), len(faults)))
@@ -336,11 +354,13 @@ def main():
     if set(cfg) != {"url", "anonKey"} or "service_role" in json.dumps(cfg):
         sys.exit("build refused: src/supabase-config.json must hold only url and anonKey (never the service key)")
     parts.append("window.DB_CONFIG = " + json.dumps(cfg) + ";")
-    for name in ("guide.js", "terms.js", "catalog.js", "inputs.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "queue.js", "results.js", "demo-levels.js", "app.js", "tour.js"):
+    for name in ("guide.js", "terms.js", "catalog.js", "inputs.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "queue.js", "results.js", "demo-levels.js", "app.js", "tour.js", "a11y.js"):
         parts.append(read(os.path.join(SRC, name)))
-    style = "\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css"))
+    style = scalable_text("\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css", "a11y.css")))
     page = read(os.path.join(SRC, "shell.html"))
     page = page.replace("__STYLE__", style).replace("__SCRIPTS__", "\n".join(parts).replace("</script", "<\\/script"))
+    # The accessibility settings are put on the page from <head>, before anything is drawn.
+    page = page.replace("__PREFS__", read(os.path.join(SRC, "a11y-prefs.js")).replace("</script", "<\\/script"))
     page = page.replace("__REG__", json.dumps(reg, ensure_ascii=False).replace("</", "<\\/"))
     page = page.replace("__PETURLS__", json.dumps(urls))
     bg_links, bg_nav, bg_pages = background_pages()
