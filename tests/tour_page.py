@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.environ.get("PAGE_URL") or "file:///" + os.path.join(HERE, "indiana-filing.html").replace("\\", "/")
 CHROME = sys.argv[1] if len(sys.argv) > 1 else "C:/Program Files/Google/Chrome/Application/chrome.exe"
-EXPECT = {"filer": 17, "clerk": 11}
+EXPECT = {"filer": 18, "clerk": 11}
 fails = []
 
 
@@ -89,23 +89,23 @@ def main():
                 pg.close()
 
         pg = b.new_page(viewport={"width": 1280, "height": 760})
-        # Back across a screen change: stop 5 was reached by pressing through the petition.
+        # Back across a screen change: stop 6 was reached by pressing through the petition.
         pg.goto(PAGE + "?tour=filer")
         pg.wait_for_timeout(400)
-        for _ in range(4):
+        for _ in range(5):
             pg.locator("#tour-card [data-tour='next']").click()
         pg.wait_for_timeout(300)
         at = pg.evaluate("window.TOUR.at()")
         pg.locator("#tour-card [data-tour='back']").click()
         pg.wait_for_timeout(700)
         s = pg.evaluate(STATE)
-        check(at == 4 and s["at"] == 3 and s["shown"] and s["holeOn"] and pg.locator("#prep-root ul.ready").is_visible(),
-              "Back across a screen change shows the stop before, on its own screen", "Back from stop 5 landed on stop %d (%s)" % (s["at"] + 1, s["title"]))
+        check(at == 5 and s["at"] == 4 and s["shown"] and s["holeOn"] and pg.locator("#prep-root ul.ready").is_visible(),
+              "Back across a screen change shows the stop before, on its own screen", "Back from stop 6 landed on stop %d (%s)" % (s["at"] + 1, s["title"]))
         # Back on the same screen does not load the page again.
         pg.evaluate("window.__same = 1")
         pg.locator("#tour-card [data-tour='back']").click()
         pg.wait_for_timeout(300)
-        check(pg.evaluate("window.__same === 1 && window.TOUR.at()") == 2, "Back on the same screen moves the light without loading the page again", "Back on the same screen loaded the page again or missed the stop")
+        check(pg.evaluate("window.__same === 1 && window.TOUR.at()") == 3, "Back on the same screen moves the light without loading the page again", "Back on the same screen loaded the page again or missed the stop")
         check(pg.locator("#tour-card [data-tour='back']").is_enabled(), "Back is available after the first stop", "Back is switched off after the first stop")
         # Keyboard: Tab stays in the card, Escape ends.
         inside = []
@@ -123,7 +123,8 @@ def main():
         pg.wait_for_timeout(500)
         check("tour=" not in pg.url and not pg.locator("#tour-card").count(), "Escape ends the walkthrough", "Escape did not end the walkthrough")
         # Nothing made up is left: signing in opens the first petition page, with no filing.
-        pg.locator("#home [data-enter='filer']").click()
+        pg.locator("#home [data-page='start']").click()
+        pg.locator("#start [data-enter='filer']").click()
         pg.locator("#si-go").click()
         check(pg.locator("#prep-root ul.ready").is_visible() and not pg.locator("#tab-track[aria-selected='true']").count(),
               "after the walkthrough the petition is empty and at its first page", "the walkthrough left answers or a filing behind")

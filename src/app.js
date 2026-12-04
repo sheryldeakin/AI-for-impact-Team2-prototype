@@ -578,7 +578,7 @@ document.addEventListener("visibilitychange", function () {
      the nav row can show the links that page has. */
   /* Three of the public pages are sets of reading pages with a side menu, all built the same way:
      Background (bg), The guide (gd) and the step-by-step guides (st). */
-  var PUBLIC = ["home", "info", "gd", "rs", "st", "bg", "signin"], docPage = { bg: 0, gd: 0, st: 0, rs: 0 }, signedRole = null;
+  var PUBLIC = ["home", "start", "info", "gd", "rs", "st", "bg", "signin"], docPage = { bg: 0, gd: 0, st: 0, rs: 0 }, signedRole = null;
   /* Which nav-row tab and masthead link is marked for each page. The step-by-step guides belong to How this site works. */
   var MARKS = { info: "info", st: "info", gd: "gd", rs: "rs", bg: "bg" }, TABBED = ["info", "gd", "rs", "bg"];
   function publicPage(name) {
@@ -595,8 +595,18 @@ document.addEventListener("visibilitychange", function () {
     });
     /* Someone who is signed in and opens a public page from the masthead gets a way straight back. */
     document.querySelector(".bl-sign").textContent = signedRole ? (signedRole === "clerk" ? "Back to court staff pages" : "Back to your petition") : "Sign in";
+    if (name === "start") fillStartHave();
     metrics.pause();
     window.scrollTo(0, 0);
+  }
+  /* The list on the Before you start page is the petition's own "have" step, drawn from the same data: the needed item first, then the rest. */
+  function fillStartHave() {
+    var items = [];
+    PET.STEPS.forEach(function (s) { if (s.id === "have") items = s.field.items; });
+    var ordered = items.filter(function (it) { return it.need; }).concat(items.filter(function (it) { return !it.need; }));
+    document.getElementById("start-have").innerHTML = ordered.map(function (it) {
+      return '<li><b>' + esc(it.l) + '</b><span class="rd-tag' + (it.need ? " need" : "") + '">' + esc(it.tag) + "</span></li>";
+    }).join("");
   }
   function goHome() { publicPage("home"); }
   /* The Background pages are public: reached from the information page, with no sign-in. */

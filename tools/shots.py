@@ -56,7 +56,8 @@ def main():
             pg.locator(nxt).click()
 
         # ---- the petitioner ----
-        pg.locator("#home [data-enter='filer']").click()
+        pg.locator("#home [data-page='start']").click()
+        pg.locator("#start [data-enter='filer']").click()
         shot("s-signin")
         pg.locator("#si-go").click()
         shot("s-ready")
@@ -111,7 +112,8 @@ def main():
         pg.locator("#logout").click()
 
         # ---- the petitioner again, after the return ----
-        pg.locator("#home [data-enter='filer']").click()
+        pg.locator("#home [data-page='start']").click()
+        pg.locator("#start [data-enter='filer']").click()
         pg.locator("#si-go").click()
         pg.wait_for_timeout(300)
         shot("s-returned")

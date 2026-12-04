@@ -305,7 +305,7 @@ with sync_playwright() as p:
 
     # The plain page opens on the landing page: two ways in, no tabs, nothing of the petition showing
     shown = lambda sel: plain.locator(sel).is_visible()
-    check(shown("#home") and plain.locator("#home [data-enter]").count() == 2, "the plain page opens on a landing page with two ways in", "the plain page does not open on the landing page")
+    check(shown("#home") and plain.locator("#home [data-enter], #home .pick [data-page='start']").count() == 2, "the plain page opens on a landing page with two ways in", "the plain page does not open on the landing page")
     check(not shown("#tab-prep") and not shown("#prep-root") and not shown("#logout") and not shown(".navrow"), "the landing page shows no tabs, no petition and no Log out", "the landing page shows part of the signed-in page")
 
     # The landing page's figures and help lines come from SUPPORT, each with a working link
@@ -394,12 +394,39 @@ with sync_playwright() as p:
     plain.locator("#bg-back").click()
     check(shown("#home") and not shown("#bg"), "Back returns from Background to the home page", "Back did not return from Background")
 
+    # Since 4 December 2026 (the magistrates' advice): the first page's petitioner button is Start, and it opens
+    # Before you start, with safety information and what it helps to have, ahead of any sign-in.
+    check(plain.locator("#home .pick .btn").inner_text() == "Start" and plain.locator("#home .pick .btn").get_attribute("data-page") == "start" and plain.locator("#home .pick [data-enter]").count() == 0,
+          "the first page's petitioner button reads Start and opens a page, not the sign-in", "the first page's petitioner button is %r" % plain.locator("#home .pick .btn").inner_text())
+    plain.locator("#home .pick .btn").click()
+    check(shown("#start") and not shown("#home") and not shown("#signin") and plain.locator("#start h1").inner_text() == "Before you start" and not plain.locator("#si-user").is_visible() and not plain.locator("#si-pass").is_visible(),
+          "Start opens the page titled Before you start, with no sign-in boxes on it", "Start did not open Before you start without sign-in boxes")
+    check(plain.locator("#start .crumb").inner_text().replace("\n", "") == "Home›Before you start", "Before you start has its breadcrumb", "Before you start has no breadcrumb: %r" % plain.locator("#start .crumb").inner_text())
+    lines = plain.locator("#start .start-list:not(.start-have) li").all_inner_texts()
+    check(lines == ["Someone who can use your phone, computer or email may be able to see what you do on this site.", "If you can, use a device and an email account the other person cannot open.", "This site keeps your answers only in this browser tab. They are gone when you close it."],
+          "the page shows the three safety lines", "the safety lines are %s" % lines)
+    hl = plain.locator("#start a[href='https://www.thehotline.org/plan-for-safety/internet-safety/']")
+    check(hl.count() == 1 and hl.inner_text() == "Browse more safely" and hl.get_attribute("target") == "_blank" and hl.get_attribute("rel") == "noopener" and "Internet safety, from the national hotline" in plain.locator("#start .start-link").inner_text(),
+          "the page links the hotline's internet safety advice in a new tab", "the hotline link is missing or wrong on Before you start")
+    check(plain.locator("#start .box911").count() == 1 and "If you are in danger now, call 911." in plain.locator("#start .box911").inner_text() and plain.locator("#start .box911").inner_html() == plain.locator("#info .box911").inner_html(),
+          "the page carries the same 911 box as How this site works", "the 911 box on Before you start differs from the one on How this site works")
+    have = plain.evaluate("(() => { const s = window.PETITION3.STEPS.find(x => x.id === 'have'); return s.field.items.map(i => [i.l, i.tag, !!i.need]); })()")
+    rows = plain.evaluate("Array.from(document.querySelectorAll('#start .start-have li')).map(li => [li.querySelector('b').textContent, li.querySelector('.rd-tag').textContent, li.querySelector('.rd-tag').classList.contains('need')])")
+    check(len(have) >= 2 and len(rows) == len(have) and rows[0][2] and sorted(map(tuple, rows)) == sorted(map(tuple, have)) and plain.locator("#start .start-have [data-q], #start .start-have .help").count() == 0,
+          "the page lists the %d things the petition's first step lists, the needed one first, with no Why? buttons" % len(have), "the 'helps to have' list has %d rows for %d items, or the needed one is not first" % (len(rows), len(have)))
+    for w in (390, 1400):
+        plain.set_viewport_size({"width": w, "height": 1000})
+        over = plain.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
+        check(not over, "Before you start has no sideways scroll at %d px" % w, "Before you start scrolls sideways at %d px" % w)
+    plain.locator("#start [data-enter='filer']").click()
+    check(shown("#signin") and not shown("#start") and "your filing" in plain.locator("#si-t").inner_text() and plain.locator("#si-noemail").is_visible(), "its Sign in to start button opens the petitioner's sign-in page", "the Sign in to start button on Before you start did not open the petitioner's sign-in")
+
     # Petitioner: sign-in page, then Prepare and Track only
-    plain.locator("#home [data-enter='filer']").click()
     check(shown("#signin") and not shown("#home") and plain.locator("#si-user").is_disabled() and plain.locator("#si-pass").is_disabled(), "the sign-in page shows, with its boxes switched off", "the petitioner sign-in page is wrong")
     plain.locator("#si-back").click()
     check(shown("#home"), "Back returns to the home page", "Back did not return to the home page")
-    plain.locator("#home [data-enter='filer']").click()
+    plain.locator("#home [data-page='start']").click()
+    plain.locator("#start [data-enter='filer']").click()
     plain.locator("#si-go").click()
     check(shown("#tab-prep") and shown("#tab-track") and not shown("#tab-clerk"), "a petitioner sees Prepare and Track, not Clerk review", "a petitioner sees the wrong tabs")
     check("petitioner" in plain.locator("#who").inner_text() and shown("#prep-root"), "the bar says who is signed in and the petition shows", "the petitioner did not land on the petition")
@@ -447,6 +474,7 @@ with sync_playwright() as p:
     check(plain.locator("#home .pick").count() == 1 and plain.locator("#home [data-enter='clerk']").count() == 1 and plain.locator("#home .btn[data-enter='clerk']").count() == 0 and "I work at a court" not in plain.locator("#home").inner_text(),
           "the first page has one card, for a petitioner, and no court staff button", "the first page still has a court staff card or button")
     plain.locator("#home [data-enter='clerk']").click()
+    check(shown("#signin") and not shown("#start") and not shown("#home") and "Court staff" in plain.locator("#si-t").inner_text(), "the court staff link on the first page still opens the court staff sign-in directly", "the court staff link did not open the court staff sign-in directly")
     check("Court staff" in plain.locator("#si-t").inner_text(), "the clerk's sign-in page is titled for court staff", "the clerk's sign-in page has the wrong title")
     check(not plain.locator("#si-noemail").is_visible(), "the clerk's sign-in page does not offer a way in without an email", "the clerk's sign-in page offers a way in without an email")
     check(plain.locator("#si-other").inner_text() == "Petitioner sign in", "the clerk's sign-in page links to the petitioner's", "the clerk's sign-in page does not link to the petitioner's")

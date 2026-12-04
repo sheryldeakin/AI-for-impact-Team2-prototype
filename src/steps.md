@@ -10,7 +10,7 @@ To see the same steps on the pages themselves, with each part highlighted in tur
 
 ![The sign-in page, with two switched-off boxes and a button that says Continue as demo petitioner](shots/s-signin.jpg) The sign-in page.
 
-From the first page, choose **Sign in to start**. Accounts are not set up in this demonstration, so the two boxes are switched off. Choose **Continue as demo petitioner**.
+From the first page, choose **Start**, then **Sign in to start**. Accounts are not set up in this demonstration, so the two boxes are switched off. Choose **Continue as demo petitioner**.
 
 ## 2. See what it helps to have ready
 

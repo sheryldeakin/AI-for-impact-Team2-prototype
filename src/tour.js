@@ -45,9 +45,11 @@
   function phone() { return window.matchMedia("(max-width:1000px)").matches; }
 
   var FILER = [
-    { sel: "#home [data-enter='filer']", t: "Start from the first page",
-      b: "<b>Sign in to start</b> is the way in for a person asking for a protection order. This walkthrough presses each button for you. Choose <b>Next</b> to move on." },
-    { go: function () { press("#home [data-enter='filer']"); }, sel: "#si-go", t: "Sign in",
+    { sel: "#home [data-page='start']", t: "Start from the first page",
+      b: "<b>Start</b> is the way in for a person asking for a protection order. This walkthrough presses each button for you. Choose <b>Next</b> to move on." },
+    { go: function () { press("#home [data-page='start']"); }, sel: "#start [data-enter='filer']", t: "Before you start",
+      b: "Safety information and what it helps to have come first, before any sign-in. Choose <b>Next</b> to go on." },
+    { go: function () { press("#start [data-enter='filer']"); }, sel: "#si-go", t: "Sign in",
       b: "Accounts are not set up in this demonstration, so the two boxes are switched off. <b>Continue as demo petitioner</b> lets you in." },
     { go: function () { press("#si-go"); }, sel: "#prep-root ul.ready", t: "See what it helps to have ready",
       b: "The first page lists what the petition will ask for. There is nothing to fill in on it." },
@@ -95,7 +97,7 @@
         press("#logout"); press("#home [data-enter='clerk']"); press("#si-go");
         press("#clerk-root [data-act='open']"); press("#clerk-root [data-act='return']");
         type("#rf-date", inDays(7)); press("#clerk-root [data-act='send-return']");
-        press("#logout"); press("#home [data-enter='filer']"); press("#si-go");
+        press("#logout"); press("#home [data-page='start']"); press("#start [data-enter='filer']"); press("#si-go");
       },
       sel: "#view-track .tk-top, #tk-fix", t: "If the clerk sends it back",
       b: "For this stop the walkthrough returned the filing as a clerk would. If the clerk returns the filing, the tracker shows what to fix and the date on the notice." },

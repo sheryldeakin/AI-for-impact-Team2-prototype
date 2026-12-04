@@ -79,7 +79,11 @@ def wide(pg):
 
 
 def sign_in(pg, role):
-    pg.locator("[data-enter='%s']" % role).first.click()
+    if role == "filer":
+        pg.locator("#home [data-page='start']").click()
+        pg.locator("#start [data-enter='filer']").click()
+    else:
+        pg.locator("[data-enter='%s']" % role).first.click()
     pg.locator("#si-go").click()
 
 

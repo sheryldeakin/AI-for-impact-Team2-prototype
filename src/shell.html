@@ -96,11 +96,34 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
       <div class="hero-r">
         <div class="pick pick-main">
           <span><b>I am asking for a protection order</b><span>Get ready, answer the questions, check what is missing, then send and follow it.</span></span>
-          <button type="button" class="btn" data-enter="filer">Sign in to start</button>
+          <button type="button" class="btn" data-page="start">Start</button>
         </div>
       </div>
     </div>
     <div id="home-support"></div>
+  </section>
+
+  <section id="start" aria-labelledby="start-t" hidden>
+    <p class="crumb"><button type="button" data-page="home">Home</button><span aria-hidden="true">›</span><span>Before you start</span></p>
+    <div class="start-body">
+      <h1 id="start-t">Before you start</h1>
+      <p class="lead">Two things to know before you sign in or answer anything.</p>
+      <h2>Your safety on this device</h2>
+      <ul class="start-list">
+        <li>Someone who can use your phone, computer or email may be able to see what you do on this site.</li>
+        <li>If you can, use a device and an email account the other person cannot open.</li>
+        <li>This site keeps your answers only in this browser tab. They are gone when you close it.</li>
+      </ul>
+      <p class="start-link"><a href="https://www.thehotline.org/plan-for-safety/internet-safety/" target="_blank" rel="noopener">Browse more safely</a><span>Internet safety, from the national hotline</span></p>
+      <div class="box911">
+        <b>If you are in danger now, call 911.</b>
+        <span>Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help.</span>
+      </div>
+      <h2>What it helps to have ready</h2>
+      <p>You can start without all of these.</p>
+      <ul class="start-list start-have" id="start-have"></ul>
+      <button type="button" class="btn" data-enter="filer">Sign in to start</button>
+    </div>
   </section>
 
   <section id="info" aria-labelledby="info-t" hidden>
