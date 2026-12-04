@@ -26,7 +26,7 @@
                       block, e.g. unsigned, is 4x as likely to be picked) and 15% reviewing, never in the
                       last day before the newest filing; the rest queued
      answers          row_index -> record_no, no question_id in answer_choices, rage dropped where rdob is
-                      given, empty values dropped. Confidential choices stay in answer_choices and typed
+                      given, empty values dropped. Confidential choices go in confidential_choices.csv; typed
                       leaks of confidential addresses and phones are kept: they are test cases.
      form_quality     one row per filing per page the petition would show (guided route only), with
                       failed_check from the petition's own reqs() and word_count from the typed text
@@ -109,7 +109,7 @@ P.STEPS.forEach((s, i) => {
 const book = parseCsv(fs.readFileSync(path.join(ROOT, "db/codebook.csv"), "utf8"));
 const Q = {}, OPT = {}, OPT_ID = {};
 book.forEach((r) => {
-  Q[r.question_id] = Q[r.question_id] || { id: r.question_id, type: r.answer_type, free: r.free_text === "true" };
+  Q[r.question_id] = Q[r.question_id] || { id: r.question_id, type: r.answer_type, free: r.free_text === "true", confidential: r.confidential === "true" };
   if (r.option_id) { OPT[r.option_id] = { q: r.question_id, code: r.option_code }; OPT_ID[r.question_id + ":" + r.option_code] = r.option_id; }
 });
 /* Step ids in catalog.sql, so every step_id written is one the database has. */
@@ -479,7 +479,10 @@ const outFilings = real.map((f, k) => {
 });
 
 /* ---------------------------------------------------------------- answers */
-const outChoices = choices.filter((r) => !NOT_FILINGS.has(r.filing_id)).map((r) => ({ filing_id: idOf[r.filing_id], option_id: r.option_id, record_no: r.row_index }));
+/* Choices on the confidential form (sex, notification) go in confidential_choices; schema.sql refuses them anywhere else. */
+const allChoices = choices.filter((r) => !NOT_FILINGS.has(r.filing_id)).map((r) => ({ filing_id: idOf[r.filing_id], option_id: r.option_id, record_no: r.row_index }));
+const isConfChoice = (r) => Q[OPT[r.option_id].q].confidential;
+const outChoices = allChoices.filter((r) => !isConfChoice(r)), outConfChoices = allChoices.filter(isConfChoice);
 const mapText = (rows) => rows.map((r) => ({ filing_id: idOf[r.filing_id], question_id: r.question_id, record_no: r.row_index, value: r.value }));
 const outTexts = mapText(keptTexts), outConf = mapText(keptConf);
 
@@ -575,6 +578,7 @@ console.log("Sources: " + SRCS.map((d) => path.relative(ROOT, d) + " (" + keysBy
 console.log("Wrote " + path.relative(ROOT, OUT) + ":");
 write("filings.csv", ["id", "filing_number", "county", "route", "stage", "status", "started_at", "submitted_at", "fix_by", "update_email", "update_text", "is_sample"], outFilings);
 write("answer_choices.csv", ["filing_id", "option_id", "record_no"], outChoices);
+write("confidential_choices.csv", ["filing_id", "option_id", "record_no"], outConfChoices);
 write("answer_text.csv", ["filing_id", "question_id", "record_no", "value"], outTexts);
 write("confidential_text.csv", ["filing_id", "question_id", "record_no", "value"], outConf);
 write("form_quality.csv", ["filing_id", "step_id", "result", "failed_check", "times_changed", "times_back", "seconds_spent", "help_opened", "word_count"], outQuality);
