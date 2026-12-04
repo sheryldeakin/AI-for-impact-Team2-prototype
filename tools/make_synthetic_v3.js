@@ -149,7 +149,7 @@ P.STEPS.forEach((s, i) => {
   const f = s.field || {};
   if (["text", "textarea", "choice", "multi", "tiers"].includes(f.type)) pageOf[s.id] = s;
   else if (f.type === "group") f.items.forEach((it) => { pageOf[it.id] = s; });
-  else if (f.type === "records") f.items.forEach((it) => { pageOf[s.id + "." + it.id] = s; });
+  else if (f.type === "records") f.items.forEach((it) => { pageOf[(f.bareIds ? "" : s.id + ".") + it.id] = s; });
   else if (f.type === "incidents") ["date", "place", "what", "present"].forEach((k) => { pageOf["inc." + k] = s; });
 });
 const book = parseCsv(fs.readFileSync(path.join(ROOT, "db/codebook.csv"), "utf8"));

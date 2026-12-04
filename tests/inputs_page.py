@@ -178,6 +178,32 @@ with sync_playwright() as p:
         rp.fill("Work\nGym")
         check(rp.input_value() == "Work\nGym", "two places can be typed on two lines", "the box lost its second line: %r" % rp.input_value())
 
+    # Places to stay away from: a list, each place with a kind and the five address boxes.
+    if go_to(pg, "What are you asking the court to order"):
+        pg.locator("#prep-root input[type=checkbox][data-pick='stayaway']").check()
+        pg.locator(NEXT).click()
+    if go_to(pg, "Which places should they stay away from"):
+        recs = pg.locator("#prep-root fieldset.rec")
+        check(recs.count() == 1 and recs.first.locator("input[type=text]").count() == 5 and recs.first.locator("input[type=radio]").count() == 4, "the first place is there with a kind and five address boxes", "the first place is not drawn as a kind and five boxes (%s places)" % recs.count())
+        pg.fill("#prep-root input[data-f='stayPlace.stayAddrStreet'][data-rec='0']", "1 Elm St")
+        pg.locator("#prep-root [data-add='stayPlace']").click()
+        recs = pg.locator("#prep-root fieldset.rec")
+        check(recs.count() == 2 and "Place 2" in recs.nth(1).inner_text(), "Add another place adds a second place", "Add another place left %s places" % recs.count())
+        check(recs.nth(1).locator("input[type=text]").count() == 5 and recs.nth(1).locator("input[type=radio]").count() == 4, "the second place has its own kind and five boxes", "the second place is not a kind and five boxes")
+        check(pg.input_value("#prep-root input[data-f='stayPlace.stayAddrStreet'][data-rec='0']") == "1 Elm St", "and the first place keeps what was typed", "the first place lost its street")
+        recs.nth(0).locator("input[type=radio]").nth(0).check()
+        recs.nth(1).locator("input[type=radio]").nth(1).check()
+        kinds = pg.evaluate("Array.from(document.querySelectorAll('#prep-root input[type=radio]:checked')).map(function (x) { return x.getAttribute('data-rec') + ':' + x.getAttribute('data-pick'); })")
+        check(kinds == ["0:residence", "1:school"], "the two places hold different kinds", "the kinds were %r" % kinds)
+        st = pg.locator("#prep-root input[data-f='stayPlace.stayAddrState'][data-rec='1']")
+        n = pg.evaluate("(function () { var f = document.querySelector(\"#prep-root input[data-f='stayPlace.stayAddrState'][data-rec='1']\"); var l = f && document.getElementById(f.getAttribute('list')); return l ? l.options.length : 0; })()")
+        check(st.count() == 1 and n == 51, "the second place's State box offers the 51 states", "the second place's State box offered %s states" % n)
+        z = "#prep-root input[data-f='stayPlace.stayAddrZip'][data-rec='1']"
+        pg.fill(z, "4680")
+        pg.keyboard.press("Tab")
+        check("A ZIP code has 5 digits." in note(pg, z), "a short ZIP code in the second place gets a note", "no ZIP note in the second place: " + note(pg, z))
+        check(pg.locator(NEXT).is_enabled(), "and Next still works", "the second place's ZIP note blocked Next")
+
     check(not errors, "no script errors", "script errors: " + "; ".join(errors[:3]))
     b.close()
 

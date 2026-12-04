@@ -323,5 +323,29 @@ eq(PREP.presentNames({ rfirst: "Bob" }), ["Me", "Bob"], "who was there: a respon
 /* The petition says "You must include your own name if you were present": once the filer's name is typed, it replaces Me. */
 eq(PREP.presentNames({ pfirst: "Ann", plast: "Lee", rfirst: "Bob", rlast: "Doe" }), ["Ann Lee", "Bob Doe"], "who was there: the filer's own name is offered in place of Me once it is typed");
 
+/* ---- the stay-away places: a list of places, each with a kind and the five address boxes ---- */
+var sp = STEP.stayPlace, spIds = sp.field.items.map(function (it) { return it.id; });
+eq(sp.title, "Which places should they stay away from?", "the stay-away step is titled in the plural");
+check(sp.field.type === "records" && sp.field.itemLabel === "Place" && sp.field.addLabel === "Add another place", "the stay-away step is a list of places with an Add another place button");
+eq(spIds, ["stayKind", "stayAddrStreet", "stayAddrUnit", "stayAddrCity", "stayAddrState", "stayAddrZip"], "each place keeps the old ids: a kind and the five address boxes");
+eq(sp.field.items.filter(function (it) { return it.as; }).map(function (it) { return it.id + ":" + it.as; }), ["stayAddrState:state", "stayAddrZip:zip"], "each place's State and ZIP boxes keep their kinds");
+check(shown({ relief: ["stayaway"] }).indexOf("stayPlace") >= 0 && shown({ relief: ["nocontact"] }).indexOf("stayPlace") < 0, "the stay-away step is shown only when stay-away relief is chosen");
+var twoPlaces = [{ stayKind: "residence", stayAddrStreet: "1 Elm St", stayAddrCity: "Carmel", stayAddrState: "Indiana", stayAddrZip: "46032" }, { stayKind: "school", stayAddrStreet: "9 Oak Ave", stayAddrCity: "Fishers", stayAddrState: "Indiana", stayAddrZip: "46037" }];
+check(twoPlaces[0].stayKind !== twoPlaces[1].stayKind && twoPlaces.length === 2, "two places hold different kinds");
+/* The single-place step imposed no requirement; two places must not add one, filled or not. */
+check(!P.reqs(mod(function (a) { a.relief = ["stayaway"]; a.stayPlace = twoPlaces; })).stayPlace && !P.reqs(mod(function (a) { a.relief = ["stayaway"]; a.stayPlace = [{}]; })).stayPlace, "the stay-away step imposes no requirement, for one blank place or two filled");
+var pg2 = page();
+pg2.a.relief = ["stayaway"]; pg2.a.stayPlace = [{}];
+pg2.go("stayPlace");
+check((pg2.html().match(/<fieldset class="rec">/g) || []).length === 1 && /data-add="stayPlace"/.test(pg2.html()) && pg2.text().indexOf("Add another place") >= 0, "the first place is shown ready to fill, with Add another place offered");
+pg2.a.stayPlace = twoPlaces;
+pg2.go("stayPlace");
+check((pg2.html().match(/<fieldset class="rec">/g) || []).length === 2 && /Place 2/.test(pg2.text()) && /data-f="stayPlace.stayAddrZip"[^>]*data-rec="1"/.test(pg2.html()) && /data-f="stayPlace.stayAddrState"[^>]*data-rec="1"/.test(pg2.html()), "two places are drawn, the second with its own address boxes");
+pg2.go("review");
+check(pg2.text().indexOf("Which places should they stay away from?") < 0, "a filled stay-away list is not on the review page's blank list");
+pg2.a.stayPlace = [{}];
+pg2.go("review");
+check(pg2.text().indexOf("Which places should they stay away from?") >= 0, "an empty stay-away list is on the review page's blank list");
+
 console.log((fails ? "FAIL  " : "ok    ") + fails + " failing check(s), " + passed + " passing");
 process.exit(fails ? 1 : 0);

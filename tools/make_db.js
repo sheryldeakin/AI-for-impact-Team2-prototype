@@ -65,7 +65,7 @@ P.STEPS.forEach((s, i) => {
     case "group":
       f.items.forEach((it) => add(it.id, it.label, it.kind === "choice" ? "single" : "text", it.options)); break;
     case "records":
-      f.items.forEach((it) => add(s.id + "." + it.id, it.label, it.kind === "choice" ? "single" : "text", it.options, true)); break;
+      f.items.forEach((it) => add((f.bareIds ? "" : s.id + ".") + it.id, it.label, it.kind === "choice" ? "single" : "text", it.options, true)); break;
     case "incidents":
       INCIDENT.forEach((p) => add("inc." + p[0], p[1], "text", null, true)); break;
     case "tiers": {
