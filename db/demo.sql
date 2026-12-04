@@ -24,6 +24,8 @@ create table demo_fields (
   level         smallint not null check (level between 1 and 3),
   label         text not null,
   question_id   text references questions(id),   -- examples and petition fields: the question shown
+  parts         text[],                          -- a petition field made of several answers (a name, an address), in order
+  joiner        text not null default ' ',       -- put between the parts
   confidential  boolean not null default false,  -- on the confidential form (PO-0104)
   sort          smallint not null
 );
@@ -41,15 +43,22 @@ insert into demo_fields (id, grp, level, label, question_id, confidential, sort)
   ('ex_what',     'examples', 2, 'What happened',                                'inc.what',    false, 10),
   ('ex_place',    'examples', 2, 'Where it happened',                            'inc.place',   false, 11),
   ('ex_present',  'examples', 2, 'Who was there',                                'inc.present', false, 12),
-  ('pname',       'petition', 3, 'Petitioner''s name',                           'pname',       false, 13),
-  ('rname',       'petition', 3, 'Respondent''s name',                           'rname',       false, 14),
+  ('pname',       'petition', 3, 'Petitioner''s name',                           null,          false, 13),
+  ('rname',       'petition', 3, 'Respondent''s name',                           null,          false, 14),
   ('inc_what',    'petition', 3, 'What happened',                                'inc.what',    false, 15),
   ('inc_present', 'petition', 3, 'Who was there',                                'inc.present', false, 16),
-  ('phome',       'petition', 3, 'Home address',                                 'phome',       true,  17),
+  ('phome',       'petition', 3, 'Home address',                                 null,          true,  17),
   ('pdob',        'petition', 3, 'Date of birth',                                'pdob',        true,  18),
   ('pcell',       'petition', 3, 'Cell phone',                                   'pcell',       true,  19),
   ('privEmail',   'petition', 3, 'Private email',                                'privEmail',   true,  20),
-  ('raddr',       'petition', 3, 'Respondent''s address',                        'raddr',       true,  21);
+  ('raddr',       'petition', 3, 'Respondent''s address',                        null,          true,  21);
+
+-- Names and addresses are several answers each (first, middle and last name; street, unit, city,
+-- state, ZIP), shown as one line.
+update demo_fields set parts = array['pfirst', 'pmiddle', 'plast'] where id = 'pname';
+update demo_fields set parts = array['rfirst', 'rmiddle', 'rlast'] where id = 'rname';
+update demo_fields set parts = array['phomeStreet', 'phomeUnit', 'phomeCity', 'phomeState', 'phomeZip'], joiner = ', ' where id = 'phome';
+update demo_fields set parts = array['raddrStreet', 'raddrUnit', 'raddrCity', 'raddrState', 'raddrZip'], joiner = ', ' where id = 'raddr';
 
 -- The labels and levels are public: the page shows them before any value.
 alter table demo_fields enable row level security;
@@ -147,6 +156,17 @@ begin
   where f.filing_number = p_filing and f.is_sample
     and f.filing_number ~ '^[0-9]{2}D01-[0-9]{4}-PO-9000(0[1-9]|10)$';
   if fid is null then raise exception 'Pick one of the sample filings'; end if;
+  if fd.parts is not null then
+    return query
+      select string_agg(a.value, fd.joiner order by array_position(fd.parts, a.question_id))
+      from (select t.question_id, t.value from public.answer_text t where t.filing_id = fid and t.question_id = any(fd.parts) and t.record_no = 0
+            union all
+            select t.question_id, t.value from public.confidential_text t where t.filing_id = fid and t.question_id = any(fd.parts) and t.record_no = 0) a
+      where length(trim(a.value)) > 0
+      having count(*) > 0;
+    if not found then return next 'Not answered'; end if;
+    return;
+  end if;
   return query
     select case when count(*) over () > 1 then 'Incident ' || (a.record_no + 1) || ': ' else '' end || a.value
     from (select t.record_no, t.value from public.answer_text t where t.filing_id = fid and t.question_id = fd.question_id
