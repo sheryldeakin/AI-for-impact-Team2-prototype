@@ -1,0 +1,125 @@
+/* The storyboard version of the question story: one long page, read by scrolling down it.
+   Nothing is pinned except a slim row of numbers at the top. Each question is its own section:
+   a number on a line that runs down the left, a picture with the words spoken in it, and beside
+   the picture the example for that question. Adds to page.css, learn.css and ask.css (which
+   holds the styles of the examples themselves, the .qa- classes).
+
+   A picture card has two rows. The top row is more of the room's wall and holds the speech
+   bubbles; the bottom row is the room. So words never cover a person at any width, and each
+   bubble's tail points down at whoever says it (board.js sets where along the bubble).
+   A section fades in the first time it comes into view. With scripts off everything is simply there. */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.board .hero{padding-bottom:20px}
+
+/* the row of numbers that stays at the top */
+.sb-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.sb-nav ol{list-style:none;margin:0 auto;padding:8px 24px;max-width:1180px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sb-nav .lab{font-size:13px;font-weight:700;color:var(--muted);margin-right:6px}
+.sb-nav a{display:grid;place-items:center;min-width:32px;height:32px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+.sb-nav a:hover{border-color:var(--ink)}
+.sb-nav a.cur{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* a question: its number on the line, then the picture and the example */
+.sb-list{max-width:1340px;margin:0 auto;padding:28px 24px 8px}
+.board .sb{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 18px;padding:0 0 48px;border-top:0;scroll-margin-top:64px}
+/* the left column: the number on the line, and beside it what this part teaches */
+.sb-rail{position:relative;grid-row:1 / span 2;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;align-content:start}
+.sb-rail::before{content:"";position:absolute;left:22px;top:0;bottom:-48px;width:3px;margin-left:-1.5px;background:var(--line)}
+.sb:last-of-type .sb-rail::before{bottom:auto;height:30px}
+.sb-num{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;margin:16px 0 0;border-radius:50%;background:var(--ink);color:var(--bg);font-size:18px;font-weight:800}
+.board .sb-title{margin:24px 0 0;font-family:"Public Sans",system-ui,sans-serif;font-size:17px;line-height:23px;font-weight:700;color:var(--ink)}
+.sb-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+.sb-main.solo{grid-template-columns:minmax(0,760px)}
+.js .board .sb-main{opacity:0;transition:opacity .7s ease}
+.js .board .sb.in .sb-main{opacity:1}
+
+/* the picture card: wall with the words on it, then the room */
+.sb-scene{display:flex;flex-direction:column;background:var(--wall,#F7F8FB);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,15,93,.08)}
+.sb-talk{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,50fr);gap:4%;align-items:end;padding:18px 18px 20px;min-height:112px}
+.sb-pic{aspect-ratio:400/250}
+.sb-pic svg{display:block;width:100%;height:100%}
+.board .say{position:relative;box-sizing:border-box;margin:0}
+.board .say.q,.board .say.a.speak{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 16px;box-shadow:0 8px 22px rgba(0,15,93,.14)}
+.board .say.q h3{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(19px,1.7vw,24px);line-height:1.22;color:var(--ink)}
+.board .say.q h3::before{content:"\201C"}.board .say.q h3::after{content:"\201D"}
+.board .say .asks{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.board .say.a p{margin:0;font-size:16px;line-height:24px;color:var(--ink)}
+.board .say .who{margin:0 0 3px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* a speech tail: a square turned on its corner, showing its two lower sides, pointing down */
+.board .say.q.speak::after,.board .say.a.speak::after{content:"";position:absolute;left:var(--tail,50%);bottom:-11px;width:18px;height:18px;margin-left:-9px;background:var(--card);border:2px solid var(--ink);border-left:0;border-top:0;transform:rotate(45deg)}
+/* a thought trails down in two small circles */
+.board .say.q.think{border-radius:28px}
+.board .say.q.think::before,.board .say.q.think::after{content:"";position:absolute;background:var(--card);border:2px solid var(--ink);border-radius:50%}
+.board .say.q.think::before{left:var(--tail,50%);bottom:-20px;width:13px;height:13px;margin-left:-8px}
+.board .say.q.think::after{left:var(--tail,50%);bottom:-33px;width:7px;height:7px;margin-left:0}
+/* the page's own voice: a caption box */
+.board .say.a.tell{background:var(--ink);border-radius:8px;padding:12px 16px;box-shadow:0 8px 22px rgba(0,15,93,.18)}
+.board .say.a.tell p{color:var(--bg)}
+
+/* the example beside the picture */
+.sb-board{display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.sb-board.wood{border:8px solid #A88F66;border-radius:8px}
+.sb-board.phone{border:8px solid #000F5D;border-radius:28px;background:var(--off)}
+/* a small label over an example, and the court's sentence (the same two rules the pinned version takes from scroll.css) */
+.sb-board .paper-h{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sb-board .paper{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(15px,1.25vw,17px);line-height:1.6;color:var(--ink)}
+.sb-board p,.sb-board blockquote,.sb-board ul,.sb-board ol{margin:0}
+.board .rv{transition:opacity .5s ease;transition-delay:calc(var(--i) * .3s + .4s)}
+.js .board .sb:not(.in) .rv{opacity:0}
+.sb-board .qa-quote{font-size:clamp(19px,1.7vw,24px)}
+.sb-board .qa-was,.sb-board .qa-now{font-size:clamp(22px,2.1vw,30px)}
+.sb-board .qa-rem li{font-size:clamp(18px,1.6vw,22px)}
+
+.sb-next{grid-column:2;justify-self:start;margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
+.sb-next:hover{background:var(--ink);color:var(--bg)}
+.board .after{padding-top:40px}
+
+/* Two ways to read this: the story (this page) and the lesson */
+.ways{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:22px 0 0}
+.ways-l{flex:0 0 100%;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.way{flex:1 1 240px;max-width:340px;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.way b{font-size:17px}.way span{font-size:14.5px;line-height:21px;color:var(--ink-2)}
+.way:hover{border-color:var(--ink)}
+.way.cur{border-color:var(--ink);background:var(--gold-soft)}
+:root[data-theme="dark"] .way.cur{background:var(--card);border-color:var(--gold)}
+
+/* One part at a time: the bar under the part. Hidden until the script takes over. */
+.sb-pager{padding:6px 0 34px}
+.sb-pager .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.pg-back,.pg-next{font:inherit;font-size:16px;font-weight:700;border-radius:999px;padding:10px 26px;cursor:pointer;border:2px solid var(--ink)}
+.pg-next{background:var(--ink);color:var(--bg)}
+.pg-back{background:var(--card);color:var(--ink)}
+.pg-back:disabled{opacity:.45;cursor:default}
+.pg-at{margin:0;font-size:15px;font-weight:700;color:var(--ink-2);min-width:7.5em;text-align:center}
+.pg-all{font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:none;border:0;padding:6px 0;margin-left:auto;text-decoration:underline;cursor:pointer}
+.pg-back:focus-visible,.pg-next:focus-visible,.pg-all:focus-visible,.way:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.paged .board .sb{display:none;padding-bottom:18px}
+.paged .board .sb.now{display:grid}
+.paged .sb-next,.paged .sb-rail::before{display:none}
+.paged .board .after{display:none}
+.paged.last .board .after{display:block}
+.js:not(.paged) .pg-back,.js:not(.paged) .pg-next,.js:not(.paged) .pg-at{display:none}
+.sb-title:focus{outline:none}
+@media (max-width:640px){.pg-all{margin-left:0;flex-basis:100%;text-align:left}.pg-back,.pg-next{padding:9px 20px}}
+
+@media (prefers-reduced-motion:reduce){.board *,.board *::before,.board *::after{transition-duration:0s!important;transition-delay:0s!important}}
+
+@media (max-width:900px){
+  .sb-nav ol{padding:6px 12px;gap:4px}.sb-nav .lab{display:none}.sb-nav a{min-width:26px;height:26px;font-size:12px}
+  .sb-list{padding:18px 12px 0}
+  /* the number and the heading become one row above the picture; the line down the side is dropped */
+  .board .sb{grid-template-columns:minmax(0,1fr);gap:8px 0;padding-bottom:34px}
+  .sb-rail{grid-row:auto;grid-template-columns:30px minmax(0,1fr);gap:0 10px;align-items:center}
+  .sb-rail::before{display:none}
+  .sb-num{width:30px;height:30px;font-size:14px;margin:0}
+  .board .sb-title{margin:0;font-size:16px;line-height:21px}
+  .sb-next{grid-column:1}
+  .sb-main,.sb-main.solo{grid-template-columns:minmax(0,1fr);gap:10px}
+  /* the two bubbles stack, so only the lower one, next to the picture, keeps a tail */
+  .sb-talk{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 12px 16px;min-height:0}
+  .board .say.q.speak::after,.board .say.q.think::before,.board .say.q.think::after{display:none}
+  .board .say.q h3{font-size:19px}.board .say.a p{font-size:15px;line-height:22px}
+  .sb-board{padding:14px 12px;gap:10px}
+  .sb-next{font-size:14px;padding:6px 14px}
+}

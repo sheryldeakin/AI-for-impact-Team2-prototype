@@ -1,0 +1,562 @@
+{
+ "_about": "Every quotation and figure the guide takes from outside. check_quotes.py opens each url and looks for each needle in the page's text (quotes, dashes and spacing normalized). 'say' is how the guide words it when the check passes as a quotation; 'plain' is what it says instead when the source could not be matched, with no quotation marks.",
+ "claims": [
+  {
+   "id": "info-def",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "general factual information about the law and the legal process"
+   ]
+  },
+  {
+   "id": "advice-def",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "applying a person's legal knowledge to another person's specific fact pattern"
+   ]
+  },
+  {
+   "id": "anyone",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "The law does not limit who can give legal information"
+   ]
+  },
+  {
+   "id": "cant-say",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "I can't tell you what to say to a court"
+   ]
+  },
+  {
+   "id": "own-words",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "It's important you tell the court your story in your own words"
+   ]
+  },
+  {
+   "id": "missing-info",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "I won't be able to tell you if they are \"right\", but I can point any areas where I see missing information"
+   ]
+  },
+  {
+   "id": "what-words",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "Tell a person what words to use when creating or completing forms to file in court"
+   ]
+  },
+  {
+   "id": "no-interp",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "Provide legal interpretations of laws, judicial opinions or guidelines"
+   ]
+  },
+  {
+   "id": "completeness",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "Review papers for completeness, including checking for signatures and notarization"
+   ]
+  },
+  {
+   "id": "process",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "General explanation of how the court process works"
+   ]
+  },
+  {
+   "id": "terminology",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "information on legal terminology"
+   ]
+  },
+  {
+   "id": "whether-file",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "Advise whether or not a person should file a case"
+   ]
+  },
+  {
+   "id": "draft",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "Draft legal documents for another person"
+   ]
+  },
+  {
+   "id": "no-info-better",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "No information is better than bad information"
+   ]
+  },
+  {
+   "id": "not-confidential",
+   "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+   "needles": [
+    "not confidential"
+   ]
+  },
+  {
+   "id": "advocate-interview",
+   "url": "https://www.in.gov/courts/selfservice/protection-orders/",
+   "needles": [
+    "The advocate will interview you to discover the necessary information for the court filing"
+   ]
+  },
+  {
+   "id": "advocate-deliver",
+   "url": "https://www.in.gov/courts/selfservice/protection-orders/",
+   "needles": [
+    "deliver the signed forms to the clerk"
+   ]
+  },
+  {
+   "id": "efile-advocate",
+   "url": "https://www.in.gov/courts/help/efiling/protection-orders/",
+   "needles": [
+    "seeking help from an advocate"
+   ]
+  },
+  {
+   "id": "kiosk-150",
+   "url": "https://times.courts.in.gov/2023/11/20/150th-legal-help-kiosk-goes-online",
+   "needles": [
+    "150th"
+   ]
+  },
+  {
+   "id": "ilh-privilege",
+   "url": "https://indianalegalhelp.org/",
+   "needles": [
+    "attorney client privilege"
+   ]
+  },
+  {
+   "id": "hotline-no-advice",
+   "url": "https://www.thehotline.org/get-help/domestic-violence-legal-help/",
+   "needles": [
+    "doesn't give legal advice"
+   ]
+  },
+  {
+   "id": "ils-125",
+   "url": "https://www.indianalegalservices.org/eligibility-guidelines/",
+   "needles": [
+    "125%"
+   ]
+  },
+  {
+   "id": "lsc-71",
+   "url": "https://justicegap.lsc.gov/resource/executive-summary",
+   "needles": [
+    "71% of problems"
+   ]
+  },
+  {
+   "id": "clinic",
+   "url": "https://law.indiana.edu/academics/experiential-education/clinics/civil-protection-order.html",
+   "needles": [
+    "supervision of a licensed attorney"
+   ]
+  },
+  {
+   "id": "fla-promise",
+   "url": "https://indiana.freelegalanswers.org/",
+   "needles": [
+    "promise you will have an answer before that day"
+   ]
+  },
+  {
+   "id": "notary",
+   "url": "https://codes.findlaw.com/in/title-33-courts-and-court-officers/in-code-sect-33-42-13-3/",
+   "needles": [
+    "legal advice or otherwise practice law"
+   ]
+  },
+  {
+   "id": "legalzoom",
+   "url": "https://www.legalzoom.com/legal/general-terms/terms-of-use",
+   "needles": [
+    "is not a law firm"
+   ]
+  },
+  {
+   "id": "justanswer",
+   "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/justanswer",
+   "needles": [
+    "monthly recurring subscription",
+    "Pending"
+   ]
+  },
+  {
+   "id": "donotpay",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
+   "needles": [
+    "pay $193,000",
+    "did not test whether its"
+   ]
+  },
+  {
+   "id": "tr11-authentic",
+   "url": "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf",
+   "needles": [
+    "any cited legal authority is authentic"
+   ]
+  },
+  {
+   "id": "tr11-ai",
+   "url": "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf",
+   "needles": [
+    "artificial intelligence"
+   ]
+  },
+  {
+   "id": "look-real",
+   "url": "https://secure.in.gov/courts/files/forms-model-trial-rule-11.docx",
+   "needles": [
+    "look real but do not exist"
+   ]
+  },
+  {
+   "id": "fourteen",
+   "url": "https://www.theindianalawyer.com/articles/ai-use-by-pro-se-litigants-presents-challenges-for-courts",
+   "needles": [
+    "litigants used 14 fabricated cases"
+   ]
+  },
+  {
+   "id": "safetynet",
+   "url": "https://www.techsafety.org/the-safety-net-survivors-guide-to-ai",
+   "needles": [
+    "sometimes even share"
+   ]
+  },
+  {
+   "id": "heppner",
+   "url": "https://www.orrick.com/en/Insights/2026/03/Court-Rules-AI-Conversations-Are-Not-Privileged-What-United-States-v-Heppner-Means-for-You",
+   "needles": [
+    "are not protected by the attorney-client privilege"
+   ]
+  },
+  {
+   "id": "justice-needs",
+   "url": "https://iaals.du.edu/news/us-justice-needs-data-reveals-no-americans-unaffected-justice-crisis",
+   "needles": [
+    "internet (31%)",
+    "family member (25%)",
+    "friend (20%)",
+    "police (13%)"
+   ]
+  },
+  {
+   "id": "library",
+   "url": "https://secure.in.gov/library/files/2025-Legal-Assistance-in-the-Library.docx",
+   "needles": [
+    "they cannot offer interpretations or recommended courses of action"
+   ]
+  },
+  {
+   "id": "library-form",
+   "url": "https://secure.in.gov/library/files/2025-Legal-Assistance-in-the-Library.docx",
+   "needles": [
+    "cannot help the patron complete the form"
+   ]
+  },
+  {
+   "id": "owens",
+   "url": "https://arxiv.org/abs/2608.13369",
+   "needles": [
+    "153 Reddit narratives"
+   ]
+  },
+  {
+   "id": "arizona-advice",
+   "url": "https://azcourts.gov/cld/Legal-Advocates",
+   "needles": [
+    "limited-scope legal advice"
+   ]
+  },
+  {
+   "id": "preparer",
+   "url": "https://www.azcourts.gov/cld/Legal-Document-Preparer-Program",
+   "needles": [
+    "may not give legal advice"
+   ]
+  },
+  {
+   "id": "alp",
+   "url": "https://iaals.du.edu/projects/allied-legal-professionals",
+   "needles": [
+    "Colorado",
+    "Oregon"
+   ]
+  },
+  {
+   "id": "alaska",
+   "url": "https://www.thomsonreuters.com/en-us/posts/ai-in-courts/guiding-self-represented-litigants",
+   "needles": [
+    "took more than a year"
+   ]
+  },
+  {
+   "id": "marion",
+   "url": "https://times.courts.in.gov/2023/08/29/court-navigators-light-the-way-at-marion-countys-legal-resource-center",
+   "needles": [
+    "navigator"
+   ]
+  },
+  {
+   "id": "laporte",
+   "url": "https://laporteco.in.gov/courts-services/self-help-center/",
+   "needles": [
+    "not confidential"
+   ]
+  },
+  {
+   "id": "georgetown",
+   "url": "https://www.law.georgetown.edu/tech-institute/initiatives/georgetown-justice-lab/court-navigators/",
+   "needles": [
+    "navigator"
+   ]
+  },
+  {
+   "id": "clerk-statute",
+   "url": "https://codes.findlaw.com/in/title-34-civil-law-and-procedure/in-code-sect-34-26-5-3/",
+   "needles": [
+    "clerical assistance in reading or completing the forms and filing the petition"
+   ]
+  },
+  {
+   "id": "ilh-glossary",
+   "url": "https://indianalegalhelp.org/",
+   "needles": [
+    "Glossary of legal terms"
+   ]
+  },
+  {
+   "id": "tr11-date",
+   "url": "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf",
+   "needles": [
+    "August 1, 2026"
+   ]
+  },
+  {
+   "id": "legalzoom-firm",
+   "url": "https://www.legalzoom.com/legal/general-terms/terms-of-use",
+   "needles": [
+    "LZ Legal Services"
+   ]
+  },
+  {
+   "id": "hotline-247",
+   "url": "https://www.thehotline.org/get-help/domestic-violence-legal-help/",
+   "needles": [
+    "24/7",
+    "confidentially"
+   ]
+  },
+  {
+   "id": "heppner-date",
+   "url": "https://www.orrick.com/en/Insights/2026/03/Court-Rules-AI-Conversations-Are-Not-Privileged-What-United-States-v-Heppner-Means-for-You",
+   "needles": [
+    "February 13, 2026"
+   ]
+  },
+  {
+   "id": "ils-assets",
+   "url": "https://www.indianalegalservices.org/eligibility-guidelines/",
+   "needles": [
+    "assets"
+   ]
+  },
+  {
+   "id": "info-select-form",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "selecting an appropriate legal form"
+   ]
+  },
+  {
+   "id": "az-understanding",
+   "url": "https://coa1.azcourts.gov/Portals/1/89/Self%20Represented%20Guides/Things%20to%20Know%20About%20Using%20Artificial%20Intelligence.pdf",
+   "needles": [
+    "Use AI for Understanding, Not Strategy"
+   ]
+  },
+  {
+   "id": "az-judgment",
+   "url": "https://coa1.azcourts.gov/Portals/1/89/Self%20Represented%20Guides/Things%20to%20Know%20About%20Using%20Artificial%20Intelligence.pdf",
+   "needles": [
+    "AI tools can share general legal information, but they do not have the human judgment needed to give advice for your specific situation"
+   ]
+  },
+  {
+   "id": "openai-policy",
+   "url": "https://openai.com/policies/usage-policies/",
+   "needles": [
+    "tailored advice that requires a license"
+   ]
+  },
+  {
+   "id": "ny-bill",
+   "url": "https://www.nysenate.gov/legislation/bills/2025/S7263",
+   "needles": [
+    "S7263"
+   ]
+  },
+  {
+   "id": "stanford-halluc",
+   "url": "https://hai.stanford.edu/news/hallucinating-law-legal-mistakes-large-language-models-are-pervasive",
+   "needles": [
+    "69%",
+    "88%"
+   ]
+  },
+  {
+   "id": "uk-justice",
+   "url": "https://justice.org.uk/reports/what-ai-chatbots-can-teach-us-about-unmet-legal-needs",
+   "needles": [
+    "16.3%"
+   ]
+  },
+  {
+   "id": "model-order-need",
+   "url": "https://secure.in.gov/courts/files/forms-model-trial-rule-11.docx",
+   "needles": [
+    "the Court does not need to determine whether AI created the filings"
+   ]
+  },
+  {
+   "id": "tr11-judges",
+   "url": "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf",
+   "needles": [
+    "fictitious legal authority"
+   ]
+  },
+  {
+   "id": "consequences",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "Practicing law without a license has consequences and can be illegal."
+   ]
+  },
+  {
+   "id": "safely-give",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "want guidance on what legal-related help they can safely give"
+   ]
+  },
+  {
+   "id": "intermediaries",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "non-lawyer intermediaries who help the public find resources"
+   ]
+  },
+  {
+   "id": "protect-public",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "Only lawyers can give legal advice because it is one way to protect the public from harm."
+   ]
+  },
+  {
+   "id": "misdemeanor",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "commits a Class B misdemeanor"
+   ]
+  },
+  {
+   "id": "okay-not-know",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "it is always okay to say that they do not know the answer"
+   ]
+  },
+  {
+   "id": "who-nonlawyers",
+   "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+   "needles": [
+    "librarians",
+    "social workers",
+    "case managers",
+    "advocates"
+   ]
+  },
+  {
+   "id": "greacen-frees",
+   "url": "https://judicature.duke.edu/articles/legal-information-vs-legal-advice-a-25-year-retrospective/",
+   "needles": [
+    "clarity on what court staff may and may not do frees them to help litigants understand and participate in the legal process"
+   ]
+  },
+  {
+   "id": "greacen-confusion",
+   "url": "https://judicature.duke.edu/articles/legal-information-vs-legal-advice-a-25-year-retrospective/",
+   "needles": [
+    "considerable confusion remains"
+   ]
+  },
+  {
+   "id": "clerk-safe",
+   "url": "https://codes.findlaw.com/in/title-34-civil-law-and-procedure/in-code-sect-34-26-5-3/",
+   "needles": [
+    "does not constitute the practice of law"
+   ]
+  },
+  {
+   "id": "courtroom5",
+   "url": "https://www.lawnext.com/2026/04/courtroom5-launches-the-law-accelerator-a-structured-program-to-help-self-represented-litigants-navigate-civil-court.html",
+   "needles": [
+    "is not a law firm"
+   ]
+  },
+  {
+   "id": "selfrep-choose",
+   "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+   "needles": [
+    "in some instances people choose not to hire an attorney or cannot afford to hire one"
+   ]
+  },
+  {
+   "id": "selfrep-recommends",
+   "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+   "needles": [
+    "recommends against your attempting to proceed in court without the representation of a lawyer"
+   ]
+  },
+  {
+   "id": "impartial",
+   "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+   "needles": [
+    "must remain impartial"
+   ]
+  },
+  {
+   "id": "same-both-sides",
+   "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+   "needles": [
+    "They will give the same types of information to persons on both sides of a case, but they cannot provide legal advice"
+   ]
+  },
+  {
+   "id": "greacen-withhold",
+   "url": "https://judicature.duke.edu/articles/legal-information-vs-legal-advice-a-25-year-retrospective/",
+   "needles": [
+    "this ambiguity causes them to withhold assistance to patrons seeking help understanding court processes"
+   ]
+  }
+ ]
+}

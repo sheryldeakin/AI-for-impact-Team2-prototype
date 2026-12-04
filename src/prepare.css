@@ -40,6 +40,14 @@
 .fld input[type="text"],.fld textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
 .fld textarea{resize:vertical;min-height:96px}
 .body>.fld{max-width:560px}
+/* Under a field of a known kind: one line kept for a note about the answer's shape, so a note appearing does not move the buttons below. */
+.fmt{margin:0;min-height:20px;font-size:13.5px;line-height:20px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px}
+.btn.sm{font-size:13.5px;padding:5px 14px}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pick{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.pick.on{background:var(--gold-soft);border-color:#FEB903}
+:root[data-theme="dark"] .pick.on{border-color:var(--gold)}
+.pick:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .fld input:focus,.fld textarea:focus{outline:3px solid #FEB903;outline-offset:1px;border-color:#000F5D}
 fieldset.rec{border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:0 0 12px;min-width:0}
 fieldset.rec legend{font-size:13px;font-weight:700;color:var(--ink-2);padding:0 6px}
@@ -202,6 +210,12 @@ table.set td{text-align:center}
 .step .nav{margin-top:28px;align-items:center}
 .step .nav .link{font-size:15px;margin-top:0}
 .unk-note{margin:12px 0 0;font-size:14.5px;color:var(--ink-2)}
+/* "I'm not sure about this answer": a tick under a question's answer (owner: prepare.js unsureHtml). */
+.unsure{appearance:none;display:inline-flex;align-items:center;gap:10px;margin:14px 0 0;padding:4px 0;min-height:32px;border:0;background:none;font:inherit;font-size:15px;line-height:22px;color:var(--ink);text-align:left;cursor:pointer}
+.unsure i{width:20px;height:20px;flex:none;border:2px solid var(--ink);border-radius:4px;background:var(--card);position:relative}
+.unsure.on i{background:var(--ink)}
+.unsure.on i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--card);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.unsure:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .care{margin:16px 0 0;padding:12px 16px;border-left:4px solid #FEB903;background:var(--gold-soft);border-radius:8px;font-size:15px;line-height:23px;color:var(--ink-2)}
 .chips-hint{margin:18px 0 6px;font-size:13.5px;color:var(--muted)}
 .step .row{margin-top:0}

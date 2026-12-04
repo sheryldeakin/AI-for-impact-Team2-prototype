@@ -1,0 +1,321 @@
+filing_id,question_id,row_index,value
+1,county,0,Allen
+1,pfirst,0,Maya
+1,pmiddle,0,Lin
+1,plast,0,Carter
+1,pubEmail,0,maya.carter.public@example.com
+1,hhPeople.first,0,Leo
+1,hhPeople.last,0,Carter
+1,rfirst,0,Marcus
+1,rmiddle,0,Daniel
+1,rlast,0,Vance
+1,rage,0,37
+1,caseRecords.name,0,In re Marriage of Carter and Vance
+1,caseRecords.no,0,02D01-2408-DC-000912
+1,caseRecords.where,0,"Allen County, IN"
+1,inc.date,0,2026-11-12
+1,inc.place,0,"1420 Maple Crest Ln, Fort Wayne, IN"
+1,inc.what,0,"During custody exchange in the driveway, Marcus blocked my car with his truck, shouted that I would regret taking him to court, and slammed his fist into my driver-side window, cracking the glass."
+1,inc.present,0,"Leo Carter (son, age 6)"
+1,inc.date,1,2026-11-19
+1,inc.place,1,"1420 Maple Crest Ln, Fort Wayne, IN"
+1,inc.what,1,"Marcus came to my home unannounced at 10:30 PM, pounded on the front door for 15 minutes, and sent 14 text messages stating he would make sure I never feel safe in that house."
+1,inc.present,1,"Leo Carter (son, age 6); neighbor saw him leave"
+1,stayAddrStreet,0,1420 Maple Crest Ln
+1,stayAddrCity,0,Fort Wayne
+1,stayAddrState,0,Indiana
+1,stayAddrZip,0,46805
+1,stayHH,0,"Northcrest Elementary School, 5301 Archwood Ln, Fort Wayne, IN 46825"
+1,parenting,0,Request supervised parenting time at a neutral exchange center until the family court reviews custody.
+1,pubAddrStreet,0,PO Box 4021
+1,pubAddrCity,0,Fort Wayne
+1,pubAddrState,0,Indiana
+1,pubAddrZip,0,46801
+1,signName,0,Maya Lin Carter
+1,signDate,0,2026-11-21
+2,county,0,Allen
+2,pfirst,0,Elena
+2,pmiddle,0,Sofia
+2,plast,0,Morales
+2,rfirst,0,Trevor
+2,rmiddle,0,Ray
+2,rlast,0,Jenkins
+2,rage,0,32
+2,inc.date,0,2026-11-05
+2,inc.place,0,"Parking lot at 3820 Coldwater Rd, Fort Wayne, IN"
+2,inc.what,0,"After I ended our relationship, Trevor grabbed my wrist when I tried to walk to my car, leaving bruises, and took my keys until a coworker walked outside."
+2,inc.present,0,Coworker Denise Hall
+2,inc.date,1,2026-11-20
+2,inc.place,1,"412 Lindenwood Ave, Fort Wayne, IN"
+2,inc.what,1,Trevor followed my car home from work for 6 miles and left a note on my windshield saying he knows when I come and go.
+2,inc.present,1,No one else present
+2,stayAddrStreet,0,3820 Coldwater Rd
+2,stayAddrCity,0,Fort Wayne
+2,stayAddrState,0,Indiana
+2,stayAddrZip,0,46805
+2,pubAddrStreet,0,5920 Decatur Rd
+2,pubAddrUnit,0,c/o YWCA Northeast Indiana
+2,pubAddrCity,0,Fort Wayne
+2,pubAddrState,0,Indiana
+2,pubAddrZip,0,46816
+2,signName,0,Elena Sofia Morales
+2,signDate,0,2026-11-22
+3,county,0,Marion
+3,pfirst,0,Rachel
+3,pmiddle,0,Anne
+3,plast,0,Delgado
+3,pubEmail,0,rachel.delgado.notices@example.com
+3,rfirst,0,Gregory
+3,rmiddle,0,Paul
+3,rlast,0,Vancek
+3,rage,0,44
+3,inc.date,0,2026-11-02
+3,inc.place,0,"201 N Illinois St, Indianapolis, IN"
+3,inc.what,0,"After Gregory was terminated from our office, he waited by the parking garage exit and followed me three blocks while loudly demanding I speak with him."
+3,inc.present,0,Building security guard Sam Patel
+3,inc.date,1,2026-11-11
+3,inc.place,1,"5410 N College Ave, Indianapolis, IN"
+3,inc.what,1,I saw Gregory parked across the street from my apartment at 7:45 AM taking photos of my car. He drove off when I walked toward the front gate.
+3,inc.present,1,None
+3,inc.date,2,2026-11-21
+3,inc.place,2,"Broad Ripple Kroger, 6220 Guilford Ave, Indianapolis, IN"
+3,inc.what,2,Gregory approached me inside the grocery store and whispered that changing my phone number would not hide me from him.
+3,inc.present,2,Store cashier and nearby shoppers
+3,stayAddrStreet,0,201 N Illinois St
+3,stayAddrUnit,0,Suite 1100
+3,stayAddrCity,0,Indianapolis
+3,stayAddrState,0,Indiana
+3,stayAddrZip,0,46204
+3,pubAddrStreet,0,201 N Illinois St
+3,pubAddrUnit,0,Suite 1100
+3,pubAddrCity,0,Indianapolis
+3,pubAddrState,0,Indiana
+3,pubAddrZip,0,46204
+3,signName,0,Rachel Anne Delgado
+3,signDate,0,2026-11-23
+4,county,0,Allen
+4,pfirst,0,Priya
+4,pmiddle,0,Sharma
+4,plast,0,Mehta
+4,hhPeople.first,0,Ananya
+4,hhPeople.last,0,Mehta
+4,hhPeople.first,1,Diya
+4,hhPeople.last,1,Mehta
+4,rfirst,0,Rohan
+4,rmiddle,0,Vikram
+4,rlast,0,Mehta
+4,rage,0,40
+4,caseRecords.name,0,State of Indiana v. Rohan Mehta
+4,caseRecords.no,0,02D05-2611-CM-004118
+4,caseRecords.where,0,"Allen County, IN"
+4,inc.date,0,2026-11-16
+4,inc.place,0,"5510 Oakridge Blvd, Fort Wayne, IN"
+4,inc.what,0,"Rohan threw a wooden dining chair across the living room toward me while our daughters were present, then kicked our family dog against the hallway wall to scare us into silence."
+4,inc.present,0,Ananya Mehta (8) and Diya Mehta (5)
+4,inc.date,1,2026-11-23
+4,inc.place,1,"5510 Oakridge Blvd, Fort Wayne, IN"
+4,inc.what,1,Rohan pulled his handgun out of the bedroom closet safe during an argument and threatened that nobody would leave the house alive if I filed for divorce. Police responded and arrested him.
+4,inc.present,1,"Ananya Mehta (8), Diya Mehta (5), Fort Wayne Police officers"
+4,owners,0,Priya Sharma Mehta and Rohan Vikram Mehta (joint mortgage)
+4,evictAddrStreet,0,5510 Oakridge Blvd
+4,evictAddrCity,0,Fort Wayne
+4,evictAddrState,0,Indiana
+4,evictAddrZip,0,46835
+4,animals.name,0,Milo
+4,animals.type,0,4-year-old dog
+4,animals.breed,0,"Medium, Golden Retriever mix"
+4,animals.color,0,Light tan with white chest
+4,firearms.item,0,Black 9mm semi-automatic handgun kept in master bedroom closet safe
+4,firearms.item,1,12-gauge pump shotgun stored in garage cabinet
+4,phones.num,0,260-555-0183 (used by Priya Sharma Mehta)
+4,phones.provider,0,Verizon Wireless
+4,phones.holder,0,Rohan Vikram Mehta
+4,pubAddrStreet,0,PO Box 8812
+4,pubAddrCity,0,Fort Wayne
+4,pubAddrState,0,Indiana
+4,pubAddrZip,0,46898
+4,signName,0,Priya Sharma Mehta
+4,signDate,0,2026-11-24
+5,county,0,Lake
+5,pfirst,0,Kevin
+5,pmiddle,0,Thomas
+5,plast,0,Brooks
+5,rfirst,0,Jordan
+5,rmiddle,0,Michael
+5,rlast,0,Ellis
+5,rage,0,47
+5,inc.date,0,2026-11-08
+5,inc.place,0,"6814 Harrison St, Merrillville, IN"
+5,inc.what,0,Jordan stood on the property line for 20 minutes shining a high-powered flashlight into my living room windows and yelling obscenities after I asked him to stop dumping yard waste on my lawn.
+5,inc.present,0,Roommate David Miller
+5,inc.date,1,2026-11-17
+5,inc.place,1,"6814 Harrison St, Merrillville, IN"
+5,inc.what,1,Jordan posted my home phone number and false accusations on three neighborhood Facebook groups and left 9 voicemails threatening to make my life miserable until I move.
+5,inc.present,1,None
+5,stayAddrStreet,0,6814 Harrison St
+5,stayAddrCity,0,Merrillville
+5,stayAddrState,0,Indiana
+5,stayAddrZip,0,46410
+5,signName,0,Kevin Thomas Brooks
+5,signDate,0,2026-11-25
+6,county,0,Hamilton
+6,pfirst,0,Claire
+6,pmiddle,0,Elizabeth
+6,plast,0,Foster
+6,pubEmail,0,claire.foster.court@example.com
+6,rfirst,0,Victor
+6,rmiddle,0,Owen
+6,rlast,0,Halstead
+6,rage,0,51
+6,convCause,0,29D02-1904-F3-002841
+6,convCourt,0,Hamilton Superior Court 2
+6,convState,0,Indiana
+6,convDate,0,2020-02-14
+6,caseRecords.name,0,State of Indiana v. Victor Halstead
+6,caseRecords.no,0,29D02-1904-F3-002841
+6,caseRecords.where,0,"Hamilton County, IN"
+6,inc.date,0,2019-03-29
+6,inc.place,0,"Carmel, IN"
+6,inc.what,0,Respondent was convicted of a sex offense against me in Cause No. 29D02-1904-F3-002841 and is required to register as a lifetime sex offender. He is scheduled for parole release next month and sent a letter to my parents asking for my current address.
+6,inc.present,0,N/A (conviction on court record)
+6,stayAddrStreet,0,11805 Westfield Blvd
+6,stayAddrCity,0,Carmel
+6,stayAddrState,0,Indiana
+6,stayAddrZip,0,46032
+6,otherReliefText,0,Prohibit respondent from contacting my parents or third parties to locate my address.
+6,pubAddrStreet,0,PO Box 1924
+6,pubAddrCity,0,Carmel
+6,pubAddrState,0,Indiana
+6,pubAddrZip,0,46082
+6,signDate,0,2026-11-26
+7,county,0,Tippecanoe
+7,pfirst,0,Nadia
+7,pmiddle,0,Simone
+7,plast,0,Al-Mansoor
+7,rfirst,0,Caleb
+7,rmiddle,0,Reed
+7,rlast,0,Henderson
+7,rage,0,21
+7,schoolName,0,Purdue University - West Lafayette
+7,schoolCorp,0,Purdue University
+7,inc.date,0,2026-11-10
+7,inc.place,0,"Hicks Undergraduate Library, West Lafayette, IN"
+7,inc.what,0,"Caleb waited outside my evening lab even though he is not in the class, followed me into the library basement, and blocked my study booth until I called campus security."
+7,inc.present,0,Classmate Grace Kim
+7,inc.date,1,2026-11-24
+7,inc.place,1,"315 W State St, West Lafayette, IN"
+7,inc.what,1,"My phone alerted me that an unknown AirTag had been moving with my backpack for two days. Police matched it to Caleb, and he emailed me from a new account saying he knew I was in my dorm."
+7,inc.present,1,Purdue Police officer
+7,stayAddrStreet,0,504 W State St
+7,stayAddrCity,0,West Lafayette
+7,stayAddrState,0,Indiana
+7,stayAddrZip,0,47907
+7,pubAddrStreet,0,101 N Grant St
+7,pubAddrUnit,0,Box 412
+7,pubAddrCity,0,West Lafayette
+7,pubAddrState,0,Indiana
+7,pubAddrZip,0,47906
+7,signName,0,Nadia Simone Al-Mansoor
+7,signDate,0,2026-11-27
+8,county,0,Monroe
+8,pfirst,0,Tasha
+8,pmiddle,0,Renee
+8,plast,0,Williams
+8,pubEmail,0,tasha.williams.court@example.com
+8,hhPeople.first,0,Jalen
+8,hhPeople.last,0,Williams
+8,hhPeople.first,1,Zoe
+8,hhPeople.last,1,Williams
+8,rfirst,0,Derrick
+8,rmiddle,0,Lamar
+8,rlast,0,Grant
+8,rage,0,35
+8,caseRecords.name,0,In re Paternity of Jalen Williams
+8,caseRecords.no,0,53C07-2206-JP-000314
+8,caseRecords.where,0,"Monroe County, IN"
+8,caseRecords.name,1,In re Paternity of Zoe Williams
+8,caseRecords.no,1,53C07-2401-JP-000088
+8,caseRecords.where,1,"Monroe County, IN"
+8,inc.date,0,2026-11-15
+8,inc.place,0,"2415 S Rockport Rd, Bloomington, IN"
+8,inc.what,0,"Derrick pushed me into the kitchen counter during an argument about rent, spraining my wrist, and smashed my laptop on the floor."
+8,inc.present,0,Jalen Williams (4) and Zoe Williams (2)
+8,inc.date,1,2026-11-27
+8,inc.place,1,"2415 S Rockport Rd, Bloomington, IN"
+8,inc.what,1,"Derrick returned to the apartment after moving out, kicked in the locked back door frame, and threatened to take the car if I did not let him stay."
+8,inc.present,1,"Jalen Williams (4), Zoe Williams (2)"
+8,stayAddrStreet,0,2415 S Rockport Rd
+8,stayAddrUnit,0,Apt 7
+8,stayAddrCity,0,Bloomington
+8,stayAddrState,0,Indiana
+8,stayAddrZip,0,47403
+8,possHomeStreet,0,2415 S Rockport Rd
+8,possHomeUnit,0,Apt 7
+8,possHomeCity,0,Bloomington
+8,possHomeState,0,Indiana
+8,possHomeZip,0,47403
+8,possCar,0,"2019 Honda Civic, dark gray, Indiana plate 842KLM"
+8,possItems,0,"Children's car seats, birth certificates, and my work laptop"
+8,parenting,0,Temporary suspension of overnight visits; daytime exchanges at Bloomington Police lobby.
+8,exMedical,0,385.00
+8,exRepair,0,620.00
+8,pubAddrStreet,0,2415 S Rockport Rd
+8,pubAddrUnit,0,Apt 7
+8,pubAddrCity,0,Bloomington
+8,pubAddrState,0,Indiana
+8,pubAddrZip,0,47403
+8,signName,0,Tasha Renee Williams
+9,county,0,St. Joseph
+9,pfirst,0,Evelyn
+9,pmiddle,0,Ruth
+9,plast,0,Kowalczyk
+9,rfirst,0,Brandon
+9,rmiddle,0,Scott
+9,rlast,0,Kowalczyk
+9,rage,0,38
+9,inc.date,0,2026-11-18
+9,inc.place,0,"1640 E Mishawaka Ave, South Bend, IN"
+9,inc.what,0,"My nephew Brandon came to my house demanding money, shoved my home health aide into the hallway wall when she asked him to leave, and shouted that he would burn the porch down."
+9,inc.present,0,Home health aide Maria Gomez
+9,inc.date,1,2026-11-26
+9,inc.place,1,"1640 E Mishawaka Ave, South Bend, IN"
+9,inc.what,1,My neighbor told me she saw Brandon trying the side garage window at 2:00 AM and left a threatening note taped to my mailbox demanding cash by Friday.
+9,inc.present,1,Neighbor Patricia O'Neill
+9,stayAddrStreet,0,1640 E Mishawaka Ave
+9,stayAddrCity,0,South Bend
+9,stayAddrState,0,Indiana
+9,stayAddrZip,0,46615
+9,pubAddrStreet,0,1640 E Mishawaka Ave
+9,pubAddrCity,0,South Bend
+9,pubAddrState,0,Indiana
+9,pubAddrZip,0,46615
+9,affiants.first,0,Patricia
+9,affiants.last,0,O'Neill
+9,signName,0,Evelyn Ruth Kowalczyk
+9,signDate,0,2026-11-29
+10,county,0,Allen
+10,pfirst,0,Hannah
+10,pmiddle,0,Marie
+10,plast,0,Kowalski
+10,rfirst,0,Derek
+10,rmiddle,0,Wayne
+10,rlast,0,Holloway
+10,rage,0,46
+10,inc.date,0,2026-11-22
+10,inc.place,0,"2904 Cedarbrook Dr, New Haven, IN"
+10,inc.what,0,"Derek followed me down the block while I walked my dog at dusk, shouting that he watches my back porch every night and knows when I am home alone."
+10,inc.present,0,None
+10,inc.date,1,2026-11-30
+10,inc.place,1,"2904 Cedarbrook Dr, New Haven, IN"
+10,inc.what,1,"Around 9:45 PM, Derek came onto my back porch, forced open my latched screen door, and stepped into my kitchen yelling at me until I dialed 911."
+10,inc.present,1,None; New Haven Police arrived at 9:55 PM
+10,stayAddrStreet,0,2904 Cedarbrook Dr
+10,stayAddrCity,0,New Haven
+10,stayAddrState,0,Indiana
+10,stayAddrZip,0,46774
+10,pubAddrStreet,0,2904 Cedarbrook Dr
+10,pubAddrCity,0,New Haven
+10,pubAddrState,0,Indiana
+10,pubAddrZip,0,46774
+10,signName,0,Hannah Marie Kowalski
+10,signDate,0,2026-12-01

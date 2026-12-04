@@ -1,0 +1,641 @@
+{
+ "_about": "Every kind of help found by the survey of 25 November 2026 (30 kinds), on the same fields. 'level' is the furthest kind of help its own rule or terms let it give: info, defs, interp, advice, none (no rule of its own sets a limit), or unread (we could not read its page). Every claim here rests on a page that was opened; a quotation appears on the page only when check_quotes.py found it on the live source (see quotes.json).",
+ "families": [
+  [
+   "court",
+   "The court and its services"
+  ],
+  [
+   "advocates",
+   "Advocates and hotlines"
+  ],
+  [
+   "lawyers",
+   "Lawyers"
+  ],
+  [
+   "paid",
+   "Paid services that are not lawyers"
+  ],
+  [
+   "ai",
+   "AI tools"
+  ],
+  [
+   "web",
+   "People you know, libraries and the web"
+  ],
+  [
+   "elsewhere",
+   "In other states, not in Indiana"
+  ]
+ ],
+ "kinds": [
+  {
+   "id": "clerk",
+   "family": "court",
+   "name": "The clerk's office",
+   "runs": "Your county's circuit court clerk",
+   "level": "info",
+   "may": "Explain how the process works, help you read and complete the forms, and check your papers for anything missing. May not tell you what words to use or whether to file.",
+   "cost": "Free",
+   "private": "No. What you tell court staff is not confidential.",
+   "hours": "Office hours",
+   "good": "In every county, and Indiana law requires the clerk to help with protection order forms.",
+   "watch": "Cannot say whether your petition is good enough, only whether something is missing.",
+   "src": [
+    [
+     "Legal Information vs. Legal Advice, Indiana Judicial Branch",
+     "https://www.in.gov/courts/publications/legal-info-guide/"
+    ],
+    [
+     "Representing yourself, Indiana Courts",
+     "https://www.in.gov/courts/selfservice/unrepresented/"
+    ],
+    [
+     "Indiana Code 34-26-5-3, on FindLaw",
+     "https://codes.findlaw.com/in/title-34-civil-law-and-procedure/in-code-sect-34-26-5-3/"
+    ]
+   ]
+  },
+  {
+   "id": "selfhelp",
+   "family": "court",
+   "name": "A court self-help center",
+   "runs": "Some county courts, for example Marion and LaPorte",
+   "level": "info",
+   "may": "Give forms and explain procedure, within the same limits as other court staff.",
+   "cost": "Free",
+   "private": "No. What you tell court staff is not confidential.",
+   "hours": "Set hours",
+   "good": "A person to talk to, in the courthouse.",
+   "watch": "Not in every county.",
+   "src": [
+    [
+     "Court navigators at Marion County's Legal Resource Center, Indiana Court Times",
+     "https://times.courts.in.gov/2023/08/29/court-navigators-light-the-way-at-marion-countys-legal-resource-center"
+    ],
+    [
+     "Self Help Center, LaPorte County",
+     "https://laporteco.in.gov/courts-services/self-help-center/"
+    ]
+   ]
+  },
+  {
+   "id": "navigator",
+   "family": "court",
+   "name": "A court navigator",
+   "runs": "Courts, nonprofits and universities",
+   "level": "info",
+   "may": "Guide you through the courthouse and the forms. The same limits as court staff apply.",
+   "cost": "Free",
+   "private": "Not stated in what we read",
+   "hours": "When the program runs",
+   "good": "Someone beside you while you start a case.",
+   "watch": "Few places have them. Marion County does.",
+   "src": [
+    [
+     "Court navigators, Georgetown Justice Lab",
+     "https://www.law.georgetown.edu/tech-institute/initiatives/georgetown-justice-lab/court-navigators/"
+    ]
+   ]
+  },
+  {
+   "id": "courtsite",
+   "family": "court",
+   "name": "The court's website and forms",
+   "runs": "Indiana Office of Judicial Administration",
+   "level": "info",
+   "may": "State what the forms and instructions say. A page cannot answer a question about your situation.",
+   "cost": "Free",
+   "private": "Yes, it only shows you pages",
+   "hours": "Any time",
+   "good": "The official forms, which Indiana requires you to use.",
+   "watch": "Written for every case at once, so you have to work out which parts apply to you.",
+   "src": [
+    [
+     "Protection orders, Indiana Courts",
+     "https://www.in.gov/courts/selfservice/protection-orders/"
+    ]
+   ]
+  },
+  {
+   "id": "efile",
+   "family": "court",
+   "name": "The protection order e-filing service",
+   "runs": "Indiana Courts",
+   "level": "info",
+   "may": "Ask the questions on the forms and fill the official forms from your answers. Its help desk answers technical questions.",
+   "cost": "Free",
+   "private": "Needs an account. What it keeps is not stated in what we read.",
+   "hours": "Any time",
+   "good": "You can file from home or from an advocate's office.",
+   "watch": "Needs the internet. Its own page suggests getting help from an advocate.",
+   "src": [
+    [
+     "Protection order e-filing, Indiana Courts",
+     "https://www.in.gov/courts/help/efiling/protection-orders/"
+    ]
+   ]
+  },
+  {
+   "id": "kiosk",
+   "family": "court",
+   "name": "A legal help kiosk",
+   "runs": "Indiana Bar Foundation",
+   "level": "info",
+   "may": "Open the state's legal help website on a public screen with a printer.",
+   "cost": "Free",
+   "private": "A public screen",
+   "hours": "When the building is open",
+   "good": "For people without reliable internet. Indiana has 150.",
+   "watch": "It shows a website. Nobody is there to ask.",
+   "src": [
+    [
+     "150th Legal Help Kiosk goes online, Indiana Court Times",
+     "https://times.courts.in.gov/2023/11/20/150th-legal-help-kiosk-goes-online"
+    ]
+   ]
+  },
+  {
+   "id": "ilh",
+   "family": "court",
+   "name": "IndianaLegalHelp.org",
+   "runs": "Indiana Legal Help, with the Indiana Bar Foundation and the Indiana Supreme Court",
+   "level": "defs",
+   "may": "Give forms, explain legal topics, define legal words and list free help in your county.",
+   "cost": "Free",
+   "private": "The site says messages to it are not protected the way talks with your own lawyer are.",
+   "hours": "Any time",
+   "good": "One place that lists help in every county.",
+   "watch": "A website, so it cannot answer a question about your situation.",
+   "src": [
+    [
+     "Indiana Legal Help",
+     "https://indianalegalhelp.org/"
+    ]
+   ]
+  },
+  {
+   "id": "advocate",
+   "family": "advocates",
+   "name": "A domestic violence advocate",
+   "runs": "Local shelters and victim-service agencies",
+   "level": "info",
+   "may": "Plan for your safety, interview you for the court filing and file it for you. Advocates are not lawyers. We found no Indiana rule saying how far an advocate may go with the wording of a petition.",
+   "cost": "Free",
+   "private": "A private office. Indiana law gives some protection to what you tell a victim advocate; we have not read that law's text.",
+   "hours": "Varies by agency",
+   "good": "Trained in safety, and can deliver or file the forms for you.",
+   "watch": "Not in every county every day.",
+   "src": [
+    [
+     "Protection orders, Indiana Courts",
+     "https://www.in.gov/courts/selfservice/protection-orders/"
+    ]
+   ]
+  },
+  {
+   "id": "hotline",
+   "family": "advocates",
+   "name": "A hotline",
+   "runs": "National and state nonprofits",
+   "level": "info",
+   "may": "Talk with you about what is happening and point you to local legal help. The National Domestic Violence Hotline says it does not give legal advice.",
+   "cost": "Free",
+   "private": "Confidential, by its own statement",
+   "hours": "Day and night",
+   "good": "Someone answers at any hour, by phone, chat or text.",
+   "watch": "Cannot help with the form itself.",
+   "src": [
+    [
+     "Legal help, National Domestic Violence Hotline",
+     "https://www.thehotline.org/get-help/domestic-violence-legal-help/"
+    ]
+   ]
+  },
+  {
+   "id": "womenslaw",
+   "family": "advocates",
+   "name": "WomensLaw.org",
+   "runs": "National Network to End Domestic Violence",
+   "level": "unread",
+   "may": "State-by-state explanations of protection order law and an email service. Its pages refused our reader, so nothing here is taken from them.",
+   "cost": "Not read",
+   "private": "Not read",
+   "hours": "Not read",
+   "good": "Not read.",
+   "watch": "Not read.",
+   "src": [
+    [
+     "WomensLaw.org",
+     "https://www.womenslaw.org/"
+    ]
+   ]
+  },
+  {
+   "id": "legalaid",
+   "family": "lawyers",
+   "name": "Free legal aid",
+   "runs": "Indiana Legal Services and other nonprofit law firms",
+   "level": "advice",
+   "may": "Advise you about your own case and represent you.",
+   "cost": "Free if you qualify",
+   "private": "Yes, as with any lawyer",
+   "hours": "Office hours, after intake",
+   "good": "A lawyer, at no cost.",
+   "watch": "Income limits. Nationally, legal aid programs cannot give enough help for 71 of every 100 problems brought to them.",
+   "src": [
+    [
+     "Eligibility guidelines, Indiana Legal Services",
+     "https://www.indianalegalservices.org/eligibility-guidelines/"
+    ],
+    [
+     "The Justice Gap, Legal Services Corporation, 2022",
+     "https://justicegap.lsc.gov/resource/executive-summary"
+    ]
+   ]
+  },
+  {
+   "id": "clinic",
+   "family": "lawyers",
+   "name": "A law school clinic or volunteer lawyer project",
+   "runs": "Law schools and nonprofits, for example IU Maurer's Civil Protection Order Clinic",
+   "level": "advice",
+   "may": "Advise and represent you, with law students working under a licensed lawyer.",
+   "cost": "Free",
+   "private": "Yes",
+   "hours": "During the school's clinic terms",
+   "good": "Free help from people who work on protection orders.",
+   "watch": "Serves the area around the school.",
+   "src": [
+    [
+     "Civil Protection Order Clinic, IU Maurer School of Law",
+     "https://law.indiana.edu/academics/experiential-education/clinics/civil-protection-order.html"
+    ]
+   ]
+  },
+  {
+   "id": "fla",
+   "family": "lawyers",
+   "name": "Indiana Free Legal Answers",
+   "runs": "American Bar Association with state partners",
+   "level": "advice",
+   "may": "A volunteer lawyer answers your written question about your own situation.",
+   "cost": "Free if you qualify",
+   "private": "Yes",
+   "hours": "Ask any time; the answer comes later",
+   "good": "A lawyer's answer without leaving home.",
+   "watch": "The site says it cannot promise an answer before your court date.",
+   "src": [
+    [
+     "Indiana Free Legal Answers",
+     "https://indiana.freelegalanswers.org/"
+    ]
+   ]
+  },
+  {
+   "id": "lawyer",
+   "family": "lawyers",
+   "name": "A private lawyer",
+   "runs": "Lawyers in private practice; bar associations run directories",
+   "level": "advice",
+   "may": "Advise you, write for you and speak for you in court.",
+   "cost": "Paid. We found no Indiana fee figures.",
+   "private": "Yes",
+   "hours": "By appointment",
+   "good": "The only kind of help with no limit on what it may tell you.",
+   "watch": "Cost.",
+   "src": [
+    [
+     "Finding legal help, Indiana Courts",
+     "https://www.in.gov/courts/selfservice/legal-help/"
+    ]
+   ]
+  },
+  {
+   "id": "limited",
+   "family": "lawyers",
+   "name": "A lawyer for one task",
+   "runs": "Lawyers who agree to a limited job, such as reviewing a petition",
+   "level": "unread",
+   "may": "Reported to be allowed by Indiana's rules. We have not read those rules, and we did not find how common this is for protection orders.",
+   "cost": "Not read",
+   "private": "Not read",
+   "hours": "Not read",
+   "good": "Not read.",
+   "watch": "Not read.",
+   "src": []
+  },
+  {
+   "id": "notary",
+   "family": "paid",
+   "name": "A notary",
+   "runs": "People commissioned by the state to witness signatures",
+   "level": "none-allowed",
+   "may": "Witness your signature. Indiana law says a notary may not give legal advice.",
+   "cost": "A small fee",
+   "private": "Not applicable",
+   "hours": "Varies",
+   "good": "Easy to find when a form needs a notarized signature.",
+   "watch": "Not a source of legal help of any kind.",
+   "src": [
+    [
+     "Indiana Code 33-42-13-3, on FindLaw",
+     "https://codes.findlaw.com/in/title-33-courts-and-court-officers/in-code-sect-33-42-13-3/"
+    ]
+   ]
+  },
+  {
+   "id": "formco",
+   "family": "paid",
+   "name": "An online legal forms company",
+   "runs": "Companies such as LegalZoom",
+   "level": "info",
+   "may": "Sell fill-in documents. LegalZoom's terms say it is not a law firm and does not give legal advice, except through a separate law firm it owns.",
+   "cost": "Paid",
+   "private": "Under the company's own terms",
+   "hours": "Any time",
+   "good": "Fast, at a fixed price.",
+   "watch": "We did not find that these companies sell Indiana protection order petitions. Indiana requires the court's own forms, which are free.",
+   "src": [
+    [
+     "Terms of use, LegalZoom",
+     "https://www.legalzoom.com/legal/general-terms/terms-of-use"
+    ]
+   ]
+  },
+  {
+   "id": "expert",
+   "family": "paid",
+   "name": "A paid \"ask an expert\" website",
+   "runs": "Companies such as JustAnswer",
+   "level": "unread",
+   "may": "Sells answers from listed professionals, usually by subscription. We did not read its terms.",
+   "cost": "Subscription",
+   "private": "Not read",
+   "hours": "Any time",
+   "good": "An answer straight away.",
+   "watch": "The Federal Trade Commission sued JustAnswer in January 2026 over how it signs people up for monthly billing. The case is pending and is about billing, not the answers.",
+   "src": [
+    [
+     "United States v. JustAnswer LLC, Federal Trade Commission",
+     "https://www.ftc.gov/legal-library/browse/cases-proceedings/justanswer"
+    ]
+   ]
+  },
+  {
+   "id": "legalai",
+   "family": "paid",
+   "name": "A legal AI product for people without lawyers",
+   "runs": "Companies such as Courtroom5 and DoNotPay",
+   "level": "none",
+   "may": "Draft or organize court papers. They describe themselves as not law firms. No Indiana rule we found approves them.",
+   "cost": "Paid",
+   "private": "Under the company's own terms",
+   "hours": "Any time",
+   "good": "Steps laid out in order.",
+   "watch": "The Federal Trade Commission ordered DoNotPay to pay $193,000 in 2025 for calling its product a robot lawyer without testing it against a human lawyer. We found none built for protection orders.",
+   "src": [
+    [
+     "FTC finalizes order with DoNotPay, 11 February 2025",
+     "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires"
+    ]
+   ]
+  },
+  {
+   "id": "genai",
+   "family": "ai",
+   "name": "A general AI tool, such as ChatGPT, Claude or Gemini",
+   "runs": "Technology companies",
+   "level": "none",
+   "may": "No Indiana rule limits what one says to you. It will define words, reword a rule and tell you what to write if you ask. Indiana's rules apply to what you file: since 1 August 2026 your signature on a filing certifies that any legal authority you cite is real.",
+   "cost": "Free or paid",
+   "private": "No. A federal court ruled in February 2026 that conversations with one are not protected the way talks with a lawyer are, and a national survivors' network says most of these tools store what you tell them and sometimes share it.",
+   "hours": "Any time",
+   "good": "Always there, in any language, and it explains in plain words.",
+   "watch": "Indiana's Supreme Court says these tools produce case names and quotations \"that look real but do not exist\". In 2026 the Indiana Court of Appeals found 14 made-up cases in a brief filed by two people without a lawyer. Nothing checks that a simpler wording keeps the legal meaning.",
+   "src": [
+    [
+     "Order amending Trial Rules 11, 11.1 and 11.2, Indiana Supreme Court",
+     "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf"
+    ],
+    [
+     "Model order under Trial Rule 11, Indiana Supreme Court",
+     "https://secure.in.gov/courts/files/forms-model-trial-rule-11.docx"
+    ],
+    [
+     "AI use by pro se litigants presents challenges for courts, The Indiana Lawyer, 27 February 2026",
+     "https://www.theindianalawyer.com/articles/ai-use-by-pro-se-litigants-presents-challenges-for-courts"
+    ],
+    [
+     "The Safety Net survivor's guide to AI",
+     "https://www.techsafety.org/the-safety-net-survivors-guide-to-ai"
+    ],
+    [
+     "Court rules AI conversations are not privileged, Orrick, 25 March 2026",
+     "https://www.orrick.com/en/Insights/2026/03/Court-Rules-AI-Conversations-Are-Not-Privileged-What-United-States-v-Heppner-Means-for-You"
+    ]
+   ]
+  },
+  {
+   "id": "searchai",
+   "family": "ai",
+   "name": "A search engine and its AI summary",
+   "runs": "Search companies",
+   "level": "none",
+   "may": "No rule of its own. It shows whatever pages match, now often with a written summary on top.",
+   "cost": "Free",
+   "private": "No",
+   "hours": "Any time",
+   "good": "Where most people start: in a 2021 national survey the internet was the most-used source of legal information, used by 31 of every 100 people.",
+   "watch": "We found no study of how accurate the summaries are on legal questions.",
+   "src": [
+    [
+     "US Justice Needs, IAALS and HiiL, 2021",
+     "https://iaals.du.edu/news/us-justice-needs-data-reveals-no-americans-unaffected-justice-crisis"
+    ]
+   ]
+  },
+  {
+   "id": "thissite",
+   "family": "ai",
+   "name": "This site's interactive guide",
+   "runs": "A class demonstration, not a court service",
+   "level": "defs",
+   "may": "Show the court's own sentence with the document it comes from, and the court's own definition of a word. It refuses to choose, write or predict, and it says so when no document answers.",
+   "cost": "Free",
+   "private": "Answers stay in the browser tab and are gone when you close it.",
+   "hours": "Any time",
+   "good": "Every sentence is checked against the court's text before the site is built.",
+   "watch": "It will not make the court's words simpler, so some answers stay hard to read. It is a demonstration and nothing is sent to a court.",
+   "src": []
+  },
+  {
+   "id": "library",
+   "family": "web",
+   "name": "A public library",
+   "runs": "Local governments and courts",
+   "level": "info",
+   "may": "Help you find laws, forms and court opinions. Indiana's State Library says a librarian cannot interpret them or help you complete a form.",
+   "cost": "Free",
+   "private": "A public place",
+   "hours": "Often evenings and weekends",
+   "good": "Computers, printers and a person who knows where things are.",
+   "watch": "Narrower than the clerk: no help filling in the form.",
+   "src": [
+    [
+     "Understanding the role of librarians in legal information services, Indiana State Library, 2025",
+     "https://secure.in.gov/library/files/2025-Legal-Assistance-in-the-Library.docx"
+    ]
+   ]
+  },
+  {
+   "id": "family",
+   "family": "web",
+   "name": "Friends and family",
+   "runs": "People you know",
+   "level": "none",
+   "may": "We found no rule about unpaid help from a friend.",
+   "cost": "Free",
+   "private": "Depends on the person",
+   "hours": "Any time",
+   "good": "Someone who knows you. In a 2021 national survey, 25 of every 100 people asked a family member and 20 asked a friend.",
+   "watch": "They may not know Indiana's rules.",
+   "src": [
+    [
+     "US Justice Needs, IAALS and HiiL, 2021",
+     "https://iaals.du.edu/news/us-justice-needs-data-reveals-no-americans-unaffected-justice-crisis"
+    ]
+   ]
+  },
+  {
+   "id": "forum",
+   "family": "web",
+   "name": "An online forum",
+   "runs": "Strangers answering in public",
+   "level": "none",
+   "may": "No rule of its own. We could not read the largest one.",
+   "cost": "Free",
+   "private": "No, it is public",
+   "hours": "Any time",
+   "good": "Other people who have been through it.",
+   "watch": "A 2026 study of 153 posts about AI-written legal advice found most said nothing about checking it.",
+   "src": [
+    [
+     "Owens et al., 2026",
+     "https://arxiv.org/abs/2608.13369"
+    ]
+   ]
+  },
+  {
+   "id": "video",
+   "family": "web",
+   "name": "Videos and social media",
+   "runs": "Anyone",
+   "level": "unread",
+   "may": "We found no study of how accurate legal videos or groups are, and nothing for Indiana.",
+   "cost": "Free",
+   "private": "No",
+   "hours": "Any time",
+   "good": "Not found.",
+   "watch": "Not found.",
+   "src": []
+  },
+  {
+   "id": "police",
+   "family": "web",
+   "name": "Police, victim assistance staff, faith and community groups",
+   "runs": "Local agencies and organizations",
+   "level": "unread",
+   "may": "We found nothing on what these may do with protection order forms in Indiana. In a 2021 national survey, 13 of every 100 people sought legal information from police.",
+   "cost": "Free",
+   "private": "Not found",
+   "hours": "Varies",
+   "good": "Not found.",
+   "watch": "Not found.",
+   "src": [
+    [
+     "US Justice Needs, IAALS and HiiL, 2021",
+     "https://iaals.du.edu/news/us-justice-needs-data-reveals-no-americans-unaffected-justice-crisis"
+    ]
+   ]
+  },
+  {
+   "id": "alp",
+   "family": "elsewhere",
+   "name": "A licensed legal paraprofessional",
+   "runs": "Licensed by the state, for example in Colorado and Oregon",
+   "level": "advice",
+   "may": "Give legal advice in set areas, usually family law, for a fee, without being a lawyer.",
+   "cost": "Paid",
+   "private": "Not read",
+   "hours": "By appointment",
+   "good": "Said to cost less than a lawyer. We read no prices.",
+   "watch": "Indiana does not have this license.",
+   "src": [
+    [
+     "Allied legal professionals, IAALS",
+     "https://iaals.du.edu/projects/allied-legal-professionals"
+    ]
+   ]
+  },
+  {
+   "id": "cjw",
+   "family": "elsewhere",
+   "name": "An advocate certified to give legal advice",
+   "runs": "Arizona's Supreme Court certifies domestic violence advocates",
+   "level": "advice",
+   "may": "In Arizona, give limited legal advice to survivors while they complete the forms, and sit with them in court.",
+   "cost": "Free",
+   "private": "Not read",
+   "hours": "Varies",
+   "good": "Safety help and legal advice from the same person.",
+   "watch": "Indiana has no such program.",
+   "src": [
+    [
+     "Legal Advocates, Arizona Judicial Branch",
+     "https://azcourts.gov/cld/Legal-Advocates"
+    ]
+   ]
+  },
+  {
+   "id": "preparer",
+   "family": "elsewhere",
+   "name": "A certified document preparer",
+   "runs": "Certified in Arizona",
+   "level": "info",
+   "may": "Type court forms for a fee at your direction and give general legal information, not advice.",
+   "cost": "Paid",
+   "private": "Not read",
+   "hours": "By appointment",
+   "good": "Said to cost less than a lawyer. We read no prices.",
+   "watch": "Indiana has no certification, and its court guide lists drafting legal documents for another person among what a non-lawyer may not do.",
+   "src": [
+    [
+     "Legal Document Preparer Program, Arizona Judicial Branch",
+     "https://www.azcourts.gov/cld/Legal-Document-Preparer-Program"
+    ]
+   ]
+  },
+  {
+   "id": "courtai",
+   "family": "elsewhere",
+   "name": "An AI non-lawyer built by a court",
+   "runs": "Alaska's court system",
+   "level": "info",
+   "may": "Reported to answer from the court's own self-help content, as legal information.",
+   "cost": "Free",
+   "private": "Not read",
+   "hours": "Any time",
+   "good": "Built on text the court wrote.",
+   "watch": "Alaska's took more than a year to build. We found none in Indiana.",
+   "src": [
+    [
+     "Guiding self-represented litigants, Thomson Reuters Institute, 19 February 2026",
+     "https://www.thomsonreuters.com/en-us/posts/ai-in-courts/guiding-self-represented-litigants"
+    ]
+   ]
+  }
+ ]
+}

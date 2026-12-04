@@ -8,6 +8,10 @@ Refuses to write the page unless every quotation it can show is in the court's o
 
 A quote that is not found word for word stops the build and names it. Whitespace runs and
 curly quotes are normalized on both sides; nothing else is loosened.
+
+The text size setting (src/a11y.css, src/a11y-prefs.js) works because this build multiplies
+every font size and line height the stylesheets give in px by the custom property --ts (see
+scalable_text). The source CSS stays in plain px; at the default --ts of 1 nothing changes.
 """
 import io
 import json
@@ -145,8 +149,10 @@ def petition_icons():
     return out
 
 
-def background_pages():
-    """The Background pages, from src/background.md. Returns (tab buttons, pages) as HTML.
+def background_pages(fname="background.md", prefix="bg", label="Background", expect=3, checked="Last checked 17 November 2026.", fill=None):
+    """A set of public reading pages from one Markdown file in src/: Background (background.md),
+    The guide (guide.md) and the step-by-step guides (steps.md). Returns (links, side menu, pages) as HTML.
+    `fill` maps {NAME} marks in the file to figures the build worked out, so a count is never typed.
 
     The file uses a small part of Markdown: '# ' starts a page, '## ' a section, then paragraphs,
     '- ' lists, tables, **bold** and [text](https://...) links. Also:
@@ -154,12 +160,15 @@ def background_pages():
       '> words'             a pulled-out quotation, with '>> who said it' on the line after
       '+++ Title' ... '+++' a part the reader opens to see
       '![alt](shots/x.jpg) caption'   a picture from src/shots, embedded in the page
+      '=> filer Words'      a button that opens the walkthrough (src/tour.js) for a petitioner; 'clerk' for court staff
     """
     import html
 
     def inline(s):
         s = html.escape(s, quote=False)
         s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
+        # A page of this site's own, deployed beside this one (the explainer pages): opened in the same tab.
+        s = re.sub(r"\[([^\]]+)\]\(([\w-]+\.html)\)", r'<a href="\2">\1</a>', s)
         s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
         if "](" in s or "**" in s or "[[" in s:
             raise SystemExit("background.md: a link or bold mark could not be read: " + s[:80])
@@ -218,6 +227,12 @@ def background_pages():
                     i += 1
                 i += 1
                 out.append('<details class="bg-more"><summary>%s</summary>%s</details>' % (inline(ln[4:].strip()), blocks(inner)))
+            elif ln.startswith("=> "):
+                m = re.match(r"=> (filer|clerk) (.+)$", ln)
+                if not m:
+                    raise SystemExit(fname + ": a walkthrough line could not be read: " + ln[:80])
+                out.append('<p class="bg-tour"><a class="btn" href="?tour=%s">%s</a></p>' % (m.group(1), inline(m.group(2).strip())))
+                i += 1
             elif ln.startswith("!["):
                 m = re.match(r"!\[([^\]]+)\]\(([\w./-]+)\)\s*(.*)$", ln)
                 if not m:
@@ -244,7 +259,14 @@ def background_pages():
         close()
         return "".join(out)
 
-    text = read(os.path.join(SRC, "background.md"))
+    text = read(os.path.join(SRC, fname))
+    for k, v in (fill or {}).items():
+        text = text.replace("{" + k + "}", str(v))
+    if re.search(r"\{[A-Z_]+\}", text):
+        raise SystemExit(fname + ": a {NAME} mark was not filled: " + re.search(r"\{[A-Z_]+\}", text).group(0))
+    # Background keeps its own attribute; the other sets say which set and which page.
+    def pick(n):
+        return 'data-bg="%d"' % n if prefix == "bg" else 'data-doc="%s" data-n="%d"' % (prefix, n)
     pages, links, nav = [], [], []
     chunks = re.split(r"(?m)^# ", text)[1:]
     for n, chunk in enumerate(chunks):
@@ -263,15 +285,29 @@ def background_pages():
                 inner = '<div class="bg-txt">%s%s</div>%s' % (head, inner.replace(shot.group(0), ""), shot.group(0))
             else:
                 inner = head + inner
-            body += '<section class="bg-sec%s" id="bg-%d-s%d">%s</section>' % (" has-shot" if shot else "", n, k, inner)
-            subs.append('<li><button type="button" data-bgsec="bg-%d-s%d">%s</button></li>' % (n, k, inline(sl[0].strip())))
-        links.append('<button type="button" data-bg="%d"><span>%s</span><span aria-hidden="true">→</span></button>' % (n, inline(title)))
-        nav.append('<li><button type="button" data-bg="%d">%s</button><ul class="bg-subs" hidden>%s</ul></li>' % (n, inline(title), "".join(subs)))
-        pages.append('<article class="bg-page" id="bg-%d" hidden><p class="eyebrow">Background · %d of %d</p><h1>%s</h1>%s<p class="bg-date">Last checked 17 November 2026.</p></article>'
-                     % (n, n + 1, len(chunks), inline(title), body))
-    if len(pages) != 3:
-        raise SystemExit("background.md: expected 3 pages, found %d" % len(pages))
+            body += '<section class="bg-sec%s" id="%s-%d-s%d">%s</section>' % (" has-shot" if shot else "", prefix, n, k, inner)
+            subs.append('<li><button type="button" data-bgsec="%s-%d-s%d">%s</button></li>' % (prefix, n, k, inline(sl[0].strip())))
+        links.append('<button type="button" %s><span>%s</span><span aria-hidden="true">→</span></button>' % (pick(n), inline(title)))
+        nav.append('<li><button type="button" %s>%s</button><ul class="bg-subs" hidden>%s</ul></li>' % (pick(n), inline(title), "".join(subs)))
+        pages.append('<article class="bg-page" id="%s-%d" hidden><p class="eyebrow">%s · %d of %d</p><h1>%s</h1>%s<p class="bg-date">%s</p></article>'
+                     % (prefix, n, label, n + 1, len(chunks), inline(title), body, checked))
+    if len(pages) != expect:
+        raise SystemExit("%s: expected %d pages, found %d" % (fname, expect, len(pages)))
     return "".join(links), "<ul>" + "".join(nav) + "</ul>", "".join(pages)
+
+
+def scalable_text(css):
+    """Multiply each px font size and line height by --ts, the text size setting.
+    font-size:15px becomes font-size:calc((15px) * var(--ts,1)); clamp() and the font shorthand
+    are wrapped the same way. Values with no px (inherit, 1.5, 0) are left alone."""
+    def wrap(m):
+        prop, val, imp = m.group(1), m.group(2).strip(), m.group(3) or ""
+        if "px" not in val:
+            return m.group(0)
+        return "%s:calc((%s) * var(--ts,1))%s" % (prop, val, imp)
+    css = re.sub(r"(?<![\w-])(font-size|line-height):([^;}!]+)(!important)?", wrap, css)
+    return re.sub(r"(?<![\w-])font:(\d+(?:\.\d+)?px)/(\d+(?:\.\d+)?px)",
+                  lambda m: "font:calc(%s * var(--ts,1))/calc(%s * var(--ts,1))" % (m.group(1), m.group(2)), css)
 
 
 def main():
@@ -302,19 +338,49 @@ def main():
     parts.append("window.ICONS = " + json.dumps(petition_icons()) + ";")
     parts.append(read(os.path.join(SRC, "clerk-asks.js")))
     parts.append("window.DASH_SAMPLE = " + json.dumps(json.loads(read(os.path.join(SRC, "dashboard-sample.json"))), ensure_ascii=False) + ";")
-    for name in ("guide.js", "terms.js", "catalog.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "app.js"):
+    # The court portal's own longer lists (suffix, title, kind of mark, case type), from the saved portal file.
+    portal = json.loads(read(os.path.join(HERE, "sources", "portal", "dropdowns-PO_0100.json")))["lists"]
+    parts.append("window.PORTAL_LISTS = " + json.dumps({k: portal[k] for k in ("Suffix", "NameTitles", "Extensions", "CaseTypes")}, ensure_ascii=False) + ";")
+    # Each county's courts, from the court directory; a list read off the portal itself replaces the directory's.
+    courts = json.loads(read(os.path.join(HERE, "sources", "court-directory", "courts-by-county.json")))
+    parts.append("window.COURTS_BY_COUNTY = " + json.dumps(dict(courts["counties"], **courts["seen_on_portal"]), ensure_ascii=False) + ";")
+    # The Supabase library, pinned in package.json and copied in so the page loads nothing from elsewhere.
+    supa = os.path.join(HERE, "node_modules", "@supabase", "supabase-js", "dist", "umd", "supabase.js")
+    if not os.path.exists(supa):
+        sys.exit("build refused: the Supabase library is missing. Run npm install in the project folder.")
+    parts.append(read(supa))
+    # The database the clerk queue reads. The anon key is meant to be public; the database's access rules protect the data.
+    cfg = json.loads(read(os.path.join(SRC, "supabase-config.json")))
+    if set(cfg) != {"url", "anonKey"} or "service_role" in json.dumps(cfg):
+        sys.exit("build refused: src/supabase-config.json must hold only url and anonKey (never the service key)")
+    parts.append("window.DB_CONFIG = " + json.dumps(cfg) + ";")
+    for name in ("guide.js", "terms.js", "catalog.js", "inputs.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "queue.js", "results.js", "demo-levels.js", "app.js", "tour.js", "a11y.js"):
         parts.append(read(os.path.join(SRC, name)))
-    style = "\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css"))
+    style = scalable_text("\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css", "a11y.css")))
     page = read(os.path.join(SRC, "shell.html"))
     page = page.replace("__STYLE__", style).replace("__SCRIPTS__", "\n".join(parts).replace("</script", "<\\/script"))
+    # The accessibility settings are put on the page from <head>, before anything is drawn.
+    page = page.replace("__PREFS__", read(os.path.join(SRC, "a11y-prefs.js")).replace("</script", "<\\/script"))
     page = page.replace("__REG__", json.dumps(reg, ensure_ascii=False).replace("</", "<\\/"))
     page = page.replace("__PETURLS__", json.dumps(urls))
     bg_links, bg_nav, bg_pages = background_pages()
     page = page.replace("__BG_LINKS__", bg_links).replace("__BG_NAV__", bg_nav).replace("__BG_PAGES__", bg_pages)
-    mark = read(os.path.join(SRC, "indiana-mark.txt")).strip()
-    if not re.fullmatch(r"[MLZ0-9. \-]+", mark):
-        sys.exit("build refused: src/indiana-mark.txt is not a plain outline path")
-    page = page.replace("__MARK__", mark)
+    counts = {"QUOTES": len(quotes), "TERMS": n_terms, "REGISTER": len(reg["entries"])}
+    gd_links, gd_nav, gd_pages = background_pages("guide.md", "gd", "Court forms and the interactive guide", 3,"Last checked 25 November 2026.", counts)
+    page = page.replace("__GD_LINKS__", gd_links).replace("__GD_NAV__", gd_nav).replace("__GD_PAGES__", gd_pages)
+    rs_links, rs_nav, rs_pages = background_pages("resources.md", "rs", "Resources", 1, "Links last checked 20 November 2026.")
+    page = page.replace("__RS_NAV__", rs_nav).replace("__RS_PAGES__", rs_pages)
+    st_links, st_nav, st_pages = background_pages("steps.md", "st", "Step by step", 2, "Screens captured 20 November 2026 from this site, with made-up data.")
+    page = page.replace("__ST_LINKS__", st_links).replace("__ST_NAV__", st_nav).replace("__ST_PAGES__", st_pages)
+    import base64
+    logo = open(os.path.join(SRC, "logo.png"), "rb").read()
+    if logo[:8] != b"\x89PNG\r\n\x1a\n" or b"c2pa" in logo or b"jumb" in logo:
+        sys.exit("build refused: src/logo.png is not a plain PNG, or it carries a content-credentials block")
+    page = page.replace("__LOGO__", "data:image/png;base64," + base64.b64encode(logo).decode("ascii"))
+    # The panel beside each page is called the interactive guide, never a chatbot or an assistant.
+    banned = sorted(set(m.group(0).lower() for m in re.finditer(r"chat ?bot|virtual assistant|\bhelpers?\b", re.sub(r"<script[\s\S]*?</script>", "", page), re.I)))
+    if banned:
+        sys.exit("build refused: the page uses a word it must not (the guide is the interactive guide, and people who are not lawyers are non-lawyers): " + ", ".join(banned))
     left = sorted(set(re.findall(r"__[A-Z_]{3,}__", page)))
     if left:
         sys.exit("build refused: unfilled placeholders " + ", ".join(left))

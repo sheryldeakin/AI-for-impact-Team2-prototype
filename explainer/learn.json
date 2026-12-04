@@ -1,0 +1,104 @@
+{
+  "_about": "The lesson ('What help can you get without a lawyer?'). Teaching material, one idea per part: the idea in one sentence, a short explanation, one example, one thing to try, one line to remember. Sarah appears only as the example. Built 29 November 2026 after Sheryl said the step-by-step walk was 'still overwhelming, it should feel more like educational material rather than answering these specific questions'. The same day she asked for: 'non-lawyer' with examples of who they are (not 'helper'); the blurry line and interpretation in place of 'the middle'; why clerks and advocates are afraid of what they can and cannot say; and AI, which no bar or court rule covers yet, with where it goes right and wrong and the tools available. build_learn.py refuses a part whose own text runs past its word limit. [[id]] and [[k:key]] work as in story.json.",
+  "title": "What help can you get without a lawyer?",
+  "lead": "A short lesson on the difference between legal information and legal advice, why the people who help you are careful about what they say, and where AI tools fit.",
+  "time": "Eight short parts. About seven minutes.",
+  "learn": ["What legal information and legal advice are", "What a non-lawyer may and may not tell you, and why they are careful", "What AI tools can and cannot be trusted with"],
+  "eg": "The examples follow Sarah, a made-up person asking for a protection order without a lawyer.",
+  "parts": [
+    {"h": "Two kinds of help",
+     "idea": "Help with the law comes in two kinds: legal information is about the law, and legal advice is about you.",
+     "cards": [
+       {"kind": "info", "h": "Legal information", "p": "What the law, the forms and the court's process say. It is the same for everyone.", "label": "The court's guide:", "q": "info-def", "who": "Anyone may give it."},
+       {"kind": "advice", "h": "Legal advice", "p": "What you should do, given what happened to you.", "label": "The court's guide:", "q": "advice-def", "who": "Only a lawyer may give it."}
+     ],
+     "eg": "Sarah asks \"Where do I file?\" That is information. She asks \"Does what happened to me count?\" That is advice.",
+     "sort": {"q": "Which kind is this?", "choices": [["info", "Legal information"], ["advice", "Legal advice"]],
+       "items": [{"t": "Should I file for a protection order?", "a": "advice", "why": "Legal advice. It asks what she should do, and the answer depends on her facts."}]},
+     "remember": "Ask yourself: is this about the law, or about me?"},
+    {"h": "Who is a non-lawyer?",
+     "idea": "A non-lawyer is anyone who helps you with a legal problem and is not a lawyer. Most of the people you will meet are non-lawyers.",
+     "chips": ["Court clerks and court staff", "Domestic violence advocates", "Librarians", "Social workers", "Case managers"],
+     "body": ["Indiana's courts wrote a guide for them. It says a non-lawyer may explain how the court process works, point you to forms and to the meaning of legal words, and check your papers for anything missing.", "It also says who gives the rest: [[protect-public]]"],
+     "sort": {"q": "May a court clerk answer this?", "choices": [["yes", "Yes"], ["no", "No"]],
+       "items": [{"t": "Is anything missing from my forms?", "a": "yes", "why": "Yes. Checking for something missing is information, and the guide lists it: [[completeness]]"}]},
+     "remember": "A non-lawyer may explain the law. Only a lawyer may apply it to you."},
+    {"h": "The line is blurry",
+     "idea": "The line between legal information and legal advice is not sharp. In between sits interpretation: saying what a rule means.",
+     "body": ["Giving the court's own definition of a word is information. The court's guide allows [[terminology]]", "Putting a rule into simpler words is where it blurs, because simpler words can change what the law asks for. The guide lists this among what a non-lawyer may not do: [[no-interp]]"],
+     "eg": "A national review of 25 years of these rules found that [[greacen-confusion]] about where the line falls.",
+     "pick": {"q": "Two simpler wordings. Which one keeps the meaning?",
+       "options": [
+         {"t": "Calling the Respondent \"the other person\"", "right": true, "why": "Yes, this one keeps the meaning. The court's own instructions do it: [[k:defRespondent]]"},
+         {"t": "Changing \"a reasonable person\" to \"most people\"", "right": false, "why": "This one changes the meaning. \"A reasonable person\" is a legal test. \"Most people\" is a head count. The other wording is the safe one."}
+       ]},
+     "remember": "A definition is the court's meaning. A rewording is someone else's."},
+    {"h": "Why non-lawyers are careful",
+     "idea": "Non-lawyers are often cautious about what they say, because the line is hard to see and crossing it has consequences for them.",
+     "body": ["The court's guide says so plainly: [[consequences]] It was written for people who [[safely-give]]", "So when Sarah asks a clerk what to write, the guide gives the clerk these words: [[own-words]] [[cant-say]]", "For advocates we found no Indiana rule that says how far they may go with the wording of a petition, which is a reason to hold back."],
+     "eg": "Clear rules help. The same national review found that [[greacen-frees]]",
+     "pick": {"q": "A clerk tells Sarah \"I can't tell you what to write.\" What is happening?",
+       "options": [
+         {"t": "The clerk is following the rule for non-lawyers", "right": true, "why": "Yes. Telling her what to write would be legal advice. The clerk may still explain the process and check for anything missing."},
+         {"t": "The clerk does not want to help", "right": false, "why": "It can feel that way, but it is the rule. Telling her what to write would be legal advice. The clerk may still explain the process and check for anything missing."}
+       ]},
+     "remember": "\"I can't tell you that\" is the rule speaking, not the person."},
+    {"h": "AI tools: no rules yet",
+     "idea": "AI tools are new. No Indiana court rule or bar opinion that we found says what an AI tool may tell you.",
+     "body": ["Indiana's rules cover what you file, not the tool. Since 1 August 2026, signing a filing certifies that [[tr11-authentic]]"],
+     "rows": [
+       ["General AI tools,", "such as ChatGPT, Claude and Gemini. They answer anything, including what a non-lawyer may not."],
+       ["Legal AI products", "sold to people without lawyers. They describe themselves as not law firms."],
+       ["AI built by a court.", "Alaska's courts built one. We found none in Indiana."],
+       ["This site's interactive guide", "is not that kind of tool. It only shows sentences the court wrote."]
+     ],
+     "sort": {"q": "True or false?", "choices": [["true", "True"], ["false", "False"]],
+       "items": [{"t": "Indiana has a rule that says what an AI tool may tell you.", "a": "false", "why": "False. We found no Indiana rule, court opinion or bar statement on it. Indiana's rules cover what you file."}]},
+     "remember": "No rule stands behind an AI tool's answer. Checking it is left to you."},
+    {"h": "Where AI goes right, and where it goes wrong",
+     "idea": "AI tools tend to do better at explaining the law in general than at the specifics of your case.",
+     "cards": [
+       {"kind": "info", "h": "Where it goes right", "p": "General explanations. On a 2026 test built from real legal aid questions, AI models met most of the test's points for explaining the law in general.", "label": "One court's advice:", "q": "az-understanding", "who": "Understanding, in general."},
+       {"kind": "advice", "h": "Where it goes wrong", "p": "Specifics. On the same test they met under half the points for pointing to specific help. In 2026 an Indiana court found 14 made-up cases in one brief.", "label": "Indiana's Supreme Court says they produce citations", "q": "look-real", "who": "Your case, and anything you cite."}
+     ],
+     "eg": "What you type into one is also not private the way a talk with a lawyer is.",
+     "sort": {"q": "Lower or higher risk?", "choices": [["low", "Lower risk"], ["high", "Higher risk"]],
+       "items": [
+         {"t": "Asking an AI tool what \"ex parte\" generally means", "a": "low", "why": "Lower risk. It is a general meaning, and you can check it against the court's own definition."},
+         {"t": "Asking an AI tool for a court case to cite in your petition", "a": "high", "why": "Higher risk. This is where made-up cases come from, and your signature certifies the ones you cite are real."}
+       ]},
+     "remember": "Use AI to understand. Check anything you rely on or file."},
+    {"h": "What this site does",
+     "idea": "This site stays on the information side, on purpose.",
+     "rows": [
+       ["It shows", "what the court's forms and instructions say, and names the document."],
+       ["It defines", "words with the court's own definitions, and says so when there is none."],
+       ["It does not reword", "the court's sentences. It breaks them into parts."],
+       ["It does not choose, write or predict.", "It lists where to find a lawyer."]
+     ],
+     "eg": "That has a cost: some answers stay hard to read. We accept it because a simpler wording can change what the law asks of you.",
+     "remember": "The site can show you the law. It cannot tell you what to do."},
+    {"h": "Check what you learned",
+     "idea": "Five questions. Choose the answer that fits each one.",
+     "quiz": {"choices": [["info", "Legal information"], ["advice", "Legal advice"], ["nobody", "Nobody can know"]],
+       "items": [
+         {"t": "Where do I file my petition?", "a": "info", "why": "Legal information. It is about the process, which is the same for everyone."},
+         {"t": "What does ex parte mean?", "a": "info", "why": "Legal information. A definition is the general meaning of a legal word."},
+         {"t": "Do the two times he came to my door count as stalking?", "a": "advice", "why": "Legal advice. It applies the law to what happened to her, so a non-lawyer may not answer it."},
+         {"t": "Can you put this rule in easier words for me?", "a": "advice", "why": "This is the blurry part. A simpler wording can change the meaning, so a non-lawyer may not do it. It belongs with a lawyer."},
+         {"t": "Will the judge believe me?", "a": "nobody", "why": "A prediction. Nobody outside the court can know."}
+       ],
+       "done": "You got {N} of {T} on the first try."},
+     "remember": "Is it about the law, or about me?"}
+  ],
+  "end": {
+    "h": "Where to go next",
+    "lead": "For advice about your own case, a lawyer can do what a non-lawyer, a website and this site cannot.",
+    "more": [
+      ["ai-tools-lesson.html", "Learn more about AI tools", "The tools that define or rewrite legal text, why it is a grey area, and why lawyers are wary."],
+      ["legal-help-storyboard.html", "See it as a story", "Follow Sarah through thirteen questions, one at a time."],
+      ["who-can-tell-you-what.html", "See everything on one page", "Every place to turn, where AI tools stand, and the sources."]
+    ],
+    "again": "Start the lesson again"
+  }
+}

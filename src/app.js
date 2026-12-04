@@ -9,6 +9,10 @@
    answers, and it holds no reference to the form or the filing. */
 (function () {
   "use strict";
+  /* Whether a finished petition's page results (results.js) are sent to the class database. Off until
+     three things are true: the page tells people it happens, the database has been reloaded with the
+     current db/schema.sql, and the Supabase project allows sign-in without an account. */
+  var SEND_PAGE_RESULTS = false;
   var REG = JSON.parse(document.getElementById("register").textContent);
   var URLS = JSON.parse(document.getElementById("petition-urls").textContent);
   var D = window.TRACKER_DATA, PET = window.PETITION3, esc = TRACKER.esc, LOOKUP = window.TRACKER_LOOKUP;
@@ -20,7 +24,7 @@
 
   var REFUSAL = "I can’t choose for you, tell you what to write, or say how the judge will decide. That choice is yours, and the clerk can’t make it for you either. I can show you what the documents say about each option.";
   var NOANS = "The court documents I can quote don’t answer that question. These people can:";
-  var CONTACTS = PET.CONTACTS;
+  var HELP = PET.HELP;
   var LEAD = { "E-filing user guide": "The e-filing guide says:", "Trial Rule 88": "Trial Rule 88 says:", "Deskbook": "The deskbook says:" };
 
   function smart(s) { return s.replace(/(^|[\s(\[—-])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s(\[])'/g, "$1‘").replace(/'/g, "’"); }
@@ -31,11 +35,155 @@
   var view = "prep", prep, trk, filing, clerk, dash, wired = false, LOG = {};
   var VIEWS = ["prep", "track", "clerk", "dash"];
   var metrics = METRICS.create();
+  // Usability testing: Supabase integration
+  var usabilityClient = null;
+
+  var usabilityParams = new URLSearchParams(
+    window.location.search
+  );
+
+  var usabilitySource =
+  usabilityParams.get("source") === "automated"
+  ? "automated"
+  : "person";
+
+  function getUsabilityClient() {
+    if (!usabilityClient) {
+      if (!window.supabase || !window.DB_CONFIG) {
+        return null;
+      }
+
+      usabilityClient = window.supabase.createClient(
+        window.DB_CONFIG.url,
+        window.DB_CONFIG.anonKey,
+        {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+          }
+        }
+      );
+    }
+    return usabilityClient;
+  }
+
+  // Calculate numerical incident statistics for one run.
+
+  function usabilityIncidentStats() {
+  var result = {
+    incident_count: 0,
+    incident_words: 0,
+    incident_chars: 0
+  };
+
+  if (!prep) return result;
+
+  var incidents = prep.answers().inc || [];
+
+  incidents.forEach(function (incident) {
+    var description = String(
+      incident.what || ""
+    ).trim();
+
+    if (!description.length) return;
+
+    result.incident_count += 1;
+    result.incident_words +=
+      description.split(/\s+/).length;
+    result.incident_chars += description.length;
+  });
+
+  return result;
+}
+
+// Save one completed or incomplete usability run.
+async function saveUsabilityRun(completed) {
+  var run = metrics.currentRun();
+
+  if (!run) return;
+
+  // Do not record scripted application walkthroughs.
+  if (usabilityParams.has("tour")) return;
+
+  var validStep = function (id) {
+    return PET.STEPS.some(function (step) {
+      return step.id === id;
+    });
+  };
+
+  if (!validStep(run.first_step_id) ||
+      (!completed && !validStep(run.last_step_id))) {
+    console.warn("Invalid usability step ID");
+    return;
+  }
+
+  var incidentStats = usabilityIncidentStats();
+
+  var payload = {
+    completed: completed,
+    first_step_id: run.first_step_id,
+    last_step_id: completed
+      ? "submitted"
+      : run.last_step_id,
+    seconds_spent: run.seconds_spent,
+    incident_count: incidentStats.incident_count,
+    incident_words: incidentStats.incident_words,
+    incident_chars: incidentStats.incident_chars,
+    source: usabilitySource
+  };
+
+  try {
+    var client = getUsabilityClient();
+
+    if (!client) {
+      console.error("Supabase client unavailable");
+      return;
+    }
+
+    var result = await client.rpc(
+      "record_usability_run",
+      payload
+    );
+
+    if (result.error) {
+      console.error(
+        "USABILITY DATABASE ERROR:",
+        result.error.message
+      );
+      return;
+    }
+
+    console.log(
+      "USABILITY RUN SAVED:",
+      payload
+    );
+
+  } catch (error) {
+    console.error(
+      "USABILITY DATABASE ERROR:",
+      error.message
+    );
+  }
+}
   var layout = document.querySelector(".layout"), logEl = document.getElementById("log"), suggEl = document.getElementById("sugg"), draft = document.getElementById("draft");
   var mobile = window.matchMedia("(max-width:1000px)");
   function setOpen(open) { layout.classList.toggle("collapsed", !open); if (open && mobile.matches) draft.focus(); }
   setOpen(!mobile.matches);
   if (mobile.addEventListener) mobile.addEventListener("change", function () { setOpen(!mobile.matches && view !== "dash"); });
+
+  /* The guide sticks to the top of the window, but at the top of the page the masthead and the tab row
+     sit above it. Left at the full window height it ran past the bottom edge by their height, so the
+     message box was off screen. Its height is the window less what is above it on screen. */
+  var guideEl = document.getElementById("guide"), sizing = false;
+  function sizeGuide() {
+    sizing = false;
+    var top = Math.max(0, layout.getBoundingClientRect().top);
+    guideEl.style.setProperty("--guide-h", Math.max(320, window.innerHeight - top) + "px");
+  }
+  function queueSize() { if (!sizing) { sizing = true; window.requestAnimationFrame(sizeGuide); } }
+  window.addEventListener("scroll", queueSize, { passive: true });
+  window.addEventListener("resize", queueSize);
 
   function scope() {
     if (view === "prep") return "prep:" + prep.current().section;
@@ -63,6 +211,7 @@
     if (which === "track") drawExtras();
     drawLog();
     window.scrollTo(0, 0);
+    sizeGuide();
   }
   VIEWS.forEach(function (v) { document.getElementById("tab-" + v).addEventListener("click", function () { show(v); }); });
 
@@ -70,10 +219,46 @@
      Back and "I don't know yet" buttons. Nothing typed is read. ---- */
   var prepRoot = document.getElementById("prep-root");
   function countPart() {
-    var k = prepRoot.querySelector(".kicker"), m = k && /Part (\d+) of/.exec(k.textContent);
-    if (m && view === "prep" && !document.documentElement.classList.contains("at-home")) metrics.part(+m[1] - 1);
+  if (
+    document.hidden ||
+    view !== "prep" ||
+    document.documentElement.classList.contains("at-home") ||
+    prepRoot.querySelector("[data-resume]")
+  ) {
+    metrics.pause();
+    return;
   }
+
+  if (!prep) return;
+
+  var currentStep = prep.current();
+
+  if (!currentStep ||
+      currentStep.id === "submitted") {
+    return;
+  }
+
+  metrics.part(
+    currentStep.section,
+    currentStep.id
+  );
+}
   new MutationObserver(countPart).observe(prepRoot, { childList: true, subtree: true });
+  // Usability testing: handle restart and browser visibility
+prepRoot.addEventListener("click", function (e) {
+  if (e.target.closest("[data-restart]")) {
+    saveUsabilityRun(false);
+    metrics.restartForm();
+  }
+}, true);
+
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) {
+    metrics.pause();
+  } else {
+    countPart();
+  }
+});
   prepRoot.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-nav], .help") : null;
     if (!t) return;
@@ -89,9 +274,21 @@
   /* Words the court defines get a ? button the first time they appear in an answer (terms.js). */
   var SEEN = {};
   function quoteCard(id, text) { return '<div class="qc"><span>“' + TERMS.mark(smart(text), esc, SEEN) + "”</span>" + cite(id) + "</div>"; }
+  /* Free help with the person's own situation (petition-data.js, HELP). The one list drawn under a refusal,
+     a question the documents don't answer and a word they don't define, so those cannot drift apart. */
+  function ext(url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + "</a>"; }
+  function helpHtml() {
+    return '<div class="helpout"><span class="ql-t">' + esc(HELP.title) + "</span>" + HELP.contacts.map(function (c) {
+      return '<div class="contact"><b>' + esc(c.name) + "</b>" +
+        (c.phone ? '<span class="c-ph"><a href="tel:' + esc(c.tel) + '">' + esc(c.phone) + "</a>" + (c.hours ? " · " + esc(c.hours) : "") + "</span>" : "") +
+        "<span>" + esc(c.text) + "</span>" +
+        (c.links || []).map(function (l) { return '<span class="c-ln">' + ext(l.url, l.l) + "</span>"; }).join("") +
+        (c.src ? '<span class="c-src">Source: ' + ext(c.src.url, c.src.l) + "</span>" : "") + "</div>";
+    }).join("") + '<span class="c-guide">' + esc(HELP.guide.lead) + " " + ext(HELP.guide.url, HELP.guide.l) + "</span></div>";
+  }
   /* A word with no definition in the documents we hold: say so, and name who can answer. */
   function noDefinition() {
-    return "<span>" + TERMS.NODEF + "</span>" + CONTACTS.map(function (c) { return '<div class="contact"><b>' + esc(c.l) + "</b><span>" + esc(c.d) + "</span></div>"; }).join("");
+    return "<span>" + TERMS.NODEF + "</span>" + helpHtml();
   }
   /* The petition's answers show every quotation they hold, as they always did. */
   function cards(ids) {
@@ -137,6 +334,20 @@
   function chips(list) {
     return '<div class="chips">' + list.map(function (a) { return '<button class="chip" type="button" data-ask="' + esc(a.id) + '">' + esc(a.q) + "</button>"; }).join("") + "</div>";
   }
+  /* A typed question the router matched to a stored one worded differently: name the stored
+     question above the answer, so a wrong match shows. A tapped question is its own stored
+     question and gets no line. */
+  function answering(en) {
+    if (!en.entry || GUIDE.normalize(en.q) === GUIDE.normalize(en.entry.q)) return "";
+    return '<span class="answering">Answering: <b>' + esc(en.entry.q) + "</b></span>";
+  }
+  /* A typed question near more than one stored question, or not near enough to one: the guide
+     does not pick. It offers them, and "None of these" leads to the people who can answer. */
+  var NEAR = "I’m not sure which question you mean. These are the closest ones I can answer:";
+  function nearChips(list) {
+    return '<div class="chips">' + list.map(function (a) { return '<button class="chip" type="button" data-ask="' + esc(a.id) + '">' + esc(a.q) + "</button>"; }).join("") +
+      '<button class="chip chip-none" type="button" data-none="1">None of these</button></div>';
+  }
   function offered() { var sc = scope(); return CAT.filter(function (e) { return e.scope === sc; }); }
 
   function drawLog() {
@@ -154,12 +365,15 @@
       if (en.pending) { h += '<div class="msg"><div class="ava" aria-hidden="true">?</div><div class="dots" role="status" aria-label="Looking it up"><span></span><span></span><span></span></div></div>'; return; }
       if (en.kind === "row") h += bubble(rowAnswer(en));
       else if (en.kind === "quote") h += bubble("<span>The form says:</span>" + cards(["P:" + en.key]));
-      else if (en.kind === "answer") h += bubble(entryAnswer(en.entry));
+      else if (en.kind === "answer") h += bubble(answering(en) + entryAnswer(en.entry));
+      else if (en.kind === "suggest") h += bubble("<span>" + NEAR + "</span>" + nearChips(en.entries));
       else if (en.kind === "more") h += bubble("<span>More from the documents:</span>" + restOf(en.ids, en.shown).map(function (r) { return quoteCard(r.id, r.text); }).join(""));
       else if (en.kind === "limits") h += bubble("<span>What this source does not say:</span>" + limitLines(en.ids).map(function (l) { return "<span>" + esc(l) + "</span>"; }).join(""));
       else if (en.kind === "nosource") h += bubble('<span class="flag">No published document we hold explains this</span><span>' + esc(smart(NONE[en.entry.none] || "The passages we hold set no time for this.")) + "</span><span>Your county clerk’s office can tell you where your filing is.</span>");
-      else if (en.kind === "refusal") h += bubble("<span>" + REFUSAL + "</span>" + (view === "prep" ? cards(["P:clerk"]) : "") + chips(here.filter(function (a) { return !a.refuse; })));
-      else h += bubble("<span>" + NOANS + "</span>" + CONTACTS.map(function (c) { return '<div class="contact"><b>' + esc(c.l) + "</b><span>" + esc(c.d) + "</span></div>"; }).join(""));
+      /* A refusal on the petitioner's pages (the petition and Track) says where to get help with the person's
+         own situation. Clerk review and the dashboard are court staff's pages, so the list is left off there. */
+      else if (en.kind === "refusal") h += bubble("<span>" + REFUSAL + "</span>" + (view === "prep" ? cards(["P:clerk"]) : "") + (view === "prep" || view === "track" ? helpHtml() : "") + chips(here.filter(function (a) { return !a.refuse; })));
+      else h += bubble("<span>" + NOANS + "</span>" + helpHtml());
     });
     logEl.innerHTML = h; logEl.scrollTop = logEl.scrollHeight;
     var unasked = here.filter(function (a) { return !log.some(function (e) { return e.q === a.q; }); });
@@ -186,8 +400,12 @@
   function sendTyped() {
     var t = draft.value.trim(); if (!t) return; draft.value = "";
     var r = GUIDE.route(t, CAT, { scope: scope() });
-    if (r.kind === "none") { var tm = TERMS.typed(t); if (tm) { askTerm(tm); return; } }
-    push({ q: t, kind: r.kind, entry: r.entry });
+    /* "What does hearing mean?" names one defined word: its definition (or the plain statement
+       that the documents have none) beats any stored question that merely mentions hearings.
+       A refusal, or a stored question typed exactly, still comes first. */
+    var exact = r.entry && GUIDE.normalize(r.entry.q) === GUIDE.normalize(t);
+    if (r.kind !== "refusal" && !exact) { var tm = TERMS.typed(t); if (tm) { askTerm(tm); return; } }
+    push({ q: t, kind: r.kind, entry: r.entry, entries: r.entries });
   }
   document.getElementById("sendbtn").addEventListener("click", sendTyped);
   draft.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sendTyped(); } });
@@ -203,7 +421,8 @@
       return;
     }
     var c = e.target.closest("[data-ask]");
-    if (c) { var en = CAT.filter(function (x) { return x.id === c.dataset.ask; })[0]; if (en) push({ q: en.q, kind: kindOf(en), entry: en }); }
+    if (c) { var en = CAT.filter(function (x) { return x.id === c.dataset.ask; })[0]; if (en) push({ q: en.q, kind: kindOf(en), entry: en }); return; }
+    if (e.target.closest("[data-none]")) push({ q: "None of these", kind: "none" });
   });
 
   /* ---- the filing, shared by Track and Clerk review ---- */
@@ -283,7 +502,45 @@
     root: document.getElementById("prep-root"),
     onAsk: function (o) { push({ q: o.q, kind: "answer", entry: o.nodef ? { q: o.q, nodef: true, refs: [] } : { q: o.q, intro: o.intro || "The court documents say:", refs: (o.quotes || []).map(function (k) { return "P:" + k; }) } }); setOpen(true); },
     onSection: function () { if (prep && view === "prep") drawLog(); },
-    onSubmit: function () { var fl = prep.flags(), ch = chosenChannels(); metrics.sent(fl, ch); startFiling(ch, fl); show("track"); }
+    onSubmit: function () {
+      var fl = prep.flags(), ch = chosenChannels();
+
+      // Usability testing: calculate incident description lengths
+      var incidents = prep.answers().inc || [];
+
+      incidents.forEach(function (incident) {
+        var description = String(incident.what || "").trim();
+
+        if (description.length > 0) {
+          var words = description.split(/\s+/).length;
+          var chars = description.length;
+
+          metrics.recordIncident(words, chars);
+        }
+      });
+
+      // Save individual usability run to Supabase.
+      saveUsabilityRun(true);
+
+      // Existing petition submission workflow.
+      metrics.sent(fl, ch);
+      startFiling(ch, fl);
+      show("track");
+
+      // Preserve teammates' page-quality reporting.
+      var pages = prep.results();
+      window.LAST_PAGE_RESULTS = pages;
+
+      RESULTS.send({
+        on: SEND_PAGE_RESULTS &&
+          !/[?&](controls=1|tour=)/.test(location.search),
+        lib: window.supabase,
+        config: window.DB_CONFIG,
+        rows: pages
+      }).then(function (r) {
+        window.LAST_PAGE_RESULTS_SENT = r;
+      });
+    }
   });
   trk = TRACKER.create({
     D: D,
@@ -312,7 +569,11 @@
   /* The public pages: landing (home), How this site works (info), Background (bg) and sign in.
      One is shown at a time, and the page's name goes on the root as pg-<name> so the header and
      the nav row can show the links that page has. */
-  var PUBLIC = ["home", "info", "bg", "signin"], bgPage = 0;
+  /* Three of the public pages are sets of reading pages with a side menu, all built the same way:
+     Background (bg), The guide (gd) and the step-by-step guides (st). */
+  var PUBLIC = ["home", "info", "gd", "rs", "st", "bg", "signin"], docPage = { bg: 0, gd: 0, st: 0, rs: 0 }, signedRole = null;
+  /* Which nav-row tab and masthead link is marked for each page. The step-by-step guides belong to How this site works. */
+  var MARKS = { info: "info", st: "info", gd: "gd", rs: "rs", bg: "bg" }, TABBED = ["info", "gd", "rs", "bg"];
   function publicPage(name) {
     rootEl.classList.remove("role-filer", "role-clerk");
     rootEl.classList.add("at-home");
@@ -320,39 +581,45 @@
       document.getElementById(p).hidden = p !== name;
       rootEl.classList.toggle("pg-" + p, p === name);
     });
-    document.getElementById("it-info").toggleAttribute("aria-current", name === "info");
-    document.getElementById("it-bg").toggleAttribute("aria-current", name === "bg");
-    if (name === "info") document.getElementById("it-info").setAttribute("aria-current", "page");
-    if (name === "bg") document.getElementById("it-bg").setAttribute("aria-current", "page");
+    TABBED.forEach(function (k) {
+      [document.getElementById("it-" + k), document.querySelector(".bl-" + k)].forEach(function (b) {
+        if (MARKS[name] === k) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      });
+    });
+    /* Someone who is signed in and opens a public page from the masthead gets a way straight back. */
+    document.querySelector(".bl-sign").textContent = signedRole ? (signedRole === "clerk" ? "Back to court staff pages" : "Back to your petition") : "Sign in";
     metrics.pause();
     window.scrollTo(0, 0);
   }
   function goHome() { publicPage("home"); }
   /* The Background pages are public: reached from the information page, with no sign-in. */
-  function showBackground(n) {
-    bgPage = +n;
-    publicPage("bg");
-    Array.prototype.forEach.call(document.querySelectorAll(".bg-page"), function (p) { p.hidden = p.id !== "bg-" + n; });
-    Array.prototype.forEach.call(document.querySelectorAll("#bg-nav [data-bg]"), function (b) {
-      var on = b.getAttribute("data-bg") === String(n);
+  function showDoc(set, n) {
+    docPage[set] = +n;
+    publicPage(set);
+    Array.prototype.forEach.call(document.querySelectorAll("#" + set + " .bg-page"), function (p) { p.hidden = p.id !== set + "-" + n; });
+    Array.prototype.forEach.call(document.querySelectorAll("#" + set + "-nav > ul > li > button"), function (b, i) {
+      var on = i === +n;
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
       b.parentNode.querySelector(".bg-subs").hidden = !on;
     });
-    var h = document.querySelector("#bg-" + n + " h1");
-    document.getElementById("bg-crumb").textContent = h.textContent;
+    var h = document.querySelector("#" + set + "-" + n + " h1");
+    document.getElementById(set + "-crumb").textContent = h.textContent;
     h.setAttribute("tabindex", "-1"); h.focus();
   }
+  function showBackground(n) { showDoc("bg", n); }
   function go(where) {
-    if (where === "bg") showBackground(bgPage);
+    if (docPage.hasOwnProperty(where)) showDoc(where, docPage[where]);
     else if (where === "about") { publicPage("info"); document.getElementById("about-site").scrollIntoView(); }
     else publicPage(where);
   }
   document.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-page], [data-bg], [data-bgsec], [data-enter], [data-signin]") : null;
+    var t = e.target.closest ? e.target.closest("[data-page], [data-bg], [data-doc], [data-bgsec], [data-enter], [data-signin]") : null;
     if (!t) return;
     if (t.hasAttribute("data-page")) go(t.getAttribute("data-page"));
     else if (t.hasAttribute("data-bg")) showBackground(t.getAttribute("data-bg"));
+    else if (t.hasAttribute("data-doc")) showDoc(t.getAttribute("data-doc"), t.getAttribute("data-n"));
     else if (t.hasAttribute("data-bgsec")) { var sec = document.getElementById(t.getAttribute("data-bgsec")); sec.scrollIntoView(); }
+    else if (signedRole && t.classList.contains("bl-sign")) enter(signedRole);
     else askSignIn(t.getAttribute("data-enter") || t.getAttribute("data-signin"));
   });
   function askSignIn(r) {
@@ -369,14 +636,43 @@
     document.getElementById("si-go").focus();
   }
   function enter(r) {
-    rootEl.classList.remove("at-home", "role-filer", "role-clerk", "pg-home", "pg-info", "pg-bg", "pg-signin");
+    rootEl.classList.remove("at-home", "role-filer", "role-clerk");
+    PUBLIC.forEach(function (p) { rootEl.classList.remove("pg-" + p); });
     rootEl.classList.add("role-" + r);
+    signedRole = r;
+    TABBED.forEach(function (k) { document.querySelector(".bl-" + k).removeAttribute("aria-current"); });
     document.getElementById("who").textContent = "Signed in as " + ROLES[r].who;
     show(r === "clerk" ? "clerk" : (wired ? "track" : "prep"));
+    if (r === "clerk") { demoLevels.load(); queue.load(); }
   }
+  /* The clerk's filing queue (queue.js): the sample filings in the database, loaded on entering as the clerk.
+     Off in the test mode (?controls=1) and during a walkthrough (?tour=), whose stops are placed on the page as it was. */
+  var queue = QUEUE.create({ root: document.getElementById("clerk-queue"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
+  /* The security levels demo (demo-levels.js), above the queue, with the same switches. */
+  var demoLevels = DEMO_LEVELS.create({ root: document.getElementById("demo-levels"), config: window.DB_CONFIG, off: /[?&](controls=1|tour=)/.test(location.search) });
   document.getElementById("si-go").addEventListener("click", function () { enter(pendingRole); });
   document.getElementById("si-back").addEventListener("click", goHome);
-  document.getElementById("logout").addEventListener("click", goHome);
+  document.getElementById("logout").addEventListener("click", function () {
+
+  // Save an incomplete petitioner attempt.
+  if (signedRole === "filer") {
+    saveUsabilityRun(false);
+    metrics.stopForm();
+  }
+
+  signedRole = null;
+  goHome();
+});
+
+// Best-effort saving when the page is closed.
+window.addEventListener("pagehide", function (event) {
+  if (event.persisted) return;
+
+  if (metrics.currentRun()) {
+    saveUsabilityRun(false);
+    metrics.stopForm();
+  }
+});
   /* Quick exit puts a weather page in this page's place, so Back does not return here. */
   document.getElementById("quick-exit").addEventListener("click", function () { window.location.replace("https://weather.com/"); });
 

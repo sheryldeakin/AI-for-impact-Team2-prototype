@@ -1,0 +1,4 @@
+# The database files are compared byte for byte by the tools/make_*.js --check steps, which write
+# "\n" line endings. Without this, Git on Windows checks them out with "\r\n" and every check fails.
+db/* text eol=lf
+db/** text eol=lf

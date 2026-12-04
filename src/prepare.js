@@ -18,12 +18,19 @@
   "use strict";
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  /* The kinds of answer (inputs.js). A test that loads this file alone gets fields with no kind. */
+  var IN = root.INPUTS || { attrs: function () { return {}; }, note: function () { return ""; }, format: function (k, v) { return v; }, hasPick: function () { return false; }, togglePick: function (v) { return v; } };
 
   /* Which options carry an "Explain" button, and the stored question each one asks. */
   var OPTION_HELP = {
-    reason: { dv: "What counts as domestic or family violence?", stalking: "What counts as stalking?", harassment: "What counts as harassment?" },
+    reason: { dv: "What counts as domestic or family violence?", stalking: "What counts as stalking?", sex: "What counts as a sex offense?", harassment: "What counts as harassment?" },
     facts: { repeat: "What is impermissible contact?" },
-    acts: { fear: "What counts as domestic or family violence?", stalk: "What counts as stalking?", harass: "What counts as harassment?" },
+    acts: {
+      attempted: "What counts as attempting, threatening or causing physical harm?", threatened: "What counts as attempting, threatening or causing physical harm?",
+      caused: "What counts as attempting, threatening or causing physical harm?", fear: "What counts as domestic or family violence?",
+      sexual: "What counts as forced sexual activity?", stalk: "What counts as stalking?", sex: "What counts as a sex offense?",
+      animal: "What counts as harming an animal?", harass: "What counts as harassment?"
+    },
     rel: { spouse: "What counts as a family or household member?", dating: "What counts as a family or household member?", child: "What counts as a family or household member?", conviction: "What if they were convicted?", none: "Do they have to be family?" },
     basis: { belief: "What if I only know from someone else?" },
     relief: { nocontact: "What is impermissible contact?", reimburse: "Do I need receipts?", phone: "Can I keep my phone number?", indefinite: "What if they were convicted?" }
@@ -50,8 +57,12 @@
 
   function create(opts) {
     var P = opts.P, el = opts.root, urls = opts.urls || {}, icons = opts.icons || {}, ask = opts.onAsk, sectionHook = opts.onSection, submitHook = opts.onSubmit, openGuide = opts.onOpenGuide || function () {};
-    var a, stepId, attempted, touched, submitted, unknown, incAt, paused;
-    function reset() { a = { inc: [{ date: "", place: "", what: "", present: "" }] }; stepId = P.STEPS[0].id; attempted = {}; touched = {}; unknown = {}; submitted = false; incAt = { i: 0, j: 0 }; paused = false; }
+    /* Three different things can be true of a question with no firm answer, and the review keeps them apart:
+       unknown  the person pressed "I don't know yet" (no answer, and they said so);
+       unsure   the person answered and ticked "I'm not sure about this answer";
+       neither  left blank, which may be on purpose or may be a question they missed. */
+    var a, stepId, attempted, touched, submitted, unknown, unsure, skipped, incAt, paused;
+    function reset() { a = { inc: [{ date: "", place: "", what: "", present: "" }] }; stepId = P.STEPS[0].id; attempted = {}; touched = {}; unknown = {}; unsure = {}; skipped = {}; submitted = false; incAt = { i: 0, j: 0 }; paused = false; }
     reset();
 
     /* The incidents step asks about one incident at a time, in four short questions. The petition has one
@@ -69,10 +80,61 @@
     function cur() { return visible()[idx()]; }
     function answered(st) { return answeredIn(st, a); }
     function findSugg(q) { for (var i = 0; i < P.PANELS.length; i++) { var s = P.PANELS[i].filter(function (x) { return x.q === q; })[0]; if (s) return s; } return null; }
-    function cite(key) {
+    /* as: a label to show in place of "PO-0100, p. 3" (for example "PO-0100, item 8"); the link still opens the page. */
+    function cite(key, as) {
       var q = P.QUOTES[key], d = P.DOCS[q.doc];
-      if (q.page == null) return '<a href="' + esc(urls[q.doc] || "#") + '" target="_blank" rel="noopener">' + esc(d.name) + ", " + esc(d.title) + "</a>";
-      return '<a href="' + esc((urls[q.doc] || "#") + "#page=" + q.page) + '" target="_blank" rel="noopener">' + esc(d.name) + ", p. " + q.page + "</a>";
+      if (q.page == null) return '<a href="' + esc(urls[q.doc] || "#") + '" target="_blank" rel="noopener">' + esc(as || d.name + ", " + d.title) + "</a>";
+      return '<a href="' + esc((urls[q.doc] || "#") + "#page=" + q.page) + '" target="_blank" rel="noopener">' + esc(as ? as + ", p. " + q.page : d.name + ", p. " + q.page) + "</a>";
+    }
+    function ext(url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + "</a>"; }
+
+    /* "What the judge looks for", beside the What happened box (petition-data.js, LOOKFOR): the court's own two
+       sentences in full, then the topics a description covers, each with its source. No wording is suggested. */
+    function lookForHtml() {
+      var L = P.LOOKFOR;
+      return '<div class="explain lookfor"><span class="ql-t">What the judge looks for</span>' + L.quotes.map(function (k) { return qline(k); }).join("") +
+        '<span class="lf-h">For each incident, the petition and other sources ask about:</span><ul class="lf-list">' + L.items.map(function (it) {
+          return "<li><span>" + esc(it.l) + '</span> <span class="ql-c">' + (it.q ? cite(it.q, it.as) : ext(it.url, it.src)) + "</span></li>";
+        }).join("") + "</ul></div>";
+    }
+
+    /* The four kinds of order side by side on the "Which kind" question (petition-data.js, COMPARE). Every cell
+       is quotations with their page; the short answer above them repeats only what they say. Closed until
+       opened, and kept open across redraws (choosing an option redraws the step). */
+    var cmpOpen = false;
+    function compareHtml(s) {
+      var C = P.COMPARE, label = {};
+      s.field.options.forEach(function (o) { label[o.v] = o.l; });
+      function quotes(keys) { return (keys || []).map(function (k) { return '<span class="cmp-q">“' + esc(P.QUOTES[k].text) + '”<span class="ql-c">' + cite(k) + "</span></span>"; }).join(""); }
+      function crimes(keys) { return quoteList(keys, "cmp-list"); }
+      var head = '<tr><th scope="col"><span class="sr">Question</span></th>' + C.types.map(function (t) { return '<th scope="col">' + esc(label[t.v]) + "</th>"; }).join("") + "</tr>";
+      var body = C.rows.map(function (r) {
+        return '<tr><th scope="row">' + esc(r.l) + "</th>" + C.types.map(function (t) {
+          var c = t[r.k];
+          if (!c) return '<td><span class="cmp-na" aria-hidden="true">—</span><span class="sr">Does not apply</span></td>';
+          if (r.k === "crimes") return "<td>" + crimes(c.q) + "</td>";
+          return "<td>" + (c.a ? '<b class="cmp-a">' + esc(c.a) + "</b>" : "") + quotes(c.q) + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+      return '<details class="compare"' + (cmpOpen ? " open" : "") + '><summary>Compare the four kinds side by side</summary>' +
+        '<p class="cmp-note">Each cell quotes the court’s instructions, with the page. The site does not choose for you.</p>' +
+        '<div class="cmp-wrap" tabindex="0" role="region" aria-label="The four kinds of order, side by side"><table class="cmp"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div></details>";
+    }
+    /* Quotations shown as a list (the crimes that count as a sex offense), cited once per page they come from. */
+    function quoteList(keys, cls) {
+      var pages = [];
+      keys.forEach(function (k) { if (!pages.some(function (p) { return P.QUOTES[p].page === P.QUOTES[k].page; })) pages.push(k); });
+      return '<ul class="' + cls + '">' + keys.map(function (k) { return "<li>" + esc(P.QUOTES[k].text) + "</li>"; }).join("") + '</ul><span class="ql-c">' + pages.map(function (k) { return cite(k); }).join(" · ") + "</span>";
+    }
+    /* "What this choice means" boxes under a ticked option (petition-data.js, an option's means): court text only,
+       each quotation with its page. Drawn after the option's label, not inside it, so tapping the text or a
+       citation does not untick the option. */
+    function meansHtml(list) {
+      return '<div class="means-set">' + list.map(function (b) {
+        return '<div class="cost means"><span class="ql-t">' + esc(b.t) + "</span>" + b.q.map(function (it) {
+          return (it.l ? '<span class="m-l">' + esc(it.l) + "</span>" : "") + '<span class="m-q">“' + TERMS.mark(P.QUOTES[it.k].text, esc, termSeen) + '”</span><span class="ql-c">' + cite(it.k) + "</span>";
+        }).join("") + (b.list ? quoteList(b.list, "m-list") : "") + "</div>";
+      }).join("") + "</div>";
     }
     /* A defined word gets its ? once per screen, however many quotations name it. render() clears this. */
     var termSeen = {};
@@ -88,7 +150,8 @@
       return '<label class="opt' + (selected ? " on" : "") + '"><input type="' + (onlyOne ? "radio" : "checkbox") + '" name="' + esc(fid) + '" data-pick="' + esc(o.v) + '"' + (selected ? " checked" : "") + tag + ">" + icon("ic-" + fid + "-" + o.v, "opt-ic") + "<span><b>" + esc(o.l) + "</b>" +
         (o.note ? "<small>" + esc(o.note) + "</small>" : "") +
         (o.cost && !o.__short ? '<span class="cost"><span class="ql-t">What this choice means</span><span>“' + esc(P.QUOTES[o.cost].text) + "”</span><span class=\"ql-c\">" + cite(o.cost) + "</span></span>" : "") +
-        "</span>" + (helpOk ? chip("Explain", 'data-explain="' + esc(fid + ":" + o.v) + '" aria-label="Explain ' + esc(o.l) + '"') : "") + "</label>";
+        "</span>" + (helpOk ? chip("Explain", 'data-explain="' + esc(fid + ":" + o.v) + '" aria-label="Explain ' + esc(o.l) + '"') : "") + "</label>" +
+        (selected && o.means ? meansHtml(o.means) : "");
     }
     function optionList(fid, options, val, onlyOne, tag) {
       return '<div class="opts" role="group">' + options.map(function (o) {
@@ -103,11 +166,30 @@
       }).join("");
     }
 
+    /* A field that names its kind (`as`, see inputs.js) carries that kind's keyboard, its list to pick
+       from, and a line under it for a note about the answer's shape. The note never blocks. */
+    function noteFor(kind, value, spec) {
+      var ctx = spec && spec.notSameAs ? { other: a[spec.notSameAs], same: spec.same } : null;
+      return IN.note(kind, value, ctx);
+    }
     function textInput(label, value, attrs, area) {
-      var id = "f" + Math.random().toString(36).slice(2, 8);
+      var id = "f" + Math.random().toString(36).slice(2, 8), kind = attrs.as, K = kind ? IN.attrs(kind) : {}, extra = "", after = "";
+      if (kind) {
+        /* A list can depend on an earlier answer: the courts offered are the ones in the county already given. */
+        var list = typeof K.list === "function" ? K.list(a) : K.list;
+        if (list && !list.length) list = null;
+        extra = ' data-as="' + esc(kind) + '" autocomplete="off"' + (K.inputmode ? ' inputmode="' + K.inputmode + '"' : "") + (K.maxlength ? ' maxlength="' + K.maxlength + '"' : "") +
+          (list ? ' list="' + id + 'l"' : "") + (attrs.spec && attrs.spec.notSameAs ? ' data-other="' + esc(attrs.spec.notSameAs) + '"' : "") + ' aria-describedby="' + id + 'n"';
+        if (list) after += '<datalist id="' + id + 'l">' + list.map(function (o) { return '<option value="' + esc(o) + '">'; }).join("") + "</datalist>";
+        if (K.picks) after += '<div class="picks" role="group" aria-label="Quick choices">' + K.picks.map(function (p) {
+          return '<button type="button" class="pick' + (IN.hasPick(value, p) ? " on" : "") + '" data-timepick="' + esc(p) + '" aria-pressed="' + (IN.hasPick(value, p) ? "true" : "false") + '">' + esc(p) + "</button>";
+        }).join("") + "</div>";
+        after += '<p class="fmt" id="' + id + 'n" aria-live="polite">' + esc(noteFor(kind, value, attrs.spec)) + "</p>";
+      }
+      var ph = attrs.placeholder || K.placeholder || "";
       return '<div class="fld' + (attrs.wide ? " wide" : "") + '"><label for="' + id + '">' + esc(label) + '</label>' +
-        (area ? '<textarea id="' + id + '" rows="4"' : '<input id="' + id + '" type="text"') + ' placeholder="' + esc(attrs.placeholder || "") + '" data-f="' + esc(attrs.f) + '"' +
-        (attrs.rec != null ? ' data-rec="' + attrs.rec + '"' : "") + (attrs.k ? ' data-k="' + esc(attrs.k) + '"' : "") + (area ? ">" + esc(value) + "</textarea>" : ' value="' + esc(value) + '">') + "</div>";
+        (area ? '<textarea id="' + id + '" rows="4"' : '<input id="' + id + '" type="text"') + ' placeholder="' + esc(ph) + '" data-f="' + esc(attrs.f) + '"' + extra +
+        (attrs.rec != null ? ' data-rec="' + attrs.rec + '"' : "") + (attrs.k ? ' data-k="' + esc(attrs.k) + '"' : "") + (area ? ">" + esc(value) + "</textarea>" : ' value="' + esc(value) + '">') + after + "</div>";
     }
     function groupItems(items, get, prefix, rec) {
       return '<div class="grid">' + items.map(function (it) {
@@ -115,7 +197,7 @@
           var tag = ' data-f="' + esc(prefix + it.id) + '"' + (rec != null ? ' data-rec="' + rec + '"' : "") + ' data-single="1"';
           return '<div class="fld' + (it.wide ? " wide" : "") + '"><span class="lbl">' + esc(it.label) + "</span>" + optionList((rec != null ? "r" + rec : "g") + it.id, it.options, get(it.id), true, tag) + "</div>";
         }
-        return textInput(it.label, get(it.id) || "", { f: prefix + it.id, k: rec != null ? it.id : "", rec: rec, wide: it.wide, placeholder: it.placeholder });
+        return textInput(it.label, get(it.id) || "", { f: prefix + it.id, k: rec != null ? it.id : "", rec: rec, wide: it.wide, placeholder: it.placeholder, as: it.as, spec: it });
       }).join("") + "</div>";
     }
 
@@ -140,8 +222,8 @@
     function field(s) {
       var f = s.field, v = a[s.id];
       switch (f.type) {
-        case "text": return textInput(s.title, v || "", { f: s.id, placeholder: f.placeholder }, false).replace("<label for", '<label class="sr" for');
-        case "textarea": return textInput(s.title, v || "", { f: s.id }, true).replace("<label for", '<label class="sr" for');
+        case "text": return textInput(s.title, v || "", { f: s.id, placeholder: f.placeholder, as: f.as, spec: f }, false).replace("<label for", '<label class="sr" for');
+        case "textarea": return textInput(s.title, v || "", { f: s.id, as: f.as, spec: f }, true).replace("<label for", '<label class="sr" for');
         case "choice": {
           var short = isShort(f);
           var html = optionList(s.id, f.options.map(function (o) { return short ? Object.assign({}, o, { __short: true }) : o; }), v, true, ' data-f="' + s.id + '" data-single="1"');
@@ -158,7 +240,9 @@
           return list.map(function (r, i) {
             return '<fieldset class="rec"><legend>' + esc(f.itemLabel) + " " + (i + 1) + "</legend>" + groupItems(f.items, function (k) { return r[k]; }, s.id + ".", i) +
               (list.length > 1 ? '<button type="button" class="link" data-remove="' + s.id + '" data-i="' + i + '">Remove</button>' : "") + "</fieldset>";
-          }).join("") + (!f.max || list.length < f.max ? '<button type="button" class="btn ghost" data-add="' + s.id + '">' + esc(f.addLabel) + "</button>" : "");
+          }).join("") + (!f.max || list.length < f.max ? '<button type="button" class="btn ghost" data-add="' + s.id + '">' + esc(f.addLabel) + "</button>"
+            /* At the limit, say why the list stops, in the court's words (hhPeople: PO-0102 p.4). */
+            : f.maxNote ? '<div class="callout max-note" role="note"><span>You have listed ' + list.length + " people. The instructions say:</span>" + f.maxNote.map(function (k) { return qline(k); }).join("") + "</div>" : "");
         }
         case "incidents": return incidentsHtml(s);
         case "tiers":
@@ -196,13 +280,14 @@
       if (j === 0) {
         var years = [], y0 = new Date().getFullYear(); for (var y = y0; y > y0 - 30; y--) years.push(y);
         h = '<div class="sub-h"><h3>When was it?</h3><p>The petition asks for the “Date of Incident”.</p></div><div class="opts" role="radiogroup" aria-label="When was it?">' +
-          pick("exact", "I know the exact date", textInput("Date", r.exact != null ? r.exact : (r.mode ? "" : r.date), { f: "inc.exact", rec: i, k: "exact", placeholder: "MM/DD/YYYY" })) +
+          pick("exact", "I know the exact date", textInput("Date", r.exact != null ? r.exact : (r.mode ? "" : r.date), { f: "inc.exact", rec: i, k: "exact", as: "date" })) +
           pick("about", "I know about when", sel("Month", "month", MONTHS) + sel("Year", "year", years) + textInput("Anything else about when (optional)", r.dnote || "", { f: "inc.dnote", rec: i, k: "dnote" })) +
           pick("unsure", "I’m not sure yet", "") + '</div><p class="sub-note">“I’m not sure yet” is listed on the review page so you can come back to it.</p>';
       } else if (j === 1) {
         h = '<div class="sub-h"><h3>Where did it happen?</h3><p>The petition asks for the “Place of Incident”.</p></div>' + textInput("Place", r.place, { f: "inc.place", rec: i, k: "place" });
       } else if (j === 2) {
         h = '<div class="sub-h"><h3>What happened?</h3><p>The petition asks for a “Description of Incident”.</p></div>' +
+          lookForHtml() +
           (s.notice ? '<div class="callout"><span class="ql-t">Before you write</span><span>' + esc(s.notice.text.replace(/^Before you attach anything: t/, "T")) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
           textInput("What happened", r.what, { f: "inc.what", rec: i, k: "what", wide: true }, true) +
           '<p class="sub-note">There is no length limit. You can stop here: “Take a break” keeps what you have written while this page stays open.</p>';
@@ -214,10 +299,28 @@
     }
 
     /* The review lists every unmet requirement, grouped by section, with a way back to the question. */
+    /* The tick that says an answer may be wrong. It is offered on every question a person answers, and never
+       on the opening page or the review, documents and submitted pages. */
+    function asksSomething(s, i) { return i > 0 && SPECIAL.indexOf(s.field.type) < 0 && s.field.type !== "ready"; }
+    function unsureHtml(s, i) {
+      if (!asksSomething(s, i)) return "";
+      /* A press-on, press-off button, not a checkbox: on this page a checkbox is always one of the answers. */
+      return '<button type="button" class="unsure' + (unsure[s.id] ? " on" : "") + '" data-unsure="1" aria-pressed="' + (unsure[s.id] ? "true" : "false") + '"><i aria-hidden="true"></i><span>I’m not sure about this answer</span></button>';
+    }
+    function pointerList(list) {
+      return '<ul class="reqs">' + list.map(function (s) {
+        return '<li class="warn"><b>' + esc(s.title) + '</b><button type="button" class="link" data-go="' + esc(s.id) + '">Go to question</button></li>';
+      }).join("") + "</ul>";
+    }
     function reviewHtml() {
       var R = P.reqs(a), steps = visible(), groups = [];
+      var asked = steps.filter(function (s, i) { return asksSomething(s, i); });
+      var us = asked.filter(function (s) { return unsure[s.id] && answered(s); });
+      var bl = asked.filter(function (s) { return !answered(s) && !unknown[s.id]; });
+      var usHtml = us.length ? '<div class="rv-g" data-rv="unsure"><div class="rv-h"><b>Answers you marked “not sure”</b></div>' + pointerList(us) + "</div>" : "";
+      var blHtml = bl.length ? '<div class="rv-g" data-rv="blank"><div class="rv-h"><b>Questions left blank</b></div><p class="note">You may have skipped these on purpose, or missed them.</p>' + pointerList(bl) + "</div>" : "";
       var dk = steps.filter(function (s) { return unknown[s.id] && !answered(s); });
-      var dkHtml = dk.length ? '<div class="rv-g"><div class="rv-h"><b>Questions you marked “I don’t know yet”</b></div><p class="note">Find these out before you file. The court’s requirement for each, where the forms give one, is listed below.</p><ul class="reqs">' + dk.map(function (s) {
+      var dkHtml = dk.length ? '<div class="rv-g" data-rv="unknown"><div class="rv-h"><b>Questions you marked “I don’t know yet”</b></div><p class="note">Find these out before you file. The court’s requirement for each, where the forms give one, is listed below.</p><ul class="reqs">' + dk.map(function (s) {
         return '<li class="warn"><b>' + esc(s.title) + '</b><button type="button" class="link" data-go="' + esc(s.id) + '">Go to question</button></li>';
       }).join("") + "</ul></div>" : "";
       P.SECTIONS.forEach(function (name, sec) {
@@ -225,6 +328,7 @@
         steps.forEach(function (s) { if (s.section === sec && R[s.id]) R[s.id].forEach(function (r) { items.push({ s: s, r: r }); }); });
         if (items.length) groups.push({ name: name, items: items });
       });
+      dkHtml = usHtml + dkHtml + blHtml;
       if (!groups.length) return dkHtml + '<p class="note">Every requirement this flow checks is met.</p>';
       var total = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
       var sum = '<p class="rv-sum"><b>' + total + "</b><span>" + (total === 1 ? "requirement not met" : "requirements not met") + " in " + esc(groups.map(function (g) { return g.name; }).join(", ")) + ".</span></p>";
@@ -251,7 +355,7 @@
         if (s.helpQuote) list.push({ q: s.helpLabel || "Why does the form ask this?", intro: "The court documents say:", quotes: [s.helpQuote] });
         else if (s.explain) list.push({ q: "Why does this matter?", intro: "The court documents say:", quotes: s.explain });
         var first = panel.filter(function (x) { return !x.refuse && !list.some(function (h) { return h.quotes.join() === x.quotes.join(); }); })[0];
-        if (first) list.push(first);
+        if (first && !s.noPanelChip) list.push(first);
         list = list.slice(0, 2);
       }
       /* Words this step uses that the court defines: one chip each, up to two. */
@@ -276,7 +380,7 @@
       }
       return '<div class="nav"><button type="button" class="btn ghost" data-nav="back"' + (i === 0 ? " disabled" : "") + ">Back</button>" +
         '<span class="nav-r">' + (canSkip ? '<button type="button" class="link" data-nav="skip">Skip for now</button>' : "") +
-        (!s.optional && !last && i > 0 && !answered(s) && !special && !unknown[s.id] ? '<button type="button" class="link" data-nav="unknown">I don’t know yet</button>' : "") +
+        (!last && i > 0 && !answered(s) && !special && !unknown[s.id] ? '<button type="button" class="link" data-nav="unknown">I don’t know yet</button>' : "") +
         (s.field.type === "submitted" || last ? "" : '<button type="button" class="btn" data-nav="' + (s.field.type === "documents" ? "submit" : "next") + '"' + (ok ? "" : " disabled") + ">" + label + "</button>") + "</span></div>";
     }
 
@@ -359,8 +463,8 @@
         (unknown[s.id] && !answered(s) ? '<p class="unk-note">You marked this as not known yet. You can answer it now, or leave it and find out before you file.</p>' : "") +
         (chips ? '<div class="askrow"><span class="ask-l">Ask the guide:</span>' + chips + "</div>" : "") +
         (s.notice && !isInc ? '<div class="callout"><span>' + esc(s.notice.text) + "</span>" + qline(s.notice.quote) + "</div>" : "") +
-        explain + banner +
-        '<div class="body">' + field(s) + "</div>" + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
+        explain + banner + (s.id === "reason" ? compareHtml(s) : "") +
+        '<div class="body">' + field(s) + "</div>" + unsureHtml(s, i) + derivedBox(s) + '<div id="reqs-slot">' + reqList(stepReqs(s, null)) + "</div>" +
         '<div id="nav-slot">' + navHtml(s, i, v) + "</div>" +
         '<p class="ask-foot">Questions? <button type="button" class="link" data-openguide="1">Ask about this step</button>, or contact your county clerk’s office about where and how to file. Court staff cannot give legal advice.</p></section>';
       if (sectionHook) sectionHook(s.section, s);
@@ -380,13 +484,34 @@
     function setRec(list, i, k, val) { list[i] = list[i] || {}; list[i][k] = val; }
     function touch() { touched[stepId] = true; }
 
-    el.addEventListener("input", function (e) {
-      var t = e.target; if (!t.dataset || !t.dataset.f || t.type === "radio" || t.type === "checkbox") return;
+    /* What a typed field holds goes into the answers, whichever kind of step it sits in. */
+    function store(t) {
       var f = t.dataset.f;
       if (f.indexOf("inc.") === 0) { var ir = a.inc[+t.dataset.rec]; ir[t.dataset.k] = t.value; if (/^(exact|month|year|dnote)$/.test(t.dataset.k)) ir.date = incDate(ir); }
       else if (t.dataset.rec != null && f.indexOf(".") > 0) { var sid = f.split(".")[0]; a[sid] = a[sid] || []; setRec(a[sid], +t.dataset.rec, t.dataset.k, t.value); }
       else a[f] = t.value;
+    }
+    el.addEventListener("input", function (e) {
+      var t = e.target; if (!t.dataset || !t.dataset.f || t.type === "radio" || t.type === "checkbox") return;
+      store(t);
+      /* A note about the answer's shape goes away as soon as the answer is being changed. */
+      if (t.dataset.as) { var n = t.closest(".fld").querySelector(".fmt"); if (n && n.firstChild) n.textContent = ""; }
       touch(); refreshDynamic();
+    });
+
+    /* Leaving a field of a known kind: the answer is tidied (a phone number's brackets, a date's
+       slashes, a county's capital letter), and a note is shown if it does not look like that kind
+       of answer. */
+    function settle(t) {
+      var kind = t.dataset.as, slot = t.closest(".fld").querySelector(".fmt"); if (!kind || !slot) return;
+      var spec = t.dataset.other ? { notSameAs: t.dataset.other, same: (P.STEPS.filter(function (s) { return s.id === t.dataset.f; })[0] || { field: {} }).field.same } : null;
+      var tidied = IN.format(kind, t.value);
+      if (tidied !== t.value) { t.value = tidied; store(t); refreshDynamic(); }
+      slot.textContent = noteFor(kind, t.value, spec);
+    }
+    el.addEventListener("focusout", function (e) {
+      var t = e.target; if (!t.dataset || !t.dataset.as) return;
+      settle(t);
     });
     el.addEventListener("change", function (e) {
       var t = e.target; if (!t.dataset || !t.dataset.f || (t.type !== "radio" && t.type !== "checkbox")) return;
@@ -396,10 +521,23 @@
       else a[f] = val;
       touch(); render();
     });
+    /* toggle does not bubble, so listen in the capture phase. */
+    el.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("compare")) cmpOpen = e.target.open; }, true);
     function go(id) { stepId = id; render(); window.scrollTo(0, 0); }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.unsure) {
+        unsure[stepId] = !unsure[stepId];
+        b.classList.toggle("on", !!unsure[stepId]); b.setAttribute("aria-pressed", unsure[stepId] ? "true" : "false");
+        return;
+      }
       if (b.dataset.q != null) { ask(ASKS[+b.dataset.q]); return; }
+      if (b.dataset.timepick) {
+        var tf = b.closest(".fld").querySelector("[data-as]");
+        tf.value = IN.togglePick(tf.value, b.dataset.timepick); store(tf); touch();
+        [].forEach.call(b.parentNode.children, function (x) { var on = IN.hasPick(tf.value, x.dataset.timepick); x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+        refreshDynamic(); return;
+      }
       if (b.dataset.explain) { e.preventDefault(); var p = b.dataset.explain.split(":"); var sg = findSugg(OPTION_HELP[p[0]][p[1]]); if (sg) ask(sg); return; }
       if (b.dataset.tier) {
         var quotes = a.reason === "harassment" ? [b.dataset.tier, "harassAlone"] : [b.dataset.tier];
@@ -425,7 +563,7 @@
       }
       if (n === "back" && i > 0) go(v[i - 1].id);
       else if (n === "unknown") { unknown[stepId] = true; attempted[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
-      else if (n === "next" || n === "skip") { attempted[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
+      else if (n === "next" || n === "skip") { attempted[stepId] = true; if (n === "skip") skipped[stepId] = true; go(v[Math.min(i + 1, v.length - 1)].id); }
       else if (n === "submit" && !submitted) { submitted = true; if (i < v.length - 1) stepId = v[i + 1].id; render(); if (submitHook) submitHook(); }
     });
 
@@ -439,12 +577,31 @@
         var rs = R[s.id] || [];
         rs.forEach(function (r, k) { out.push({ id: s.id + ":" + k, title: s.title, text: r.text, level: r.level || "warn" }); });
         if (!rs.length && !s.optional && !answered(s)) out.push({ id: s.id, title: s.title, text: unknown[s.id] ? "The filer marked this “I don’t know yet”." : "Not answered.", level: "warn" });
+        else if (!rs.length && s.optional && !answered(s) && unknown[s.id]) out.push({ id: s.id, title: s.title, text: "The filer marked this “I don’t know yet”.", level: "warn" });
+        if (unsure[s.id] && answered(s)) out.push({ id: s.id + ":unsure", title: s.title, text: "The filer answered this and marked the answer “not sure”.", level: "warn" });
       });
       return out;
     }
 
+    /* What happened on each page, with nothing a person typed or chose: one word per page. This is what
+       the database's form_quality table holds (db/schema.sql) and what results.js sends.
+         not_shown  the question did not apply, so it was never offered
+         answered   answered
+         not_sure   answered, and marked "I'm not sure about this answer"
+         dont_know  not answered, and marked "I don't know yet"
+         skipped    not answered, and passed with "Skip for now"
+         blank      not answered and nothing said: jumped past, so it may have been missed */
+    function results() {
+      var R = P.reqs(a), on = {};
+      visible().forEach(function (s) { on[s.id] = 1; });
+      return P.STEPS.filter(function (s) { return SPECIAL.indexOf(s.field.type) < 0 && s.field.type !== "ready"; }).map(function (s) {
+        var r = !on[s.id] ? "not_shown" : answered(s) ? (unsure[s.id] ? "not_sure" : "answered") : unknown[s.id] ? "dont_know" : skipped[s.id] ? "skipped" : "blank";
+        return { step_id: s.id, result: r, failed_check: !!(on[s.id] && R[s.id] && R[s.id].length) };
+      });
+    }
+
     render();
-    return { flags: flags, render: render, current: cur, answers: function () { return a; }, restart: function () { reset(); render(); } };
+    return { flags: flags, results: results, render: render, current: cur, answers: function () { return a; }, restart: function () { reset(); render(); } };
   }
 
   root.PREPARE = { create: create, OPTION_HELP: OPTION_HELP, answeredIn: answeredIn };

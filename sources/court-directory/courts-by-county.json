@@ -1,0 +1,479 @@
+{
+ "_about": "Circuit, superior and probate courts in each Indiana county, from the Indiana Judicial Branch's Directory of Courts & Clerks in Indiana (in.gov/courts/files/court-directory.pdf), written by tools/court_directory.py. Not the filing portal's own list: the portal's list for a county loads only after the county is chosen. For the counties in 'by_division' the directory names superior courts by division, where the portal numbers them (Allen: the portal offers Allen Superior Court 1 to 9).",
+ "read": "2026-12-01",
+ "by_division": [
+  "Allen",
+  "Lake",
+  "Marion",
+  "Owen",
+  "St. Joseph",
+  "Vigo"
+ ],
+ "seen_on_portal": {
+  "Allen": [
+   "Allen Circuit Court",
+   "Allen Superior Court 1",
+   "Allen Superior Court 2",
+   "Allen Superior Court 3",
+   "Allen Superior Court 4",
+   "Allen Superior Court 5",
+   "Allen Superior Court 6",
+   "Allen Superior Court 7",
+   "Allen Superior Court 8",
+   "Allen Superior Court 9"
+  ]
+ },
+ "counties": {
+  "Adams": [
+   "Adams Circuit Court",
+   "Adams Superior Court"
+  ],
+  "Allen": [
+   "Allen Circuit Court",
+   "Allen Superior Court",
+   "Allen Superior Court, Civil Division",
+   "Allen Superior Court, Criminal Division",
+   "Allen Superior Court, Family Relations"
+  ],
+  "Bartholomew": [
+   "Bartholomew Circuit Court",
+   "Bartholomew Superior Court 1",
+   "Bartholomew Superior Court 2"
+  ],
+  "Benton": [
+   "Benton Circuit Court"
+  ],
+  "Blackford": [
+   "Blackford Circuit Court",
+   "Blackford Superior Court"
+  ],
+  "Boone": [
+   "Boone Circuit Court",
+   "Boone Superior Court 1",
+   "Boone Superior Court 2"
+  ],
+  "Brown": [
+   "Brown Circuit Court"
+  ],
+  "Carroll": [
+   "Carroll Circuit Court",
+   "Carroll Superior Court"
+  ],
+  "Cass": [
+   "Cass Circuit Court",
+   "Cass Superior Court 1",
+   "Cass Superior Court 2"
+  ],
+  "Clark": [
+   "Clark Circuit Court 1",
+   "Clark Circuit Court 2",
+   "Clark Circuit Court 3",
+   "Clark Circuit Court 4",
+   "Clark Circuit Court 5",
+   "Clark Circuit Court 6"
+  ],
+  "Clay": [
+   "Clay Circuit Court",
+   "Clay Superior Court"
+  ],
+  "Clinton": [
+   "Clinton Circuit Court",
+   "Clinton Superior Court"
+  ],
+  "Crawford": [
+   "Crawford Circuit Court"
+  ],
+  "Daviess": [
+   "Daviess Circuit Court",
+   "Daviess Superior Court"
+  ],
+  "DeKalb": [
+   "DeKalb Circuit Court",
+   "DeKalb Superior Court 1",
+   "DeKalb Superior Court 2"
+  ],
+  "Dearborn": [
+   "Dearborn Circuit Court",
+   "Dearborn Superior Court 1",
+   "Dearborn Superior Court 2"
+  ],
+  "Decatur": [
+   "Decatur Circuit Court",
+   "Decatur Superior Court"
+  ],
+  "Delaware": [
+   "Delaware Circuit Court 1",
+   "Delaware Circuit Court 2",
+   "Delaware Circuit Court 3",
+   "Delaware Circuit Court 4",
+   "Delaware Circuit Court 5"
+  ],
+  "Dubois": [
+   "Dubois Circuit Court",
+   "Dubois Superior Court"
+  ],
+  "Elkhart": [
+   "Elkhart Circuit Court",
+   "Elkhart Superior Court 1",
+   "Elkhart Superior Court 2",
+   "Elkhart Superior Court 3",
+   "Elkhart Superior Court 4",
+   "Elkhart Superior Court 5",
+   "Elkhart Superior Court 6"
+  ],
+  "Fayette": [
+   "Fayette Circuit Court",
+   "Fayette Superior Court"
+  ],
+  "Floyd": [
+   "Floyd Circuit Court",
+   "Floyd Superior Court 1",
+   "Floyd Superior Court 2",
+   "Floyd Superior Court 3"
+  ],
+  "Fountain": [
+   "Fountain Circuit Court"
+  ],
+  "Franklin": [
+   "Franklin Circuit Court 1",
+   "Franklin Circuit Court 2"
+  ],
+  "Fulton": [
+   "Fulton Circuit Court",
+   "Fulton Superior Court"
+  ],
+  "Gibson": [
+   "Gibson Circuit Court",
+   "Gibson Superior Court"
+  ],
+  "Grant": [
+   "Grant Circuit Court",
+   "Grant Superior Court 1",
+   "Grant Superior Court 2",
+   "Grant Superior Court 3"
+  ],
+  "Greene": [
+   "Greene Circuit Court",
+   "Greene Superior Court"
+  ],
+  "Hamilton": [
+   "Hamilton Circuit Court",
+   "Hamilton Superior Court 1",
+   "Hamilton Superior Court 2",
+   "Hamilton Superior Court 3",
+   "Hamilton Superior Court 4",
+   "Hamilton Superior Court 5",
+   "Hamilton Superior Court 6",
+   "Hamilton Superior Court 7"
+  ],
+  "Hancock": [
+   "Hancock Circuit Court",
+   "Hancock Superior Court 1",
+   "Hancock Superior Court 2"
+  ],
+  "Harrison": [
+   "Harrison Circuit Court",
+   "Harrison Superior Court"
+  ],
+  "Hendricks": [
+   "Hendricks Circuit Court",
+   "Hendricks Superior Court 1",
+   "Hendricks Superior Court 2",
+   "Hendricks Superior Court 3",
+   "Hendricks Superior Court 4",
+   "Hendricks Superior Court 5"
+  ],
+  "Henry": [
+   "Henry Circuit Court 1",
+   "Henry Circuit Court 2",
+   "Henry Circuit Court 3"
+  ],
+  "Howard": [
+   "Howard Circuit Court",
+   "Howard Superior Court 1",
+   "Howard Superior Court 2",
+   "Howard Superior Court 3",
+   "Howard Superior Court 4"
+  ],
+  "Huntington": [
+   "Huntington Circuit Court",
+   "Huntington Superior Court"
+  ],
+  "Jackson": [
+   "Jackson Circuit Court",
+   "Jackson Superior Court 1",
+   "Jackson Superior Court 2"
+  ],
+  "Jasper": [
+   "Jasper Circuit Court",
+   "Jasper Superior Court"
+  ],
+  "Jay": [
+   "Jay Circuit Court",
+   "Jay Superior Court"
+  ],
+  "Jefferson": [
+   "Jefferson Circuit Court",
+   "Jefferson Superior Court"
+  ],
+  "Jennings": [
+   "Jennings Circuit Court",
+   "Jennings Superior Court"
+  ],
+  "Johnson": [
+   "Johnson Circuit Court",
+   "Johnson Superior Court 1",
+   "Johnson Superior Court 2",
+   "Johnson Superior Court 3",
+   "Johnson Superior Court 4"
+  ],
+  "Knox": [
+   "Knox Circuit Court",
+   "Knox Superior Court 1",
+   "Knox Superior Court 2"
+  ],
+  "Kosciusko": [
+   "Kosciusko Circuit Court",
+   "Kosciusko Superior Court 1",
+   "Kosciusko Superior Court 2",
+   "Kosciusko Superior Court 3",
+   "Kosciusko Superior Court 4"
+  ],
+  "LaGrange": [
+   "LaGrange Circuit Court",
+   "LaGrange Superior Court"
+  ],
+  "LaPorte": [
+   "LaPorte Circuit Court",
+   "LaPorte Superior Court 1",
+   "LaPorte Superior Court 2",
+   "LaPorte Superior Court 3",
+   "LaPorte Superior Court 4"
+  ],
+  "Lake": [
+   "Lake Circuit Court",
+   "Lake Superior Court, Civil Division 1",
+   "Lake Superior Court, Civil Division 2",
+   "Lake Superior Court, Civil Division 3",
+   "Lake Superior Court, Civil Division 4",
+   "Lake Superior Court, Civil Division 5",
+   "Lake Superior Court, Civil Division 6",
+   "Lake Superior Court, Civil Division 7",
+   "Lake Superior Court, Criminal Division 1",
+   "Lake Superior Court, Criminal Division 2",
+   "Lake Superior Court, Criminal Division 3",
+   "Lake Superior Court, Criminal Division 4",
+   "Lake Superior Court, County Division 1",
+   "Lake Superior Court, County Division 2",
+   "Lake Superior Court, County Division 3",
+   "Lake Superior Court, County Division 4",
+   "Lake Superior Court, Juvenile Division"
+  ],
+  "Lawrence": [
+   "Lawrence Circuit Court",
+   "Lawrence Superior Court 1",
+   "Lawrence Superior Court 2"
+  ],
+  "Madison": [
+   "Madison Circuit Court 1",
+   "Madison Circuit Court 2",
+   "Madison Circuit Court 3",
+   "Madison Circuit Court 4",
+   "Madison Circuit Court 5",
+   "Madison Circuit Court 6"
+  ],
+  "Marion": [
+   "Marion Circuit Court",
+   "Marion Superior Court, Civil Division",
+   "Marion Superior Court, Criminal Division"
+  ],
+  "Marshall": [
+   "Marshall Circuit Court",
+   "Marshall Superior Court 1",
+   "Marshall Superior Court 2",
+   "Marshall Superior Court 3"
+  ],
+  "Martin": [
+   "Martin Circuit Court"
+  ],
+  "Miami": [
+   "Miami Circuit Court",
+   "Miami Superior Court 1",
+   "Miami Superior Court 2"
+  ],
+  "Monroe": [
+   "Monroe Circuit Court"
+  ],
+  "Montgomery": [
+   "Montgomery Circuit Court",
+   "Montgomery Superior Court 1",
+   "Montgomery Superior Court 2"
+  ],
+  "Morgan": [
+   "Morgan Circuit Court",
+   "Morgan Superior Court 1",
+   "Morgan Superior Court 2",
+   "Morgan Superior Court 3"
+  ],
+  "Newton": [
+   "Newton Circuit Court",
+   "Newton Superior Court"
+  ],
+  "Noble": [
+   "Noble Circuit Court",
+   "Noble Superior Court 1",
+   "Noble Superior Court 2"
+  ],
+  "Ohio": [
+   "Ohio Circuit Court 1"
+  ],
+  "Orange": [
+   "Orange Circuit Court",
+   "Orange Superior Court"
+  ],
+  "Owen": [
+   "Owen Circuit Court",
+   "Owen Circuit Court, II"
+  ],
+  "Parke": [
+   "Parke Circuit Court"
+  ],
+  "Perry": [
+   "Perry Circuit Court"
+  ],
+  "Pike": [
+   "Pike Circuit Court"
+  ],
+  "Porter": [
+   "Porter Circuit Court",
+   "Porter Superior Court 1",
+   "Porter Superior Court 2",
+   "Porter Superior Court 3",
+   "Porter Superior Court 4",
+   "Porter Superior Court 5",
+   "Porter Superior Court 6"
+  ],
+  "Posey": [
+   "Posey Circuit Court",
+   "Posey Superior Court"
+  ],
+  "Pulaski": [
+   "Pulaski Circuit Court",
+   "Pulaski Superior Court"
+  ],
+  "Putnam": [
+   "Putnam Circuit Court",
+   "Putnam Superior Court"
+  ],
+  "Randolph": [
+   "Randolph Circuit Court",
+   "Randolph Superior Court"
+  ],
+  "Ripley": [
+   "Ripley Circuit Court",
+   "Ripley Superior Court"
+  ],
+  "Rush": [
+   "Rush Circuit Court",
+   "Rush Superior Court"
+  ],
+  "Scott": [
+   "Scott Circuit Court",
+   "Scott Superior Court"
+  ],
+  "Shelby": [
+   "Shelby Circuit Court",
+   "Shelby Superior Court 1",
+   "Shelby Superior Court 2"
+  ],
+  "Spencer": [
+   "Spencer Circuit Court"
+  ],
+  "St. Joseph": [
+   "St. Joseph Circuit Court",
+   "St. Joseph Probate Court",
+   "St. Joseph Superior Court, (South Bend)",
+   "St. Joseph Superior Court, (Mishawaka)"
+  ],
+  "Starke": [
+   "Starke Circuit Court"
+  ],
+  "Steuben": [
+   "Steuben Circuit Court",
+   "Steuben Superior Court"
+  ],
+  "Sullivan": [
+   "Sullivan Circuit Court",
+   "Sullivan Superior Court"
+  ],
+  "Switzerland": [
+   "Switzerland Circuit Court"
+  ],
+  "Tippecanoe": [
+   "Tippecanoe Circuit Court",
+   "Tippecanoe Superior Court 1",
+   "Tippecanoe Superior Court 2",
+   "Tippecanoe Superior Court 3",
+   "Tippecanoe Superior Court 4",
+   "Tippecanoe Superior Court 5",
+   "Tippecanoe Superior Court 6",
+   "Tippecanoe Superior Court 7"
+  ],
+  "Tipton": [
+   "Tipton Circuit Court"
+  ],
+  "Union": [
+   "Union Circuit Court"
+  ],
+  "Vanderburgh": [
+   "Vanderburgh Circuit Court",
+   "Vanderburgh Superior Court"
+  ],
+  "Vermillion": [
+   "Vermillion Circuit Court"
+  ],
+  "Vigo": [
+   "Vigo Circuit Court, /",
+   "Vigo Superior Court 3",
+   "Vigo Superior Court 1",
+   "Vigo Superior Court 2",
+   "Vigo Superior Court 4",
+   "Vigo Superior Court 5",
+   "Vigo Superior Court 6"
+  ],
+  "Wabash": [
+   "Wabash Circuit Court",
+   "Wabash Superior Court"
+  ],
+  "Warren": [
+   "Warren Circuit Court"
+  ],
+  "Warrick": [
+   "Warrick Circuit Court",
+   "Warrick Superior Court 1",
+   "Warrick Superior Court 2"
+  ],
+  "Washington": [
+   "Washington Circuit Court",
+   "Washington Superior Court"
+  ],
+  "Wayne": [
+   "Wayne Circuit Court",
+   "Wayne Superior Court 1",
+   "Wayne Superior Court 2",
+   "Wayne Superior Court 3"
+  ],
+  "Wells": [
+   "Wells Circuit Court",
+   "Wells Superior Court"
+  ],
+  "White": [
+   "White Circuit Court",
+   "White Superior Court"
+  ],
+  "Whitley": [
+   "Whitley Circuit Court",
+   "Whitley Superior Court"
+  ]
+ }
+}

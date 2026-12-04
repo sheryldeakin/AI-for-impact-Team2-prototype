@@ -1,0 +1,1612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal information and legal advice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>/* Who can tell you what. Uses the site's design system: Public Sans, Source Serif 4 on the title
+   and the questions, 6px corners, navy and gold, --gold-soft as the one highlight. */
+:root{
+  --navy:#000F5D;--navy-2:#2b3a8a;--gold:#FEB903;--gold-soft:#FFF1C7;--gold-ink:#855207;
+  --bg:#ffffff;--card:#ffffff;--ink:#000F5D;--ink-2:#3d4870;--muted:#5c6685;--line:#d9dde8;--off:#f7f8fb;
+  --good:#0b6b0b;--good-bg:#e7f3e7;--stop:#8a1c1c;--stop-bg:#fbeaea;--none:#5b3fa0;--none-bg:#f3efff;--r:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1030;--card:#121a45;--ink:#eef1fb;--ink-2:#c3c9e4;--muted:#9aa3c7;--line:#2a3570;--off:#0e1538;
+  --gold-soft:#3a3010;--gold-ink:#ffd25a;--navy-2:#b9c4f5;--good:#7fe07f;--good-bg:#12331a;--stop:#ffb0b0;--stop-bg:#3a1414;--none:#c4b2ff;--none-bg:#211a46;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1030;--card:#121a45;--ink:#eef1fb;--ink-2:#c3c9e4;--muted:#9aa3c7;--line:#2a3570;--off:#0e1538;
+  --gold-soft:#3a3010;--gold-ink:#ffd25a;--navy-2:#b9c4f5;--good:#7fe07f;--good-bg:#12331a;--stop:#ffb0b0;--stop-bg:#3a1414;--none:#c4b2ff;--none-bg:#211a46;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/28px "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);font-weight:600;text-underline-offset:2px}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.eyebrow{margin:0 0 8px;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+q,.q{quotes:none;background:var(--gold-soft);padding:1px 4px;border-radius:3px;color:var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px 12px;z-index:60}
+
+/* masthead and the four kinds, which stay at the top */
+.bar{background:#000F5D;color:#fff;border-bottom:4px solid #FEB903}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.bar b{font-size:17px}.bar span{font-size:14px;color:#c9cfee}
+.line{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.line ol{list-style:none;margin:0 auto;padding:10px 32px;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.line a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;height:100%;font-weight:700;font-size:15px;line-height:20px}
+.line a small{font-weight:500;font-size:13px;line-height:17px;color:var(--muted)}
+.line li.on a{background:var(--gold-soft);border-color:var(--gold)}
+.line li.on a small{color:var(--ink-2)}
+.line .ends{grid-column:1 / -1;display:flex;justify-content:space-between;font-size:12px;line-height:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+.hero{padding:72px 0 56px}
+.hero h1{margin:0;font-size:clamp(44px,6vw,84px);line-height:1.02;letter-spacing:-.015em}
+.hero .lead{max-width:62ch;margin:22px 0 0;font-size:21px;line-height:33px;color:var(--ink-2)}
+.sarah{margin:36px 0 0;max-width:70ch;border-left:5px solid var(--gold);padding:4px 0 4px 20px;color:var(--ink-2)}
+.go{display:inline-block;margin-top:32px;background:#000F5D;color:#fff;border:2px solid #000F5D;border-radius:var(--r);padding:12px 24px;font-weight:700;text-decoration:none}
+.go:hover{background:#2b3a8a;border-color:#2b3a8a}
+:root[data-theme="dark"] .go{border-color:#b9c4f5}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 10px;font-size:34px;line-height:42px;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0 0 28px;max-width:70ch;color:var(--ink-2)}
+
+/* the four kinds */
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.kind{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+:root[data-theme="dark"] .kind{border-top-color:#b9c4f5}
+.kind h3{margin:0;font-size:21px;line-height:27px}
+.kind p{margin:0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.kind .eg{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:26px;color:var(--ink);min-height:52px}
+.kind .who{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.kind .who span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.arrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.arrow i{flex:1;height:2px;background:linear-gradient(90deg,var(--line),var(--ink));position:relative}
+.arrow i::after{content:"";position:absolute;right:-1px;top:-5px;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.note{margin:22px 0 0;max-width:80ch;font-size:15px;line-height:24px;color:var(--muted)}
+
+/* a scene: the question on the left, who she could ask on the right */
+.scene .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.ask{position:sticky;top:132px}
+.ask .n{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 14px}
+.ask h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(32px,3.6vw,50px);line-height:1.1;margin:0 0 18px}
+.ask h2::before{content:"\201C"}.ask h2::after{content:"\201D"}
+.ask .moment{margin:0 0 18px;color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;line-height:20px;font-weight:700;background:var(--gold-soft);color:var(--ink)}
+.point{margin:20px 0 0;padding:14px 16px;background:var(--off);border-radius:var(--r);font-size:16px;line-height:25px;color:var(--ink)}
+.answers{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.answers h3{margin:0 0 12px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ans{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--card)}
+.ans.site{border-color:var(--ink);border-left-width:5px}
+.ans-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.ans-h b{font-size:18px;line-height:24px}
+.ans p{margin:0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.ans .more{display:inline-block;margin-top:8px;font-size:14px}
+.v{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r);padding:2px 10px;font-size:13px;line-height:20px;font-weight:700;white-space:nowrap}
+.v::before{font-size:13px}
+.v.may{background:var(--good-bg);color:var(--good)}.v.may::before{content:"\2713"}
+.v.maynot,.v.doesnot{background:var(--stop-bg);color:var(--stop)}.v.maynot::before,.v.doesnot::before{content:"\2715"}
+.v.norule,.v.unknown{background:var(--none-bg);color:var(--none)}.v.norule::before,.v.unknown::before{content:"\25CB"}
+.v.site{background:var(--ink);color:var(--bg)}
+
+/* the two worked examples */
+.demo{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off);margin:0 0 16px}
+.demo h3{margin:0 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.court{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:31px;color:var(--ink)}
+.court button{font:inherit;background:none;border:0;padding:0;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.court button[aria-pressed="true"]{background:var(--gold-soft)}
+.court .undef{border-bottom:2px dotted var(--muted)}
+.court mark{background:var(--gold-soft);color:inherit;padding:1px 2px;border-radius:3px}
+.court mark sup{font-family:"Public Sans",system-ui,sans-serif;font-size:11px;font-weight:800;margin-left:2px}
+.def{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:16px;line-height:25px}
+.def .from{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.demo .after{margin:14px 0 0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.switch{display:inline-flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;margin:0 0 14px}
+.switch button{background:var(--card);border:0;padding:8px 16px;font-weight:700;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.changes{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:c}
+.changes li{counter-increment:c;display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15px;line-height:23px;color:var(--ink-2)}
+.changes li::before{content:counter(c);width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.changes b{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.three li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.three b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:25px;margin-bottom:6px}
+.three span{font-size:15px;line-height:23px;color:var(--ink-2)}
+
+/* at a glance */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:16px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:14px;background:var(--off)}
+tbody th{font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:600}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+
+/* every place to turn */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fam{margin:36px 0 14px;font-size:22px;line-height:28px}
+.fam small{font-weight:500;font-size:15px;color:var(--muted);margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.card.mine{border-color:var(--ink);border-top-width:4px}
+.card h4{margin:0;font-size:19px;line-height:25px}
+.card .runs{margin:-6px 0 0;font-size:14px;line-height:20px;color:var(--muted)}
+.card p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.card dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:4px 10px;font-size:14px;line-height:21px;border-top:1px solid var(--line);padding-top:10px}
+.card dt{font-weight:700;color:var(--muted)}.card dd{margin:0;color:var(--ink-2)}
+.pm{display:grid;grid-template-columns:20px 1fr;gap:4px 8px;font-size:15px;line-height:23px}
+.pm i{font-style:normal;font-weight:800}.pm .p{color:var(--good)}.pm .m{color:var(--stop)}
+.card .srcs{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:19px;display:flex;flex-direction:column;gap:3px}
+.lv{align-self:flex-start;border-radius:var(--r);padding:2px 10px;font-size:13px;line-height:20px;font-weight:700}
+.lv.info,.lv.defs{background:var(--good-bg);color:var(--good)}
+.lv.advice{background:var(--ink);color:var(--bg)}
+.lv.none{background:var(--none-bg);color:var(--none)}
+.lv.none-allowed{background:var(--stop-bg);color:var(--stop)}
+.lv.unread{background:var(--off);color:var(--muted);border:1px dashed var(--muted)}
+.card.unread{background:var(--off)}
+
+/* where this site stands */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{margin:0 0 10px;font-size:20px}
+.two ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink-2)}
+.stand p{max-width:72ch;color:var(--ink-2)}
+.sources{columns:2;column-gap:40px;font-size:14px;line-height:21px;padding-left:18px;color:var(--ink-2)}
+.sources li{break-inside:avoid;margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+
+@media (max-width:980px){
+  .kinds{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}
+  .scene .wrap{grid-template-columns:1fr;gap:24px}.ask{position:static}
+  .line a small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px;line-height:26px}.wrap{padding:0 16px}
+  .line ol{padding:8px 16px;gap:4px}.line a{padding:6px 6px;font-size:12px;line-height:15px}.line .ends{display:none}
+  .kinds,.cards,.two,.three{grid-template-columns:1fr}
+  .hero{padding:44px 0 36px}.hero .lead{font-size:18px;line-height:29px}
+  section{padding:44px 0}h2{font-size:27px;line-height:34px}
+  .sources{columns:1}
+  html{scroll-padding-top:70px}
+}
+@media print{.line{position:static}.ask{position:static}}
+
+/* where AI tools stand */
+.bykind .kind{gap:12px}.bykind .v{align-self:flex-start}
+.h3{margin:44px 0 14px;font-size:22px;line-height:28px}
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.side{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off)}
+.side h3{margin:0 0 6px;font-size:19px;line-height:25px}
+.side .why{margin:0 0 14px;font-size:15px;line-height:23px;color:var(--ink-2);min-height:92px}
+.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.voice{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
+.voice b{font-size:16px;line-height:22px}
+.voice .vw{font-size:13px;line-height:19px;color:var(--muted)}
+.voice p{margin:0;font-size:15px;line-height:24px;color:var(--ink-2)}
+.voice .vf{font-size:13px;line-height:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.force{border-radius:var(--r);padding:1px 8px;font-weight:700;background:var(--off);color:var(--muted);border:1px solid var(--line)}
+.force.rule,.force.policy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.force.proposed,.force.lawsuit{background:var(--none-bg);color:var(--none);border-color:transparent}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.tile b{font-size:34px;line-height:38px;font-weight:800;letter-spacing:-.01em}
+.tile p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.tile a{margin-top:auto;font-size:13px;line-height:19px}
+.plain{margin:0;padding-left:20px;max-width:80ch;display:flex;flex-direction:column;gap:10px;color:var(--ink-2)}
+@media (max-width:980px){.sides,.tiles{grid-template-columns:1fr 1fr}.side .why{min-height:0}}
+@media (max-width:640px){.sides,.tiles{grid-template-columns:1fr}}
+.go.alt{background:var(--card);color:var(--ink);border-color:var(--ink);margin-left:10px}
+.go.alt:hover{background:var(--gold-soft)}
+@media (max-width:640px){.go.alt{margin-left:0;margin-top:10px}}
+
+/* The lesson: teaching material, one idea per part. Adds to page.css and walk.css. Wide margins,
+   large type, one column, and the same five pieces in the same order on every part. */
+.lesson .narrow{max-width:760px}
+.lesson .screen{padding:56px 0 64px}
+.lesson .screen h2{font-size:clamp(30px,4vw,44px);margin-bottom:22px}
+.lesson .screen h2 .cover{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.015em}
+.lesson .screen p{font-size:18px;line-height:29px;color:var(--ink-2);margin:0 0 16px}
+.will{border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin:8px 0 22px}
+.will h3{margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.will ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:18px;line-height:28px;color:var(--ink)}
+
+/* the idea, in one sentence */
+.lesson .screen .idea{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.35;color:var(--ink);border-left:5px solid var(--gold);padding:2px 0 2px 20px;margin:0 0 28px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px}
+.half{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+:root[data-theme="dark"] .half{border-top-color:#b9c4f5}
+.half h3{margin:0;font-size:22px;line-height:28px}
+.lesson .screen .half p{margin:0;font-size:17px;line-height:26px}
+.lesson .screen .half .said{font-size:15px;line-height:24px}
+.lesson .screen .half .who{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.lesson .screen .eg{background:var(--off);border-radius:var(--r);padding:14px 18px;color:var(--ink)}
+.eg>span:first-child,.remember>span:first-child{display:block;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lesson .try{margin:24px 0 0}
+.lesson .screen .try>p{color:var(--ink);font-size:19px;line-height:28px;margin-bottom:14px}
+.lesson .screen .fb{font-size:16px;line-height:25px;margin:12px 0 0}
+.lesson .qs li>b{font-size:20px;line-height:27px}
+.lesson .screen .remember{margin:28px 0 0;padding:16px 20px;background:var(--gold-soft);border-radius:var(--r);color:var(--ink);font-weight:600;font-size:19px;line-height:28px}
+.remember>span:first-child{color:var(--ink-2)}
+
+/* who can give what */
+.ladder{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:10px}
+.ladder li{border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+.ladder b{font-size:18px;line-height:25px}
+.lesson .screen .ladder p{grid-column:1 / -1;margin:0;font-size:16px;line-height:24px}
+.does{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:8px}
+.does li{border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;font-size:17px;line-height:26px;color:var(--ink-2)}
+.does b{color:var(--ink)}
+.next-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0 0}
+.next-card{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.next-card:hover{background:var(--gold-soft)}
+.next-card b{font-size:18px}.next-card span{font-weight:400;font-size:15px;line-height:23px;color:var(--ink-2)}
+@media (max-width:640px){.pair,.next-cards{grid-template-columns:1fr}.lesson .screen{padding:32px 0 44px}.ladder li{grid-template-columns:1fr}.ladder .v{justify-self:start}}
+.chips{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--line);background:var(--off);border-radius:999px;padding:6px 14px;font-size:16px;line-height:22px;font-weight:600;color:var(--ink)}
+
+/* The scrolling version. A room fills the window and stays put (the stage) while caption cards
+   scroll over it. Each caption sets three things on the stage: data-scene (which picture),
+   data-bg (which room) and data-layer (what the panel over the room holds). Which room and
+   which layer show is written by build_scroll.py; everything here is how each picture moves.
+   All movement is a transition or an animation switched by those attributes, so with reduced
+   motion on the picture still changes, at once. With scripts off the picture is left out and
+   each step shows, as text, what it would have shown. Adds to page.css and learn.css. */
+.scrolly .hero{padding-bottom:28px}
+.scroll-cue{margin:28px 0 0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.scroll-cue span{animation:cue 1.6s ease-in-out infinite}}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ---- the frame: a full-window room, captions over it ---- */
+.scrolly-grid{position:relative}
+.stage-col{position:sticky;top:0;height:100vh;width:100%;z-index:0}
+.stage{position:absolute;inset:0;background:var(--off);overflow:hidden}
+.bg{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.bg svg{display:block;width:100%;height:100%}
+.count{position:absolute;right:22px;top:14px;z-index:5;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);background:var(--card);border-radius:999px;padding:3px 10px}
+.steps-col{position:relative;z-index:2;margin-top:-100vh;pointer-events:none}
+.step{min-height:100vh;display:flex;align-items:center;padding-left:max(28px,calc((100vw - 1240px) / 2))}
+/* page.css rules every section off with a line above it. A step is a section, and its line would
+   travel up across the pinned picture as the page scrolls. With scripts off the line is put back below. */
+.js .scrolly .step{border-top:0}
+/* The current caption is marked with a gold bar. The others are not faded: faded text fails contrast. */
+.step-in{pointer-events:auto;max-width:380px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:10px;padding:22px 24px;box-shadow:0 14px 40px rgba(0,15,93,.16);transition:border-color .3s}
+.step.on .step-in{border-left-color:var(--gold)}
+.step h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(26px,2.6vw,34px);line-height:1.15;margin:10px 0 10px}
+.step p{margin:0 0 12px;font-size:18px;line-height:28px;color:var(--ink-2)}
+.step p:last-of-type{margin-bottom:0}
+.step .eg-h{margin:14px 0 6px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.step .chips{margin:0}.step .chips li{font-size:14px;padding:4px 12px}
+.step .watch{margin-top:12px;font-size:16px;line-height:25px;background:var(--gold-soft);color:var(--ink);border-radius:var(--r);padding:10px 14px}
+.js .said{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.after{position:relative;z-index:3;background:var(--bg);padding-top:48px}
+
+/* ---- the panel over the room: a sheet of paper, then her phone's screen ---- */
+.panel{position:absolute;right:max(28px,calc((100vw - 1240px) / 2));top:50%;transform:translateY(-50%);width:min(40vw,500px);height:min(82vh,640px);
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,15,93,.18);overflow:hidden;
+  transition:opacity .5s ease,border-color .5s ease,border-width .5s ease,border-radius .5s ease,background .5s ease}
+.stage[data-layer=""] .panel{opacity:0}
+/* One of her thoughts floats without a sheet behind it. */
+.stage[data-layer="think"] .panel{background:none;border-color:transparent;box-shadow:none;overflow:visible}
+/* Her phone: the panel becomes its screen while a tool is doing the reading. */
+.stage[data-scene="swap"] .panel,.stage[data-scene="rewrite"] .panel,.stage[data-scene="advise"] .panel{border:10px solid #000F5D;border-radius:34px;background:var(--off)}
+.layer{position:absolute;inset:0;padding:34px 26px 24px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;display:flex;flex-direction:column}
+.paper-h{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* a thought */
+.l-think{justify-content:center}
+.thought{position:absolute;left:8px;right:8px;top:50%;margin:0;transform:translateY(-50%) scale(.92);opacity:0;transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.4,1);
+  background:var(--card);border:2px solid var(--ink);border-radius:26px;padding:26px 28px;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(24px,2.5vw,34px);line-height:1.25;color:var(--ink);box-shadow:0 14px 40px rgba(0,15,93,.18)}
+.thought::before,.thought::after{content:"";position:absolute;background:var(--card);border:2px solid var(--ink);border-radius:50%}
+.thought::before{width:22px;height:22px;left:-10px;bottom:-30px}
+.thought::after{width:12px;height:12px;left:-34px;bottom:-48px}
+.stage[data-scene="think1"] .thought[data-t="1"],.stage[data-scene="think2"] .thought[data-t="2"],.stage[data-scene="think3"] .thought[data-t="3"]{opacity:1;transform:translateY(-50%) scale(1)}
+
+/* one term, defined */
+.l-term{justify-content:center}
+.bigterm{margin:0 0 14px;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.1;color:var(--ink);align-self:flex-start;background:linear-gradient(var(--gold-soft),var(--gold-soft)) no-repeat 0 100%/0 46%;transition:background-size .6s ease .3s}
+.stage[data-scene="define"] .bigterm{background-size:100% 46%}
+.bigdef{margin:0 0 12px;font-size:clamp(19px,1.8vw,24px);line-height:1.45;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .45s ease .8s,transform .45s ease .8s}
+.l-term .from{margin:0;font-size:14px;color:var(--muted);opacity:0;transition:opacity .4s ease 1.3s}
+.stage[data-scene="define"] .bigdef{opacity:1;transform:none}
+.stage[data-scene="define"] .l-term .from{opacity:1}
+
+/* the sentence: its terms lit, then rewritten */
+.paper{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(15px,1.25vw,17px);line-height:1.6;color:var(--ink)}
+.term{border-radius:3px;transition:background .35s ease,box-shadow .35s ease;transition-delay:calc(var(--i) * .5s + .3s)}
+.stage[data-scene="sentence"] .term{background:var(--gold-soft);box-shadow:0 2px 0 var(--gold)}
+.chg s{text-decoration:none;transition:color .35s ease;transition-delay:calc(var(--i) * .45s)}
+.chg ins{display:none;text-decoration:none;font-family:"Public Sans",system-ui,sans-serif;font-weight:700;font-size:.9em;background:var(--gold-soft);border-radius:3px;padding:1px 6px;margin-left:5px}
+.stage[data-scene="rewrite"] .chg s{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.stage[data-scene="rewrite"] .chg ins{display:inline;animation:slide-in .4s ease both;animation-delay:calc(var(--i) * .45s + .2s)}
+@keyframes slide-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nocheck{position:absolute;left:26px;right:26px;bottom:22px;margin:0;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;
+  background:var(--card);border:2px solid var(--stop);border-radius:var(--r);padding:12px 16px;font-size:17px;line-height:25px;color:var(--ink);text-align:center}
+.nocheck b{color:var(--stop)}
+.stage[data-scene="rewrite"] .nocheck{opacity:1;transform:none;transition-delay:2s}
+
+/* one swap */
+.l-swap{justify-content:center;align-items:flex-start}
+.l-swap .was,.l-swap .now{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,36px);line-height:1.2;color:var(--ink)}
+.l-swap .was{transition:color .4s ease .5s}
+.stage[data-scene="swap"] .l-swap .was{text-decoration:line-through;text-decoration-thickness:3px;color:var(--muted)}
+.l-swap .arrow{margin:8px 0;font-size:28px;line-height:1;color:var(--muted);opacity:0;transition:opacity .3s ease .9s}
+.l-swap .now{align-self:flex-start;background:var(--gold-soft);border-radius:6px;padding:2px 10px;opacity:0;transform:translateY(-10px);transition:opacity .4s ease 1.1s,transform .4s ease 1.1s}
+.l-swap .ask{margin:26px 0 6px;font-size:19px;font-weight:700;color:var(--ink);opacity:0;transition:opacity .4s ease 1.9s}
+.l-swap .answer{margin:0;font-size:18px;line-height:27px;color:var(--ink);border-left:5px solid var(--stop);padding-left:14px;opacity:0;transform:translateX(-10px);transition:opacity .4s ease 2.6s,transform .4s ease 2.6s}
+.stage[data-scene="swap"] .l-swap .arrow,.stage[data-scene="swap"] .l-swap .now,.stage[data-scene="swap"] .l-swap .ask,.stage[data-scene="swap"] .l-swap .answer{opacity:1;transform:none}
+
+/* her question, the tool's answer, the stamp */
+.l-ask{justify-content:center;gap:16px}
+.l-ask .mine{margin:0;align-self:flex-end;max-width:82%;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 2px 16px;padding:14px 16px;font-size:18px;line-height:26px;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s ease .2s,transform .4s ease .2s}
+.bubble{align-self:flex-start;max-width:88%;background:var(--ink);color:var(--bg);border-radius:16px 16px 16px 2px;padding:16px 18px;font-size:18px;line-height:27px;opacity:0;transform:translateY(12px);transition:opacity .4s ease 1s,transform .4s ease 1s}
+.bubble em{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:19px;opacity:.85}
+.stamp{align-self:center;border:4px solid var(--stop);color:var(--stop);background:var(--card);font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:6px;transform:rotate(-8deg) scale(2.2);opacity:0;transition:opacity .2s ease,transform .25s cubic-bezier(.2,1.6,.4,1)}
+.stage[data-scene="advise"] .l-ask .mine,.stage[data-scene="advise"] .bubble{opacity:1;transform:none}
+.stage[data-scene="advise"] .stamp{opacity:1;transform:rotate(-8deg) scale(1);transition-delay:2s}
+
+/* the line from information to advice */
+.l-line{justify-content:center}
+.who{display:block}.who svg{display:block;overflow:visible}
+.cast3{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px}
+.cast3 .who{height:170px}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.track::before{content:"";position:absolute;left:16%;right:16%;top:21px;height:4px;background:linear-gradient(90deg,var(--good),var(--none) 50%,var(--stop))}
+.track li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative}
+.track li::before{content:"";width:42px;height:42px;border-radius:50%;background:var(--card);border:4px solid currentColor;display:block;margin-bottom:8px}
+.track .may{color:var(--good)}.track .unknown{color:var(--none)}.track .maynot{color:var(--stop)}
+.track b{font-size:20px;color:var(--ink)}.track span{font-size:15px;line-height:21px;color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){.stage[data-scene="line"] .track .unknown::before{animation:pulse 1.6s ease-in-out infinite}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(91,63,160,.45)}50%{box-shadow:0 0 0 16px rgba(91,63,160,0)}}
+
+/* the two sides: the objections first, then the replies */
+.l-sides{flex-direction:row;gap:16px;align-items:flex-start;padding-top:40px}
+.l-sides .col{flex:1;display:flex;flex-direction:column;gap:10px;transition:opacity .5s ease}
+.l-sides .col>.who{height:140px;margin-bottom:2px}
+.l-sides h3{margin:0 0 4px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.l-sides p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:16px;line-height:23px;font-weight:600;color:var(--ink);opacity:0;transition:opacity .4s ease,transform .4s ease;transition-delay:calc(var(--i) * .5s + .2s)}
+.l-sides .left p{border-left:5px solid var(--stop);transform:translateX(-24px)}
+.l-sides .right p{border-right:5px solid var(--good);transform:translateX(24px)}
+.stage[data-scene="object"] .l-sides .right{opacity:0}
+.stage[data-scene="object"] .l-sides .left p,.stage[data-scene="reply"] .l-sides p{opacity:1;transform:none}
+.stage[data-scene="reply"] .l-sides .left p{transition-delay:0s}
+
+/* the timeline: one line down the middle, rulings against a tool on the left, for a tool on the right */
+.l-time{justify-content:center;padding-top:64px}
+.key{position:absolute;left:0;right:0;top:34px;margin:0;display:grid;grid-template-columns:1fr 34px 1fr;font-size:13px;font-weight:700}
+.key .against{grid-column:1;grid-row:1;justify-self:end;color:var(--stop)}
+.key .for{grid-column:3;grid-row:1;justify-self:start;color:var(--good)}
+.key span{padding:0 6px}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;position:relative}
+.tl i{grid-column:2;grid-row:1;justify-self:center;width:18px;height:18px;border-radius:50%;border:3px solid var(--card);transform:scale(0);transition:transform .3s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(var(--i) * .3s)}
+.tl .for i{background:var(--good)}.tl .against i{background:var(--stop)}
+.tl span{grid-row:1;font-size:14px;line-height:19px;color:var(--ink-2);opacity:0;transition:opacity .35s ease,transform .35s ease;transition-delay:calc(var(--i) * .3s + .1s)}
+.tl span b{display:block;font-size:15px;color:var(--ink)}
+.tl .for span{grid-column:3;transform:translateX(14px)}
+.tl .against span{grid-column:1;text-align:right;transform:translateX(-14px)}
+.stage[data-scene="time"] .tl i{transform:scale(1)}
+.stage[data-scene="time"] .tl span{opacity:1;transform:none}
+
+/* what to remember */
+.l-rem{justify-content:center}
+.l-rem ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px;counter-reset:r}
+.l-rem li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(19px,2vw,26px);line-height:1.3;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease;transition-delay:calc(var(--i) * .7s)}
+.l-rem li::before{content:counter(r);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:"Public Sans",system-ui,sans-serif;font-size:18px;font-weight:800;display:grid;place-items:center}
+.stage[data-scene="rem"] .l-rem li{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){.scrolly *,.scrolly *::before,.scrolly *::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}}
+
+/* ---- scripts off: no picture, the steps read down the page with what each would have shown ---- */
+html:not(.js) .stage-col{display:none}
+html:not(.js) .steps-col{margin-top:0;pointer-events:auto}
+html:not(.js) .step{min-height:0;padding:28px 32px;border-top:1px solid var(--line)}
+html:not(.js) .step-in{max-width:760px;box-shadow:none;border:0;padding:0;background:none}
+html:not(.js) .said{margin-top:12px;border-left:4px solid var(--line);padding-left:14px;font-size:16px;line-height:25px;color:var(--ink-2)}
+
+/* ---- a phone: the panel on top, the room as a band under it with the people in view, the captions below ---- */
+@media (max-width:900px){
+  .stage-col{height:66vh;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .stage{background:var(--bg)}
+  .bg{top:auto;bottom:0;height:calc(26vh - 12px)}
+  .panel{left:10px;right:10px;top:8px;transform:none;width:auto;height:40vh;border-radius:10px;box-shadow:none}
+  .stage[data-scene="swap"] .panel,.stage[data-scene="rewrite"] .panel,.stage[data-scene="advise"] .panel{border-width:6px;border-radius:20px}
+  .count{top:auto;bottom:8px;right:10px}
+  .layer{padding:20px 12px 10px}
+  .paper-h{font-size:11px;margin-bottom:6px}
+  .thought{font-size:21px;padding:16px 18px;border-radius:20px}
+  .thought::before{left:14px;bottom:-22px;width:16px;height:16px}.thought::after{left:4px;bottom:-36px;width:9px;height:9px}
+  .bigterm{font-size:26px}.bigdef{font-size:17px}
+  .paper{padding:10px 12px;font-size:13.5px;line-height:1.5}
+  .nocheck{left:12px;right:12px;bottom:8px;font-size:14px;padding:8px 10px}
+  .l-swap .was,.l-swap .now{font-size:23px}.l-swap .ask{margin-top:14px;font-size:16px}.l-swap .answer{font-size:15px;line-height:22px}
+  .l-ask{gap:10px}.l-ask .mine,.bubble{font-size:15px;line-height:22px;padding:10px 12px}.stamp{font-size:15px}
+  .cast3 .who{height:84px}.cast3{margin-bottom:4px}
+  .track b{font-size:16px}.track span{font-size:12.5px;line-height:17px}
+  .l-sides{gap:8px;padding-top:22px}.l-sides .col{gap:5px}
+  .l-sides .col>.who{height:46px}.l-sides h3{font-size:11px}
+  .l-sides p{font-size:12px;line-height:15.5px;padding:6px 8px}
+  .l-time{padding-top:44px}.key{top:22px;font-size:11.5px;grid-template-columns:1fr 22px 1fr}
+  .tl{gap:4px}.tl li{grid-template-columns:1fr 22px 1fr}
+  .tl i{width:12px;height:12px;border-width:2px}
+  .tl span{font-size:11px;line-height:14px}.tl span b{display:inline;font-size:11.5px;margin-right:4px}
+  .l-rem ol{gap:12px}.l-rem li{grid-template-columns:32px 1fr;font-size:16px}.l-rem li::before{width:32px;height:32px;font-size:14px}
+  .steps-col{margin-top:0;pointer-events:auto;padding:0 14px}
+  .step{min-height:36vh;padding-left:0;align-items:flex-start;padding-top:14px}
+  .step-in{max-width:none;box-shadow:none;border:0;border-left:5px solid var(--line);border-radius:0;padding:4px 0 4px 16px;background:none}
+  .step h2{font-size:25px}.step p{font-size:17px;line-height:26px}
+}
+
+/* ---- captions that stay in one place and fade (body.fade, the live page) ----
+   Each caption is fixed at the same spot and only its opacity changes, so nothing slides past the
+   room. The one leaving fades out first, then the next fades in while the room behind cross-fades.
+   scroll.js lights a caption only while the picture is pinned, so none shows over the page's
+   opening or its end. A caption that is not lit is at opacity 0, not hidden, so it is still read
+   in order by a screen reader. With scripts off none of this applies. */
+.js .fade .step-in{position:fixed;left:max(28px,calc((100vw - 1240px) / 2));top:50%;transform:translateY(-50%);width:min(380px,calc(100vw - 56px));opacity:0;pointer-events:none;transition:opacity .35s ease}
+.js .fade .step.on .step-in{opacity:1;pointer-events:auto;transition:opacity .7s ease .3s}
+@media (max-width:900px){
+  .js .fade .step-in{left:14px;right:14px;width:auto;top:calc(66vh + 12px);transform:none;max-height:calc(34vh - 20px);overflow:auto}
+}
+
+/* The question story. Adds to page.css, learn.css and scroll.css (the frame, the fading captions,
+   the panel). Each step has its own layer in the panel; build_ask.py writes the rule that shows
+   it. Everything inside a layer that is marked .rv appears in turn by opacity alone, so nothing
+   slides. With reduced motion on it is all there at once (scroll.css sets every duration to 0). */
+.qstory .asks{margin:0;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qstory .step h2{margin-top:4px}
+/* beside the count, what the part on screen teaches */
+.qstory .count{max-width:calc(100% - 44px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qstory .count-t{font-weight:600;letter-spacing:0;color:var(--ink)}
+.qstory .count-t:not(:empty)::before{content:"\00B7";margin:0 7px}
+/* the question is something she says, so it carries quotation marks */
+.qstory .step h2::before{content:"\201C"}.qstory .step h2::after{content:"\201D"}
+.qstory .layer{justify-content:center;gap:14px}
+.qstory .rv{opacity:0;transition:opacity .5s ease;transition-delay:calc(var(--i) * .4s + .35s)}
+.qstory .layer p,.qstory .layer blockquote,.qstory .layer ul,.qstory .layer ol{margin:0}
+
+/* an official quotation */
+.qa-quote{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(21px,2vw,28px);line-height:1.35;color:var(--ink);border-left:5px solid var(--gold);padding-left:16px}
+.qa-from{font-size:14px;line-height:20px;color:var(--muted)}
+.qa-plain{font-size:17px;line-height:26px;color:var(--ink);background:var(--gold-soft);border-radius:var(--r);padding:10px 14px}
+
+/* a short list */
+.qa-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.qa-list li{display:flex;align-items:center;gap:12px;font-size:19px;line-height:26px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--good);border-radius:var(--r);padding:10px 14px}
+/* a place and, under its name, one sentence on what it can do */
+.qa-list li.two{flex-direction:column;align-items:flex-start;gap:1px;padding:8px 14px}
+.qa-list li.two b{font-size:17px;line-height:24px;font-weight:700}
+.qa-list li.two span{font-size:14.5px;line-height:21px;font-weight:400;color:var(--ink)}
+/* the kind of thing a panel shows, named at its top */
+.qa-kind{align-self:flex-start}
+/* a definition said again in plain words */
+.qa-easy{font-size:15px;line-height:22px;color:var(--ink);background:var(--gold-soft);border-radius:var(--r);padding:6px 10px}
+
+/* the two ideas side by side */
+.qa-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qa-card{display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.qa-card.may{border-top:5px solid var(--good)}.qa-card.maynot{border-top:5px solid var(--stop)}
+.qa-card .qa-def{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:25px;color:var(--ink)}
+.qa-card .qa-test{font-size:16px;line-height:23px;font-weight:700;color:var(--ink)}
+
+/* one topic asked two ways */
+.qa-pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:stretch}
+.qa-pairs .v{justify-self:start}
+.qa-ask{font-size:17px;line-height:24px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 2px;padding:10px 12px}
+.qa-ask.maynot{border-left:5px solid var(--stop)}.qa-ask.may{border-left:5px solid var(--good)}
+
+/* one swap */
+.l-swapq{align-items:flex-start}
+.qa-was,.qa-now{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,36px);line-height:1.2;color:var(--ink)}
+.qa-arrow{font-size:28px;line-height:1;color:var(--muted)}
+.qa-now{background:var(--gold-soft);border-radius:6px;padding:2px 10px}
+.qa-q{font-size:19px;font-weight:700;color:var(--ink);margin-top:10px!important}
+.qa-ans{font-size:18px;line-height:27px;color:var(--ink);padding-left:14px}
+.qa-ans.good{border-left:5px solid var(--good)}.qa-ans.stop{border-left:5px solid var(--stop)}
+.qa-src{font-size:14px;line-height:21px;color:var(--ink-2)}
+
+/* the court's sentence with one term defined */
+.qa-term{background:var(--gold-soft);box-shadow:0 2px 0 var(--gold);border-radius:3px}
+.qa-defn{font-size:17px;line-height:25px;color:var(--ink);border-left:5px solid var(--gold);padding-left:14px}
+
+/* the start of the court's sentence, then the same words with a definition put into them */
+.l-fold{gap:10px!important}
+/* the court's words beside a simpler version, then what each swap changed */
+.l-simpler{gap:9px!important}
+.l-simpler .paper-h{margin:0}
+.qa-chgs{display:flex;flex-direction:column;gap:8px}
+.qa-chg{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-left:5px solid var(--line);padding-left:12px}
+.qa-chg p{font-size:15px;line-height:22px;color:var(--ink)}
+.l-simpler .qa-plain{font-size:15px;line-height:22px}
+
+/* numbered reasons, each a few words in bold and a sentence with its source */
+.qa-reasons{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:why}
+.qa-reasons li{counter-increment:why;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 10px;align-items:start}
+.qa-reasons li::before{content:counter(why);grid-row:1 / span 2;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;font-weight:800;display:grid;place-items:center}
+.qa-reasons b{font-size:18px;line-height:25px;color:var(--ink)}
+.qa-reasons span{font-size:15px;line-height:22px;color:var(--ink)}
+.l-reasons .qa-plain{font-size:15px;line-height:22px}
+.l-debate .qa-pt{font-size:15px;line-height:21px;font-weight:500}
+
+/* kinds of tool, from the most settled to the least */
+.qa-ladder{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.qa-ladder li{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.qa-ladder b{font-size:19px;line-height:26px;color:var(--ink)}
+.qa-ladder .qa-eg{font-size:15px;line-height:22px;color:var(--ink-2)}
+.qa-ladder .qa-note{font-size:14px;line-height:21px;color:var(--ink)}
+.qa-ladder li:nth-child(2){margin-left:14px}.qa-ladder li:nth-child(3){margin-left:28px}
+
+/* the two sides of an argument, then what studies found */
+.qa-sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.qa-side{display:flex;flex-direction:column;gap:8px}
+.qa-sh{font-size:13px;line-height:19px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qa-pt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;font-size:16px;line-height:23px;font-weight:600;color:var(--ink)}
+.qa-side.left .qa-pt{border-left:5px solid var(--stop)}.qa-side.right .qa-pt{border-left:5px solid var(--good)}
+.qa-evid{font-size:14px;line-height:21px;color:var(--ink)}
+
+/* who to ask for what */
+.qa-lists .qa-card{gap:8px}
+.qa-lists .v{white-space:normal;text-align:left}
+.qa-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.qa-items li{font-size:17px;line-height:24px;font-weight:600;color:var(--ink);padding-left:14px;border-left:4px solid var(--line)}
+.qa-sent{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.qa-new{background:var(--stop-bg);box-shadow:0 2px 0 var(--stop);border-radius:3px}
+
+/* her question to an AI tool, its answer, the stamp */
+.qa-mine{align-self:flex-end;max-width:82%;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 2px 16px;padding:14px 16px;font-size:18px;line-height:26px;color:var(--ink)}
+.qa-bubble{align-self:flex-start;max-width:88%;background:var(--ink);color:var(--bg);border-radius:16px 16px 16px 2px;padding:16px 18px;font-size:18px;line-height:27px}
+.qa-bubble em{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:19px}
+.qa-stamp{align-self:center;border:4px solid var(--stop);color:var(--stop);background:var(--card);font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:6px;transform:rotate(-8deg);margin:18px 0 12px}
+
+/* three things to remember */
+.qa-rem{list-style:none;padding:0;display:flex;flex-direction:column;gap:18px;counter-reset:r}
+.qa-rem li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(19px,2vw,26px);line-height:1.3;color:var(--ink)}
+.qa-rem li::before{content:counter(r);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:"Public Sans",system-ui,sans-serif;font-size:18px;font-weight:800;display:grid;place-items:center}
+
+@media (max-width:900px){
+  .qstory .layer{gap:8px}
+  .qa-quote{font-size:17px;padding-left:10px}.qa-from{font-size:12px;line-height:16px}.qa-plain{font-size:14px;line-height:20px;padding:6px 10px}
+  .qa-list{gap:5px}.qa-list li{font-size:15px;line-height:20px;padding:5px 10px}
+  .qa-list{gap:3px}.qa-list li.two{padding:3px 8px;gap:0}.qa-list li.two b{font-size:12.5px;line-height:16px}.qa-list li.two span{font-size:10.5px;line-height:13.5px}
+  .qa-easy{font-size:12px;line-height:16px;padding:3px 6px}.qa-kind{font-size:11px;line-height:16px}
+  .qa-two{gap:8px}.qa-card{padding:8px;gap:6px}.qa-card .qa-def{font-size:13.5px;line-height:19px}.qa-card .qa-test{font-size:13px;line-height:18px}
+  .qa-pairs{gap:5px 8px}.qa-ask{font-size:13px;line-height:17px;padding:6px 8px}
+  .qa-was,.qa-now{font-size:22px}.qa-arrow{font-size:20px}.qa-q{font-size:15px;margin-top:4px!important}.qa-ans{font-size:14px;line-height:20px}.qa-src{font-size:12px;line-height:17px}
+  .qa-defn{font-size:13px;line-height:18px}
+  .l-simpler{gap:4px!important}.l-simpler .paper-h{font-size:10px}.l-simpler .qa-sent{font-size:12.5px;line-height:1.35;padding:5px 8px}.qa-chgs{gap:3px}.qa-chg{gap:1px;padding-left:8px}.qa-chg p{font-size:11px;line-height:14.5px}.qa-chg .v{font-size:10.5px;line-height:15px;padding:0 6px}.l-simpler .qa-plain{font-size:11px;line-height:14.5px;padding:3px 6px}
+  .qa-ladder{gap:5px}.qa-ladder li{padding:5px 8px;gap:1px}.qa-ladder b{font-size:14px;line-height:19px}.qa-ladder .qa-eg,.qa-ladder .qa-note{font-size:11.5px;line-height:15.5px}.qa-ladder li:nth-child(2){margin-left:8px}.qa-ladder li:nth-child(3){margin-left:16px}
+  .qa-sides{gap:5px}.qa-side{gap:3px}.qa-sh{font-size:10px;line-height:13px}.qa-pt,.l-debate .qa-pt{font-size:10.5px;line-height:13.5px;padding:3px 5px}.qa-evid{font-size:10px;line-height:13px}
+  .qa-reasons{gap:4px}.qa-reasons li{grid-template-columns:20px minmax(0,1fr);gap:0 6px}.qa-reasons li::before{width:20px;height:20px;font-size:11px}.qa-reasons b{font-size:12.5px;line-height:17px}.qa-reasons span{font-size:11px;line-height:14.5px}.l-reasons .qa-plain{font-size:10.5px;line-height:14px;padding:3px 6px}
+  .qa-items{gap:5px}.qa-items li{font-size:13px;line-height:18px;padding-left:8px}.qa-lists .v{font-size:11px;line-height:15px}
+  .l-fold{gap:5px!important}.qa-sent{font-size:13px;line-height:1.4;padding:6px 8px}.l-fold .qa-q{font-size:13.5px;margin-top:0!important}.l-fold .qa-ans{font-size:12.5px;line-height:17px;padding-left:8px}.l-fold .qa-src{font-size:11px;line-height:15px}.l-fold .paper-h{font-size:10px;margin:0}
+  .l-sent{gap:6px!important}.l-sent .paper{font-size:12.5px;line-height:1.42;padding:8px 10px}.l-sent .qa-plain{font-size:13px;line-height:18px;padding:4px 8px}
+  .qa-stamp{margin:10px 0 6px}
+  .qa-mine,.qa-bubble{font-size:15px;line-height:22px;padding:10px 12px}.qa-stamp{font-size:15px}
+  .qa-rem{gap:10px}.qa-rem li{grid-template-columns:32px 1fr;font-size:16px}.qa-rem li::before{width:32px;height:32px;font-size:14px}
+}
+
+/* ---- who says what ----
+   Every step has a question (.say.q) and an answer (.say.a). In an ordinary caption they are
+   two blocks of one card. On a wide window talk.js adds .talking to the page and places them by
+   the people: then the question is a bubble beside Sarah (a speech bubble when she is talking to
+   someone, a thought bubble when she is alone), an answer from a person is a speech bubble over
+   that person, and an answer in the page's own voice is a caption box across the top. */
+.say .who{margin:0 0 4px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.say.a{margin-top:10px}
+html.talking .talk .step .step-in{position:static;transform:none;width:auto;max-width:none;background:none;border:0;box-shadow:none;padding:0;opacity:1;pointer-events:none}
+html.talking .talk .say{position:fixed;left:0;top:0;margin:0;box-sizing:border-box;opacity:0;pointer-events:none;transition:opacity .3s ease}
+html.talking .talk .step.on .say.q{opacity:1;pointer-events:auto;transition:opacity .6s ease .3s}
+html.talking .talk .step.on .say.a{opacity:1;pointer-events:auto;transition:opacity .6s ease 1.1s}
+html.talking .say.q,html.talking .say.a.speak{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,15,93,.16)}
+html.talking .say.q h2{margin:0;font-size:clamp(21px,1.8vw,26px);line-height:1.2}
+html.talking .say.q .asks{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.talking .say.a p{margin:0;font-size:17px;line-height:25px;color:var(--ink)}
+html.talking .say.a .who{color:var(--muted)}
+/* a speech tail is a square turned on its corner, showing two of its sides */
+html.talking .say.q.speak::after{content:"";position:absolute;right:-12px;top:var(--tail,50%);width:20px;height:20px;margin-top:-10px;background:var(--card);border:2px solid var(--ink);border-left:0;border-bottom:0;transform:rotate(45deg)}
+html.talking .say.a.speak::after{content:"";position:absolute;left:var(--tail,50%);bottom:-12px;width:20px;height:20px;margin-left:-10px;background:var(--card);border:2px solid var(--ink);border-left:0;border-top:0;transform:rotate(45deg)}
+/* a thought trails off in two small circles toward her */
+html.talking .say.q.think{border-radius:30px}
+html.talking .say.q.think::before,html.talking .say.q.think::after{content:"";position:absolute;background:var(--card);border:2px solid var(--ink);border-radius:50%}
+html.talking .say.q.think::before{right:-24px;top:var(--tail,50%);width:15px;height:15px;margin-top:-4px}
+html.talking .say.q.think::after{right:-42px;top:var(--tail,50%);width:8px;height:8px;margin-top:6px}
+/* the page's own voice: a caption box, as in a picture book */
+html.talking .say.a.tell{background:var(--ink);border-radius:8px;padding:14px 20px;box-shadow:0 10px 30px rgba(0,15,93,.2)}
+html.talking .say.a.tell p{color:var(--bg);font-size:18px;line-height:27px}
+
+/* ---- the pinned version on smaller windows ----
+   Its panel has a fixed place, and several examples now hold more than they did. On a small laptop
+   the panel is taller and the fullest examples are set a little smaller. On a phone the panel takes
+   half the window, the room is a shorter band under it, and the note under each kind of tool is left
+   to the text version of the step. The storyboard version has no fixed panel and needs none of this. */
+@media (min-width:901px) and (max-width:1200px){
+  .qstory .panel{height:min(92vh,760px)}
+  .qstory .layer{padding:18px 16px 14px;gap:8px}
+  .qstory .l-simpler .qa-sent{font-size:15px;padding:8px 10px}
+  .qstory .qa-chg p{font-size:13.5px;line-height:19px}
+  .qstory .l-simpler .qa-plain{font-size:13px;line-height:19px;padding:6px 10px}
+  .qstory .qa-sides{gap:8px}.qstory .qa-side{gap:6px}
+  .qstory .l-debate .qa-pt{font-size:13px;line-height:18px;padding:6px 8px}
+  .qstory .qa-evid{font-size:12.5px;line-height:18px}
+}
+@media (max-width:900px){
+  .qstory .stage-col{height:70vh}
+  .qstory .panel{height:50vh}
+  .qstory .bg{height:calc(20vh - 12px)}
+  .js .qstory.fade .step-in{top:calc(70vh + 10px);max-height:calc(30vh - 18px)}
+  .qstory .qa-ladder .qa-note{display:none}
+}
+ .stage[data-scene="a2"] .layer[data-for="a2"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a2"] .layer[data-for="a2"] .rv{opacity:1}.stage[data-scene="a2"] .panel{border:10px solid #A88F66;border-radius:8px}.stage[data-scene="a3"] .layer[data-for="a3"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a3"] .layer[data-for="a3"] .rv{opacity:1}.stage[data-scene="a3"] .panel{border:10px solid #A88F66;border-radius:8px}.stage[data-scene="a4"] .layer[data-for="a4"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a4"] .layer[data-for="a4"] .rv{opacity:1}.stage[data-scene="a4"] .panel{border:10px solid #A88F66;border-radius:8px}.stage[data-scene="a5"] .layer[data-for="a5"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a5"] .layer[data-for="a5"] .rv{opacity:1}.stage[data-scene="a5"] .panel{border:10px solid #A88F66;border-radius:8px}.stage[data-scene="a6"] .layer[data-for="a6"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a6"] .layer[data-for="a6"] .rv{opacity:1}.stage[data-scene="a7"] .layer[data-for="a7"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a7"] .layer[data-for="a7"] .rv{opacity:1}.stage[data-scene="a7"] .panel{border:10px solid #A88F66;border-radius:8px}.stage[data-scene="a8"] .layer[data-for="a8"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a8"] .layer[data-for="a8"] .rv{opacity:1}.stage[data-scene="a8"] .panel{border:10px solid #A88F66;border-radius:8px}.stage[data-scene="a9"] .layer[data-for="a9"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a9"] .layer[data-for="a9"] .rv{opacity:1}.stage[data-scene="a9"] .panel{border:10px solid #A88F66;border-radius:8px}.stage[data-scene="a10"] .layer[data-for="a10"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a10"] .layer[data-for="a10"] .rv{opacity:1}.stage[data-scene="a10"] .panel{border:10px solid #A88F66;border-radius:8px}.stage[data-scene="a11"] .layer[data-for="a11"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a11"] .layer[data-for="a11"] .rv{opacity:1}.stage[data-scene="a12"] .layer[data-for="a12"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a12"] .layer[data-for="a12"] .rv{opacity:1}.stage[data-scene="a12"] .panel{border:10px solid #A88F66;border-radius:8px}.stage[data-scene="a13"] .layer[data-for="a13"]{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-scene="a13"] .layer[data-for="a13"] .rv{opacity:1}.stage[data-bg="home_worry"] .bg[data-bg="home_worry"]{opacity:1}.stage[data-bg="office_lawyer"] .bg[data-bg="office_lawyer"]{opacity:1}.stage[data-bg="hall_ask"] .bg[data-bg="hall_ask"]{opacity:1}.stage[data-bg="home_glad"] .bg[data-bg="home_glad"]{opacity:1}.stage[data-bg="hall_no"] .bg[data-bg="hall_no"]{opacity:1}.stage[data-bg="court_ask"] .bg[data-bg="court_ask"]{opacity:1}.stage[data-bg="night_unsure"] .bg[data-bg="night_unsure"]{opacity:1}.stage[data-bg="home_end"] .bg[data-bg="home_end"]{opacity:1} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body class="scrolly fade qstory talk">
+<a class="skip" href="#main">Skip to the questions</a>
+<header class="bar"><div class="wrap"><b>Protection order e-filing</b><span>A class demonstration. Not a court service.</span></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+  <p class="eyebrow">For people going to court without a lawyer</p>
+  <h1 class="serif">Legal information and legal advice</h1>
+  <p class="lead">Thirteen questions, one at a time. Each answer leads to the next. Scroll to follow Sarah as she asks them.</p>
+  <p class="note">Sarah, the clerk and the lawyer are made-up people. This page gives legal information, not legal advice.</p>
+  <p class="scroll-cue" aria-hidden="true">Scroll <span>↓</span></p>
+</div></div>
+<div class="scrolly-grid">
+  <div class="stage-col"><div class="stage" data-scene="a1" data-bg="home_worry" data-layer="" aria-hidden="true"><div class="bg" data-bg="home_worry"></div><div class="bg" data-bg="office_lawyer"></div><div class="bg" data-bg="hall_ask"></div><div class="bg" data-bg="home_glad"></div><div class="bg" data-bg="hall_no"></div><div class="bg" data-bg="court_ask"></div><div class="bg" data-bg="night_unsure"></div><div class="bg" data-bg="home_end"></div><div class="panel"><div class="layer l-reasons" data-for="a2"><p class="paper-h rv" style="--i:0">Why advice is a lawyer&#x27;s job</p><ol class="qa-reasons"><li class="rv" style="--i:1"><b>Advice applies the law to you</b><span>Indiana&#x27;s guide defines legal advice as <span class="q">“applying a person&#x27;s legal knowledge to another person&#x27;s specific fact pattern”</span>.</span></li><li class="rv" style="--i:2"><b>The limit is there to protect people</b><span>The same guide says: <span class="q">“Only lawyers can give legal advice because it is one way to protect the public from harm.”</span></span></li><li class="rv" style="--i:3"><b>Indiana&#x27;s rules for lawyers agree</b><span>They say that <span class="q">“limiting the practice of law to members of the bar protects the public”</span>.</span></li></ol><p class="qa-plain rv" style="--i:4">In plain words: a lawyer looks at your facts and tells you what to do, and is licensed to do it.</p></div><div class="layer l-list" data-for="a3"><p class="paper-h rv" style="--i:0">Who can give legal information</p><ul class="qa-list"><li class="rv two" style="--i:1"><b>The clerk&#x27;s office</b><span>Explains the process, helps you read and complete the forms, and checks whether anything is missing.</span></li><li class="rv two" style="--i:2"><b>The court&#x27;s website and forms</b><span>Shows the official forms and instructions. It cannot answer a question about your situation.</span></li><li class="rv two" style="--i:3"><b>A public library</b><span>Helps you find laws and forms. A librarian cannot help you fill in the form.</span></li><li class="rv two" style="--i:4"><b>A domestic violence advocate</b><span>Plans for your safety, and can deliver the signed forms to the clerk for you.</span></li><li class="rv two" style="--i:5"><b>A legal help kiosk</b><span>A public screen and printer for the state&#x27;s legal help website.</span></li></ul></div><div class="layer l-two" data-for="a4"><p class="paper-h rv" style="--i:0">In the words of Indiana's guide</p><div class="qa-two"><div class="qa-card may rv" style="--i:0"><span class="v may">Legal information</span><p class="qa-def">“general factual information about the law and the legal process”</p><p class="qa-easy">In plain words: what the law says and how the court works.</p><p class="qa-test">The same answer for anyone who asks.</p></div><div class="qa-card maynot rv" style="--i:1"><span class="v maynot">Legal advice</span><p class="qa-def">“applying a person&#x27;s legal knowledge to another person&#x27;s specific fact pattern”</p><p class="qa-easy">In plain words: what the law means for you, and what you should do.</p><p class="qa-test">The answer depends on your story.</p></div></div></div><div class="layer l-pairs" data-for="a5"><div class="qa-pairs"><span class="v may rv" style="--i:0">Legal information</span><span class="v maynot rv" style="--i:0">Legal advice</span><p class="qa-ask may rv" style="--i:1">What does Respondent mean?</p><p class="qa-ask maynot rv" style="--i:2">Who should I name as the Respondent?</p><p class="qa-ask may rv" style="--i:3">How does the court process work?</p><p class="qa-ask maynot rv" style="--i:4">Should I file a case?</p><p class="qa-ask may rv" style="--i:5">What does course of conduct mean?</p><p class="qa-ask maynot rv" style="--i:6">Does what happened to me count?</p></div></div><div class="layer l-swapq" data-for="a6"><span class="v may qa-kind rv" style="--i:0">Same meaning</span><p class="paper-h rv" style="--i:1">One swap</p><p class="qa-was rv" style="--i:2">“the Respondent”</p><p class="qa-arrow rv" style="--i:3" aria-hidden="true">↓</p><p class="qa-now rv" style="--i:4">“the other person”</p><p class="qa-q rv" style="--i:5">Is that the same thing?</p><p class="qa-ans good rv" style="--i:6">Yes. Both name the same person.</p><p class="qa-src rv" style="--i:7">The court&#x27;s instructions say: “The Petitioner must file a Petition in a court of record, against the other person, called the &quot;Respondent.&quot;”</p></div><div class="layer l-sent" data-for="a7"><span class="v may qa-kind rv" style="--i:0">A definition: legal information</span><p class="paper-h rv" style="--i:1">From the court&#x27;s instructions for the petition</p><p class="paper rv" style="--i:2">“A knowing or intentional <span class="qa-term">course of conduct</span> involving repeated or continuing harassment of another person that would cause a reasonable person to feel terrorized, frightened, intimidated, or threatened and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened.”</p><p class="qa-defn rv" style="--i:3">“The term &quot;course of conduct&quot; means two (2) or more incidents.”</p><p class="qa-plain rv" style="--i:4">The definition sits beside the sentence. The sentence itself is unchanged.</p></div><div class="layer l-simpler" data-for="a8"><p class="paper-h rv" style="--i:0">The court's words</p><p class="qa-sent rv" style="--i:1">“A <span class="qa-term">knowing or intentional</span> course of conduct involving <span class="qa-term">repeated or continuing</span> harassment …”</p><p class="paper-h rv" style="--i:2">A simpler version (ours, to show the problem)</p><p class="qa-sent rv" style="--i:3">“He harassed you <span class="qa-new">on purpose</span> <span class="qa-new">at least twice</span>.”</p><div class="qa-chgs"><div class="qa-chg rv" style="--i:4"><span class="v maynot">A legal interpretation</span><p>“knowing or intentional” became “on purpose”. The law names two states of mind. Choosing one everyday phrase for both decides what they mean.</p></div><div class="qa-chg rv" style="--i:5"><span class="v unknown">A simplification that can mislead</span><p>“repeated or continuing” became “at least twice”. It is close, and easier to read. But “continuing” is gone, so someone harassed in one long stretch could wrongly rule herself out.</p></div></div><p class="qa-plain rv" style="--i:6">This is why lawyers are wary of rewrites. A law reform commission that favors plain English says a simpler version <span class="q">“would be unacceptable if it involved a change in the intended allocation of rights and duties”</span>.</p></div><div class="layer l-reasons" data-for="a9"><p class="paper-h rv" style="--i:0">Who could have drawn the line, and has not</p><ol class="qa-reasons"><li class="rv" style="--i:1"><b>Indiana&#x27;s rule does not define it</b><span>In 2003 two federal agencies wrote of Indiana&#x27;s rule: <span class="q">“The rule today makes no effort to define the practice of law itself.”</span></span></li><li class="rv" style="--i:2"><b>It changes from state to state</b><span>Indiana&#x27;s rules for lawyers say the definition of practicing law <span class="q">“varies from one jurisdiction to another”</span>.</span></li><li class="rv" style="--i:3"><b>No court has ruled on these tools</b><span>We looked for a ruling on a tool that only defines or rewords, and found none.</span></li></ol><p class="qa-plain rv" style="--i:4">So each clerk, librarian and tool maker has to judge for themselves. A review of 25 years of this question found that <span class="q">“considerable confusion remains”</span>.</p></div><div class="layer l-reasons" data-for="a10"><p class="paper-h rv" style="--i:0">Why court staff hold back</p><ol class="qa-reasons"><li class="rv" style="--i:1"><b>The line is unclear</b><span>A review of 25 years of this question found that <span class="q">“considerable confusion remains”</span>.</span></li><li class="rv" style="--i:2"><b>A wrong step is serious</b><span>Indiana&#x27;s guide says: <span class="q">“Practicing law without a license has consequences and can be illegal.”</span> It names the offense: a Class B misdemeanor.</span></li><li class="rv" style="--i:3"><b>They must not take sides</b><span>Indiana&#x27;s courts say their staff <span class="q">“must remain impartial”</span>.</span></li></ol><p class="qa-plain rv" style="--i:4">So they err on the side of caution. The same review describes the result: <span class="q">“this ambiguity causes them to withhold assistance to patrons seeking help understanding court processes”</span>. Indiana&#x27;s guide puts it in one line: <span class="q">“No information is better than bad information”</span>.</p></div><div class="layer l-ladder" data-for="a11"><p class="paper-h rv" style="--i:0">Three kinds of tool</p><ol class="qa-ladder"><li class="rv" style="--i:1"><span class="v may">Legal information</span><b>Defines a word</b><span class="qa-eg">Indiana&#x27;s court glossary, Wex, PlainLanguage.us</span></li><li class="rv" style="--i:2"><span class="v unknown">No court has ruled</span><b>Rewrites or sums up</b><span class="qa-eg">PageGPT, Legalese Decoder, VeriLex, Adobe Acrobat&#x27;s AI Assistant</span><span class="qa-note">A rewrite can change the meaning, as Sarah&#x27;s own did. One of these tools says of itself: <span class="q">“We never give legal advice”</span>.</span></li><li class="rv" style="--i:3"><span class="v maynot">Legal advice</span><b>Answers about your own case</b><span class="qa-eg">A general AI tool, such as ChatGPT, Claude or Gemini</span><span class="qa-note">One maker&#x27;s own rules restrict <span class="q">“tailored advice that requires a license”</span>.</span></li></ol></div><div class="layer l-debate" data-for="a12"><div class="qa-sides"><div class="qa-side left"><p class="qa-sh rv" style="--i:0">What worries lawyers</p><p class="qa-pt rv" style="--i:1">A wrong answer can sound just as sure as a right one.</p><p class="qa-pt rv" style="--i:3">Nobody answers for a tool&#x27;s mistake. A lawyer has a license at stake.</p><p class="qa-pt rv" style="--i:5">Some legal mistakes do not show up until years later.</p></div><div class="qa-side right"><p class="qa-sh rv" style="--i:0">What others reply</p><p class="qa-pt rv" style="--i:2">Most people cannot get a lawyer. Low-income Americans get little or no help with 92 of every 100 serious legal problems.</p><p class="qa-pt rv" style="--i:4">Federal agencies told Indiana&#x27;s bar they had seen no evidence that help from non-lawyers hurts people.</p><p class="qa-pt rv" style="--i:6">Complaints about non-lawyer help come mostly from lawyers, not from the people who were helped.</p></div></div><p class="qa-evid rv" style="--i:7">What studies show so far is mixed. In one, AI summaries helped people understand a court ruling. In another, students who read an AI summary could not fully answer questions about the case.</p></div><div class="layer l-lists" data-for="a13"><div class="qa-two qa-lists"><div class="qa-card rv" style="--i:0"><span class="v may">Ask the clerk, a library or the court&#x27;s website</span><ul class="qa-items"><li>What a legal word means</li><li>How the court process works</li><li>Whether anything is missing from your forms</li></ul></div><div class="qa-card rv" style="--i:1"><span class="v site">Ask a lawyer or free legal aid</span><ul class="qa-items"><li>Whether your situation counts</li><li>What words to put on the form</li><li>Whether to file a case</li></ul></div></div></div></div><span class="count"><b data-count>1</b> of 13<span class="count-t" data-title-out></span></span></div></div>
+  <div class="steps-col"><section class="step" data-scene="a1" data-bg="home_worry" data-layer="" data-title="You can go without a lawyer"><div class="step-in"><div class="say q think"><p class="asks">Sarah asks</p><h2>Do I need a lawyer to go to court?</h2></div><div class="say a tell" data-who=""><p>No. You may represent yourself. Indiana&#x27;s courts know that <span class="q">“in some instances people choose not to hire an attorney or cannot afford to hire one”</span>. They still recommend a lawyer when you can get one.</p></div><div class="said"></div></div></section><section class="step" data-scene="a2" data-bg="office_lawyer" data-layer="p" data-title="What a lawyer does"><div class="step-in"><div class="say q speak"><p class="asks">Sarah asks</p><h2>Then what is a lawyer for?</h2></div><div class="say a speak" data-who="lawyer"><p class="who">A lawyer</p><p>I give legal advice. I look at your situation and tell you what to do. I am trained and licensed, and I am on your side.</p></div><div class="said"><p>Why advice is a lawyer&#x27;s job:</p><ol><li>Advice applies the law to you. Indiana&#x27;s guide defines legal advice as <span class="q">“applying a person&#x27;s legal knowledge to another person&#x27;s specific fact pattern”</span>.</li><li>The limit is there to protect people. The same guide says: <span class="q">“Only lawyers can give legal advice because it is one way to protect the public from harm.”</span></li><li>Indiana&#x27;s rules for lawyers agree. They say that <span class="q">“limiting the practice of law to members of the bar protects the public”</span>.</li></ol><p>In plain words: a lawyer looks at your facts and tells you what to do, and is licensed to do it.</p></div></div></section><section class="step" data-scene="a3" data-bg="hall_ask" data-layer="p" data-title="Who else can help"><div class="step-in"><div class="say q speak"><p class="asks">Sarah asks</p><h2>Can anyone else help me?</h2></div><div class="say a speak" data-who="clerk"><p class="who">The clerk</p><p>Yes, with legal information. Indiana&#x27;s guide says: <span class="q">“The law does not limit who can give legal information”</span> Librarians and advocates can give it too.</p></div><div class="said"><p>Who can give legal information:</p><ul><li>The clerk&#x27;s office: Explains the process, helps you read and complete the forms, and checks whether anything is missing.</li><li>The court&#x27;s website and forms: Shows the official forms and instructions. It cannot answer a question about your situation.</li><li>A public library: Helps you find laws and forms. A librarian cannot help you fill in the form.</li><li>A domestic violence advocate: Plans for your safety, and can deliver the signed forms to the clerk for you.</li><li>A legal help kiosk: A public screen and printer for the state&#x27;s legal help website.</li></ul></div></div></section><section class="step" data-scene="a4" data-bg="hall_ask" data-layer="p" data-title="Information and advice"><div class="step-in"><div class="say q speak"><p class="asks">Sarah asks</p><h2>What is the difference?</h2></div><div class="say a speak" data-who="clerk"><p class="who">The clerk</p><p>Legal information is what the law says and how the court works. It is the same for everyone. Legal advice is what you should do.</p></div><div class="said"><ul><li>Legal information: “general factual information about the law and the legal process” In plain words: what the law says and how the court works. The same answer for anyone who asks.</li><li>Legal advice: “applying a person&#x27;s legal knowledge to another person&#x27;s specific fact pattern” In plain words: what the law means for you, and what you should do. The answer depends on your story.</li></ul></div></div></section><section class="step" data-scene="a5" data-bg="hall_ask" data-layer="p" data-title="Telling them apart"><div class="step-in"><div class="say q speak"><p class="asks">Sarah asks</p><h2>Can you show me?</h2></div><div class="say a speak" data-who="clerk"><p class="who">The clerk</p><p>Here are three topics, each asked two ways. I can answer the first of each pair. The second depends on your story.</p></div><div class="said"><ul><li>Legal information: “What does Respondent mean?” Legal advice: “Who should I name as the Respondent?”</li><li>Legal information: “How does the court process work?” Legal advice: “Should I file a case?”</li><li>Legal information: “What does course of conduct mean?” Legal advice: “Does what happened to me count?”</li></ul></div></div></section><section class="step" data-scene="a6" data-bg="home_glad" data-layer="p" data-title="Simpler words that are safe"><div class="step-in"><div class="say q think"><p class="asks">Sarah asks</p><h2>That seems clear. So where is the problem?</h2></div><div class="say a tell" data-who=""><p>It starts when someone puts the law into simpler words. Often that is harmless. Here the court did it itself.</p></div><div class="said"><p>Same meaning.</p><p>“the Respondent” became “the other person”. Is that the same thing? Yes. Both name the same person.</p><p>The court&#x27;s instructions say: “The Petitioner must file a Petition in a court of record, against the other person, called the &quot;Respondent.&quot;”</p></div></div></section><section class="step" data-scene="a7" data-bg="hall_ask" data-layer="p" data-title="A definition is information"><div class="step-in"><div class="say q speak"><p class="asks">Sarah asks</p><h2>So what does course of conduct mean?</h2></div><div class="say a speak" data-who="clerk"><p class="who">The clerk</p><p>That I can tell you. The court&#x27;s instructions define it, and a definition is legal information. Here it is, beside the sentence it comes from.</p></div><div class="said"><p>A definition: legal information.</p><p>From the court&#x27;s instructions for the petition: “A knowing or intentional course of conduct involving repeated or continuing harassment of another person that would cause a reasonable person to feel terrorized, frightened, intimidated, or threatened and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened.”</p><p>“The term &quot;course of conduct&quot; means two (2) or more incidents.”</p><p>The definition sits beside the sentence. The sentence itself is unchanged.</p></div></div></section><section class="step" data-scene="a8" data-bg="hall_no" data-layer="p" data-title="When simpler becomes interpretation"><div class="step-in"><div class="say q speak"><p class="asks">Sarah asks</p><h2>So it means he harassed me on purpose at least twice?</h2></div><div class="say a speak" data-who="clerk"><p class="who">The clerk</p><p>I cannot say yes to that. “On purpose” is your reading of the court&#x27;s words, and “at least twice” leaves something out. Checking a rewrite against the law is a lawyer&#x27;s job.</p></div><div class="said"><p>The court's words: “A knowing or intentional course of conduct involving repeated or continuing harassment …”</p><p>A simpler version (ours, to show the problem): “He harassed you on purpose at least twice.”</p><ul><li>A legal interpretation: “knowing or intentional” became “on purpose”. The law names two states of mind. Choosing one everyday phrase for both decides what they mean.</li><li>A simplification that can mislead: “repeated or continuing” became “at least twice”. It is close, and easier to read. But “continuing” is gone, so someone harassed in one long stretch could wrongly rule herself out.</li></ul><p>This is why lawyers are wary of rewrites. A law reform commission that favors plain English says a simpler version <span class="q">“would be unacceptable if it involved a change in the intended allocation of rights and duties”</span>.</p></div></div></section><section class="step" data-scene="a9" data-bg="court_ask" data-layer="p" data-title="Nobody has drawn the line"><div class="step-in"><div class="say q speak"><p class="asks">Sarah asks</p><h2>Has anyone official said where the line is?</h2></div><div class="say a tell" data-who=""><p>Not exactly. Indiana&#x27;s rule does not define what only a lawyer may do. We found no court ruling on a tool that only defines or rewords.</p></div><div class="said"><p>Who could have drawn the line, and has not:</p><ol><li>Indiana&#x27;s rule does not define it. In 2003 two federal agencies wrote of Indiana&#x27;s rule: <span class="q">“The rule today makes no effort to define the practice of law itself.”</span></li><li>It changes from state to state. Indiana&#x27;s rules for lawyers say the definition of practicing law <span class="q">“varies from one jurisdiction to another”</span>.</li><li>No court has ruled on these tools. We looked for a ruling on a tool that only defines or rewords, and found none.</li></ol><p>So each clerk, librarian and tool maker has to judge for themselves. A review of 25 years of this question found that <span class="q">“considerable confusion remains”</span>.</p></div></div></section><section class="step" data-scene="a10" data-bg="hall_no" data-layer="p" data-title="Why court staff hold back"><div class="step-in"><div class="say q speak"><p class="asks">Sarah asks</p><h2>Is that why the clerk would not answer me?</h2></div><div class="say a speak" data-who="clerk"><p class="who">The clerk</p><p>Yes, and I am sorry. Nobody has drawn the line clearly, and crossing it can be a crime. So when I cannot tell which side a question falls on, I stay safe and say less.</p></div><div class="said"><p>Why court staff hold back:</p><ol><li>The line is unclear. A review of 25 years of this question found that <span class="q">“considerable confusion remains”</span>.</li><li>A wrong step is serious. Indiana&#x27;s guide says: <span class="q">“Practicing law without a license has consequences and can be illegal.”</span> It names the offense: a Class B misdemeanor.</li><li>They must not take sides. Indiana&#x27;s courts say their staff <span class="q">“must remain impartial”</span>.</li></ol><p>So they err on the side of caution. The same review describes the result: <span class="q">“this ambiguity causes them to withhold assistance to patrons seeking help understanding court processes”</span>. Indiana&#x27;s guide puts it in one line: <span class="q">“No information is better than bad information”</span>.</p></div></div></section><section class="step" data-scene="a11" data-bg="night_unsure" data-layer="p" data-title="What AI tools do"><div class="step-in"><div class="say q think"><p class="asks">Sarah asks</p><h2>What if I ask an AI tool?</h2></div><div class="say a tell" data-who=""><p>It depends on what the tool does. Some only define words. Some rewrite sentences. Some will answer the question a clerk cannot. Each step down this list is less settled.</p></div><div class="said"><p>Three kinds of tool:</p><ol><li>Defines a word (Legal information): Indiana&#x27;s court glossary, Wex, PlainLanguage.us. </li><li>Rewrites or sums up (No court has ruled): PageGPT, Legalese Decoder, VeriLex, Adobe Acrobat&#x27;s AI Assistant. A rewrite can change the meaning, as Sarah&#x27;s own did. One of these tools says of itself: <span class="q">“We never give legal advice”</span>.</li><li>Answers about your own case (Legal advice): A general AI tool, such as ChatGPT, Claude or Gemini. One maker&#x27;s own rules restrict <span class="q">“tailored advice that requires a license”</span>.</li></ol></div></div></section><section class="step" data-scene="a12" data-bg="office_lawyer" data-layer="p" data-title="Why people disagree about AI tools"><div class="step-in"><div class="say q speak"><p class="asks">Sarah asks</p><h2>Why do lawyers worry about AI tools?</h2></div><div class="say a speak" data-who="lawyer"><p class="who">A lawyer</p><p>Because a wrong answer can sound right, and you could not tell. If I get it wrong, I answer for it. I am licensed, and a tool is not.</p></div><div class="said"><p>What worries lawyers:</p><ul><li>A wrong answer can sound just as sure as a right one.</li><li>Nobody answers for a tool&#x27;s mistake. A lawyer has a license at stake.</li><li>Some legal mistakes do not show up until years later.</li></ul><p>What others reply:</p><ul><li>Most people cannot get a lawyer. Low-income Americans get little or no help with 92 of every 100 serious legal problems.</li><li>Federal agencies told Indiana&#x27;s bar they had seen no evidence that help from non-lawyers hurts people.</li><li>Complaints about non-lawyer help come mostly from lawyers, not from the people who were helped.</li></ul><p>What studies show so far is mixed. In one, AI summaries helped people understand a court ruling. In another, students who read an AI summary could not fully answer questions about the case.</p></div></div></section><section class="step" data-scene="a13" data-bg="home_end" data-layer="p" data-title="Who to ask for what"><div class="step-in"><div class="say q think"><p class="asks">Sarah asks</p><h2>So what do I do now?</h2></div><div class="say a tell" data-who=""><p>Use each kind of help for what it does well. Ask freely about what the law says. Take your own situation to someone who is allowed to advise you.</p></div><div class="said"><p>Ask the clerk, a library or the court&#x27;s website:</p><ul><li>What a legal word means</li><li>How the court process works</li><li>Whether anything is missing from your forms</li></ul><p>Ask a lawyer or free legal aid:</p><ul><li>Whether your situation counts</li><li>What words to put on the form</li><li>Whether to file a case</li></ul></div></div></section></div>
+</div>
+<section class="after"><div class="wrap">
+  <h2>Where to go next</h2>
+  <p class="sub">For advice about your own case, a lawyer can do what this page cannot.</p>
+  <div class="next-cards"><a class="next-card" href="https://indianalegalhelp.org/"><b>Find free legal help</b><span>IndianaLegalHelp.org lists legal aid, clinics and forms for Indiana.</span></a><a class="next-card" href="legal-help-lesson.html"><b>Read it as a lesson</b><span>Legal information and legal advice in eight short parts, with what a non-lawyer may tell you.</span></a><a class="next-card" href="ai-tools-lesson.html"><b>More on AI tools</b><span>Tools that define, rewrite or advise, and what courts have decided about them.</span></a><a class="next-card" href="who-can-tell-you-what.html"><b>Everything on one page</b><span>Every place to turn, and the sources behind this page.</span></a></div>
+</div></section>
+</main>
+<footer><div class="wrap">This page is a class demonstration. It gives legal information, not legal advice. Its sources were checked on 30 November 2026 and are listed on the full page. If you are in danger now, call 911.</div></footer>
+<script>/* The scrolling version: the caption nearest the middle of the window decides what the picture
+   shows, by copying its scene, room and layer onto the stage. All the movement is CSS, switched
+   by those three attributes (see scroll.css). */
+(function () {
+  "use strict";
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step")), stage = document.querySelector(".stage");
+  if (!steps.length || !stage) return;
+  document.documentElement.classList.add("js");
+  var count = document.querySelector("[data-count]"), title = document.querySelector("[data-title-out]"), queued = false, now = -1, shown = -2;
+  var grid = document.querySelector(".scrolly-grid"), fade = !!grid && document.body.classList.contains("fade");
+  function pick() {
+    queued = false;
+    /* On a phone the picture covers the top of the window, so "the middle" is the middle of what is left. */
+    var top = window.matchMedia("(max-width:900px)").matches ? stage.getBoundingClientRect().bottom : 0;
+    var mid = top + (window.innerHeight - top) / 2, best = 0, gap = Infinity;
+    steps.forEach(function (s, i) {
+      var r = s.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (r.top <= mid && r.bottom >= mid) d = 0;
+      if (d < gap) { gap = d; best = i; }
+    });
+    /* Where captions stay in place and fade (body.fade), one is lit only while the picture is pinned,
+       so a fixed caption never shows over the page's opening or its end. */
+    var lit = best;
+    if (fade) { var g = grid.getBoundingClientRect(); if (!(g.top < window.innerHeight * 0.4 && g.bottom > window.innerHeight * 0.6)) lit = -1; }
+    if (best === now && lit === shown) return;
+    now = best; shown = lit;
+    steps.forEach(function (s, i) { s.classList.toggle("on", i === lit); });
+    ["scene", "bg", "layer"].forEach(function (k) { stage.setAttribute("data-" + k, steps[best].getAttribute("data-" + k)); });
+    if (count) count.textContent = best + 1;
+    /* a page may give each step a heading (data-title) and a place to show it beside the count */
+    if (title) title.textContent = steps[best].getAttribute("data-title") || "";
+  }
+  function queue() { if (!queued) { queued = true; window.requestAnimationFrame(pick); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  pick();
+})();
+</script><script>/* talk.js: fit the scene and its words to the window, whatever its size.
+   A step has two pieces of text: the question (.say.q) and the answer (.say.a). The panel on the
+   right has a fixed share of the window. live-rooms.js writes where each person's head is onto
+   its drawing (data-anchors, in the drawing's own units; the room is 600 by 320, floor at 270).
+
+   For the step that is showing, place() works out three things in this order:
+     1. How big the room can be drawn. Never bigger than the window's height allows, and small
+        enough that, side by side, the question bubble, Sarah, anyone she is talking to and the
+        panel all fit across the window, and that the answer fits above the tallest head.
+     2. Where the room sits: the floor stays at the same height on every step, and the group
+        (bubble and people) is centred in the space left of the panel.
+     3. Where the words go: the question beside Sarah's head with its tail toward her; an answer
+        from a person above that person with its tail pointing down; an answer in the page's own
+        voice as a caption box across the top.
+   It sets the drawing's viewBox for 1 and 2 and left, top and width on the two pieces for 3.
+   It runs when the step changes, when the page scrolls or the window changes size, and once the
+   rooms are drawn. On a phone-width window, or with scripts off, it does nothing: the stylesheet
+   shows the room as a band and the same words as an ordinary caption. */
+(function () {
+  "use strict";
+  var stage = document.querySelector(".stage"), wide = window.matchMedia("(min-width:901px) and (min-height:560px)");
+  if (!stage || !document.body.classList.contains("talk")) return;
+  var panel = stage.querySelector(".panel"), FLOOR = 270, BODY = 46, HEAD = 20, MARGIN = 24, GAP = 30;
+
+  function place() {
+    document.documentElement.classList.toggle("talking", wide.matches);
+    var step = document.querySelector(".step.on"), i;
+    if (!wide.matches) {  // back to the stylesheet's own framing
+      var all = stage.querySelectorAll(".bg svg[data-fitted]");
+      for (i = 0; i < all.length; i++) { all[i].setAttribute("viewBox", "0 0 600 320"); all[i].setAttribute("preserveAspectRatio", "xMidYMid slice"); all[i].removeAttribute("data-fitted"); }
+      return;
+    }
+    if (!step) return;
+    var room = stage.querySelector('.bg[data-bg="' + stage.getAttribute("data-bg") + '"] svg');
+    if (!room || !room.getAttribute("data-anchors")) return;
+    var at = JSON.parse(room.getAttribute("data-anchors")), q = step.querySelector(".say.q"), a = step.querySelector(".say.a");
+    if (!at.sarah || !q || !a) return;
+    var sr = stage.getBoundingClientRect(), W = sr.width, H = sr.height;
+    var panelOn = step.getAttribute("data-layer") !== "", freeR = panelOn ? panel.getBoundingClientRect().left - sr.left - 18 : W - MARGIN;
+    var who = a.getAttribute("data-who"), speaker = who && at[who] ? at[who] : null, k, span = 0, top = at.sarah[2];
+    for (k in at) { span = Math.max(span, at[k][0] - at.sarah[0]); top = Math.min(top, at[k][2]); }
+
+    // 1. how big
+    var aw = Math.min(speaker ? 360 : 520, freeR - 2 * MARGIN);
+    a.style.width = aw + "px";
+    var ah = a.offsetHeight, s0 = H / 320, qw = 300;
+    var fit = function () { return (freeR - MARGIN - qw - GAP) / (HEAD + span + BODY); };
+    if (fit() < 0.75 * s0) qw = 220;
+    var s = Math.max(0.45 * s0, Math.min(s0, fit(), (H * 0.84 - (22 + ah + 44)) / (FLOOR - top)));
+
+    // 2. where
+    var group = qw + GAP + (HEAD + span + BODY) * s, slack = Math.max(0, freeR - MARGIN - group);
+    var herX = MARGIN + slack / 2 + qw + GAP + HEAD * s, ox = herX - s * at.sarah[0], oy = H * 0.84 - s * FLOOR;
+    room.setAttribute("viewBox", (-ox / s) + " " + (-oy / s) + " " + (W / s) + " " + (H / s));
+    room.setAttribute("preserveAspectRatio", "none");
+    room.setAttribute("data-fitted", "1");
+    var px = function (p) { return { x: sr.left + ox + s * p[0], mid: sr.top + oy + s * p[1], top: sr.top + oy + s * p[2] }; };
+    var her = px(at.sarah), from = speaker ? px(speaker) : null, edge = sr.left + freeR;
+
+    // 3. the words
+    var ax, ay;
+    if (from) {
+      ax = Math.max(sr.left + MARGIN, Math.min(from.x - aw / 2, edge - aw));
+      ay = Math.max(sr.top + 12, from.top - 26 - ah);
+      a.style.setProperty("--tail", Math.max(24, Math.min(aw - 24, from.x - ax)) + "px");
+    } else {
+      ax = Math.max(sr.left + MARGIN, Math.min(her.x - aw / 2, edge - aw));
+      ay = Math.max(0, sr.top) + 22;
+    }
+    a.style.left = ax + "px"; a.style.top = ay + "px";
+    q.style.width = qw + "px";
+    var qx = her.x - HEAD * s - GAP - qw, qy = her.mid - q.offsetHeight / 2;
+    if (qx < ax + aw + 10 && ax < qx + qw + 10) qy = Math.max(qy, ay + ah + 12);
+    q.style.left = qx + "px"; q.style.top = qy + "px";
+    q.style.setProperty("--tail", Math.max(18, Math.min(q.offsetHeight - 18, her.mid - qy)) + "px");
+  }
+
+  new MutationObserver(place).observe(stage, { attributes: true, attributeFilter: ["data-scene", "data-bg"] });
+  new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ["data-live-rooms"] });
+  var steps = document.querySelector(".steps-col");
+  if (steps) new MutationObserver(place).observe(steps, { attributes: true, attributeFilter: ["class"], subtree: true });
+  /* Until the picture is pinned to the top of the window it moves with the page, and so must the words. */
+  var queued = false;
+  window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(function () { queued = false; place(); }); } }, { passive: true });
+  window.addEventListener("resize", place);
+  window.addEventListener("load", place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  place();
+})();
+</script><script type="module">
+/* live-lib.js: drawing and motion helpers from line-art-animation (lib/ink.ts and lib/motion.ts),
+   types removed. Written by vendor_live_lib.js; do not edit by hand.
+
+   MIT License
+   
+   Copyright (c) 2026 JDhruv14
+   
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+   
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+   
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+*/
+// ink.ts — pen, paper and the drawing primitives every line-art figure shares.
+//
+// Conventions
+//  - Draw each figure in its own space: ~95 units tall, feet on y = 120, facing +x,
+//    standing on x = 40. Place it in a scene with `place()`.
+//  - Ink is `currentColor`; paper fills get class "pp". Set `color` and `--paper`
+//    on the <svg> (with `.pp { fill: var(--paper) }` in CSS) to retint everything,
+//    e.g. pale ink on indigo paper at night.
+//  - Create nodes once, then update `d`/attributes each frame. Nothing here allocates DOM per frame.
+
+/** A point produced by the library. */
+                                   
+/** Any point you pass in: a tuple or a plain [x, y] array. */
+                                   
+                                                    
+
+const NS = 'http://www.w3.org/2000/svg';
+const INK = 'currentColor';
+const PAPER = '#fdfdfc';
+const INK_DAY = '#1c1c1c';
+/** Pen width in figure units: ≈1.4 % of a 95-unit figure. */
+const PEN = 1.35;
+
+function el                                      (tag   , attrs        = {}, parent                 )                          {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, String(attrs[k]));
+  if (attrs.fill === PAPER) n.classList.add('pp');
+  if (parent) parent.appendChild(n);
+  return n;
+}
+const f = (n        )         => n.toFixed(2);
+const pt = (p                   )         => `${f(p[0])} ${f(p[1])}`;
+
+/** Open pen stroke. */
+const pen = (parent         , w = PEN)                 =>
+  el('path', { fill: 'none', stroke: INK, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent);
+
+/** Closed outline filled with paper — hides what is behind it (coats, heads, walls, roofs). */
+const shape = (parent         , w = PEN)                 =>
+  el('path', { fill: PAPER, stroke: INK, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, parent);
+
+/** Solid ink: shoes, hair, feet, small dark details. */
+const blot = (parent         )                 => el('path', { fill: INK }, parent);
+
+/** Closed outline with a flat colour fill (clothes, props). Re-set `fill` per frame if it should darken at night. */
+const paint = (parent         , colour        , w = PEN)                 =>
+  el('path', { fill: colour, stroke: INK, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, parent);
+
+                       
+                 
+                                                                                                              
+                                                                        
+ 
+
+/**
+ * A limb drawn as two separate pen lines either side of a soft curve through the
+ * joints, open at the ends, paper between them. This open double stroke is the
+ * single most recognisable trait of the style — never draw limbs as closed tubes.
+ */
+function limb(parent         , width        , w = PEN)       {
+  const g = el('g', {}, parent);
+  const fill = el('path', { fill: PAPER }, g);
+  const a = pen(g, w), b = pen(g, w);
+  const half = (width - w) / 2;
+  return {
+    g,
+    draw(joints, endGap = [0.4, 0.9]) {
+      const s = joints[0], e = joints[joints.length - 1];
+      let c      = [(s[0] + e[0]) / 2, (s[1] + e[1]) / 2];
+      if (joints.length === 3) { const m = joints[1]; c = [m[0] + 0.55 * (m[0] - c[0]), m[1] + 0.55 * (m[1] - c[1])]; }
+      const P        = [];
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16, u = 1 - t;
+        P.push([u * u * s[0] + 2 * u * t * c[0] + t * t * e[0], u * u * s[1] + 2 * u * t * c[1] + t * t * e[1]]);
+      }
+      const side = (sgn        )        => P.map((p, i) => {
+        const q = P[Math.min(P.length - 1, i + 1)], o = P[Math.max(0, i - 1)];
+        const dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1;
+        return [p[0] - (dy / l) * half * sgn, p[1] + (dx / l) * half * sgn];
+      });
+      const L = side(1), R = side(-1);
+      fill.setAttribute('d', 'M' + L.map(pt).join('L') + 'L' + R.slice().reverse().map(pt).join('L') + 'Z');
+      const cut = (arr       , gap        ) => arr.slice(0, arr.length - Math.round(gap * 2));
+      a.setAttribute('d', 'M' + cut(L, endGap[0]).map(pt).join('L'));
+      b.setAttribute('d', 'M' + cut(R, endGap[1]).map(pt).join('L'));
+    },
+  };
+}
+
+/** Give a limb a solid fill (black trousers, sleeves). Drops the paper class so CSS can't override it. */
+function solid(l      , colour = INK)       {
+  const n = l.g.querySelector('path');
+  if (n) { n.classList.remove('pp'); n.setAttribute('fill', colour); }
+  return l;
+}
+
+/** Two-bone IK. bend = +1 puts the middle joint toward +x (knees), -1 toward -x. */
+function joint(a    , b    , l1        , l2        , bend         = 1)      {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const d = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.01);
+  const th = Math.atan2(dy, dx);
+  const al = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+  const c1      = [a[0] + l1 * Math.cos(th - al), a[1] + l1 * Math.sin(th - al)];
+  const c2      = [a[0] + l1 * Math.cos(th + al), a[1] + l1 * Math.sin(th + al)];
+  return (c1[0] - c2[0]) * bend > 0 ? c1 : c2;
+}
+
+/** Point `len` away at `deg` from straight down (forward = positive). */
+const hang = (from    , len        , deg        )      => {
+  const r = (deg * Math.PI) / 180;
+  return [from[0] + len * Math.sin(r), from[1] + len * Math.cos(r)];
+};
+
+/** Periodic Catmull-Rom through [time, value] keys — the place for keyed or measured poses. */
+function curve(keys               , period        )                        {
+  return (x) => {
+    x = ((x % period) + period) % period;
+    const n = keys.length;
+    let i = n - 1;
+    for (let j = 0; j < n; j++) if (keys[j][0] <= x) i = j;
+    const k = (j        )      => { const w = Math.floor(j / n); const e = keys[((j % n) + n) % n]; return [e[0] + w * period, e[1]]; };
+    const p0 = k(i - 1), p1 = k(i), p2 = k(i + 1), p3 = k(i + 2);
+    const span = p2[0] - p1[0];
+    const u = (x - p1[0]) / span;
+    const m1 = ((p2[1] - p0[1]) / (p2[0] - p0[0])) * span;
+    const m2 = ((p3[1] - p1[1]) / (p3[0] - p1[0])) * span;
+    const u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * p1[1] + (u3 - 2 * u2 + u) * m1 + (-2 * u3 + 3 * u2) * p2[1] + (u3 - u2) * m2;
+  };
+}
+
+/** Shoe: a fat ink wedge at the ankle, pitched by `toe` degrees (toe down positive). */
+function shoe(node                , ankle    , toe = 0)       {
+  const r = (toe * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+  const S = (x        , y        )      => [ankle[0] + x * c - y * s, ankle[1] + x * s + y * c];
+  node.setAttribute('d', `M${pt(S(-1.6, -0.6))} L${pt(S(4.6, -0.2))} Q${pt(S(6.6, 0.4))} ${pt(S(5.6, 1.6))} L${pt(S(-1.4, 1.5))} Q${pt(S(-2.2, 0.5))} ${pt(S(-1.6, -0.6))}Z`);
+}
+
+/** Place a figure group: its local (40, 120) lands on scene (x, y); dir ±1 mirrors it; s scales it. */
+const place = (g             , x        , y        , dir         = 1, s = 0.5)       =>
+  g.setAttribute('transform', `translate(${f(x)} ${f(y)}) scale(${f(dir * s)} ${f(s)}) translate(-40 -120)`);
+
+/** Scene coordinates of a figure-local point (for glows or effects drawn outside the figure). */
+const toScene = (x        , y        , dir        , lx        , ly        , s = 0.5)      => [x + dir * s * (lx - 40), y + s * (ly - 120)];
+
+                                                                                  
+
+/** Wobble filter (so lines read as ink, not vector) and a stripe hatch for striped clothes. */
+function inkDefs(svg               , id = 'ink')          {
+  if (!svg.style.color) svg.style.color = INK_DAY;
+  const defs = el('defs', {}, svg);
+  const flt = el('filter', { id: `${id}-edge`, x: '-2%', y: '-2%', width: '104%', height: '104%' }, defs);
+  el('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.6', numOctaves: 1, seed: 7, result: 'n' }, flt);
+  el('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: 0.45, xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' }, flt);
+  el('feGaussianBlur', { in: 'd', stdDeviation: 0.12 }, flt);
+  const stripes = el('pattern', { id: `${id}-stripes`, width: 4, height: 2.2, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-12)' }, defs);
+  el('rect', { width: 4, height: 2.2, fill: PAPER }, stripes);
+  el('rect', { width: 4, height: 1.0, fill: INK }, stripes);
+  return { defs, filter: `url(#${id}-edge)`, stripes: `url(#${id}-stripes)` };
+}
+
+                                                                             
+
+/**
+ * Animation loop calling draw(t, dt) with t and dt in seconds.
+ *  ?t=1.25  freeze at a time (check a pose)
+ *  ?debug   no rAF; exposes window.__step(seconds) to advance in exact 1/60 s steps —
+ *           for headless checks and frame capture (background tabs throttle rAF)
+ */
+function run(draw                                 )             {
+  const q = new URLSearchParams(location.search);
+  if (q.has('debug')) {
+    let t = 0;
+    draw(t, 1 / 60);
+    window.__step = (s = 1) => { for (let i = 0, n = Math.round(s * 60); i < n; i++) draw((t += 1 / 60), 1 / 60); return t; };
+    return () => {};
+  }
+  const frozen = q.has('t') ? Number(q.get('t')) : null;
+  const still = frozen !== null || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0 = performance.now();
+  let id = 0, prev = 0;
+  const tick = (now        ) => {
+    const t = frozen ?? (now - t0) / 1000;
+    draw(t, Math.min(0.05, t - prev)); prev = t;
+    if (!still) id = requestAnimationFrame(tick);
+  };
+  id = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(id);
+}
+
+// motion.ts — the small physics that make things feel alive without looking procedural.
+
+const clamp = (x        , a        , b        )         => Math.max(a, Math.min(b, x));
+const lerp = (a        , b        , t        )         => a + (b - a) * t;
+const smooth = (e0        , e1        , x        )         => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+const ease = (t        )         => smooth(0, 1, t);
+const minJerk = (s        )         => s * s * s * (10 - 15 * s + 6 * s * s);
+const rnd = (a        , b        )         => a + Math.random() * (b - a);
+
+/** Seeded random for static drawing, so a scene looks the same on every load. */
+function seeded(seed = 11)                                     {
+  let s = seed;
+  return (a = 0, b = 1) => { s = (s * 16807) % 2147483647; return a + ((s - 1) / 2147483646) * (b - a); };
+}
+
+/** Layered sines: organic drift for idle motion that doesn't read as a loop. */
+const wobble = (t        , k = 1)         => Math.sin(t * 1.3 * k) * 0.6 + Math.sin(t * 2.7 * k + 1.7) * 0.3 + Math.sin(t * 5.1 * k + 4.1) * 0.1;
+
+                                                                                                                 
+
+/**
+ * Damped spring toward a moving target. Use for anything attached to a moving body:
+ * sleeves, bags, ears, a parasol's tilt, arms swinging opposite the legs.
+ */
+function spring(stiffness = 40, damping = 6, x = 0)         {
+  return {
+    x, v: 0,
+    step(target, dt) { this.v += (stiffness * (target - this.x) - damping * this.v) * dt; this.x += this.v * dt; return this.x; },
+    kick(v) { this.v += v; },
+  };
+}
+
+                                                                                                                  
+
+/**
+ * Pendulum (angle in radians) for hanging things: lanterns, curtains, chimes, signs, a briefcase.
+ * `force` is this frame's push — wind, the carrier's acceleration, a click.
+ */
+function pendulum(stiffness = 10, damping = 1.1, a = 0)           {
+  return {
+    a, v: 0,
+    step(force, dt) { this.v += (-this.a * stiffness + force - this.v * damping) * dt; this.a += this.v * dt; return this.a; },
+    kick(v) { this.v += v; },
+  };
+}
+
+                                                                
+
+/** Wind from pointer movement plus a slow breeze; `value` ≈ -2.4…2.4. A quick sideways swipe gusts it. */
+function pointerWind(target             , base = 0.3)       {
+  let aim = base, lastX                = null, lastT = 0;
+  const w       = {
+    value: base,
+    step(t) {
+      aim = lerp(aim, base + 0.25 * Math.sin(t * 0.21) + 0.15 * Math.sin(t * 0.67), 0.012);
+      w.value = lerp(w.value, aim, 0.05);
+      return w.value;
+    },
+  };
+  target.addEventListener('pointermove', (e) => {
+    const { clientX } = e                ;
+    const now = performance.now();
+    if (lastX !== null) aim = clamp(aim + ((clientX - lastX) / Math.max(8, now - lastT)) * 0.8, -2.4, 2.4);
+    lastX = clientX; lastT = now;
+  });
+  return w;
+}
+
+                                                                     
+
+/** A timed sequence of named poses for an interaction (sleep → sit → stretch …). Returns null when finished. */
+function sequence(steps                                        )                                     {
+  const total = steps.reduce((a, s) => a + s[1], 0);
+  return (t) => {
+    if (t < 0 || t >= total) return null;
+    let acc = 0, prev = steps[0][0];
+    for (const [name, d] of steps) { if (t < acc + d) return { from: prev, to: name, u: (t - acc) / d }; acc += d; prev = name; }
+    return null;
+  };
+}
+
+// live-rooms.js: the rooms of the scrolling story, drawn flat and filled in our own style and
+// moved live. It is appended after live-lib.js in one module script, so el, f, run, spring,
+// pendulum, wobble, ease and seeded are in scope.
+//
+// Every element with data-bg="<room>" gets that room drawn into it. Where the element sits
+// inside a .stage, only the room the stage is showing is moved, so eight rooms cost one.
+// A room is 600 by 320 with the floor at y = 270. People are drawn feet on y = 0 and placed
+// with a transform, with the shapes and colours of people-kit.js. Each piece is a function that
+// draws itself and may return a function called every frame with (t, dt, wind).
+//
+// To change a room, edit its list in ROOMS. To change how something looks, edit its piece.
+
+const LW = 600, LH = 320, FLOOR = 270, SC = 0.85, FAR = 1500;
+const K = { ink: '#070D45', navy: '#000F5D', couch: '#34449C', seat: '#4152B0', base: '#2B3A8A', blue: '#8794D6', fold: '#6F7CC4', wood: '#CDB48A', woodD: '#A88F66',
+  shelf: '#3B2F22', gold: '#F6D98A', leaf: '#FFF1C7', white: '#FFFFFF', line: '#D9DDE8', skin: '#E8B793', skinS: '#D39C77', hair: '#5B3A29', pants: '#0B1445', green: '#5E7F73', greenD: '#3F5F54' };
+const BOOKS = ['#F6D98A', '#8794D6', '#B3261E', '#5E7F73', '#E3E6EF', '#FDB913', '#CDB48A', '#6F7CC4'];
+const LAW = ['#7A2E22', '#1B2A7A', '#CDB48A', '#3F5F54', '#7A2E22', '#000F5D'];
+
+const fill = (p, colour, d, extra = {}) => { const n = el('path', Object.assign({ fill: colour }, extra), p); if (d) n.setAttribute('d', d); return n; };
+const line = (p, colour, w, d) => { const n = el('path', { fill: 'none', stroke: colour, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, p); if (d) n.setAttribute('d', d); return n; };
+const rect = (p, x, y, w, h, colour, rx = 0, extra = {}) => el('rect', Object.assign({ x, y, width: w, height: h, rx, fill: colour }, extra), p);
+const circ = (p, cx, cy, r, colour, extra = {}) => el('circle', Object.assign({ cx, cy, r, fill: colour }, extra), p);
+const oval = (p, cx, cy, rx, ry, colour, extra = {}) => el('ellipse', Object.assign({ cx, cy, rx, ry, fill: colour }, extra), p);
+
+// ---- the frame of a room: walls, floor, and three layers (things, light under people, light over) ----
+function frame(host, id, label, o) {
+  const svg = el('svg', { viewBox: `0 0 ${LW} ${LH}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid slice', focusable: 'false', role: 'img', 'aria-label': label });
+  host.appendChild(svg);
+  const defs = el('defs', {}, svg);
+  const grad = (name, kind, stops, attrs = {}) => { const g = el(kind, Object.assign({ id: id + '-' + name }, attrs), defs); stops.forEach(([at, c, a]) => el('stop', { offset: at, 'stop-color': c, 'stop-opacity': a }, g)); return `url(#${id}-${name})`; };
+  const R = { svg, defs, id, night: !!o.night, grad, ups: [], people: 0, anchors: {} };
+  // the wall's colour at a given height, so a page can continue the wall above the picture without a seam
+  R.wallAt = (y) => {
+    const t = clamp(y / FLOOR, 0, 1), c = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), a = c(o.wall[0]), b = c(o.wall[1]);
+    return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+  };
+  R.warm = grad('warm', 'radialGradient', [[0, '#FFD76A', 0.75], [0.55, '#FFD76A', 0.22], [1, '#FFD76A', 0]]);
+  R.cool = grad('cool', 'radialGradient', [[0, '#AFC0FF', 0.55], [1, '#AFC0FF', 0]]);
+  R.screen = grad('screen', 'radialGradient', [[0, '#FFF1C7', 0.8], [0.5, '#FFF1C7', 0.25], [1, '#FFF1C7', 0]]);
+  R.sun = grad('sun', 'linearGradient', [[0, '#FFE39A', 0.5], [1, '#FFE39A', 0.08]], { x1: 0, y1: 0, x2: 0, y2: 1 });
+  // Wall and floor run far past the 600 by 320 picture on every side, so a page that shows the
+  // room smaller or off to one side (talk.js does, to keep people clear of the panel) never shows an edge.
+  rect(svg, -FAR, -FAR, LW + 2 * FAR, FAR + FLOOR, grad('wall', 'linearGradient', [[0, o.wall[0], 1], [1, o.wall[1], 1]], { gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 0, y2: FLOOR }));
+  rect(svg, -FAR, FLOOR, LW + 2 * FAR, FAR, o.floor);
+  rect(svg, -FAR, FLOOR - 5, LW + 2 * FAR, 5, o.skirt);
+  R.things = el('g', {}, svg);
+  R.under = el('g', { style: `mix-blend-mode:${o.night ? 'screen' : 'normal'};pointer-events:none` }, svg);
+  R.folk = el('g', {}, svg);
+  R.over = el('g', { style: `mix-blend-mode:${o.night ? 'screen' : 'normal'};pointer-events:none` }, svg);
+  return R;
+}
+const shadow = (R, cx, rx) => { if (!R.night) oval(R.things, cx, FLOOR + 3, rx, 5, K.navy, { opacity: 0.1 }); };
+
+// ---- pieces of a room ----
+function windowPiece(R, x, y, w, h) {
+  const g = R.things, pw = (w - 18) / 2, ph = (h - 17) / 2;
+  rect(g, x, y, w, h, K.white, 5);
+  const clip = el('clipPath', { id: R.id + '-pane' + x }, R.defs);
+  const panes = [[x + 6, y + 6], [x + 12 + pw, y + 6], [x + 6, y + 11 + ph], [x + 12 + pw, y + 11 + ph]];
+  panes.forEach(([px, py]) => { rect(clip, px, py, pw, ph, '#000', 2); rect(g, px, py, pw, ph, R.night ? '#0B1445' : '#CFE4F7', 2); });
+  const sky = el('g', { 'clip-path': `url(#${R.id}-pane${x})` }, g);
+  rect(g, x - 8, y + h, w + 16, 7, K.white, 3);
+  if (R.night) {
+    fill(sky, K.leaf, `M${x + w - 28} ${y + 16} q-12 8 -6 22 q12 2 18 -8 q-10 0 -12 -14Z`);
+    const stars = Array.from({ length: 7 }, (_, i) => circ(sky, x + 14 + ((i * 37) % (w - 28)), y + 14 + ((i * 53) % (h - 28)), 1.4, K.white));
+    circ(R.under, x + w - 30, y + 30, 78, R.cool, { opacity: 0.5 });
+    oval(R.under, x + w / 2 + 40, FLOOR - 8, 70, 10, R.cool, { opacity: 0.3 });
+    return (t) => stars.forEach((s, i) => s.setAttribute('opacity', f(0.5 + 0.5 * Math.sin(t * (0.9 + i * 0.23) + i * 2.1))));
+  }
+  const clouds = [0, 1].map((i) => { const c = el('g', {}, sky); oval(c, 0, 0, 20, 7, K.white); oval(c, 14, -5, 13, 7, K.white); oval(c, -12, -3, 10, 5, K.white); return c; });
+  // daylight: a shaft from the window to the floor, a bright patch where it lands, dust in the shaft
+  // (drawn with the things, so furniture placed after the window stands in front of the light)
+  fill(g, R.sun, `M${x + 4} ${y + h + 7} L${x + w - 4} ${y + h + 7} L${x + w + 120} ${FLOOR} L${x + 96} ${FLOOR}Z`, { opacity: 0.7 });
+  fill(g, '#FFE39A', `M${x + 96} ${FLOOR} L${x + w + 120} ${FLOOR} L${x + w + 150} ${FLOOR + 30} L${x + 110} ${FLOOR + 30}Z`, { opacity: 0.4 });
+  const motes = Array.from({ length: 7 }, () => circ(R.under, 0, 0, 1.3, K.white));
+  return (t) => {
+    clouds.forEach((c, i) => c.setAttribute('transform', `translate(${f(x - 30 + ((t * (4 + i * 2) + i * 70) % (w + 60)))} ${y + 22 + i * 34})`));
+    motes.forEach((m, i) => {
+      const u = ((t * 0.035 + i / 7) % 1), px = x + 40 + u * 120 + Math.sin(t * 0.6 + i) * 8, py = y + h + 4 + u * (FLOOR - y - h - 12) + Math.cos(t * 0.5 + i * 2) * 5;
+      m.setAttribute('cx', f(px)); m.setAttribute('cy', f(py)); m.setAttribute('opacity', f(0.75 * Math.sin(u * Math.PI)));
+    });
+  };
+}
+function curtains(R, x, y, w, h) {
+  const g = R.things, colour = R.night ? K.blue : '#A9B4E6', dark = R.night ? K.fold : '#8794D6';
+  rect(g, x - 26, y - 12, w + 52, 5, K.wood, 2.5);
+  const parts = [0, 1].map((i) => ({ c: fill(g, colour), s: line(g, dark, 1.5), p: pendulum(9 - i * 2, 1.4 - i * 0.2), x0: i ? x + w - 18 : x - 22, x1: i ? x + w + 22 : x + 18 }));
+  return (t, dt, wind) => parts.forEach((q, i) => {
+    const a = q.p.step(wind * (0.5 + i * 0.2), dt) * 14, top = y - 9, bot = y + h + 20, m = (q.x0 + q.x1) / 2, mid = (top + bot) / 2;
+    q.c.setAttribute('d', `M${q.x0} ${top} L${q.x1} ${top} Q${f(q.x1 + a * 0.5)} ${mid} ${f(q.x1 + a)} ${bot - 2} Q${f(m + a)} ${bot - 9} ${f(q.x0 + a)} ${bot} Q${f(q.x0 + a * 0.5)} ${mid} ${q.x0} ${top}Z`);
+    q.s.setAttribute('d', `M${m - 7} ${top + 5} Q${f(m - 7 + a * 0.5)} ${mid} ${f(m - 7 + a)} ${bot - 8} M${m + 7} ${top + 5} Q${f(m + 7 + a * 0.5)} ${mid} ${f(m + 7 + a)} ${bot - 7}`);
+  });
+}
+function picture(R, x, y) {
+  const g = R.things;
+  rect(g, x, y, 62, 46, K.wood, 3); rect(g, x + 5, y + 5, 52, 36, R.night ? '#2B3A8A' : '#CFE4F7', 1);
+  fill(g, K.blue, `M${x + 5} ${y + 41} l17 -23 l12 12 l10 -14 l13 25Z`); circ(g, x + 48, y + 14, 4, K.gold);
+}
+function shelf(R, x, y, w, h, colours = BOOKS, seed = 9) {
+  const g = R.things, pick = seeded(seed), rows = Math.round((h - 12) / 50);
+  shadow(R, x + w / 2, w / 2 + 6);
+  rect(g, x, y, w, h, K.woodD, 4); rect(g, x + 6, y + 6, w - 12, h - 12, K.shelf, 2);
+  for (let r = 0; r < rows; r++) {
+    const bot = y + 50 + r * ((h - 12) / rows);
+    let bx = x + 9;
+    while (bx < x + w - 16) { const bw = pick(5, 10), bh = pick(24, 40); rect(g, f(bx), f(bot - bh), f(bw), f(bh), colours[Math.floor(pick(0, colours.length))], 1); bx += bw + 1.2; }
+    rect(g, x + 6, bot, w - 12, 5, K.woodD);
+  }
+}
+function lamp(R, x, on) {
+  const g = R.things;
+  shadow(R, x, 20);
+  rect(g, x - 1.5, 122, 3, FLOOR - 122, K.wood); oval(g, x, FLOOR, 15, 4, K.wood);
+  fill(g, on ? K.gold : '#EADFB9', `M${x - 18} 124 L${x + 18} 124 L${x + 10} 94 L${x - 10} 94Z`);
+  if (!on) return null;
+  const a = circ(R.under, x, 126, 120, R.warm, { opacity: R.night ? 0.6 : 0.5 });
+  oval(R.under, x, FLOOR + 6, 92, 12, R.warm, { opacity: R.night ? 0.45 : 0.35 });
+  return (t) => a.setAttribute('opacity', f((R.night ? 0.6 : 0.5) + 0.03 * Math.sin(t * 2.3)));
+}
+function sideTable(R, x) {
+  const g = R.things;
+  shadow(R, x, 16);
+  rect(g, x - 20, 212, 40, 5, K.wood, 2.5); rect(g, x - 1.5, 217, 3, 53, K.wood); oval(g, x, FLOOR, 12, 3.2, K.wood);
+  const mug = R.night ? K.white : K.blue;
+  rect(g, x - 7, 199, 13, 13, mug, 2); line(g, mug, 2, `M${x + 6} 202 q6 3 0 7`);
+  const steam = [line(g, R.night ? K.white : '#B9C2DE', 1.6), line(g, R.night ? K.white : '#B9C2DE', 1.6)];
+  return (t) => steam.forEach((s, i) => {
+    const k = wobble(t * 0.8 + i * 3) * 2.4, sx = x - 4 + i * 7;
+    s.setAttribute('d', `M${sx} 195 Q${f(sx + k)} 188 ${sx} 181 Q${f(sx - k)} 175 ${f(sx + k * 0.4)} 169`);
+    s.setAttribute('opacity', f(0.34 + 0.22 * Math.sin(t * 0.7 + i)));
+  });
+}
+function rug(R, cx) {
+  oval(R.things, cx, 294, 204, 15, '#2B3A8A');
+  oval(R.things, cx, 294, 184, 10.5, 'none', { stroke: K.blue, 'stroke-width': 2 });
+}
+function couch(R, cx) {
+  const g = R.things, x = cx - 120;
+  shadow(R, cx, 140);
+  rect(g, x, 140, 240, 84, K.couch, 18); rect(g, cx - 1.5, 150, 3, 48, K.base, 1.5);
+  rect(g, x - 22, 176, 32, 80, K.couch, 14); rect(g, x + 230, 176, 32, 80, K.couch, 14);
+  rect(g, x + 6, 194, 228, 46, K.seat, 11); rect(g, x - 10, 236, 260, 20, K.base, 6);
+  rect(g, x + 4, 256, 8, 14, K.woodD, 2); rect(g, x + 228, 256, 8, 14, K.woodD, 2);
+  oval(g, cx + 74, 184, 24, 17, K.gold, { transform: `rotate(-12 ${cx + 74} 184)` });
+}
+function plant(R, x, s = 1) {
+  const g = R.things;
+  shadow(R, x, 18 * s);
+  const leaves = el('g', {}, g), p = pendulum(8, 1.2), n = 7;
+  const blades = Array.from({ length: n }, (_, i) => fill(leaves, i % 2 ? K.green : K.greenD));
+  fill(g, '#C9785A', `M${x - 15 * s} ${FLOOR - 30 * s} L${x + 15 * s} ${FLOOR - 30 * s} L${x + 11 * s} ${FLOOR} L${x - 11 * s} ${FLOOR}Z`);
+  rect(g, x - 17 * s, FLOOR - 34 * s, 34 * s, 6 * s, '#B5674B', 2);
+  return (t, dt, wind) => {
+    const a = p.step(wind * 0.5 + Math.sin(t * 0.8) * 0.15, dt);
+    blades.forEach((b, i) => {
+      const lean = (i - (n - 1) / 2) * 0.34 + a * (0.5 + 0.12 * i), len = (52 + (i % 3) * 14) * s, bx = x, by = FLOOR - 32 * s;
+      const tx = bx + Math.sin(lean) * len, ty = by - Math.cos(lean) * len, nx = Math.cos(lean) * 7 * s, ny = Math.sin(lean) * 7 * s;
+      b.setAttribute('d', `M${f(bx)} ${f(by)} Q${f((bx + tx) / 2 + nx)} ${f((by + ty) / 2 + ny)} ${f(tx)} ${f(ty)} Q${f((bx + tx) / 2 - nx)} ${f((by + ty) / 2 - ny)} ${f(bx)} ${f(by)}Z`);
+    });
+  };
+}
+function bulb(R, x, y) {
+  const g = el('g', {}, R.folk), halo = circ(g, x, y, 22, K.gold, { opacity: 0.4 });
+  circ(g, x, y, 11, '#FDB913'); rect(g, x - 5, y + 9, 10, 7, K.woodD, 2);
+  const rays = line(g, '#FDB913', 2.2);
+  return (t) => {
+    const k = 0.5 + 0.5 * Math.sin(t * 2.4);
+    halo.setAttribute('r', f(18 + k * 8)); halo.setAttribute('opacity', f(0.25 + k * 0.25));
+    rays.setAttribute('d', [0, 1, 2, 3, 4].map((i) => { const a = -Math.PI + (i * Math.PI) / 4, r0 = 17 + k * 2, r1 = 23 + k * 4; return `M${f(x + Math.cos(a) * r0)} ${f(y + Math.sin(a) * r0)} L${f(x + Math.cos(a) * r1)} ${f(y + Math.sin(a) * r1)}`; }).join(' '));
+  };
+}
+function sign(R, x, y, w, text) {
+  rect(R.things, x, y, w, 30, K.navy, 5);
+  const t = el('text', { x: x + w / 2, y: y + 20, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, 'letter-spacing': 1.2, fill: K.white, 'font-family': '"Public Sans",system-ui,sans-serif' }, R.things);
+  t.textContent = text;
+}
+function counter(R, x, w, g = R.things) {
+  shadow(R, x + w / 2, w / 2 + 8);
+  rect(g, x, 184, w, 86, K.wood, 4); rect(g, x - 6, 176, w + 12, 10, K.woodD, 4);
+  for (let i = 0; i < Math.floor(w / 46); i++) rect(g, x + 10 + i * 46, 198, 36, 60, '#DCC69E', 3);
+  rect(g, x + w - 40, 160, 22, 16, K.white, 2); rect(g, x + w - 37, 164, 16, 2, K.line); rect(g, x + w - 37, 169, 12, 2, K.line);
+}
+function clock(R, x, y, r) {
+  const g = R.things;
+  circ(g, x, y, r + 3, K.navy); circ(g, x, y, r, K.white);
+  for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; rect(g, f(x + Math.cos(a) * (r - 4) - 0.8), f(y + Math.sin(a) * (r - 4) - 0.8), 1.6, 1.6, K.navy); }
+  const hands = [line(g, K.navy, 2.4), line(g, K.navy, 1.8), line(g, '#B3261E', 1)];
+  return () => {
+    const d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
+    [[h / 12, r * 0.5], [m / 60, r * 0.74], [s / 60, r * 0.82]].forEach(([u, len], i) => { const a = u * 2 * Math.PI - Math.PI / 2; hands[i].setAttribute('d', `M${x} ${y} L${f(x + Math.cos(a) * len)} ${f(y + Math.sin(a) * len)}`); });
+  };
+}
+function pendant(R, x, len) {
+  const g = el('g', {}, R.things), p = pendulum(6, 0.8);
+  rect(g, x - 0.75, -FAR, 1.5, len + FAR, K.woodD); fill(g, K.gold, `M${x - 16} ${len + 14} L${x + 16} ${len + 14} L${x + 8} ${len} L${x - 8} ${len}Z`);
+  const a = oval(R.under, x, len + 40, 60, 50, R.warm, { opacity: 0.4 });
+  return (t, dt, wind) => { const ang = p.step(wind * 0.25, dt) * 5; g.setAttribute('transform', `rotate(${f(ang)} ${x} 0)`); a.setAttribute('cx', f(x - ang * 1.6)); };
+}
+function desk(R, x, w, g = R.things) {
+  shadow(R, x + w / 2, w / 2 + 6);
+  rect(g, x - 6, 200, w + 12, 9, K.woodD, 3); rect(g, x + 4, 209, 7, 61, K.wood, 2); rect(g, x + w - 11, 209, 7, 61, K.wood, 2);
+  rect(g, x + 12, 209, w - 24, 26, '#DCC69E', 2);
+  [0, 1, 2].forEach((i) => rect(g, x + 14 + i * 2, 191 - i * 7, 40 - i * 4, 7, LAW[i], 1.5));
+  rect(g, x + w - 46, 172, 2.5, 28, K.navy); fill(g, K.navy, `M${x + w - 60} 176 L${x + w - 34} 176 L${x + w - 40} 164 L${x + w - 54} 164Z`); oval(g, x + w - 45, 200, 9, 2.5, K.navy);
+  oval(R.under, x + w - 46, 198, 34, 8, R.warm, { opacity: 0.5 });
+}
+function tallWindow(R, x) {
+  const g = R.things;
+  rect(g, x - 3, 27, 62, 156, K.wood, 31); rect(g, x, 30, 56, 150, K.white, 28); rect(g, x + 6, 36, 44, 138, '#CFE4F7', 22); rect(g, x + 26.5, 36, 3, 138, K.white); rect(g, x + 6, 100, 44, 3, K.white);
+  const lean = x < LW / 2 ? 70 : -70;
+  fill(R.under, R.sun, `M${x + 6} 174 L${x + 50} 174 L${x + 50 + lean + 30} ${FLOOR} L${x + 6 + lean - 30} ${FLOOR}Z`, { opacity: 0.5 });
+  const motes = Array.from({ length: 5 }, () => circ(R.under, 0, 0, 1.3, K.white));
+  return (t) => motes.forEach((m, i) => {
+    const u = ((t * 0.03 + i / 5) % 1);
+    m.setAttribute('cx', f(x + 28 + u * lean + Math.sin(t * 0.6 + i) * 9)); m.setAttribute('cy', f(178 + u * (FLOOR - 190)));
+    m.setAttribute('opacity', f(0.7 * Math.sin(u * Math.PI)));
+  });
+}
+function scales(R, x, y) {
+  const g = el('g', {}, R.things), p = pendulum(5, 0.5);
+  rect(R.things, x - 1.5, y - 2, 3, 46, K.woodD); rect(R.things, x - 12, y + 42, 24, 5, K.woodD, 2);
+  const beam = line(g, K.woodD, 3), pans = [el('g', {}, g), el('g', {}, g)];
+  pans.forEach((q) => { line(q, K.woodD, 1.2, 'M0 0 L-9 20 M0 0 L9 20'); fill(q, K.gold, 'M-11 20 Q0 29 11 20Z'); });
+  return (t, dt) => {
+    const a = p.step(Math.sin(t * 0.5) * 0.9, dt) * 0.35;
+    const dx = Math.cos(a) * 30, dy = Math.sin(a) * 30;
+    beam.setAttribute('d', `M${f(x - dx)} ${f(y - dy)} L${f(x + dx)} ${f(y + dy)}`);
+    pans[0].setAttribute('transform', `translate(${f(x - dx)} ${f(y - dy)})`); pans[1].setAttribute('transform', `translate(${f(x + dx)} ${f(y + dy)})`);
+  };
+}
+function bench(R, x, w) {
+  const g = R.folk;
+  rect(g, x - 10, 186, w + 20, 10, K.woodD, 3); rect(g, x, 196, w, 74, K.wood, 3);
+  rect(g, x + 14, 208, w - 28, 50, '#DCC69E', 3); circ(g, x + w / 2, 233, 13, K.woodD); circ(g, x + w / 2, 233, 8, K.gold);
+  rect(g, x + w / 2 - 20, 176, 40, 10, K.white, 1.5);
+}
+function wainscot(R) {
+  rect(R.things, -FAR, 190, LW + 2 * FAR, 75, '#EADCBD');
+  for (let i = -22; i < 32; i++) rect(R.things, 10 + i * 66, 200, 54, 56, '#E1D0AC', 3);
+  rect(R.things, -FAR, 186, LW + 2 * FAR, 5, K.woodD);
+}
+
+// ---- a person: the head and face of people-kit.js, moved live ----
+function face(g, mood) {
+  const eyes = [oval(g, -8, -192, 2.4, 2.4, K.ink), oval(g, 8, -192, 2.4, 2.4, K.ink)];
+  if (mood < 0) { const t = mood <= -2 ? 2.5 : 1.2; line(g, K.ink, 2.2, `M-13,${f(-202 + t * 0.35)} L-4,${f(-204 - t)} M4,${f(-204 - t)} L13,${f(-202 + t * 0.35)}`); }
+  else line(g, K.ink, 2, 'M-13,-204 Q-8,-207 -4,-205 M4,-205 Q8,-207 13,-204');
+  if (mood >= 1) { circ(g, -13, -186, 3.5, '#E79A84', { opacity: 0.45 }); circ(g, 13, -186, 3.5, '#E79A84', { opacity: 0.45 }); }
+  const mouth = mood >= 2 ? fill(g, K.ink) : line(g, K.ink, 2);
+  const shape = (up) => mood <= -2 ? `M-6,${f(-180 + up * 0.5)} Q0,${f(-185 + up * 1.5)} 6,${f(-180 + up * 0.5)}`
+    : mood < 0 ? `M-6,${f(-181 + up * 0.5)} Q0,${f(-184 + up * 1.5)} 6,${f(-181 + up * 0.5)}`
+    : mood < 1 ? 'M-6,-183 Q0,-180 6,-183' : mood < 2 ? 'M-8,-184 Q0,-176 8,-184' : 'M-8,-185 Q0,-173 8,-185 Z';
+  return { eyes, mouth, shape };
+}
+// Sarah, seated. o: x, mood (-2 to 2), prop ('phone' or 'paper'), gesture ('look', 'nod', 'sigh', 'glad'), sweat.
+function sarah(R, o) {
+  R.people += 1;
+  R.anchors.sarah = [o.x, FLOOR - 196 * SC, FLOOR - 226 * SC];
+  const fig = el('g', { transform: `translate(${o.x} ${FLOOR}) scale(${SC})`, style: 'cursor:pointer' }, R.folk);
+  rect(fig, -19, -84, 15, 82, K.pants, 6); rect(fig, 4, -84, 15, 82, K.pants, 6);
+  oval(fig, -12, -3, 11, 5, K.ink); oval(fig, 12, -3, 11, 5, K.ink);
+  const upper = el('g', {}, fig);
+  const hairBack = fill(upper, K.hair, 'M-24,-200 Q-30,-232 0,-228 Q30,-232 24,-200 L28,-160 Q16,-162 16,-176 L-16,-176 Q-16,-162 -28,-160 Z');
+  rect(upper, -6, -178, 12, 22, K.skinS);
+  fill(upper, K.blue, 'M-30,-162 Q0,-172 30,-162 L33,-92 Q0,-86 -33,-92 Z');
+  rect(fig, -24, -100, 48, 26, K.pants, 12);
+  const headG = el('g', {}, upper);
+  circ(headG, 0, -196, 22, K.skin);
+  fill(headG, K.hair, 'M-23,-198 Q-22,-224 2,-222 Q22,-221 23,-200 Q12,-214 -2,-212 Q-14,-210 -23,-198Z');
+  const fc = face(headG, o.mood);
+  const drip = o.sweat ? fill(headG, '#9CC3D5', 'M18,-207 Q22.5,-199 18,-195.5 Q13.5,-199 18,-207Z') : null;
+  const arms = [line(upper, K.blue, 11), line(upper, K.blue, 11)];
+  const prop = el('g', {}, upper);
+  const phone = o.prop === 'phone';
+  let screen = null;
+  if (phone) { rect(prop, -11, -17, 22, 34, K.ink, 3.5); screen = rect(prop, -8, -13, 16, 25, K.leaf, 1.5); }
+  else { rect(prop, -21, -27, 42, 52, K.white, 4, { stroke: K.line, 'stroke-width': 1.5 }); for (let i = 0; i < 5; i++) rect(prop, -14, -18 + i * 8, i === 4 ? 16 : 28, 3, i < (o.lines ?? 3) ? K.blue : K.line, 1.5); }
+  const hands = [circ(upper, 0, 0, 6, K.skin), circ(upper, 0, 0, 6, K.skin)];
+  const glow = phone ? circ(R.over, 0, 0, 62, R.screen) : null;
+  const nod = spring(26, 7, 5), hairLag = spring(18, 5, 0), drop = spring(30, 8, 0);
+  const g = o.gesture || 'look', every = g === 'nod' ? 5 : 7;
+  let actT = -1, next = 3 + (o.x % 3);
+  fig.addEventListener('pointerdown', () => { if (actT < 0) actT = 0; });
+  return (t, dt) => {
+    if (actT < 0 && t > next) actT = 0;
+    let up = 0;
+    if (actT >= 0) { actT += dt; up = actT < 0.5 ? ease(actT / 0.5) : actT < 2.4 ? 1 : 1 - ease((actT - 2.4) / 0.6); if (actT > 3) { actT = -1; next = t + every; } }
+    const breath = Math.sin(t * 1.4) * 1.1;
+    let tiltTo = 5 + wobble(t * 0.5) * 1.2, dropTo = 0, body = 0, headY = 3, eyeY = 0, lean = 0;
+    if (g === 'look') { tiltTo -= up * 9; dropTo = up * 16; headY -= up * 5; eyeY = -up * 3.5; }
+    else if (g === 'nod') { tiltTo += up * Math.sin(actT * 11) * 7; headY -= 2; eyeY = -1.5; }
+    else if (g === 'sigh') { tiltTo += up * 9; body = up * 3.5; dropTo = up * 7; headY += up * 2; eyeY = up * 1.2; }
+    else { lean = Math.sin(t * 0.9) * 1.6; tiltTo = 1 + Math.sin(t * 0.9 + 0.6) * 3 - up * 6; headY -= 2 + up * 3; eyeY = -1.5 - up * 2; dropTo = up * 8; }
+    upper.setAttribute('transform', `rotate(${f(lean)} 0 -92) translate(0 ${f(breath + body - (g === 'look' ? up * 1.5 : 0))})`);
+    const tilt = nod.step(tiltTo, dt);
+    headG.setAttribute('transform', `rotate(${f(tilt)} 0 -176) translate(0 ${f(headY)})`);
+    hairBack.setAttribute('transform', `rotate(${f(hairLag.step(tilt * 0.6, dt))} 0 -200) translate(0 ${f(headY * 0.4)})`);
+    const blink = (t % 4.6) < 0.13 ? 0.12 : 1, lid = phone && g !== 'glad' ? 1 - 0.3 * (1 - up) : 1;
+    fc.eyes.forEach((e) => { e.setAttribute('cy', f(-192 + eyeY)); e.setAttribute('ry', f(2.4 * blink * lid)); });
+    fc.mouth.setAttribute('d', fc.shape(up));
+    if (drip) drip.setAttribute('transform', `translate(0 ${f(((t * 5) % 9))})`), drip.setAttribute('opacity', f(1 - ((t * 5) % 9) / 9));
+    const d = drop.step(dropTo, dt), busy = phone ? (g === 'sigh' ? 1.5 : 1) : 0.25;
+    const tap = (1 - up) * Math.sin(t * 7 * busy) * (phone ? 0.9 : 0.4), py = (phone ? -138 : -146) + d, half = phone ? 12 : 21;
+    prop.setAttribute('transform', `translate(0 ${f(py)}) rotate(${f((1 - up) * Math.sin(t * 1.1) * 1.5)})`);
+    const hy = py + (phone ? 12 : 10), hL = [-half, hy + tap], hR = [half, hy - tap];
+    arms[0].setAttribute('d', `M-27,-154 Q${f(-40 - up * 3)},${f(-112 + d * 0.5)} ${f(hL[0])},${f(hL[1])}`);
+    arms[1].setAttribute('d', `M27,-154 Q${f(40 + up * 3)},${f(-112 + d * 0.5)} ${f(hR[0])},${f(hR[1])}`);
+    hands[0].setAttribute('cx', f(hL[0])); hands[0].setAttribute('cy', f(hL[1])); hands[1].setAttribute('cx', f(hR[0])); hands[1].setAttribute('cy', f(hR[1]));
+    if (glow) {
+      screen.setAttribute('opacity', f(0.85 + 0.15 * Math.sin(t * 3.1)));
+      glow.setAttribute('cx', o.x); glow.setAttribute('cy', f(FLOOR + SC * (py - 16 + breath)));
+      glow.setAttribute('opacity', f((0.82 + 0.1 * Math.sin(t * 3.1) + 0.05 * Math.sin(t * 7.7)) * (1 - up * 0.35) * (R.night ? 1 : 0.45)));
+    }
+  };
+}
+// A standing person. o: x, look (skin, skinS, hair, hs 'long' | 'short' | 'bun', top, top2, pants, glasses), mood,
+// gesture ('ask' one hand raised, 'explain' both hands moving, 'sorry' a shrug, 'still' arms down).
+const SARAH = { hs: 'long', skin: K.skin, skinS: K.skinS, hair: K.hair, top: K.blue, pants: K.pants };
+const CLERK = { hs: 'bun', skin: '#A26A48', skinS: '#8B583A', hair: '#2A2321', top: K.green, top2: K.white, pants: K.navy };
+const LAWYER = { hs: 'short', skin: '#C99470', skinS: '#B07E5D', hair: '#3B2A20', top: K.navy, top2: K.white, pants: '#1B2A7A', glasses: true };
+function person(R, o) {
+  R.people += 1;
+  R.anchors[o.name || 'person'] = [o.x, FLOOR - 196 * SC, FLOOR - (o.look.hs === 'bun' ? 240 : 226) * SC];
+  const L = o.look, fig = el('g', { transform: `translate(${o.x} ${FLOOR}) scale(${SC})`, style: 'cursor:pointer' }, R.folk);
+  rect(fig, -17, -92, 14, 88, L.pants, 6); rect(fig, 3, -92, 14, 88, L.pants, 6);
+  oval(fig, -12, -4, 10, 5, K.ink); oval(fig, 12, -4, 10, 5, K.ink);
+  const upper = el('g', {}, fig);
+  const hairBack = L.hs === 'long' ? fill(upper, L.hair, 'M-24,-200 Q-30,-232 0,-228 Q30,-232 24,-200 L28,-160 Q16,-162 16,-176 L-16,-176 Q-16,-162 -28,-160 Z') : null;
+  rect(upper, -6, -178, 12, 22, L.skinS);
+  fill(upper, L.top, 'M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z');
+  if (L.top2) fill(upper, L.top2, 'M-7,-165 L7,-165 L5,-90 L-5,-90Z');
+  const headG = el('g', {}, upper);
+  if (L.hs === 'bun') circ(headG, 0, -228, 9, L.hair);
+  circ(headG, 0, -196, 22, L.skin);
+  fill(headG, L.hair, L.hs === 'long' ? 'M-23,-198 Q-22,-224 2,-222 Q22,-221 23,-200 Q12,-214 -2,-212 Q-14,-210 -23,-198Z' : 'M-23,-196 Q-24,-224 0,-222 Q24,-224 23,-196 Q16,-212 0,-212 Q-16,-212 -23,-196Z');
+  const fc = face(headG, o.mood);
+  fc.eyes.forEach((e) => e.setAttribute('cy', -194));
+  if (L.glasses) { const sp = el('g', { fill: 'none', stroke: K.ink, 'stroke-width': 1.6 }, headG); circ(sp, -8, -194, 6, 'none'); circ(sp, 8, -194, 6, 'none'); line(sp, K.ink, 1.6, 'M-2,-194 H2'); }
+  const arms = [line(upper, L.top, 11), line(upper, L.top, 11)], hands = [circ(upper, 0, 0, 6, L.skin), circ(upper, 0, 0, 6, L.skin)];
+  const nod = spring(24, 7, 0), hairLag = spring(18, 5, 0), lift = [spring(34, 8, 0), spring(34, 8, 0)];
+  const g = o.gesture || 'still';
+  let actT = -1, next = 2 + (o.x % 4);
+  fig.addEventListener('pointerdown', () => { if (actT < 0) actT = 0; });
+  return (t, dt) => {
+    if (actT < 0 && t > next) actT = 0;
+    let up = 0;
+    if (actT >= 0) { actT += dt; up = actT < 0.4 ? ease(actT / 0.4) : actT < 2 ? 1 : 1 - ease((actT - 2) / 0.5); if (actT > 2.5) { actT = -1; next = t + (g === 'explain' ? 3 : 5.5); } }
+    const breath = Math.sin(t * 1.4 + o.x) * 1.0;
+    // where each hand goes: [x, y] for left and right, and how far the shoulders rise
+    let hl = [-34, -92], hr = [34, -92], rise = 0, tiltTo = wobble(t * 0.5 + o.x) * 1.5;
+    if (g === 'ask') { hr = [34 + up * 14, -92 - up * 52 + Math.sin(t * 5) * up * 2]; tiltTo += up * 7; }
+    else if (g === 'explain') { const s = Math.sin(t * 3.2); hl = [-36 - up * 8, -92 - up * (30 + s * 8)]; hr = [36 + up * 10, -92 - up * (38 - s * 8)]; tiltTo += up * Math.sin(t * 2.2) * 4; }
+    else if (g === 'sorry') { hl = [-34 - up * 16, -92 - up * 22]; hr = [34 + up * 16, -92 - up * 22]; rise = up * 3.5; tiltTo += up * 8; }
+    else { tiltTo += 4; rise = -1.5; }
+    upper.setAttribute('transform', `translate(0 ${f(breath - rise)})`);
+    const tilt = nod.step(tiltTo, dt);
+    headG.setAttribute('transform', `rotate(${f(tilt)} 0 -176)`);
+    if (hairBack) hairBack.setAttribute('transform', `rotate(${f(hairLag.step(tilt * 0.6, dt))} 0 -200)`);
+    const blink = ((t + o.x) % 4.4) < 0.13 ? 0.12 : 1;
+    fc.eyes.forEach((e) => e.setAttribute('ry', f(2.4 * blink)));
+    fc.mouth.setAttribute('d', fc.shape(0));
+    [hl, hr].forEach((h, i) => {
+      const side = i ? 1 : -1, y = lift[i].step(h[1], dt), x = h[0], raised = (-92 - y) / 52;
+      arms[i].setAttribute('d', `M${side * 27},-154 Q${f(side * (38 + raised * 14))},${f(-118 + raised * 6)} ${f(x)},${f(y)}`);
+      hands[i].setAttribute('cx', f(x)); hands[i].setAttribute('cy', f(y));
+    });
+  };
+}
+// The judge, standing behind the bench, reading and now and then looking up.
+function judge(R, x) {
+  R.people += 1;
+  R.anchors.judge = [x, 262 - 196 * SC, 262 - 226 * SC];
+  const fig = el('g', { transform: `translate(${x} 262) scale(${SC})`, style: 'cursor:pointer' }, R.folk);
+  const upper = el('g', {}, fig);
+  rect(upper, -6, -178, 12, 22, '#B07E5D');
+  fill(upper, K.ink, 'M-32,-162 Q0,-172 32,-162 L44,-2 L-44,-2 Z'); fill(upper, K.white, 'M-10,-165 L0,-148 L10,-165Z');
+  const headG = el('g', {}, upper);
+  circ(headG, 0, -196, 22, '#C99470');
+  fill(headG, '#9AA0AE', 'M-23,-196 Q-24,-224 0,-222 Q24,-224 23,-196 Q16,-212 0,-212 Q-16,-212 -23,-196Z');
+  const fc = face(headG, 0);
+  const specs = el('g', { fill: 'none', stroke: K.ink, 'stroke-width': 1.6 }, headG);
+  circ(specs, -8, -193, 6, 'none'); circ(specs, 8, -193, 6, 'none'); line(specs, K.ink, 1.6, 'M-2,-193 H2');
+  const nod = spring(22, 7, 8);
+  let actT = -1, next = 4;
+  fig.addEventListener('pointerdown', () => { if (actT < 0) actT = 0; });
+  return (t, dt) => {
+    if (actT < 0 && t > next) actT = 0;
+    let up = 0;
+    if (actT >= 0) { actT += dt; up = actT < 0.5 ? ease(actT / 0.5) : actT < 2.2 ? 1 : 1 - ease((actT - 2.2) / 0.6); if (actT > 2.8) { actT = -1; next = t + 8; } }
+    upper.setAttribute('transform', `translate(0 ${f(Math.sin(t * 1.3) * 0.9)})`);
+    headG.setAttribute('transform', `rotate(${f(nod.step(8 - up * 10 + wobble(t * 0.4), dt))} 0 -176) translate(0 ${f(3 - up * 4)})`);
+    const blink = (t % 5.1) < 0.13 ? 0.12 : 1;
+    fc.eyes.forEach((e) => { e.setAttribute('cy', f(-192 - up * 3)); e.setAttribute('ry', f(2.4 * blink * (1 - 0.3 * (1 - up)))); });
+    specs.setAttribute('transform', `translate(0 ${f(1 - up * 2)})`);
+    fc.mouth.setAttribute('d', fc.shape(up));
+  };
+}
+
+// ---- the rooms ----
+const DAY = { wall: ['#FFF7DF', '#FBEDC6'], floor: '#E6DCC0', skirt: '#FFFFFF' };
+const NIGHT = { night: true, wall: ['#1B2A7A', '#0E1A66'], floor: '#000F5D', skirt: '#16236F' };
+const SX = 300;
+function home(host, id, label, o) {
+  const R = frame(host, id, label, o.night ? NIGHT : Object.assign({}, DAY, o.warm ? { wall: ['#FFF1C7', '#F8DE9E'], floor: '#E2CF9E' } : {}));
+  [windowPiece(R, 52, 40, 118, 108), curtains(R, 52, 40, 118, 108), picture(R, 350, 54), shelf(R, 486, 62, 104, 208), lamp(R, 456, o.night || o.warm), sideTable(R, 144),
+    rug(R, SX), couch(R, SX), sarah(R, Object.assign({ x: SX }, o.sarah)), o.bulb ? bulb(R, SX - 50, 46) : null].forEach((u) => u && R.ups.push(u));
+  return R;
+}
+// The clerk's office with the clerk behind the counter and Sarah in front of it. Both stand near the
+// middle, because a caption covers the left of the picture and the panel covers the right.
+function hallTalk(host, id, label, clerk, her) {
+  const R = frame(host, id, label, { wall: ['#F7F8FB', '#EEF0F6'], floor: '#E3E6EF', skirt: '#FFFFFF' });
+  [pendant(R, 110, 46), pendant(R, 490, 46), clock(R, 60, 150, 18), plant(R, 556, 1.15), plant(R, 60, 1.0),
+    person(R, Object.assign({ x: 326, look: CLERK, name: 'clerk' }, clerk))].forEach((u) => u && R.ups.push(u));
+  counter(R, 270, 112, R.folk);
+  const plate = el('g', {}, R.folk);  // the sign is on the counter, so the wall above is free for what people say
+  rect(plate, 284, 200, 84, 22, K.navy, 4);
+  el('text', { x: 326, y: 215, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, 'letter-spacing': 0.8, fill: K.white, 'font-family': '"Public Sans",system-ui,sans-serif' }, plate).textContent = 'CLERK';
+  R.ups.push(person(R, Object.assign({ x: 224, look: SARAH, name: 'sarah' }, her)));
+  return R;
+}
+const ROOMS = {
+  hall_ask: (h, id) => hallTalk(h, id, 'At the clerk’s counter, Sarah asks a question and the clerk explains', { mood: 1, gesture: 'explain' }, { mood: -1, gesture: 'ask' }),
+  hall_no: (h, id) => hallTalk(h, id, 'At the clerk’s counter, the clerk says sorry and Sarah looks let down', { mood: -1, gesture: 'sorry' }, { mood: -2, gesture: 'still' }),
+  office_lawyer: (h, id) => {
+    const R = frame(h, id, 'In a law office, Sarah asks a lawyer at a desk, who explains', DAY);
+    [windowPiece(R, 60, 40, 118, 108), curtains(R, 60, 40, 118, 108), person(R, { x: 330, look: LAWYER, name: 'lawyer', mood: 1, gesture: 'explain' })].forEach((u) => u && R.ups.push(u));
+    shelf(R, 470, 62, 118, 208, LAW, 4); picture(R, 380, 70); desk(R, 272, 130, R.folk);
+    R.ups.push(person(R, { x: 222, look: SARAH, name: 'sarah', mood: -1, gesture: 'ask' }));
+    return R;
+  },
+  home_worry: (h, id) => home(h, id, 'Sarah sits on her couch by day, reading the court form, worried', { sarah: { mood: -1, prop: 'paper', gesture: 'look', lines: 1 } }),
+  home_glad: (h, id) => home(h, id, 'Sarah sits on her couch by day, reading, and understands', { bulb: true, sarah: { mood: 1, prop: 'paper', gesture: 'nod', lines: 3 } }),
+  night_unsure: (h, id) => home(h, id, 'At night, Sarah sits on her couch looking at her phone, unsure', { night: true, sarah: { mood: -1, prop: 'phone', gesture: 'look' } }),
+  night_upset: (h, id) => home(h, id, 'At night, Sarah sits on her couch looking at her phone, upset', { night: true, sarah: { mood: -2, prop: 'phone', gesture: 'sigh', sweat: true } }),
+  home_end: (h, id) => home(h, id, 'Sarah sits on her couch in warm evening light, at ease', { warm: true, sarah: { mood: 2, prop: 'paper', gesture: 'glad', lines: 5 } }),
+  hall: (h, id) => {
+    const R = frame(h, id, 'The clerk’s office: a counter, a sign and a clock', { wall: ['#F7F8FB', '#EEF0F6'], floor: '#E3E6EF', skirt: '#FFFFFF' });
+    sign(R, 210, 34, 180, 'CLERK OF COURTS'); counter(R, 0, 190);
+    rect(R.things, 246, 104, 108, 70, K.woodD, 4); rect(R.things, 251, 109, 98, 60, '#DCC69E', 2);
+    [[258, 116, 26, 34, -3], [290, 114, 24, 30, 2], [320, 118, 22, 28, -2], [262, 152, 40, 12, 1], [308, 150, 34, 14, -1]].forEach(([px, py, pw, ph, a]) => {
+      rect(R.things, px, py, pw, ph, K.white, 1.5, { transform: `rotate(${a} ${px} ${py})` }); circ(R.things, px + pw / 2, py + 3, 1.6, '#B3261E');
+    });
+    [pendant(R, 110, 46), pendant(R, 490, 46), clock(R, 420, 70, 20), plant(R, 556, 1.15)].forEach((u) => u && R.ups.push(u));
+    return R;
+  },
+  office: (h, id) => {
+    const R = frame(h, id, 'A law office: a desk, law books and a window', DAY);
+    [windowPiece(R, 241, 40, 118, 108), curtains(R, 241, 40, 118, 108), plant(R, 44, 1.15)].forEach((u) => u && R.ups.push(u));
+    shelf(R, 470, 62, 118, 208, LAW, 4); picture(R, 110, 70); desk(R, 215, 170);
+    return R;
+  },
+  court_ask: (h, id) => {
+    const R = frame(h, id, 'In a courtroom, Sarah stands before a judge who reads at the bench', { wall: ['#F7F8FB', '#FFF7DF'], floor: '#E3E6EF', skirt: '#A88F66' });
+    wainscot(R);
+    [tallWindow(R, 40), tallWindow(R, 504), scales(R, 262, 140), judge(R, 344)].forEach((u) => u && R.ups.push(u));
+    bench(R, 244, 200);
+    R.ups.push(person(R, { x: 190, look: SARAH, name: 'sarah', mood: -1, gesture: 'still' }));
+    return R;
+  },
+  court: (h, id) => {
+    const R = frame(h, id, 'A courtroom: a judge reads at the bench', { wall: ['#F7F8FB', '#FFF7DF'], floor: '#E3E6EF', skirt: '#A88F66' });
+    wainscot(R);
+    [tallWindow(R, 60), tallWindow(R, 484), scales(R, 216, 140), judge(R, SX)].forEach((u) => u && R.ups.push(u));
+    bench(R, 190, 220);
+    return R;
+  },
+};
+
+// ---- draw every room on the page, then move the one that is showing ----
+const stageEl = document.querySelector('.stage');
+const built = [];
+document.querySelectorAll('[data-bg]').forEach((host, n) => {
+  const key = host.getAttribute('data-bg');
+  if (host === stageEl || !ROOMS[key] || host.classList.contains('step')) return;
+  const R = ROOMS[key](host, 'lr' + n);
+  R.svg.setAttribute('data-people', R.people);
+  R.svg.setAttribute('data-anchors', JSON.stringify(R.anchors));  // where each person's head is, for speech bubbles
+  // A host may ask for part of the room (data-view, as a viewBox). The whole of that part is shown,
+  // never cropped, and the card around it (the nearest [data-scenecard]) is told the wall's colour
+  // at the top of the view, so words placed above the picture sit on the same wall.
+  const view = host.getAttribute('data-view');
+  if (view) {
+    R.svg.setAttribute('viewBox', view);
+    R.svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    const card = host.closest('[data-scenecard]');
+    if (card) card.style.setProperty('--wall', R.wallAt(parseFloat(view.split(/\s+/)[1])));
+  }
+  built.push({ key, host, R });
+});
+// On a page with no pinned picture, only the rooms in or near the window are moved.
+const inView = new Set();
+const gated = !stageEl && 'IntersectionObserver' in window;
+if (gated) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target))), { rootMargin: '120px' });
+  built.forEach((b) => io.observe(b.host));
+}
+let windAim = 0.25, windNow = 0.25, lastX = null, lastT = 0;
+window.addEventListener('pointermove', (e) => {
+  const now = performance.now();
+  if (lastX !== null) windAim = clamp(windAim + ((e.clientX - lastX) / Math.max(8, now - lastT)) * 0.8, -2.4, 2.4);
+  lastX = e.clientX; lastT = now;
+});
+let first = true;
+run((t, dt) => {
+  windAim = lerp(windAim, 0.25 + 0.25 * Math.sin(t * 0.21) + 0.15 * Math.sin(t * 0.67), 0.012);
+  windNow = lerp(windNow, windAim, 0.05);
+  const showing = stageEl ? stageEl.getAttribute('data-bg') : null;
+  built.forEach((b) => {
+    const moving = stageEl && stageEl.contains(b.host) ? b.key === showing : (!gated || inView.has(b.host));
+    if (first || moving) b.R.ups.forEach((u) => u(t, dt, windNow));
+  });
+  first = false;
+});
+document.documentElement.setAttribute('data-live-rooms', built.length);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+{
+ "_about": "Quotations and figures for the section 'Where AI tools stand', from the survey of the debate run 25 November 2026. Same shape as claims.json; check_quotes.py reads both files.",
+ "claims": [
+  {
+   "id": "roberts",
+   "url": "https://www.supremecourt.gov/publicinfo/year-end/2023year-endreport.pdf",
+   "needles": [
+    "For those who cannot afford a lawyer, AI can help."
+   ]
+  },
+  {
+   "id": "michigan",
+   "url": "https://www.courts.michigan.gov/4aec3b/siteassets/committees%2C-boards-special-initiatves/michigan-judicial-council/2024-genai-wg-report.pdf",
+   "needles": [
+    "they can nevertheless guide users through complex forms, define legal terminology"
+   ]
+  },
+  {
+   "id": "illinois",
+   "url": "https://www.illinoiscourts.gov/news/1485/illinois-supreme-court-announces-policy-on-artificial-intelligence/news-detail",
+   "needles": [
+    "may be expected, should not be discouraged, and is authorized provided it complies with legal and ethical standards"
+   ]
+  },
+  {
+   "id": "queensland-explain",
+   "url": "https://www.courts.qld.gov.au/__data/assets/pdf_file/0010/867502/artificial-intelligence-guidelines-for-non-lawyers.pdf",
+   "needles": [
+    "they may be able to help you by identifying and explaining laws and legal principles that might be relevant to your situation"
+   ]
+  },
+  {
+   "id": "vlrc",
+   "url": "https://www.lawreform.vic.gov.au/?p=25155",
+   "needles": [
+    "self-represented litigants may not possess the necessary legal knowledge and skills to verify the accuracy and relevance of AI outputs"
+   ]
+  },
+  {
+   "id": "rev-43",
+   "url": "https://www.rev.com/blog/ai-legal-advice-index",
+   "needles": [
+    "43% of respondents feel comfortable using AI to clarify legal terms"
+   ]
+  },
+  {
+   "id": "ncsc",
+   "url": "https://www.ncsc.org/sites/default/files/media/document/AI_UPL_WhitePaper.pdf",
+   "needles": [
+    "The access to justice crisis will not be solved by maintaining outdated restrictions on who can provide vital assistance to those most in need."
+   ]
+  },
+  {
+   "id": "engstrom",
+   "url": "https://www.abajournal.com/voice/article/we-should-focus-onand-invest-inai-that-serves-people-without-lawyers",
+   "needles": [
+    "also bar courts and courthouse personnel from giving self-represented litigants reliable, actionable and tailored advice"
+   ]
+  },
+  {
+   "id": "utah-recourse",
+   "url": "https://www.utcourts.gov/content/dam/committees/regulatory_reform/agendas/January%2016,%202026%20Reg%20Reform%20AI_Legal%20Tech%20Agenda.pdf",
+   "needles": [
+    "which already provide legal advice to consumers, with no recourse for consumer harm"
+   ]
+  },
+  {
+   "id": "nbc-user",
+   "url": "https://www.nbcnews.com/tech/innovation/ai-chatgpt-court-law-legal-lawyer-self-represent-pro-se-attorney-rcna230401",
+   "needles": [
+    "could have won this appeal without AI"
+   ]
+  },
+  {
+   "id": "sra",
+   "url": "https://www.sra.org.uk/sra/news/press/garfield-ai-authorised/",
+   "needles": [
+    "The system will not be able to propose relevant case law, which is a high-risk area for large language model machine learning."
+   ]
+  },
+  {
+   "id": "colorado-policy",
+   "url": "https://www.coloradolegalregulation.com/PDF/UPL/UPL%20Non-Prosecution%20Policy.pdf",
+   "needles": [
+    "It creates no legal safe harbor for anyone who lacks authority to practice law in Colorado."
+   ]
+  },
+  {
+   "id": "anthropic-policy",
+   "url": "https://www.anthropic.com/legal/aup",
+   "needles": [
+    "we require that a qualified person remain accountable for what is delivered or decided, and that the impacted individual knows AI was involved in the advice or decision"
+   ]
+  },
+  {
+   "id": "lsb-57",
+   "url": "https://legalservicesboard.org.uk/research-2/ai-in-legal-services-consumer-expectations-and-existing-standards",
+   "needles": [
+    "57% favour mandatory regulation over voluntary standards alone"
+   ]
+  },
+  {
+   "id": "lsb-complain",
+   "url": "https://legalservicesboard.org.uk/news/24947",
+   "needles": [
+    "people using these tools may not have the protections they expect, or any clear route to complain if something goes wrong"
+   ]
+  },
+  {
+   "id": "ny-bill-text",
+   "url": "https://legislation.nysenate.gov/pdf/bills/2025/S7263",
+   "needles": [
+    "provide any substantive response, information, or advice"
+   ]
+  },
+  {
+   "id": "nippon",
+   "url": "https://www.law.georgetown.edu/legal-ethics-journal/blog/gpt-esquire-how-the-nippon-case-may-shape-the-future-of-ai-in-pro-se-litigation/",
+   "needles": [
+    "alleges that ChatGPT engaged in unauthorized practice of law"
+   ]
+  },
+  {
+   "id": "safetynet-advice",
+   "url": "https://www.techsafety.org/the-safety-net-survivors-guide-to-ai",
+   "needles": [
+    "Some AI tools may offer advice or comfort that sounds human, but is actually misleading or unsafe"
+   ]
+  },
+  {
+   "id": "colorado-draft",
+   "url": "https://www.coloradojudicial.gov/sites/default/files/2026-06/LTAC%20Agenda%20and%20Documents%206.25.26.pdf",
+   "needles": [
+    "only a lawyer or licensed legal paraprofessional (LLP) can actually give legal advice"
+   ]
+  },
+  {
+   "id": "vals-top",
+   "url": "https://www.vals.ai/benchmarks/a2j",
+   "needles": [
+    "reaches 76.4%"
+   ]
+  },
+  {
+   "id": "vals-split",
+   "url": "https://www.vals.ai/benchmarks/a2j",
+   "needles": [
+    "of criteria for general explanations of the law, but only 30"
+   ]
+  },
+  {
+   "id": "il-294",
+   "url": "https://www.theindianalawyer.com/articles/ai-use-by-pro-se-litigants-presents-challenges-for-courts",
+   "needles": [
+    "294 instances of hallucinations by pro se litigants"
+   ]
+  },
+  {
+   "id": "schneiders-act",
+   "url": "https://arxiv.org/abs/2409.07871",
+   "needles": [
+    "participants indicated that they were significantly more willing to act on the LLM-generated advice",
+    "total N = 288"
+   ]
+  },
+  {
+   "id": "model-recognizes",
+   "url": "https://secure.in.gov/courts/files/forms-model-trial-rule-11.docx",
+   "needles": [
+    "The Court recognizes that many self-represented litigants use artificial intelligence tools such as ChatGPT, Claude, Google Gemini, and similar programs for legal research."
+   ]
+  },
+  {
+   "id": "bloch",
+   "url": "https://indianacapitalchronicle.com/2026/02/13/indiana-supreme-court-offers-ai-guidance-for-trial-court-judges/",
+   "needles": [
+    "I don't believe they're trying to mislead the court"
+   ]
+  },
+  {
+   "id": "nuffield",
+   "url": "https://www.nuffieldfoundation.org/wp-content/uploads/2026/07/AI-and-justice.pdf",
+   "needles": [
+    "deployment is materially outpacing the production of independent evidence about its effects on the people the system serves"
+   ]
+  },
+  {
+   "id": "uk-judiciary-only",
+   "url": "https://www.judiciary.uk/wp-content/uploads/2025/10/Artificial-Intelligence-AI-Guidance-for-Judicial-Office-Holders-1.pdf",
+   "needles": [
+    "They may be the only source of advice or assistance some litigants receive."
+   ]
+  }
+ ]
+}

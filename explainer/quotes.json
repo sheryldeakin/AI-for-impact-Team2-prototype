@@ -1,0 +1,842 @@
+{
+ "info-def": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "advice-def": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "anyone": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "cant-say": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "own-words": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "missing-info": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "what-words": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "no-interp": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "completeness": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "process": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "terminology": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "whether-file": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "draft": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "no-info-better": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "not-confidential": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+  "checked": "2026-11-25"
+ },
+ "advocate-interview": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/selfservice/protection-orders/",
+  "checked": "2026-11-25"
+ },
+ "advocate-deliver": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/selfservice/protection-orders/",
+  "checked": "2026-11-25"
+ },
+ "efile-advocate": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/help/efiling/protection-orders/",
+  "checked": "2026-11-25"
+ },
+ "kiosk-150": {
+  "ok": true,
+  "why": "found",
+  "url": "https://times.courts.in.gov/2023/11/20/150th-legal-help-kiosk-goes-online",
+  "checked": "2026-11-25"
+ },
+ "ilh-privilege": {
+  "ok": true,
+  "why": "found",
+  "url": "https://indianalegalhelp.org/",
+  "checked": "2026-11-25"
+ },
+ "hotline-no-advice": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.thehotline.org/get-help/domestic-violence-legal-help/",
+  "checked": "2026-11-25"
+ },
+ "ils-125": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.indianalegalservices.org/eligibility-guidelines/",
+  "checked": "2026-11-25"
+ },
+ "lsc-71": {
+  "ok": true,
+  "why": "found",
+  "url": "https://justicegap.lsc.gov/resource/executive-summary",
+  "checked": "2026-11-25"
+ },
+ "clinic": {
+  "ok": true,
+  "why": "found",
+  "url": "https://law.indiana.edu/academics/experiential-education/clinics/civil-protection-order.html",
+  "checked": "2026-11-25"
+ },
+ "fla-promise": {
+  "ok": true,
+  "why": "found",
+  "url": "https://indiana.freelegalanswers.org/",
+  "checked": "2026-11-25"
+ },
+ "notary": {
+  "ok": true,
+  "why": "found",
+  "url": "https://codes.findlaw.com/in/title-33-courts-and-court-officers/in-code-sect-33-42-13-3/",
+  "checked": "2026-11-25"
+ },
+ "legalzoom": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.legalzoom.com/legal/general-terms/terms-of-use",
+  "checked": "2026-11-25"
+ },
+ "justanswer": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/justanswer",
+  "checked": "2026-11-25"
+ },
+ "donotpay": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires",
+  "checked": "2026-11-25"
+ },
+ "tr11-authentic": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf",
+  "checked": "2026-11-25"
+ },
+ "tr11-ai": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf",
+  "checked": "2026-11-25"
+ },
+ "look-real": {
+  "ok": true,
+  "why": "found",
+  "url": "https://secure.in.gov/courts/files/forms-model-trial-rule-11.docx",
+  "checked": "2026-11-25"
+ },
+ "fourteen": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.theindianalawyer.com/articles/ai-use-by-pro-se-litigants-presents-challenges-for-courts",
+  "checked": "2026-11-25"
+ },
+ "safetynet": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.techsafety.org/the-safety-net-survivors-guide-to-ai",
+  "checked": "2026-11-25"
+ },
+ "heppner": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.orrick.com/en/Insights/2026/03/Court-Rules-AI-Conversations-Are-Not-Privileged-What-United-States-v-Heppner-Means-for-You",
+  "checked": "2026-11-25"
+ },
+ "justice-needs": {
+  "ok": true,
+  "why": "found",
+  "url": "https://iaals.du.edu/news/us-justice-needs-data-reveals-no-americans-unaffected-justice-crisis",
+  "checked": "2026-11-25"
+ },
+ "library": {
+  "ok": true,
+  "why": "found",
+  "url": "https://secure.in.gov/library/files/2025-Legal-Assistance-in-the-Library.docx",
+  "checked": "2026-11-25"
+ },
+ "library-form": {
+  "ok": true,
+  "why": "found",
+  "url": "https://secure.in.gov/library/files/2025-Legal-Assistance-in-the-Library.docx",
+  "checked": "2026-11-25"
+ },
+ "owens": {
+  "ok": true,
+  "why": "found",
+  "url": "https://arxiv.org/abs/2608.13369",
+  "checked": "2026-11-25"
+ },
+ "arizona-advice": {
+  "ok": true,
+  "why": "found",
+  "url": "https://azcourts.gov/cld/Legal-Advocates",
+  "checked": "2026-11-25"
+ },
+ "preparer": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.azcourts.gov/cld/Legal-Document-Preparer-Program",
+  "checked": "2026-11-25"
+ },
+ "alp": {
+  "ok": true,
+  "why": "found",
+  "url": "https://iaals.du.edu/projects/allied-legal-professionals",
+  "checked": "2026-11-25"
+ },
+ "alaska": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.thomsonreuters.com/en-us/posts/ai-in-courts/guiding-self-represented-litigants",
+  "checked": "2026-11-25"
+ },
+ "marion": {
+  "ok": true,
+  "why": "found",
+  "url": "https://times.courts.in.gov/2023/08/29/court-navigators-light-the-way-at-marion-countys-legal-resource-center",
+  "checked": "2026-11-25"
+ },
+ "laporte": {
+  "ok": true,
+  "why": "found",
+  "url": "https://laporteco.in.gov/courts-services/self-help-center/",
+  "checked": "2026-11-25"
+ },
+ "georgetown": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.law.georgetown.edu/tech-institute/initiatives/georgetown-justice-lab/court-navigators/",
+  "checked": "2026-11-25"
+ },
+ "clerk-statute": {
+  "ok": true,
+  "why": "found",
+  "url": "https://codes.findlaw.com/in/title-34-civil-law-and-procedure/in-code-sect-34-26-5-3/",
+  "checked": "2026-11-25"
+ },
+ "ilh-glossary": {
+  "ok": true,
+  "why": "found",
+  "url": "https://indianalegalhelp.org/",
+  "checked": "2026-11-25"
+ },
+ "tr11-date": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf",
+  "checked": "2026-11-25"
+ },
+ "legalzoom-firm": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.legalzoom.com/legal/general-terms/terms-of-use",
+  "checked": "2026-11-25"
+ },
+ "hotline-247": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.thehotline.org/get-help/domestic-violence-legal-help/",
+  "checked": "2026-11-25"
+ },
+ "heppner-date": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.orrick.com/en/Insights/2026/03/Court-Rules-AI-Conversations-Are-Not-Privileged-What-United-States-v-Heppner-Means-for-You",
+  "checked": "2026-11-25"
+ },
+ "ils-assets": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.indianalegalservices.org/eligibility-guidelines/",
+  "checked": "2026-11-25"
+ },
+ "info-select-form": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-25"
+ },
+ "az-understanding": {
+  "ok": true,
+  "why": "found",
+  "url": "https://coa1.azcourts.gov/Portals/1/89/Self%20Represented%20Guides/Things%20to%20Know%20About%20Using%20Artificial%20Intelligence.pdf",
+  "checked": "2026-11-25"
+ },
+ "az-judgment": {
+  "ok": true,
+  "why": "found",
+  "url": "https://coa1.azcourts.gov/Portals/1/89/Self%20Represented%20Guides/Things%20to%20Know%20About%20Using%20Artificial%20Intelligence.pdf",
+  "checked": "2026-11-25"
+ },
+ "openai-policy": {
+  "ok": true,
+  "why": "found",
+  "url": "https://openai.com/policies/usage-policies/",
+  "checked": "2026-11-25"
+ },
+ "ny-bill": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.nysenate.gov/legislation/bills/2025/S7263",
+  "checked": "2026-11-25"
+ },
+ "stanford-halluc": {
+  "ok": true,
+  "why": "found",
+  "url": "https://hai.stanford.edu/news/hallucinating-law-legal-mistakes-large-language-models-are-pervasive",
+  "checked": "2026-11-25"
+ },
+ "uk-justice": {
+  "ok": true,
+  "why": "found",
+  "url": "https://justice.org.uk/reports/what-ai-chatbots-can-teach-us-about-unmet-legal-needs",
+  "checked": "2026-11-25"
+ },
+ "model-order-need": {
+  "ok": true,
+  "why": "found",
+  "url": "https://secure.in.gov/courts/files/forms-model-trial-rule-11.docx",
+  "checked": "2026-11-25"
+ },
+ "tr11-judges": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf",
+  "checked": "2026-11-25"
+ },
+ "roberts": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.supremecourt.gov/publicinfo/year-end/2023year-endreport.pdf",
+  "checked": "2026-11-25"
+ },
+ "michigan": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.courts.michigan.gov/4aec3b/siteassets/committees%2C-boards-special-initiatves/michigan-judicial-council/2024-genai-wg-report.pdf",
+  "checked": "2026-11-25"
+ },
+ "illinois": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.illinoiscourts.gov/news/1485/illinois-supreme-court-announces-policy-on-artificial-intelligence/news-detail",
+  "checked": "2026-11-25"
+ },
+ "queensland-explain": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.courts.qld.gov.au/__data/assets/pdf_file/0010/867502/artificial-intelligence-guidelines-for-non-lawyers.pdf",
+  "checked": "2026-11-25"
+ },
+ "vlrc": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.lawreform.vic.gov.au/?p=25155",
+  "checked": "2026-11-25"
+ },
+ "rev-43": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.rev.com/blog/ai-legal-advice-index",
+  "checked": "2026-11-25"
+ },
+ "ncsc": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.ncsc.org/sites/default/files/media/document/AI_UPL_WhitePaper.pdf",
+  "checked": "2026-11-25"
+ },
+ "engstrom": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.abajournal.com/voice/article/we-should-focus-onand-invest-inai-that-serves-people-without-lawyers",
+  "checked": "2026-11-25"
+ },
+ "utah-recourse": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.utcourts.gov/content/dam/committees/regulatory_reform/agendas/January%2016,%202026%20Reg%20Reform%20AI_Legal%20Tech%20Agenda.pdf",
+  "checked": "2026-11-25"
+ },
+ "nbc-user": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.nbcnews.com/tech/innovation/ai-chatgpt-court-law-legal-lawyer-self-represent-pro-se-attorney-rcna230401",
+  "checked": "2026-11-25"
+ },
+ "sra": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.sra.org.uk/sra/news/press/garfield-ai-authorised/",
+  "checked": "2026-11-25"
+ },
+ "colorado-policy": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.coloradolegalregulation.com/PDF/UPL/UPL%20Non-Prosecution%20Policy.pdf",
+  "checked": "2026-11-25"
+ },
+ "anthropic-policy": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.anthropic.com/legal/aup",
+  "checked": "2026-11-25"
+ },
+ "lsb-57": {
+  "ok": true,
+  "why": "found",
+  "url": "https://legalservicesboard.org.uk/research-2/ai-in-legal-services-consumer-expectations-and-existing-standards",
+  "checked": "2026-11-25"
+ },
+ "lsb-complain": {
+  "ok": true,
+  "why": "found",
+  "url": "https://legalservicesboard.org.uk/news/24947",
+  "checked": "2026-11-25"
+ },
+ "ny-bill-text": {
+  "ok": true,
+  "why": "found",
+  "url": "https://legislation.nysenate.gov/pdf/bills/2025/S7263",
+  "checked": "2026-11-25"
+ },
+ "nippon": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.law.georgetown.edu/legal-ethics-journal/blog/gpt-esquire-how-the-nippon-case-may-shape-the-future-of-ai-in-pro-se-litigation/",
+  "checked": "2026-11-25"
+ },
+ "safetynet-advice": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.techsafety.org/the-safety-net-survivors-guide-to-ai",
+  "checked": "2026-11-25"
+ },
+ "colorado-draft": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.coloradojudicial.gov/sites/default/files/2026-06/LTAC%20Agenda%20and%20Documents%206.25.26.pdf",
+  "checked": "2026-11-25"
+ },
+ "vals-top": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.vals.ai/benchmarks/a2j",
+  "checked": "2026-11-25"
+ },
+ "vals-split": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.vals.ai/benchmarks/a2j",
+  "checked": "2026-11-25"
+ },
+ "il-294": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.theindianalawyer.com/articles/ai-use-by-pro-se-litigants-presents-challenges-for-courts",
+  "checked": "2026-11-25"
+ },
+ "schneiders-act": {
+  "ok": true,
+  "why": "found",
+  "url": "https://arxiv.org/abs/2409.07871",
+  "checked": "2026-11-25"
+ },
+ "model-recognizes": {
+  "ok": true,
+  "why": "found",
+  "url": "https://secure.in.gov/courts/files/forms-model-trial-rule-11.docx",
+  "checked": "2026-11-25"
+ },
+ "bloch": {
+  "ok": true,
+  "why": "found",
+  "url": "https://indianacapitalchronicle.com/2026/02/13/indiana-supreme-court-offers-ai-guidance-for-trial-court-judges/",
+  "checked": "2026-11-25"
+ },
+ "nuffield": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.nuffieldfoundation.org/wp-content/uploads/2026/07/AI-and-justice.pdf",
+  "checked": "2026-11-25"
+ },
+ "uk-judiciary-only": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.judiciary.uk/wp-content/uploads/2025/10/Artificial-Intelligence-AI-Guidance-for-Judicial-Office-Holders-1.pdf",
+  "checked": "2026-11-25"
+ },
+ "consequences": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-29"
+ },
+ "safely-give": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-29"
+ },
+ "intermediaries": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-29"
+ },
+ "protect-public": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-29"
+ },
+ "misdemeanor": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-29"
+ },
+ "okay-not-know": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-29"
+ },
+ "who-nonlawyers": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/publications/legal-info-guide/",
+  "checked": "2026-11-29"
+ },
+ "greacen-frees": {
+  "ok": true,
+  "why": "found",
+  "url": "https://judicature.duke.edu/articles/legal-information-vs-legal-advice-a-25-year-retrospective/",
+  "checked": "2026-11-29"
+ },
+ "greacen-confusion": {
+  "ok": true,
+  "why": "found",
+  "url": "https://judicature.duke.edu/articles/legal-information-vs-legal-advice-a-25-year-retrospective/",
+  "checked": "2026-11-29"
+ },
+ "clerk-safe": {
+  "ok": true,
+  "why": "found",
+  "url": "https://codes.findlaw.com/in/title-34-civil-law-and-procedure/in-code-sect-34-26-5-3/",
+  "checked": "2026-11-29"
+ },
+ "courtroom5": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.lawnext.com/2026/04/courtroom5-launches-the-law-accelerator-a-structured-program-to-help-self-represented-litigants-navigate-civil-court.html",
+  "checked": "2026-11-29"
+ },
+ "in-glossary": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/about/glossary/",
+  "checked": "2026-11-29"
+ },
+ "plainlanguage-us": {
+  "ok": true,
+  "why": "found",
+  "url": "https://plainlanguage.us/",
+  "checked": "2026-11-29"
+ },
+ "plainlanguage-nomodel": {
+  "ok": true,
+  "why": "found",
+  "url": "https://plainlanguage.us/",
+  "checked": "2026-11-29"
+ },
+ "wex": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.law.cornell.edu/wex",
+  "checked": "2026-11-29"
+ },
+ "alaska-gloss": {
+  "ok": true,
+  "why": "found",
+  "url": "https://courts.alaska.gov/shc/glossaryhome.htm",
+  "checked": "2026-11-29"
+ },
+ "alaska-change": {
+  "ok": true,
+  "why": "found",
+  "url": "https://courts.alaska.gov/shc/glossaryhome.htm",
+  "checked": "2026-11-29"
+ },
+ "pagegpt": {
+  "ok": true,
+  "why": "found",
+  "url": "https://pagegpt.tech/tools/legal-document-simplifier",
+  "checked": "2026-11-29"
+ },
+ "legalese-decoder": {
+  "ok": true,
+  "why": "found",
+  "url": "https://legalesedecoder.com/",
+  "checked": "2026-11-29"
+ },
+ "verilex": {
+  "ok": true,
+  "why": "found",
+  "url": "https://verilex.org/",
+  "checked": "2026-11-29"
+ },
+ "adobe": {
+  "ok": true,
+  "why": "found",
+  "url": "https://blog.adobe.com/en/publish/2025/02/04/adobe-acrobat-ai-assistant-helps-quickly-confidently-manage-contracts-reviews-business-professionals-say",
+  "checked": "2026-11-29"
+ },
+ "ilh-terms": {
+  "ok": true,
+  "why": "found",
+  "url": "https://indianalegalhelp.org/terms-of-service/",
+  "checked": "2026-11-29"
+ },
+ "ca-court-words": {
+  "ok": true,
+  "why": "found",
+  "url": "https://appellate.courts.ca.gov/fa/node/4844",
+  "checked": "2026-11-29"
+ },
+ "ash": {
+  "ok": true,
+  "why": "found",
+  "url": "https://arxiv.org/abs/2311.06534",
+  "checked": "2026-11-29"
+ },
+ "shostak": {
+  "ok": true,
+  "why": "found",
+  "url": "https://digitalcommons.lindenwood.edu/ijedie/vol4/iss1/3",
+  "checked": "2026-11-29"
+ },
+ "ftc-in-nodef": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.ftc.gov/sites/default/files/documents/advocacy_documents/ftc-and-department-justice-comment-indiana-state-bar-association-concerning-unauthorized-practice/uplindiana.pdf",
+  "checked": "2026-11-29"
+ },
+ "ftc-in-noharm": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.ftc.gov/sites/default/files/documents/advocacy_documents/ftc-and-department-justice-comment-indiana-state-bar-association-concerning-unauthorized-practice/uplindiana.pdf",
+  "checked": "2026-11-29"
+ },
+ "ftc-in-trustee": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.ftc.gov/sites/default/files/documents/advocacy_documents/ftc-and-department-justice-comment-indiana-state-bar-association-concerning-unauthorized-practice/uplindiana.pdf",
+  "checked": "2026-11-29"
+ },
+ "rpc55-varies": {
+  "ok": true,
+  "why": "found",
+  "url": "https://rules.incourts.gov/Content/prof-conduct/rule5-5/current.htm",
+  "checked": "2026-11-29"
+ },
+ "rpc55-protects": {
+  "ok": true,
+  "why": "found",
+  "url": "https://rules.incourts.gov/Content/prof-conduct/rule5-5/current.htm",
+  "checked": "2026-11-29"
+ },
+ "ticer": {
+  "ok": true,
+  "why": "found",
+  "url": "https://archive.calbar.ca.gov/archive/calbar/2cbj/99nov/page1-1.htm",
+  "checked": "2026-11-29"
+ },
+ "hro-licensing": {
+  "ok": true,
+  "why": "found",
+  "url": "https://lrl.texas.gov/scanned/hroBillAnalyses/76-0/HB1507.PDF",
+  "checked": "2026-11-29"
+ },
+ "vla-believable": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.legalaid.vic.gov.au/using-artificial-intelligence-ai-your-legal-problem",
+  "checked": "2026-11-29"
+ },
+ "vlrc-rights": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.lawreform.vic.gov.au/?p=8218",
+  "checked": "2026-11-29"
+ },
+ "vlrc-precision": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.lawreform.vic.gov.au/?p=8218",
+  "checked": "2026-11-29"
+ },
+ "gorsuch-complaints": {
+  "ok": true,
+  "why": "found",
+  "url": "https://judicature.duke.edu/wp-content/uploads/sites/3/2019/09/judicature_100-3_gorsuch.pdf",
+  "checked": "2026-11-29"
+ },
+ "gorsuch-broad": {
+  "ok": true,
+  "why": "found",
+  "url": "https://judicature.duke.edu/wp-content/uploads/sites/3/2019/09/judicature_100-3_gorsuch.pdf",
+  "checked": "2026-11-29"
+ },
+ "lsc-92": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.lsc.gov/press-release/low-income-americans-face-immense-justice-gap-according-new-legal-services-corporation-report",
+  "checked": "2026-11-29"
+ },
+ "ftc-nc-concede": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.ftc.gov/system/files/documents/advocacy_documents/comment-federal-trade-commission-staff-antitrust-division-addressing-north-carolina-house-bill-436/160610commentncbill.pdf",
+  "checked": "2026-11-29"
+ },
+ "reynoso": {
+  "ok": true,
+  "why": "found",
+  "url": "https://law.resource.org/pub/us/case/reporter/F3/477/477.F3d.1117.04-17190.html",
+  "checked": "2026-11-29"
+ },
+ "texas-software": {
+  "ok": true,
+  "why": "found",
+  "url": "https://codes.findlaw.com/tx/government-code/gov-t-sect-81-101/",
+  "checked": "2026-11-29"
+ },
+ "nc-software": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_84/GS_84-2.2.html",
+  "checked": "2026-11-29"
+ },
+ "smartlaw": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.lto.de/recht/juristen/b/bgh-urteil-izr11320-vertragsgenerator-smartlaw-keine-unzulaessige-rechtsdienstleistung-rak-hamburg-rdg-legal-tech",
+  "checked": "2026-11-29"
+ },
+ "parsons": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.ftc.gov/sites/default/files/documents/advocacy_documents/ftc-and-department-justice-comment-american-bar-association-task-force-model-definition-practice-law/lettertoaba.pdf",
+  "checked": "2026-11-29"
+ },
+ "upsolve-2cir": {
+  "ok": true,
+  "why": "found",
+  "url": "https://ij.org/wp-content/uploads/2023/01/Upsolve-CA2-Decision.pdf",
+  "checked": "2026-11-29"
+ },
+ "isba-upl": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.inbar.org/page/unauthorizedpracticelaw",
+  "checked": "2026-11-29"
+ },
+ "selfrep-choose": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+  "checked": "2026-11-29"
+ },
+ "selfrep-recommends": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+  "checked": "2026-11-29"
+ },
+ "impartial": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+  "checked": "2026-11-29"
+ },
+ "same-both-sides": {
+  "ok": true,
+  "why": "found",
+  "url": "https://www.in.gov/courts/selfservice/unrepresented/",
+  "checked": "2026-11-29"
+ },
+ "greacen-withhold": {
+  "ok": true,
+  "why": "found",
+  "url": "https://judicature.duke.edu/articles/legal-information-vs-legal-advice-a-25-year-retrospective/",
+  "checked": "2026-11-30"
+ }
+}

@@ -20,8 +20,47 @@ AXE = os.path.join(HERE, "vendor", "axe.min.js")
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]
 found = {}  # (theme, rule) -> [help, count, example, where]
 
+# axe-core does not report text whose colour equals its background: at a ratio of exactly 1 to 1 it
+# files the element as "could not tell" instead of as a fault. A navy link label on a navy button
+# passed every scan that way (25 November 2026). So each scan also measures every visible button
+# and link itself: the text colour against the first solid background behind it.
+CONTROLS = """() => {
+  const rgb = s => { const m = s.match(/[\\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const out = [];
+  for (const e of document.querySelectorAll('a, button, .btn')) {
+    const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    if (r.width < 2 || r.height < 2 || cs.visibility === 'hidden' || e.disabled || e.closest('[inert], [hidden], [aria-hidden="true"]')) continue;
+    if (!Array.from(e.childNodes).some(n => n.nodeType === 3 && n.textContent.trim()) && !e.querySelector('span, b, strong')) continue;
+    let bg = null, picture = false;
+    for (let p = e; p; p = p.parentElement) {
+      const ps = getComputedStyle(p);
+      if (ps.backgroundImage !== 'none') { picture = true; break; }
+      if (+ps.opacity < 1) { picture = true; break; }
+      const c = rgb(ps.backgroundColor);
+      if (c.a === 1) { bg = c; break; }
+      if (c.a > 0) { picture = true; break; }
+    }
+    if (picture) continue;
+    if (!bg) bg = rgb(getComputedStyle(document.documentElement).colorScheme.indexOf('dark') >= 0 ? 'rgb(0,0,0)' : 'rgb(255,255,255)');
+    const fg = rgb(cs.color);
+    if (fg.a < 1) continue;
+    const a = lum(fg), b = lum(bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const px = parseFloat(cs.fontSize), big = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700);
+    if (ratio < (big ? 3 : 4.5)) out.push([(e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && e.className.baseVal === undefined ? '.' + String(e.className).trim().split(/\\s+/).join('.') : '')), e.textContent.trim().slice(0, 40), Math.round(ratio * 100) / 100, cs.color, 'rgb(' + bg.r + ', ' + bg.g + ', ' + bg.b + ')']);
+  }
+  return out;
+}"""
+
 
 def scan(pg, theme, where):
+    for sel, text, ratio, fg, bg in pg.evaluate(CONTROLS):
+        key = (theme, "control-contrast")
+        if key not in found:
+            found[key] = ["A button or link must stand out from what is behind it (measured here, since axe-core passes over equal colours)", 0, sel, where, "\"%s\" is %s on %s, a ratio of %s to 1" % (text, fg, bg, ratio), set()]
+        if (sel, text) not in found[key][5]:
+            found[key][5].add((sel, text))
+            found[key][1] += 1
     res = pg.evaluate("(tags) => axe.run(document, {runOnly: {type: 'tag', values: tags}})", TAGS)
     for v in res["violations"]:
         key = (theme, v["id"])
@@ -128,6 +167,16 @@ with sync_playwright() as p:
         scan(pg, theme, "Landing page")
         pg.locator(".hero-link").click()
         scan(pg, theme, "How this site works")
+        for n in ("0", "1"):
+            pg.locator("#info [data-doc='st'][data-n='%s']" % n).click() if n == "0" else pg.locator("#st-nav [data-doc='st'][data-n='1']").click()
+            scan(pg, theme, "Step by step " + n)
+        pg.locator("#it-gd").click()
+        for n in ("0", "1", "2"):
+            pg.locator("#gd-nav [data-doc='gd'][data-n='%s']" % n).click()
+            scan(pg, theme, "Court forms and the interactive guide " + n)
+        pg.locator("#it-rs").click()
+        scan(pg, theme, "Resources")
+        pg.locator("#it-info").click()
         pg.locator("#info [data-bg='0']").click()
         for n in ("0", "1", "2"):
             pg.locator("#bg-nav [data-bg='%s']" % n).click()

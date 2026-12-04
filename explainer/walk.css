@@ -1,0 +1,86 @@
+/* Walk with Sarah: one screen at a time. Adds to page.css. With scripts off, every screen shows
+   in order and every answer is open, so the page still reads from top to bottom. */
+.walk main{min-height:60vh}
+.narrow{max-width:860px}
+.screen{padding:48px 0 56px;border-top:1px solid var(--line)}
+.js .screen{display:none;border-top:0}
+.js .screen.on{display:block}
+.screen h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:0 0 18px}
+.screen h2:focus{outline:none}
+.screen h2 .big{font-size:clamp(46px,7vw,84px);line-height:1.02;letter-spacing:-.015em}
+.screen .lead{font-size:20px;line-height:31px;color:var(--ink-2);margin:0 0 22px;max-width:62ch}
+.screen.start .sarah{margin:28px 0 20px}
+
+/* the bar of four kinds: lit for this step, ticked once learned */
+.meter li:not(.ends){display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;font-weight:700;font-size:15px;line-height:20px;color:var(--muted)}
+.meter li small{font-weight:500;font-size:13px;line-height:17px;color:var(--muted)}
+.meter li.learned{color:var(--ink)}
+.meter li.learned span::before{content:"\2713";margin-right:6px;color:var(--good)}
+.meter li.on{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.meter li.on small{color:var(--ink-2)}
+
+/* a moment */
+.stage{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.think{margin:0 0 20px;font-size:21px;line-height:31px;color:var(--ink-2);border-left:5px solid var(--gold);padding-left:16px}
+.feel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.feel div{background:var(--off);border-radius:var(--r);padding:12px 14px}
+.feel dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.feel dd{margin:2px 0 0;font-size:17px;line-height:25px;color:var(--ink)}
+.try{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off);margin:0 0 16px}
+.try h3{margin:0 0 6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.try>p{margin:0 0 14px;font-size:18px;line-height:27px;color:var(--ink)}
+
+/* things to press */
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid var(--ink);background:var(--card);border-radius:var(--r);padding:9px 16px;font-weight:700;font-size:16px;line-height:22px;cursor:pointer;text-align:left}
+.opts button:hover{background:var(--gold-soft)}
+.opts button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.opts button.right{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.opts button.right::before{content:"\2713  "}
+.opts button.wrong{background:var(--stop-bg);color:var(--stop);border-color:var(--stop)}
+.opts button.wrong::before{content:"\2715  "}
+.fb{margin:12px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:16px;line-height:25px;color:var(--ink-2)}
+.js .fb{display:none}.js .fb.on{display:block}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.qs li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.qs li>b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:28px;font-weight:600;margin:0 0 12px}
+.qs .opts button{padding:6px 12px;font-size:15px;border-width:1px}
+.done{margin:20px 0 0;padding:16px 18px;background:var(--gold-soft);border-radius:var(--r);color:var(--ink)}
+
+/* who she could ask */
+.count{margin:10px 0 14px;font-size:14px;color:var(--muted)}
+.js .asking .ans{display:none}.js .asking .ans.on{display:block}
+.who button{font-size:16px}
+.after-ask{margin-top:24px}
+.js .after-ask{display:none}.js .after-ask.on{display:block}
+.real{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 16px}
+.real span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.real p{margin:0;color:var(--ink)}
+.lesson{border:1px solid var(--ink);border-top-width:4px;border-radius:var(--r);padding:20px 22px;background:var(--card)}
+.lesson h3{margin:0 0 8px;font-size:24px;line-height:30px}
+.lesson p{margin:0 0 10px;color:var(--ink-2)}
+.lesson .so{margin:0;font-weight:600;color:var(--ink)}
+.rows{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px}
+.rows li{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.rows .tag{justify-self:start}.rows p{margin:0;color:var(--ink-2)}
+
+/* Back and Next */
+.steps{position:sticky;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.steps .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.steps .go{margin:0;cursor:pointer;font:inherit;font-weight:700}
+.go.ghost{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.go.ghost:hover{background:var(--gold-soft)}
+.go[disabled]{opacity:.4;cursor:default}
+.where{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--muted);flex:1}
+.track{display:block;width:100%;max-width:320px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.track i{transition:width .25s ease}}
+.ends{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ends .go{margin:0;cursor:pointer;font:inherit;font-weight:700}
+html:not(.js) .steps{display:none}
+@media (max-width:640px){
+  .feel,.real{grid-template-columns:1fr}.rows li{grid-template-columns:1fr;gap:8px}
+  .screen{padding:28px 0 40px}.screen .lead{font-size:18px;line-height:28px}
+  .meter li:not(.ends){padding:6px;font-size:12px;line-height:15px}.meter li small{display:none}
+  .steps .go{padding:10px 16px}
+}
