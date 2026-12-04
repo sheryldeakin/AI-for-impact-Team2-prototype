@@ -848,3 +848,11 @@ table.set thead th{border-bottom:2px solid var(--ink);color:var(--ink-2)}
 }
 .bg-tour{margin:0}
 a.btn{display:inline-block;text-decoration:none}
+
+/* The clerk's filing queue (queue.js). */
+.q-panel{margin:0 0 24px;padding:16px 20px;border:1px solid var(--line, #d6d9e4);border-radius:var(--r);background:var(--card)}
+.q-h{margin:0 0 4px;font-size:20px}
+.q-wrap{overflow-x:auto;margin-top:12px}
+.q-table{border-collapse:collapse;width:100%;font-size:15px}
+.q-table th,.q-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line, #d6d9e4)}
+.q-msg{margin:10px 0 0;color:#7a3e00}
