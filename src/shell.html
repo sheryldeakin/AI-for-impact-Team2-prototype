@@ -84,10 +84,6 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
           <span><b>I am asking for a protection order</b><span>Get ready, answer the questions, check what is missing, then send and follow it.</span></span>
           <button type="button" class="btn" data-enter="filer">Sign in to start</button>
         </div>
-        <div class="pick">
-          <span><b>I work at a court</b><span>Open a filing, decide, record each step, and see the counts.</span></span>
-          <button type="button" class="btn ghost" data-enter="clerk">Court staff sign in</button>
-        </div>
       </div>
     </div>
     <div id="home-support"></div>
@@ -127,7 +123,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
           <li><span><b>Record each step.</b> The filer’s tracker moves on as you do.</span></li>
           <li><span><b>See the counts.</b> A dashboard shows what is most often missing and where filers stop.</span></li>
         </ol>
-        <button type="button" class="btn ghost" data-enter="clerk">Court staff sign in</button>
+        <p class="staff-where">Court staff sign in from the link at the bottom of every page.</p>
       </div>
     </div>
     <div class="info-steps">
@@ -215,7 +211,15 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
           <b>If you are in danger now, call 911.</b>
           <span>Your county clerk’s office can explain where and how to file, and the <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> lists free legal help.</span>
         </div>
-        <p class="si-other"><span id="si-other-q">Work at a court?</span> <button type="button" class="link" id="si-other"></button></p>
+        <div class="si-safe" id="si-safe">
+          <h2>Before you sign in</h2>
+          <ul>
+            <li>Use a phone or computer, and an email address, that the other person cannot open. A new free email account is one way.</li>
+            <li><b>Quick exit</b>, at the bottom of every page, opens a weather page in place of this one. It does not clear your browsing history.</li>
+            <li><a href="https://www.thehotline.org/plan-for-safety/internet-safety/" target="_blank" rel="noopener">Browse more safely</a>: internet safety, from the national hotline.</li>
+          </ul>
+        </div>
+        <p class="si-other" id="si-other-row"><span id="si-other-q">Asking for a protection order?</span> <button type="button" class="link" id="si-other"></button></p>
       </div>
     </div>
   </section>
@@ -335,7 +339,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
   <div class="sf-bot">
     <b>Indiana Judicial Branch · Protection order e-filing</b>
     <span class="demo-note">A class demonstration with made-up data. Nothing you enter is sent to a court.</span>
-    <span class="sf-links"><button type="button" data-page="about">Privacy</button></span>
+    <span class="sf-links"><button type="button" id="staff-entry" data-signin="clerk">Court staff sign in</button><button type="button" data-page="about">Privacy</button></span>
   </div>
 </footer>
 

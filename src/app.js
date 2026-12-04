@@ -397,9 +397,13 @@
     document.getElementById("si-t").textContent = ROLES[r].title;
     document.getElementById("si-sub").textContent = ROLES[r].sub;
     document.getElementById("si-go").textContent = ROLES[r].go;
-    document.getElementById("si-other-q").textContent = r === "clerk" ? "Asking for a protection order?" : "Work at a court?";
+    /* Court staff sign in from the footer only, not from a petitioner's pages (court staff, 2 Dec: "don't know
+       that we would want the i work at the court part to be public facing"). The petitioner's sign-in shows
+       safety notes first (Melissa Arvin, 2 Dec: safety information such as creating a new email address). */
+    document.getElementById("si-other-row").hidden = r !== "clerk";
+    document.getElementById("si-safe").hidden = r === "clerk";
     var o = document.getElementById("si-other");
-    o.textContent = r === "clerk" ? "Petitioner sign in" : "Court staff sign in";
+    o.textContent = "Petitioner sign in";
     o.setAttribute("data-signin", other);
     publicPage("signin");
     document.getElementById("si-go").focus();

@@ -229,6 +229,10 @@ main.front{padding:0}
 .si-acts{display:flex;gap:20px;align-items:center}
 .si-side{display:flex;flex-direction:column;gap:20px;max-width:420px}
 .si-other{margin:0;border-top:1px solid var(--line);padding-top:16px;font-size:15px;color:var(--ink-2)}
+.si-safe{border:1px solid var(--line);border-radius:var(--r);padding:18px 22px}
+.si-safe h2{margin:0 0 8px;font-size:17px;line-height:24px}
+.si-safe ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:24px;color:var(--ink-2)}
+.staff-where{margin:0;font-size:15px;color:var(--ink-2)}
 
 /* Background */
 .bg-grid{padding:28px 48px 112px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start}

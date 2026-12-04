@@ -92,7 +92,7 @@
     { sel: "#filer-extras .chans", t: "How you hear about updates",
       b: "Under the stages you choose how to hear about updates: email, text message or a phone call. Messages by email or text say only that there is an update. They never say what the filing is about." },
     { go: function () {
-        press("#logout"); press("#home [data-enter='clerk']"); press("#si-go");
+        press("#logout"); press("#staff-entry"); press("#si-go");
         press("#clerk-root [data-act='open']"); press("#clerk-root [data-act='return']");
         type("#rf-date", inDays(7)); press("#clerk-root [data-act='send-return']");
         press("#logout"); press("#home [data-enter='filer']"); press("#si-go");
@@ -104,9 +104,9 @@
   ];
 
   var CLERK = [
-    { sel: "#home [data-enter='clerk']", t: "Start from the first page",
-      b: "<b>Court staff sign in</b> is the way in for a clerk. This walkthrough presses each button for you. Choose <b>Next</b> to move on." },
-    { go: function () { press("#home [data-enter='clerk']"); }, sel: "#si-go", t: "Sign in",
+    { sel: "#staff-entry", t: "Start from the bottom of the page",
+      b: "<b>Court staff sign in</b>, at the bottom of every page, is the way in for a clerk. It is kept off the front page, which is for petitioners. This walkthrough presses each button for you. Choose <b>Next</b> to move on." },
+    { go: function () { press("#staff-entry"); }, sel: "#si-go", t: "Sign in",
       b: "Accounts are not set up in this demonstration. <b>Continue as demo clerk</b> lets you in. Court staff see two tabs: <b>Clerk review</b> and <b>Dashboard</b>." },
     { go: function () { press("#si-go"); }, sel: "#clerk-root [data-act='sample']", t: "The queue",
       b: "A petition appears in Clerk review when a petitioner sends one. If there is none, <b>Load a sample filing</b> adds one." },
@@ -179,6 +179,9 @@
     var vh = window.innerHeight, sheet = document.documentElement.clientWidth < 760, r = target.getBoundingClientRect();
     /* On a phone the card sits along the bottom, so the part is brought to the top of what is left. */
     var room = sheet ? vh * 0.5 : vh, want = r.height >= room - 120 ? 90 : (room - r.height) / 2;
+    /* A part at the very bottom of the page (the footer's Court staff sign in) cannot scroll above a phone's
+       card, so room is made under the page while the walkthrough is on. */
+    document.body.style.paddingBottom = sheet ? Math.round(vh * 0.6) + "px" : "";
     if (r.top < 70 || r.bottom > room - 10) window.scrollBy(0, r.top - Math.max(70, want));
   }
 

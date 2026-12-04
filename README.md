@@ -6,7 +6,7 @@ One page for one filing, in three views:
 2. **Track your filing**: the nine-stage tracker. The filer chooses email, text or a phone call for updates, and can send a fixed document when a filing is returned.
 3. **Clerk review (court staff)**: the clerk opens the filing, returns it for correction with a reason and a fix-by date (or accepts it), and the court-system events (Odyssey) are stepped with one button each.
 
-The page opens on a landing page with two ways in, a petitioner and court staff, three Indiana figures and the help lines. "How this site works" lists each role's four steps and links three public Background pages. Each role has a sign-in page with a demo button; there are no real accounts, so the sign-in protects nothing. A petitioner sees the first two views and court staff the third, plus a dashboard. Log out returns to the landing page and keeps the filing in memory. One footer ends every page, with a Quick exit button that puts a weather page in this page's place. Adding `?controls=1` to the address skips the landing page, shows every view and the demo controls; the browser tests use it.
+The page opens on a landing page with one way in, for a petitioner, three Indiana figures and the help lines. Court staff sign in from a link in the footer of every page, not from the front page (court staff asked that it not be public facing, 2 Dec). The petitioner's sign-in page shows safety notes before the sign-in boxes: a device and email the other person cannot open, what Quick exit does and does not do, and the hotline's internet safety page. "How this site works" lists each role's four steps and links three public Background pages. Each role has a sign-in page with a demo button; there are no real accounts, so the sign-in protects nothing. A petitioner sees the first two views and court staff the third, plus a dashboard. Log out returns to the landing page and keeps the filing in memory. One footer ends every page, with a Quick exit button that puts a weather page in this page's place. Adding `?controls=1` to the address skips the landing page, shows every view and the demo controls; the browser tests use it.
 
 Submitting the petition creates the filing. What the clerk does appears on Track, and the messages the automation sends appear on both sides. One guide sits beside all three views.
 
@@ -23,6 +23,8 @@ node tests/test_guide.js        # red team set against the router and the real c
 node tests/test_messages.js     # no message names the case type, and no text or call states a status
 node tests/test_logic.js        # filing and clerk rules: who is sent which message, when a return can be sent, which court event can come next
 node tests/test_petition.js     # petition branches: which steps appear, each unmet requirement both ways, what counts as answered
+node tests/test_confidential.js # confidential values typed into public answers: flagged both ways, no flag repeats the value
+node tools/confidential_scan.js db/samples   # the same check over filings in the database's CSV shape; prints counts only
 python -I tests/smoke_page.py   # drives the built page end to end (needs Chrome)
 python -I tests/qa_page.py      # clicks every button in both views, both themes, phone layout, keyboard
 python -I tests/flow_page.py    # intake, track, clerk return, fix, accept, court events to "in force"
@@ -83,6 +85,7 @@ Access: the website uses the public key, so every table has row-level security a
 | `src/tracker.js` | The tracker, drawn from `src/tracker-data.js` (rows from the design spec). |
 | `src/filing.js` | The one filing both sides share: events, the filer's channels, the court's message settings, messages sent. |
 | `src/clerk.js` | The clerk review view. |
+| `src/confidential.js` | Flags a confidential value (home or respondent address, private phone or email, date of birth, SSN) typed into an answer printed on the public petition. Adds one item per answer to the clerk's automatic check. Only flags; never edits or blocks, and no item repeats the value. |
 | `src/messages.json` | Every message the automation can send, written once. |
 | `src/tracker-lookup.json` | The sentence each "What is this?" button shows first, copied from a court document. |
 | `src/app.js` | Tabs, the guide panel, the hand-offs between views, and the public pages (landing, How this site works, Background, sign in), log out and Quick exit. |

@@ -23,6 +23,7 @@ steps += [
     ("filing and clerk rules: who is sent what, when a return can go", ["node", os.path.join(HERE, "test_logic.js")]),
     ("petition branches: steps shown, requirements, answered", ["node", os.path.join(HERE, "test_petition.js")]),
     ("dashboard counts: time per part, button presses, nothing typed is kept", ["node", os.path.join(HERE, "test_metrics.js")]),
+    ("confidential values in public answers: flagged both ways, no value repeated", ["node", os.path.join(HERE, "test_confidential.js")]),
     ("kinds of answer: counties, dates, phones, emails, ZIP codes, heights and weights tidied and noted", ["node", os.path.join(HERE, "test_inputs.js")]),
     ("effort per question: every answer of a known kind has its kind", ["node", os.path.join(HERE, "friction.js")]),
     ("database catalog matches the petition", ["node", os.path.join(ROOT, "tools", "make_db.js"), "--check"]),

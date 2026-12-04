@@ -518,6 +518,12 @@
         else if (!rs.length && s.optional && !answered(s) && unknown[s.id]) out.push({ id: s.id, title: s.title, text: "The filer marked this “I don’t know yet”.", level: "warn" });
         if (unsure[s.id] && answered(s)) out.push({ id: s.id + ":unsure", title: s.title, text: "The filer answered this and marked the answer “not sure”.", level: "warn" });
       });
+      /* A confidential value (home address, private phone or email, date of birth...) typed into an answer
+         printed on the public petition (src/confidential.js). Only answers on steps still shown are checked. */
+      if (root.CONFIDENTIAL) {
+        var shown = {}; visible().forEach(function (s) { shown[s.id] = true; });
+        out = out.concat(root.CONFIDENTIAL.flags(a, function (id) { return !!shown[id]; }));
+      }
       return out;
     }
 

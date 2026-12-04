@@ -250,7 +250,9 @@ with sync_playwright() as p:
 
     # The plain page opens on the landing page: two ways in, no tabs, nothing of the petition showing
     shown = lambda sel: plain.locator(sel).is_visible()
-    check(shown("#home") and plain.locator("#home [data-enter]").count() == 2, "the plain page opens on a landing page with two ways in", "the plain page does not open on the landing page")
+    # The court staff way in is in the footer only (court staff, 2 Dec: not public facing on the front page).
+    check(shown("#home") and plain.locator("#home [data-enter]").count() == 1 and plain.locator("#home [data-enter='filer']").count() == 1, "the plain page opens on a landing page with one way in, for a petitioner", "the plain page does not open on the landing page, or shows the court staff way in")
+    check(plain.locator("#staff-entry").count() == 1 and plain.locator("#staff-entry").inner_text() == "Court staff sign in", "the court staff way in is in the footer", "the court staff way in is not in the footer")
     check(not shown("#tab-prep") and not shown("#prep-root") and not shown("#logout") and not shown(".navrow"), "the landing page shows no tabs, no petition and no Log out", "the landing page shows part of the signed-in page")
 
     # The landing page's figures and help lines come from SUPPORT, each with a working link
@@ -265,7 +267,7 @@ with sync_playwright() as p:
 
     # How this site works: the full steps for each role, what the site is, and the Background list
     plain.locator(".hero-link").click()
-    check(shown("#info") and not shown("#home") and plain.locator("#info .steps-n li").count() == 8 and plain.locator("#info [data-enter]").count() == 2, "How this site works shows four steps for each role and two ways in", "the information page is wrong")
+    check(shown("#info") and not shown("#home") and plain.locator("#info .steps-n li").count() == 8 and plain.locator("#info [data-enter]").count() == 1 and plain.locator("#info .staff-where").count() == 1, "How this site works shows four steps for each role, one way in, and where court staff sign in", "the information page is wrong")
     check(shown(".navrow") and plain.locator(".info-tabs [aria-current='page']").inner_text() == "How this site works", "the nav row marks the information page", "the nav row does not mark the information page")
 
     # Step by step: two guides with pictures, linked from How this site works
@@ -342,6 +344,7 @@ with sync_playwright() as p:
     # Petitioner: sign-in page, then Prepare and Track only
     plain.locator("#home [data-enter='filer']").click()
     check(shown("#signin") and not shown("#home") and plain.locator("#si-user").is_disabled() and plain.locator("#si-pass").is_disabled(), "the sign-in page shows, with its boxes switched off", "the petitioner sign-in page is wrong")
+    check(shown("#si-safe") and "cannot open" in plain.locator("#si-safe").inner_text() and not shown("#si-other-row"), "the petitioner's sign-in shows safety notes first and no court staff link", "the petitioner's sign-in has no safety notes, or links to court staff")
     plain.locator("#si-back").click()
     check(shown("#home"), "Back returns to the home page", "Back did not return to the home page")
     plain.locator("#home [data-enter='filer']").click()
@@ -382,12 +385,12 @@ with sync_playwright() as p:
     # Log out returns to the home page; the clerk then sees Clerk review only
     plain.locator("#logout").click()
     check(shown("#home") and not shown("#tab-track"), "Log out returns to the home page", "Log out did not return to the home page")
-    plain.locator("#home [data-enter='clerk']").click()
+    plain.locator("#staff-entry").click()
     check("Court staff" in plain.locator("#si-t").inner_text(), "the clerk's sign-in page is titled for court staff", "the clerk's sign-in page has the wrong title")
-    check(plain.locator("#si-other").inner_text() == "Petitioner sign in", "the clerk's sign-in page links to the petitioner's", "the clerk's sign-in page does not link to the petitioner's")
+    check(plain.locator("#si-other").inner_text() == "Petitioner sign in" and not shown("#si-safe"), "the clerk's sign-in page links to the petitioner's and shows no petitioner safety notes", "the clerk's sign-in page does not link to the petitioner's, or shows the safety notes")
     plain.locator("#si-other").click()
-    check("your filing" in plain.locator("#si-t").inner_text() and plain.locator("#si-other").inner_text() == "Court staff sign in", "the two sign-in pages link to each other", "the sign-in pages do not link to each other")
-    plain.locator("#si-other").click()
+    check("your filing" in plain.locator("#si-t").inner_text() and not shown("#si-other-row") and shown("#si-safe"), "from the clerk's sign-in, the petitioner's opens with its safety notes and no link back to court staff", "the petitioner's sign-in reached from the clerk's is wrong")
+    plain.locator("#staff-entry").click()
     plain.locator("#si-go").click()
     check(shown("#tab-clerk") and not shown("#tab-prep") and not shown("#tab-track") and shown("#clerk-root"), "a clerk sees Clerk review, not the petitioner's tabs", "a clerk sees the wrong tabs")
 

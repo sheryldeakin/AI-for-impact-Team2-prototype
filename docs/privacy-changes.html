@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy changes after the court staff walkthrough</title>
+<style>
+:root{--ink:#0b1546;--ink-2:#3d4466;--line:#d9dceb;--soft:#f5f6fb;--gold:#f2c230;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eaf6;--ink-2:#b4b9d6;--line:#33395a;--soft:#171b33;color-scheme:dark}body{background:#0e1124}}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+main{max-width:860px;margin:0 auto;padding:40px 22px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:21px;margin:36px 0 8px;border-top:1px solid var(--line);padding-top:24px}
+p,li{color:var(--ink-2)}
+.bar{width:56px;height:5px;background:var(--gold);margin-bottom:16px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.q{font-size:14px;margin:4px 0}
+.q b{color:var(--ink)}
+code{font-size:14px;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<div class="bar" aria-hidden="true"></div>
+<h1>Privacy changes after the court staff walkthrough</h1>
+<p>Vaishavi, 3 December 2026. Three changes for the privacy part of the deliverables, each tied to something Melissa Arvin or Janelle O'Malley said on 2 December, or to Daymian's note. Nothing here is a legal review.</p>
+
+<h2>1. Confidential information in public answers</h2>
+<p>The clerk's <b>Automatic check</b> now flags a confidential value typed into an answer that is printed on the public petition. It compares the confidential form's home address, the respondent's address, private phones and email, dates of birth and the respondent's SSN with the incident boxes, the stay-away, move-out and public mailing addresses, other relief, household places and where the respondent is usually found.</p>
+<ul>
+<li>One item per answer, for example: <i>Confidential information in a public answer: Incident 1, where it happened. Contains the home address given on the confidential form. The petition is a public document and a copy may be sent to the respondent.</i></li>
+<li>It only flags. It never edits or blocks, and no item repeats the address or number.</li>
+<li>Addresses match on house number and street name, so "1420 Maple Crest Lane" matches "1420 Maple Crest Ln", and 6814 does not match 6818. Dates match in any common format, including 1994-03-15.</li>
+<li>An answer on a step the filer no longer sees is not checked, because it is not printed.</li>
+</ul>
+<div class="card">
+<p class="q"><b>Daymian:</b> petitioners type their confidential home address into public fields; "the missing piece is a clerk-side check that flags confidential values in public fields."</p>
+<p class="q"><b>Janelle, 14:45:</b> a real system imports "the data fields into an e-filing manager", which is why the check works answer by answer, not on the PDF.</p>
+</div>
+<p>On the ten sample filings in <code>db/samples</code>: 10 of 10 have at least one flag, 25 in all (15 incident places, 6 stay-away addresses, 3 public mailing addresses, 1 move-out address).</p>
+
+<h2>2. Court staff entrance off the front page</h2>
+<p>The front page and "How this site works" now have one way in, for a petitioner. Court staff sign in from a link in the footer of every page. The petitioner's sign-in page no longer links to court staff; the clerk's still links to the petitioner's. The court staff walkthrough starts from the footer link.</p>
+<div class="card">
+<p class="q"><b>Melissa, 01:56:</b> "don't know that we would want the i work at the court part to be public facing". Janelle agreed.</p>
+</div>
+
+<h2>3. Safety notes before sign-in</h2>
+<p>The petitioner's sign-in page shows <b>Before you sign in</b> beside the sign-in boxes: use a device and an email address the other person cannot open (a new free email account is one way); what Quick exit does and does not do; and the national hotline's internet safety page. The court staff sign-in does not show it.</p>
+<div class="card">
+<p class="q"><b>Melissa, 07:12:</b> "would want to have some safety information like creating a new email address" before sign-in.</p>
+<p class="q"><b>Janelle, 06:44:</b> "experts in this area really kind of push for options that don't require logins."</p>
+</div>
+<p>This does not remove the sign-in. Whether a petitioner should need an account at all is a team and professor decision (the class asked for a sign-in on 17 November).</p>
+
+<h2>Files</h2>
+<div class="wrap"><table>
+<thead><tr><th>File</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td><code>src/confidential.js</code></td><td>New. The check.</td></tr>
+<tr><td><code>tests/test_confidential.js</code></td><td>New. 25 checks, each both ways.</td></tr>
+<tr><td><code>tools/confidential_scan.js</code></td><td>New. Runs the check over CSVs in the database's shape; prints counts only.</td></tr>
+<tr><td><code>src/prepare.js</code></td><td>The automatic check adds the confidential items (in <code>flags()</code>).</td></tr>
+<tr><td><code>build.py</code></td><td>Adds <code>confidential.js</code> to the page.</td></tr>
+<tr><td><code>src/shell.html</code></td><td>Court staff card removed from the front page; footer link added; safety notes on the sign-in page.</td></tr>
+<tr><td><code>src/app.js</code></td><td>The sign-in page shows the safety notes and hides the court staff link for a petitioner.</td></tr>
+<tr><td><code>src/system.css</code></td><td>Styles for the safety notes and the footer note.</td></tr>
+<tr><td><code>src/tour.js</code></td><td>The court staff walkthrough starts from the footer; room under the page on a phone so the footer link can be shown above the card.</td></tr>
+<tr><td><code>tests/prepare_page.py</code>, <code>tests/run_all.py</code>, <code>README.md</code></td><td>Tests and notes for the above.</td></tr>
+</tbody></table></div>
+
+<h2>Checked</h2>
+<p>All node checks pass, including the database checks and the new one. The browser checks for the petition, the flow, the walkthroughs, the accessibility scan, inputs and "not sure" pass. The smoke and defined-words browser checks fail only on loading the two web fonts with no internet; they fail the same way on main.</p>
+
+<h2>Still open</h2>
+<ul>
+<li><b>No account to prepare a petition.</b> For the team and the professor, with Janelle's words above.</li>
+<li><b>Are the petitioner's own date of birth, sex and race required?</b> Melissa could not say (13:27). On the list of questions to send back.</li>
+<li><b>Outside analytics.</b> PostHog was evaluated, not added. Keep it out: a third-party service watching survivors' visits is a safety risk.</li>
+<li><b>What the clerk does with a flag.</b> The court decides whether a confidential value in a public answer is a reason to return a filing.</li>
+</ul>
+</main>
+</body>
+</html>
