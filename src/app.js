@@ -33,22 +33,22 @@
   var metrics = METRICS.create();
   // Usability testing: Supabase integration
   var usabilityClient = null;
-  
+
   var usabilityParams = new URLSearchParams(
     window.location.search
   );
-  
+
   var usabilitySource =
   usabilityParams.get("source") === "automated"
   ? "automated"
   : "person";
-  
+
   function getUsabilityClient() {
     if (!usabilityClient) {
       if (!window.supabase || !window.DB_CONFIG) {
         return null;
       }
-      
+
       usabilityClient = window.supabase.createClient(
         window.DB_CONFIG.url,
         window.DB_CONFIG.anonKey,
@@ -63,16 +63,16 @@
     }
     return usabilityClient;
   }
-  
+
   // Calculate numerical incident statistics for one run.
-  
+
   function usabilityIncidentStats() {
   var result = {
     incident_count: 0,
     incident_words: 0,
     incident_chars: 0
   };
-  
+
   if (!prep) return result;
 
   var incidents = prep.answers().inc || [];
@@ -243,7 +243,7 @@ async function saveUsabilityRun(completed) {
   // Usability testing: handle restart and browser visibility
 prepRoot.addEventListener("click", function (e) {
   if (e.target.closest("[data-restart]")) {
-    saveUsabilityRun(false);  
+    saveUsabilityRun(false);
     metrics.restartForm();
   }
 }, true);

@@ -115,12 +115,12 @@
         if (!Number.isInteger(k) || k < 0 || k > 5) {
           return;
         }
-        
+
         // Use actual petition step IDs.
         var pageId = typeof stepId === "string"
           ? stepId
           : String(k);
-        
+
         if (!formActive) {
           formActive = true;
           currentFormMs = 0;
@@ -128,12 +128,12 @@
           S.formsStarted += 1;
           bump(S.startParts, pageId);
         }
-        
+
         lastFormPart = pageId;
-        
+
         // Preserve existing section-level timing.
         if (k === cur) return;
-        
+
         flush();
         cur = k;
         t0 = now();
