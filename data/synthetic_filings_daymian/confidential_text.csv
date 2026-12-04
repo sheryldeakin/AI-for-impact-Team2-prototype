@@ -1,0 +1,164 @@
+filing_id,question_id,row_index,value
+11,pdob,0,1990-09-17
+11,prace,0,Black
+11,phome,0,"1517 Lincoln Ave, Evansville, IN 47714"
+11,pcell,0,812-555-0103
+11,preach,0,after 3 when im off work
+11,hhPeople.dob,0,2016-02-28
+11,hhPeople.age,0,10
+11,hhPeople.race,0,Black
+11,rdob,0,1988-01-14
+11,raddr,0,"1517 Lincoln Ave, Evansville, IN 47714"
+11,rrace,0,Black
+11,rhair,0,"black, short"
+11,reyes,0,brown
+11,rheight,0,"6'1"""
+11,rweight,0,230
+11,rscars,0,tattoo of MJs name on his neck
+11,rcell,0,812-555-0188
+11,rplaces,0,"Toyota plant in Princeton, 1st shift"
+11,agencies.place,0,Evansville
+11,agencies.place,1,Vanderburgh County
+12,pdob,0,1949-04-02
+12,prace,0,White
+12,phome,0,"2210 N 9th St, Terre Haute, IN 47804"
+12,privEmail,0,dwhitfield49@example.com
+12,phomePh,0,812-555-0130
+12,preach,0,"Home phone, mornings"
+12,npPeople.name,0,Janet Lynn Whitfield
+12,npPeople.age,0,51
+12,npPeople.race,0,White
+12,rdob,0,1977-10-30
+12,rrace,0,White
+12,rhair,0,"gray, long"
+12,reyes,0,blue
+12,rheight,0,"5'10"""
+12,rweight,0,170
+12,rcell,0,812-555-0161
+12,rplaces,0,Hangs around the bars on Wabash Ave. No steady work.
+12,agencies.place,0,Terre Haute
+12,agencies.place,1,Vigo County
+13,pdob,0,2001-05-30
+13,prace,0,White
+13,phome,0,"900 W University Ave, Apt 3, Muncie, IN 47303"
+13,pcell,0,765-555-0121
+13,rrace,0,White
+13,rhair,0,brown
+13,rcell,0,765-555-0176
+13,agencies.place,0,Muncie
+13,raddr,0,"dont know exact, somewhere near Ball State campus"
+14,pdob,0,1987-12-12
+14,prace,0,Hispanic
+14,phome,0,"2207 Holmans Ln, Jeffersonville, IN 47130"
+14,pcell,0,812-555-0157
+14,preach,0,mornings when he is at work
+14,hhPeople.dob,0,2015-06-09
+14,hhPeople.age,0,11
+14,hhPeople.race,0,Hispanic
+14,rdob,0,1987-03-21
+14,raddr,0,"2207 Holmans Ln, Jeffersonville, IN 47130"
+14,rrace,0,Hispanic
+14,rhair,0,black
+14,reyes,0,brown
+14,rheight,0,"5'7"""
+14,rweight,0,180
+14,rplaces,0,"construction jobs, drives white Silverado"
+14,agencies.place,0,Jeffersonville
+14,agencies.place,1,Clark County
+15,prace,0,Hispanic
+15,phome,0,"417 S 7th St, Goshen, IN 46526"
+15,privEmail,0,luis.castillo88@example.com
+15,pcell,0,574-555-0112
+15,preach,0,"Text is best, I work 2nd shift"
+15,npPeople.name,0,Ana Castillo
+15,npPeople.age,0,34
+15,npPeople.race,0,Hispanic
+15,rdob,0,1969-06-03
+15,raddr,0,"Bristol, IN, exact address unknown"
+15,rrace,0,White
+15,rhair,0,red/gray beard
+15,reyes,0,unknown
+15,rheight,0,about 6 ft
+15,rweight,0,"heavy, 250?"
+15,rcell,0,574-555-0193
+15,rplaces,0,"Works at the same RV plant, line 4. Smokes by the north lot."
+15,agencies.place,0,Elkhart
+15,agencies.place,1,Goshen
+16,pdob,0,2005-08-19
+16,prace,0,White
+16,phome,0,"Wehrenberg Hall, Rm 214, Valparaiso, IN 46383"
+16,pcell,0,219-555-0144
+16,preach,0,text anytime
+16,rdob,0,2006-01-07
+16,raddr,0,"Scheele Hall, Valparaiso, IN 46383"
+16,rrace,0,White
+16,rhair,0,blonde
+16,reyes,0,green
+16,rheight,0,"5'5"""
+16,rweight,0,130
+16,rcell,0,219-555-0178
+16,remail,0,bri.strand06@example.com
+16,rplaces,0,"student union, the library, her sorority house"
+16,agencies.place,0,Valparaiso
+17,pdob,0,1983-02-25
+17,prace,0,White
+17,phome,0,"3302 Crystal St, Anderson, IN 46012"
+17,privEmail,0,becca.hart83@example.com
+17,pcell,0,765-555-0139
+17,pwork,0,765-555-0100
+17,preach,0,Email preferred. I work 7a-7p shifts.
+17,rdob,0,1980-12-01
+17,raddr,0,"814 W 8th St, Anderson, IN 46016"
+17,rrace,0,White
+17,rhair,0,"brown, buzzed"
+17,reyes,0,brown
+17,rheight,0,"5'11"""
+17,rweight,0,200
+17,rscars,0,scar on left eyebrow
+17,rcell,0,765-555-0186
+17,rplaces,0,"Works at a body shop on Scatterfield Rd, deer hunts on weekends"
+17,agencies.place,0,Anderson
+17,agencies.place,1,Madison County
+18,pdob,0,1998-07-11
+18,prace,0,White
+18,phome,0,"1022 W Sycamore St, Apt B, Kokomo, IN 46901"
+18,privEmail,0,megan.e.turner@example.com
+18,pcell,0,765-555-0115
+18,preach,0,Through advocate at Family Service Association
+18,rdob,0,1996-03-04
+18,raddr,0,"2400 S Washington St, Kokomo, IN 46902"
+18,rrace,0,White
+18,rhair,0,Dark blond
+18,reyes,0,Blue
+18,rheight,0,"6'0"""
+18,rweight,0,185 lbs
+18,rcell,0,765-555-0147
+18,rplaces,0,Employed at a car dealership on US-31; frequents bars downtown
+18,agencies.place,0,Kokomo
+18,agencies.place,1,Howard County
+19,pdob,0,1991-11-23
+19,prace,0,White
+19,phome,0,"staying with my brother, 650 Fry Rd, Greenwood, IN 46142"
+19,pcell,0,317-555-0182
+19,preach,0,"text only, he checks my calls"
+19,rdob,0,1989-04-16
+19,raddr,0,"1188 Sheek Rd, Greenwood, IN 46143"
+19,rrace,0,White
+19,rhair,0,blond
+19,reyes,0,hazel
+19,rheight,0,"5'9"""
+19,rweight,0,175
+19,rcell,0,317-555-0129
+19,rplaces,0,"Works from home, goes to the gym on Main St"
+19,agencies.place,0,Greenwood
+19,agencies.place,1,Johnson County
+20,prace,0,Black
+20,pdob,0,1997-03-09
+20,pcell,0,317-555-0166
+20,rrace,0,Black
+20,rhair,0,dreads
+20,reyes,0,brown
+20,rcell,0,317-555-0151
+20,rplaces,0,Amazon warehouse in Plainfield
+20,agencies.place,0,Plainfield
+20,raddr,0,"4410 Stafford Rd, Apt 22, Plainfield, IN 46168"
