@@ -10,14 +10,15 @@
 begin;
 
 -- Views and functions first (dropping the tables would take the views with them, but this says so).
-drop view if exists option_counts, step_quality, redacted_for_review cascade;
+drop view if exists option_counts, step_quality, redacted_for_review, usability_summary, usability_steps cascade;
 drop function if exists redact_text(uuid, text) cascade;
 drop function if exists make_redacted_samples(uuid) cascade;
 drop function if exists demo_queue() cascade;
+drop function if exists record_usability_run(boolean, text, text, integer, integer, integer, text, integer) cascade;
 
 -- Tables, children before parents. cascade also removes their indexes, triggers and access rules.
 drop table if exists
-  redacted_access_log, redacted_samples, access_log, documents, events, abandoned_sessions,
+  redacted_access_log, redacted_samples, access_log, documents, events, abandoned_sessions, usability_runs,
   form_quality, confidential_text, confidential_choices, answer_text, answer_choices, filings,
   options, questions, steps, sections, redact_keep, common_words
   cascade;
