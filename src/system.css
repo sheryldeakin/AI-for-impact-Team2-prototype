@@ -879,3 +879,11 @@ table.cmp tbody th{width:118px;font-weight:600;color:var(--ink)}
 .cost.means .m-l{margin-top:6px;font-size:12.5px;line-height:18px;font-weight:700;color:var(--ink)}
 .cost.means .m-q{display:block}
 .cost.means .m-list{margin:4px 0 2px;padding-left:20px}
+
+/* The clerk's filing queue (queue.js). */
+.q-panel{margin:0 0 24px;padding:16px 20px;border:1px solid var(--line, #d6d9e4);border-radius:var(--r);background:var(--card)}
+.q-h{margin:0 0 4px;font-size:20px}
+.q-wrap{overflow-x:auto;margin-top:12px}
+.q-table{border-collapse:collapse;width:100%;font-size:15px}
+.q-table th,.q-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line, #d6d9e4)}
+.q-msg{margin:10px 0 0;color:#7a3e00}
