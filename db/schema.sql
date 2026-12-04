@@ -232,6 +232,22 @@ create table abandoned_sessions (
   at            timestamptz not null default now()
 );
 
+-- Usability testing: one row per time someone (a tester, or an automated test) went through the
+-- petition, finished or not. Numbers and step ids only: never a name, an answer or typed text.
+-- Written only through record_usability_run(); read with the service key (Supabase dashboard).
+create table usability_runs (
+  id              bigserial primary key,
+  source          text not null default 'person' check (source in ('person', 'automated')),
+  completed       boolean not null,                -- reached "Submitted to the court"
+  first_step_id   text not null references steps(id),  -- where they started (or resumed)
+  last_step_id    text not null references steps(id),  -- where they were when they stopped or finished
+  seconds_spent   integer not null check (seconds_spent between 0 and 86400),  -- active time, pauses left out
+  incident_count  smallint not null default 0 check (incident_count between 0 and 50),
+  incident_words  integer not null default 0 check (incident_words between 0 and 50000),  -- all incidents together
+  incident_chars  integer not null default 0 check (incident_chars between 0 and 300000), -- the same, in characters
+  at              timestamptz not null default now()
+);
+
 -- Makes text safe to put inside a regular expression.
 create function private.re_escape(t text) returns text language sql immutable set search_path = '' as $$
   select regexp_replace(t, '([.\\+*?^$()\[\]{}|/-])', '\\\1', 'g')
@@ -560,6 +576,36 @@ from (
 ) t
 where private.staff_role() is not null;
 
+-- Usability testing, in one row per source ('person', 'automated') and one for both ('all'):
+-- how many runs, how many finished, the average time to finish, and the average length of an
+-- incident description. Read in the SQL editor: select * from usability_summary;
+create view usability_summary as
+select coalesce(source, 'all')                                              as source,
+       count(*)                                                             as runs,
+       count(*) filter (where completed)                                    as completed,
+       count(*) filter (where not completed)                                as stopped_early,
+       round(100.0 * count(*) filter (where completed) / count(*))          as completion_rate_pct,
+       round(avg(seconds_spent) filter (where completed))                   as avg_seconds_to_complete,
+       round(avg(seconds_spent) filter (where completed) / 60.0, 1)         as avg_minutes_to_complete,
+       round(sum(incident_words)::numeric / nullif(sum(incident_count), 0)) as avg_words_per_incident,
+       round(sum(incident_chars)::numeric / nullif(sum(incident_count), 0)) as avg_chars_per_incident,
+       sum(incident_count)                                                  as incidents_described
+from usability_runs
+group by grouping sets ((source), ())
+order by grouping(source), source;
+
+-- Usability testing, per page of the petition: how many runs started there, and how many stopped
+-- there without finishing. select * from usability_steps where started > 0 or stopped > 0;
+create view usability_steps as
+select s.id as step_id, s.section_id, sec.name as section, s.title,
+       (select count(*) from usability_runs r where r.first_step_id = s.id)                     as started,
+       (select count(*) from usability_runs r where r.last_step_id = s.id and not r.completed)  as stopped,
+       (select round(avg(r.seconds_spent)) from usability_runs r
+         where r.last_step_id = s.id and not r.completed)                                       as avg_seconds_before_stopping
+from steps s
+join sections sec on sec.id = s.section_id
+order by s.sort;
+
 -- ---------------------------------------------------------------- access
 -- The website holds the public key, so it talks to the database as anon (not signed in) or
 -- authenticated (signed in). Two locks apply to both, and a request must pass each:
@@ -588,6 +634,7 @@ alter table confidential_choices enable row level security;
 alter table confidential_text    enable row level security;
 alter table form_quality         enable row level security;
 alter table abandoned_sessions   enable row level security;
+alter table usability_runs       enable row level security;  -- written only by record_usability_run()
 alter table events               enable row level security;
 alter table documents            enable row level security;
 alter table access_log           enable row level security;
@@ -697,6 +744,24 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function demo_queue() from public;
 grant execute on function demo_queue() to anon, authenticated;
+
+-- Usability testing (src/metrics.js). Like the demo queue, it needs no account: the page calls it
+-- with the public key when a run finishes or stops. It takes numbers and step ids only, so no text
+-- a person typed can reach the database this way; the table's checks refuse values out of range.
+-- Nobody can read the runs back with the public key: usability_runs, usability_summary and
+-- usability_steps are read with the service key (the Supabase dashboard's SQL editor).
+create function record_usability_run(
+  completed boolean, first_step_id text, last_step_id text, seconds_spent integer,
+  incident_count integer default 0, incident_words integer default 0, source text default 'person',
+  incident_chars integer default 0)
+returns void language sql volatile security definer set search_path = '' as $$
+  insert into public.usability_runs (source, completed, first_step_id, last_step_id, seconds_spent, incident_count, incident_words, incident_chars)
+  values (record_usability_run.source, record_usability_run.completed, record_usability_run.first_step_id,
+          record_usability_run.last_step_id, record_usability_run.seconds_spent,
+          record_usability_run.incident_count, record_usability_run.incident_words, record_usability_run.incident_chars)
+$$;
+revoke all on function record_usability_run(boolean, text, text, integer, integer, integer, text, integer) from public;
+grant execute on function record_usability_run(boolean, text, text, integer, integer, integer, text, integer) to anon, authenticated;
 
 -- Functions in public (redact_text, make_redacted_samples) were taken back from everyone above:
 -- only the service key (Supabase dashboard, server code) can call them.
