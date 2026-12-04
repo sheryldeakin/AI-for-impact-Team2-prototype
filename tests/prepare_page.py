@@ -284,7 +284,7 @@ with sync_playwright() as p:
     # The guide: how it works, and legal information against legal advice
     plain.locator("#it-gd").click()
     gd0 = plain.locator("#gd-0").inner_text()
-    check(plain.locator("#it-gd").inner_text() == "Court forms and the interactive guide" and plain.locator("#gd-nav > ul > li").count() == 3, "the tab is named for both its subjects and has three pages", "the tab name or its page count is wrong")
+    check(plain.locator("#it-gd").inner_text() == "Court forms and the interactive guide" and plain.locator("#gd-nav > ul > li").count() == 4, "the tab is named for both its subjects and has four pages (the fourth, on the simpler language, since 3 December 2026)", "the tab name or its page count is wrong")
     check(shown("#gd-0") and "PO-0100" in gd0 and "PO-0104" in gd0 and "PO-0102" in gd0 and plain.locator("#gd-0 a").count() == 3, "the first page says which three court forms the questions come from, with a link to each", "the first page is missing a form or its link")
     plain.locator("#gd-nav [data-doc='gd'][data-n='1']").click()
     gd0 = plain.locator("#gd-1").inner_text()

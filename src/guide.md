@@ -71,9 +71,9 @@ The guide gives sample answers for a non-lawyer. Two of them are the reason this
 | "What should I write?" | Shows what the petition asks for, in its words | The court's guide lists this among what a non-lawyer may not do: "Tell a person what words to use when creating or completing forms to file in court." |
 | "Will the judge grant it?" | Shows what the instructions say happens next | Nobody outside the court can know |
 
-## Why the guide shows the court's words and not simpler ones
+## Why the court's words always stay, and where simpler words are allowed
 
-We would like to say things more simply. We do not, because a simpler word can change what the law requires. Deciding what a legal phrase means for one person's facts is interpretation, and interpretation is advice.
+A simpler word can change what the law requires. Deciding what a legal phrase means for one person's facts is interpretation, and interpretation is advice. So the court's sentence is always kept whole, and a simpler wording is only ever shown beside it.
 
 These three are illustrations of the problem. They are not quotations from Indiana's forms.
 
@@ -85,7 +85,13 @@ Each rewrite reads more easily. Each also swaps a legal test for an everyday ide
 
 This is why lawyers are wary of rewrites. A law reform commission that favors plain English says a simpler version "would be unacceptable if it involved a change in the intended allocation of rights and duties". ([Victorian Law Reform Commission, Plain English and the Law](https://www.lawreform.vic.gov.au/?p=8218))
 
-The guide does two things in place of rewriting. It keeps the court's sentence whole. It also breaks the sentence into its parts, and shows the court's own definition of each term one at a time.
+So the site does three things.
+
+- **It keeps the court's sentence whole.** The switch at the top of the petition pages shows it in one press.
+- **It shows simpler wording only where the risk is low.** Instructions and glossary entries have a simpler version, written and checked ahead of time. A definition set by law has none.
+- **It shows the court's own definition of each term**, one at a time.
+
+The next page, "How the simpler language is written and checked", says how each simpler sentence was made.
 
 ## Why court staff, and this site, hold back
 
@@ -97,8 +103,65 @@ So they err on the side of caution, and so does this site.
 
 ## What we do not know
 
-We found no Indiana rule or ruling on a computer tool that rewrites court text in plainer words. The court's guide allows "information on legal terminology" and does not mention rewording. Until the court says where that line is, this site does not cross it.
+We found no Indiana rule or ruling on a computer tool that rewrites court text in plainer words. The court's guide allows "information on legal terminology" and does not mention rewording. Until the court says where that line is, this site treats a reworded instruction as information and a reworded legal definition as interpretation. It labels its own wording, keeps the court's sentence beside it, and leaves the final say on every sentence to court staff.
 
 ## Where to get advice about your own case
 
 A lawyer can do what this site cannot. The [Indiana Self-Service Legal Center](https://www.in.gov/courts/selfservice/) has information for people representing themselves. Volunteer lawyers answer civil legal questions at no cost, for people who qualify, through [Indiana Free Legal Answers](https://indiana.freelegalanswers.org/).
+
+# How the simpler language is written and checked
+
+The switch at the top of the petition pages shows what the court says in two wordings: simpler language, or the court's exact language. This page says where the simpler wording comes from, how it was checked, and what it does not cover.
+
+## What the switch does
+
+- **Both wordings are always there.** The court's exact sentence is one press away. The document and page it comes from show under both.
+- **The simpler wording is labeled.** Under each one is the line "The site's wording, not the court's."
+- **It changes only what you read.** Your answers, the questions and what is sent to the court stay the same.
+- **If the two ever seem to differ, the court's wording is the one that counts.**
+
+## How each simpler sentence was made
+
+1. **Written once, ahead of time.** An AI model (Claude) drafted each simpler sentence, and it is stored beside the court's sentence. Nothing is rewritten while you read, so everyone sees the same words.
+2. **Checked by rule, every time the site is built.** Every number, dollar amount, phone number and email address in the court's sentence must be in the simpler one, and none may be added. A sentence that reads as advice ("you should") stops the build.
+3. **Read by two other AI models.** OpenAI's Codex and Google's Gemma 3 were each shown every pair without being told who wrote it. Each was asked what the simpler sentence adds, drops or changes.
+4. **Rewritten where a reader found a fault.** {PLAIN_REWORDED} simpler sentences were reworded, and each was read again after the change.
+5. **Compared with Indiana's own guide.** Both readers were asked whether any simpler sentence gives what the Indiana courts' guide calls a legal interpretation. ([Legal Information vs. Legal Advice](https://www.in.gov/courts/publications/legal-info-guide/))
+6. **Measured for reading level.** Each pair was scored with the Flesch-Kincaid grade formula, a standard measure of how hard a sentence is to read.
+
+## What the checks found
+
+| What was counted | Result |
+|---|---|
+| Court quotations on the petition pages and in the guide | {QUOTES} |
+| Shown with a simpler version | {PLAIN_SHOWN} |
+| Shown in the court's words only, because the law sets the definition | {PLAIN_HELD} |
+| Shown in the court's words only, because the sentence is already plain | {PLAIN_ASIS} |
+| Middle reading grade, court's sentence to simpler sentence | {GRADE_COURT} to {GRADE_PLAIN} |
+| Simpler sentences that score as easier to read | {PLAIN_EASIER} of {PLAIN_SHOWN} |
+| Codex: same meaning, a small difference, a different meaning | {CODEX_SAME}, {CODEX_MINOR}, {CODEX_DIFF} |
+| Gemma 3: same meaning, a small difference, a different meaning | {GEMMA_SAME}, {GEMMA_MINOR}, {GEMMA_DIFF} |
+
+The sentences a reader marked as different are kept as they are, for two reasons a person can check. Three say "you" where the court says "the Petitioner", which is a choice we made because the person filling in the petition is the petitioner. The fourth adds the words "this form" to a sentence about who may use a document.
+
+## What is not simplified, and why
+
+- **Definitions set by law.** Stalking, harassment and {PLAIN_HELD_MORE} other definitions show the court's words alone. In an early draft, "knowing or intentional" became "on purpose", and a reader marked it as a change in meaning. A plainer word in a definition can change who the law covers, so these wait for court staff.
+- **Words the court defines.** A bold underlined word opens the court's own definition, not ours.
+- **The questions and the Track pages.** Only court quotations on the petition pages and in the guide have a simpler version so far.
+
+## Why we did not use a ready-made rewriting tool
+
+We looked for a tool that courts, legal aid groups or governments rely on to put legal text in plain words. We found none that is established as reliable. The ones we found were each built by an organization for its own pages, and the published results report errors.
+
+- **Alaska Court System, AVA.** Its page says it "may make mistakes." ([AVA questions and answers](https://courts.alaska.gov/shc/AVA/faq.htm))
+- **UK government, GOV.UK Chat.** Its first trial found that "answers did not reach the highest level of accuracy demanded for a site like GOV.UK". ([GOV.UK blog](https://insidegovuk.blog.gov.uk/2024/01/18/the-findings-of-our-first-generative-ai-experiment-gov-uk-chat/))
+- **Legal research tools sold to lawyers.** A Stanford study found that the tools it tested "each hallucinate between 17% and 33% of the time." ([Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools](https://arxiv.org/abs/2405.20362))
+
+A tool that rewrites while you read also cannot be checked first. A sentence written ahead of time can be read, checked and corrected before anyone sees it, and court staff can review the whole list.
+
+## What this is not
+
+- **It is not a legal review.** No lawyer has approved the simpler sentences. The full list, with the court's sentence beside each one, is ready for court staff, and the final say on every sentence is theirs.
+- **It is not settled law.** We found no Indiana rule or ruling on rewording court text. The court's guide allows "information on legal terminology" and does not mention rewording.
+- **It is not advice.** A simpler sentence says what the court's sentence says. It does not say what you should do.

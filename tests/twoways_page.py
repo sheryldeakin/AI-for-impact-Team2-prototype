@@ -51,7 +51,8 @@ with sync_playwright() as p:
     check(sw.count() == 1 and sw.is_visible() and names == ["Simpler language", "Court\u2019s exact language"], "the section bar has one switch: Simpler language, Court's exact language", "the section bar's switch is %s" % names)
     bar, box = pg.locator(".navrow").bounding_box(), sw.bounding_box()
     tabs = pg.locator("#tab-track").bounding_box()
-    check(box["x"] > tabs["x"] + tabs["width"] and bar["x"] + bar["width"] - (box["x"] + box["width"]) < 120, "the switch is at the right end of the bar, after the section names", "the switch is not at the right end of the bar: %s in %s" % (box, bar))
+    last = pg.locator(".navrow .words-why").bounding_box()
+    check(box["x"] > tabs["x"] + tabs["width"] and bar["x"] + bar["width"] - (last["x"] + last["width"]) < 120, "the switch and its link are at the right end of the bar, after the section names", "the switch is not at the right end of the bar: %s, %s in %s" % (box, last, bar))
     check(pg.locator(PLAIN).get_attribute("aria-pressed") == "true" and pg.locator(EXACT).get_attribute("aria-pressed") == "false", "Simpler language is the one pressed at the start", "the switch does not start on Simpler language")
     heights = [round(h) for h in sw.locator("button").evaluate_all("function (t) { return t.map(function (x) { return x.getBoundingClientRect().height; }); }")]
     check(min(heights) >= 24, "each button of the switch is at least 24 pixels tall (%d)" % min(heights), "a button of the switch is %d pixels tall" % min(heights))
@@ -97,6 +98,21 @@ with sync_playwright() as p:
     check(sw.is_visible() and pg.locator("#view-track").is_visible(), "the switch stays on Track your filing", "the switch or the Track section is missing")
     pg.locator("#tab-prep").click()
 
+    # the page that explains the simpler wording, one press from the switch
+    why = pg.locator(".navrow .words-why")
+    wb, sb = why.bounding_box(), sw.bounding_box()
+    check(why.is_visible() and why.inner_text() == "How we simplify" and abs(wb["y"] + wb["height"] / 2 - sb["y"] - sb["height"] / 2) < 6 and 0 <= wb["x"] - sb["x"] - sb["width"] < 60, "the link \"How we simplify\" sits beside the switch", "the link beside the switch is missing or out of line: %s, %s" % (wb, sb))
+    why.click()
+    pg.wait_for_timeout(300)
+    page4 = pg.locator("#gd-3")
+    text = page4.inner_text() if page4.is_visible() else ""
+    check("How the simpler language is written and checked" in text and "Why we did not use a ready-made rewriting tool" in text and "It is not a legal review" in text, "the link opens the page on how the simpler language is written and checked", "the link did not open the page on the simpler language")
+    figures = pg.evaluate("Array.from(document.querySelectorAll('#gd-3 table td:last-child')).map(function (c) { return c.textContent.trim(); })")
+    check(len(figures) == 8 and all(f and "{" not in f for f in figures), "every figure on that page is filled in by the build (%s)" % "; ".join(figures), "a figure on that page is missing: %s" % figures)
+
+    pg.goto(PAGE)
+    pg.wait_for_timeout(400)
+    pg.locator(NEXT).click()
     pg.set_viewport_size({"width": 390, "height": 800})
     pg.wait_for_timeout(200)
     over = pg.evaluate("Array.from(document.querySelectorAll('[data-tw], [data-tw] *')).filter(function (e) { var r = e.getBoundingClientRect(); return r.width && r.right > window.innerWidth + 1; }).length")

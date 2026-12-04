@@ -98,7 +98,9 @@ html:not(.at-home) .bl-home,html:not(.at-home) .bl-sign,.pg-home .bl-home,.pg-si
 /* The wording switch at the right end of the section bar (owner: twoways.js). It only sets data-words on <html>. */
 .words{display:flex;flex:none;margin-left:auto;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--bg)}
 .role-clerk .words{margin-left:0}
-.at-home .words{display:none}
+.at-home .words,.at-home .words-why{display:none}
+.words-why{flex:none;font:inherit;font-size:13.5px;line-height:18px;font-weight:600;color:var(--ink);background:none;border:0;padding:6px 2px;min-height:32px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.words-why:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .words button{font:inherit;font-size:13.5px;line-height:18px;font-weight:600;color:var(--ink-2);background:none;border:0;border-radius:999px;padding:6px 14px;min-height:32px;cursor:pointer;white-space:nowrap}
 .words button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
 .words button:not([aria-pressed="true"]):hover{color:var(--ink)}

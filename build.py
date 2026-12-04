@@ -145,6 +145,37 @@ def petition_icons():
     return out
 
 
+def plain_counts():
+    """Figures for the page "How the simpler language is written and checked", read from the simpler versions
+    (src/plain.json) and the saved results of the checks (sources/plain-check.json, written by
+    tools/plain_verify.py), so no count on that page is typed. Refuses if a shown version has no saved check."""
+    plain = json.loads(read(os.path.join(SRC, "plain.json")))
+    check = json.loads(read(os.path.join(HERE, "sources", "plain-check.json")))
+    drafts = json.loads(read(os.path.join(HERE, "sources", "plain-first-drafts.json")))
+    hold = plain.get("_hold", [])
+    shown = [k for k in plain if not k.startswith("_") and k not in hold]
+    missing = [k for k in shown if k not in check]
+    if missing:
+        sys.exit("build refused: no saved check for the simpler version of " + ", ".join(missing) + ". Run tools/plain_verify.py.")
+    rows = [check[k] for k in shown]
+
+    def middle(vals):
+        vals = sorted(vals)
+        n = len(vals)
+        return vals[n // 2] if n % 2 else (vals[n // 2 - 1] + vals[n // 2]) / 2
+
+    def tally(who, verdict):
+        return sum(1 for r in rows if r["readings"][who]["verdict"].lower() == verdict)
+
+    out = {"PLAIN_SHOWN": len(shown), "PLAIN_HELD": len(hold), "PLAIN_HELD_MORE": len(hold) - 2, "PLAIN_ASIS": len(plain.get("_asis", [])),
+           "PLAIN_REWORDED": len(drafts), "PLAIN_EASIER": sum(1 for r in rows if r["grade_plain"] < r["grade_court"]),
+           "GRADE_COURT": "%.1f" % middle([r["grade_court"] for r in rows]), "GRADE_PLAIN": "%.1f" % middle([r["grade_plain"] for r in rows])}
+    for mark, who in (("CODEX", "codex"), ("GEMMA", "local gemma3:27b")):
+        for name, verdict in (("SAME", "same"), ("MINOR", "minor"), ("DIFF", "different")):
+            out["%s_%s" % (mark, name)] = tally(who, verdict)
+    return out
+
+
 def background_pages(fname="background.md", prefix="bg", label="Background", expect=3, checked="Last checked 17 November 2026.", fill=None):
     """A set of public reading pages from one Markdown file in src/: Background (background.md),
     The guide (guide.md) and the step-by-step guides (steps.md). Returns (links, side menu, pages) as HTML.
@@ -348,7 +379,8 @@ def main():
     bg_links, bg_nav, bg_pages = background_pages()
     page = page.replace("__BG_LINKS__", bg_links).replace("__BG_NAV__", bg_nav).replace("__BG_PAGES__", bg_pages)
     counts = {"QUOTES": len(quotes), "TERMS": n_terms, "REGISTER": len(reg["entries"])}
-    gd_links, gd_nav, gd_pages = background_pages("guide.md", "gd", "Court forms and the interactive guide", 3,"Last checked 25 November 2026.", counts)
+    counts.update(plain_counts())
+    gd_links, gd_nav, gd_pages = background_pages("guide.md", "gd", "Court forms and the interactive guide", 4, "Last checked 3 December 2026.", counts)
     page = page.replace("__GD_LINKS__", gd_links).replace("__GD_NAV__", gd_nav).replace("__GD_PAGES__", gd_pages)
     rs_links, rs_nav, rs_pages = background_pages("resources.md", "rs", "Resources", 1, "Links last checked 20 November 2026.")
     page = page.replace("__RS_NAV__", rs_nav).replace("__RS_PAGES__", rs_pages)
