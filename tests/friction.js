@@ -2,8 +2,8 @@
        node tests/friction.js [--report out.html]
    For every question it lists what has to be typed and what can be picked, the help each typed
    answer has (a list, a keyboard, a tidy-up, a note), and what still costs effort. It exits 1
-   when an answer of a known kind (a date, a phone number, an email, an address, a county, a
-   state, an amount, an age, a Social Security number) is left as plain typing, so a new question
+   when an answer of a known kind (a date, a phone number, an email, a ZIP code, a county, a
+   state, an amount, an age, a height or weight, a Social Security number) is left as plain typing, so a new question
    cannot be added without its kind. Everything else it prints is for a person to read and judge. */
 "use strict";
 var fs = require("fs"), path = require("path");
@@ -33,7 +33,10 @@ var HELP = {
   money: "number keyboard; written as dollars and cents",
   years: "number keyboard",
   times: "six quick choices, or type",
-  address: "tidied form offered (spacing, capitals, state, ZIP); missing state or ZIP noted; never looked up"
+  zip: "number keyboard; 5 digits or 5+4 kept with its dash; wrong number of digits noted",
+  feet: "number keyboard, one digit; outside 3 to 8 noted",
+  inches: "number keyboard, two digits; outside 0 to 11 noted",
+  pounds: "number keyboard, three digits; outside 40 to 700 noted"
 };
 
 /* The kind an answer should have, told from its label, the question's title and its id. */
@@ -54,7 +57,10 @@ function expected(label, id, group) {
   if (/^kind of mark/i.test(l)) return "mark";
   if (/^case type$/i.test(l)) return "casetype";
   if (/^age$|how old/i.test(l)) return "years";
-  if (/address/i.test(l) && !/email/i.test(l)) return "address";
+  if (/^zip code$/i.test(l)) return "zip";
+  if (/^height: feet$/i.test(l)) return "feet";
+  if (/^inches$/i.test(l)) return "inches";
+  if (/^weight in pounds$/i.test(l)) return "pounds";
   if (/^(cell|home|work)$/i.test(l) && group && group.some(function (g) { return /^cell$/i.test(g.label); })) return "phone";
   if (/best times/i.test(l)) return "times";
   return null;

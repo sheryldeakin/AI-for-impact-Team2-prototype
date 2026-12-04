@@ -22,9 +22,9 @@ var STEP = {}; P.STEPS.forEach(function (s) { STEP[s.id] = s; });
 /* A petition with nothing missing. Each case below breaks one thing in it. */
 function base() {
   return {
-    county: "Marion", facts: ["hurt", "repeat"], reason: "dv", pname: "Ann Doe", notify: "no", others: "no", nonProt: "no",
-    rname: "Bob Doe", rdob: "01/01/1980", raddr: "1 Main St", rel: ["spouse"], hasCases: "no", school: "no",
-    inc: [{ date: "1 Jan 2026", place: "home", what: "He hit me", present: "Me" }], relief: [], pubAddr: "PO Box 1", basis: "personal", signName: "Ann Doe", signDate: "01/02/2026"
+    county: "Marion", facts: ["hurt", "repeat"], reason: "dv", pfirst: "Ann", plast: "Doe", notify: "no", others: "no", nonProt: "no",
+    rfirst: "Bob", rlast: "Doe", rdob: "01/01/1980", raddrStreet: "1 Main St", rel: ["spouse"], hasCases: "no", school: "no",
+    inc: [{ date: "1 Jan 2026", place: "home", what: "He hit me", present: "Me" }], relief: [], pubAddrStreet: "PO Box 1", basis: "personal", signName: "Ann Doe", signDate: "01/02/2026"
   };
 }
 function mod(fn) { var a = base(); fn(a); return a; }
@@ -34,19 +34,21 @@ eq(P.reqs(base()), {}, "the baseline petition has no unmet requirement");
 
 /* ---- requirements: [name, answers, field, level, mentions] ---- */
 var CASES = [
-  ["no respondent name", mod(function (a) { a.rname = " "; }), "rname", "block"],
+  ["no respondent name", mod(function (a) { a.rfirst = " "; a.rlast = " "; }), "rname", "block"],
   ["no county", mod(function (a) { a.county = "  "; }), "county", "block"],
   ["stalking with no repeated conduct", mod(function (a) { a.reason = "stalking"; a.facts = ["hurt"]; }), "reason", undefined, "course of conduct", ["inc"]], // one incident also fails the two-incident rule
   ["harassment with no repeated contact", mod(function (a) { a.reason = "harassment"; a.facts = ["hurt"]; }), "reason", undefined, "repeated or continuing"],
   ["domestic violence with no listed act", mod(function (a) { a.facts = ["repeat"]; }), "reason", undefined, "listed acts"],
-  ["no petitioner name", mod(function (a) { a.pname = ""; }), "pname", "block"],
+  ["no petitioner name", mod(function (a) { a.pfirst = ""; a.plast = ""; }), "pname", "block"],
+  ["petitioner first name only", mod(function (a) { a.plast = ""; }), "pname", "block"],
+  ["petitioner last name only", mod(function (a) { a.pfirst = ""; }), "pname", "block"],
   ["chose email notice, no private email", mod(function (a) { a.notify = "yes"; a.notifyMethod = "email"; a.privEmail = ""; }), "notifyMethod"],
   ["chose text notice, no cell number", mod(function (a) { a.notify = "yes"; a.notifyMethod = "text"; a.pcell = ""; }), "notifyMethod"],
   ["others to protect, none named", mod(function (a) { a.others = "yes"; a.hhPeople = [{}]; }), "hhPeople"],
-  ["more than nine others named", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 10; i++) a.hhPeople.push({ name: "P" + i }); }), "hhPeople"],
-  ["no respondent name", mod(function (a) { a.rname = ""; }), "rname", "block"],
+  ["more than nine others named", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 10; i++) a.hhPeople.push({ first: "P" + i }); }), "hhPeople"],
+  ["no respondent name", mod(function (a) { a.rfirst = ""; a.rlast = ""; }), "rname", "block"],
   ["no date of birth or Social Security number", mod(function (a) { a.rdob = ""; a.rssn = ""; }), "rssn", "narrow"],
-  ["no respondent address", mod(function (a) { a.raddr = ""; }), "raddr", "narrow"],
+  ["no respondent address", mod(function (a) { a.raddrStreet = ""; }), "raddr", "narrow"],
   ["domestic violence, no qualifying relationship", mod(function (a) { a.rel = ["none"]; }), "rel"],
   ["a conviction with no cause number", mod(function (a) { a.rel = ["spouse", "conviction"]; a.convDate = "2020"; }), "conv"],
   ["other cases said to exist, none listed", mod(function (a) { a.hasCases = "yes"; a.caseRecords = [{}]; }), "caseRecords"],
@@ -55,12 +57,12 @@ var CASES = [
   ["an incident with no one present", mod(function (a) { a.inc = [{ date: "d", place: "home", what: "x", present: "" }]; }), "inc"],
   ["no incident described", mod(function (a) { a.inc = [{ date: "", place: "", what: "", present: "" }]; }), "inc"],
   ["stalking with one incident", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; }), "inc"],
-  ["asked to evict, no respondent address", mod(function (a) { a.relief = ["evict"]; a.raddr = ""; }), "relief", "narrow", undefined, ["raddr"]], // the blank address is also its own requirement
+  ["asked to evict, no respondent address", mod(function (a) { a.relief = ["evict"]; a.raddrStreet = ""; }), "relief", "narrow", undefined, ["raddr"]], // the blank address is also its own requirement
   ["asked for an indefinite order, no conviction", mod(function (a) { a.relief = ["indefinite"]; }), "relief"],
   ["asked for repayment, no amounts", mod(function (a) { a.relief = ["reimburse"]; }), "expenses"],
   ["asked for surrender of firearms, none listed", mod(function (a) { a.relief = ["firearmsSurrender"]; a.firearms = [{}]; }), "firearms"],
   ["more than five places for the order", mod(function (a) { a.agencies = []; for (var i = 0; i < 6; i++) a.agencies.push({ place: "C" + i }); }), "agencies", "narrow"],
-  ["no public mailing address", mod(function (a) { a.pubAddr = ""; }), "pubAddr", "block"],
+  ["no public mailing address", mod(function (a) { a.pubAddrStreet = ""; }), "pubAddr", "block"],
   ["told by others, no affidavits", mod(function (a) { a.basis = "belief"; a.affiants = [{}]; }), "affiants", "block"],
   ["not signed", mod(function (a) { a.signDate = ""; }), "signature", "block"]
 ];
@@ -78,7 +80,9 @@ function none(label, a, field) { check(!P.reqs(a)[field], label + ": no requirem
 none("notify yes by email with a private email", mod(function (a) { a.notify = "yes"; a.notifyMethod = "email"; a.privEmail = "x@example.com"; }), "notifyMethod");
 none("notify yes by text with a cell number", mod(function (a) { a.notify = "yes"; a.notifyMethod = "text"; a.pcell = "555"; }), "notifyMethod");
 none("notify no", mod(function (a) { a.notify = "no"; }), "notifyMethod");
-none("exactly nine others", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 9; i++) a.hhPeople.push({ name: "P" + i }); }), "hhPeople");
+none("respondent first name only", mod(function (a) { a.rlast = ""; }), "rname");
+none("respondent last name only", mod(function (a) { a.rfirst = ""; }), "rname");
+none("exactly nine others", mod(function (a) { a.others = "yes"; a.hhPeople = []; for (var i = 0; i < 9; i++) a.hhPeople.push({ first: "P" + i }); }), "hhPeople");
 none("stalking with repeated conduct", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.inc.push({ date: "d", place: "p", what: "again", present: "Me" }); }), "reason");
 none("stalking with two incidents", mod(function (a) { a.reason = "stalking"; a.facts = ["repeat"]; a.inc.push({ date: "d", place: "p", what: "again", present: "Me" }); }), "inc");
 none("a date of birth given in place of a Social Security number", mod(function (a) { a.rssn = ""; }), "rssn");

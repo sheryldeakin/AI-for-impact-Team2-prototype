@@ -18,18 +18,24 @@ const P = Object.values(global).find((v) => v && v.STEPS && v.SECTIONS);
 
 /* Fields printed on the confidential form (PO-0104) only. Their typed answers go to confidential_text. */
 const CONFIDENTIAL = new Set([
-  "pdob", "psex", "prace", "phome", "privEmail", "pcell", "phomePh", "pwork", "preach", "notify", "notifyMethod",
+  "pdob", "psex", "prace", "phomeStreet", "phomeUnit", "phomeCity", "phomeState", "phomeZip", "privEmail", "pcell", "phomePh", "pwork", "preach", "notify", "notifyMethod",
   "hhPeople.dob", "hhPeople.age", "hhPeople.sex", "hhPeople.race",
-  "npPeople.name", "npPeople.age", "npPeople.sex", "npPeople.race",
-  "rdob", "rssn", "raddr", "rsex", "rrace", "rhair", "reyes", "rheight", "rweight", "rscars",
+  "npPeople.first", "npPeople.middle", "npPeople.last", "npPeople.age", "npPeople.sex", "npPeople.race",
+  "rdob", "rssn", "raddrStreet", "raddrUnit", "raddrCity", "raddrState", "raddrZip", "rsex", "rrace", "rhair", "reyes", "rheightFt", "rheightIn", "rweight", "rscars",
   "rcell", "rhomePh", "rworkPh", "remail", "rplaces", "agencies.place"
 ]);
 /* Fields that identify someone, and the label that replaces their value wherever it turns up in
    free text when a hidden-name example is made (db/schema.sql, make_redacted_samples). */
 const REDACT_AS = {
-  pname: "PETITIONER", signName: "PETITIONER", rname: "RESPONDENT",
-  "hhPeople.name": "PERSON", "npPeople.name": "PERSON", "affiants.name": "PERSON", owners: "PERSON", "animals.name": "ANIMAL",
-  phome: "ADDRESS", raddr: "ADDRESS", pubAddr: "ADDRESS", stayAddr: "ADDRESS", evictAddr: "ADDRESS", possHome: "ADDRESS", rplaces: "PLACE",
+  pfirst: "PETITIONER", pmiddle: "PETITIONER", plast: "PETITIONER", signName: "PETITIONER",
+  rfirst: "RESPONDENT", rmiddle: "RESPONDENT", rlast: "RESPONDENT",
+  "hhPeople.first": "PERSON", "hhPeople.middle": "PERSON", "hhPeople.last": "PERSON",
+  "npPeople.first": "PERSON", "npPeople.middle": "PERSON", "npPeople.last": "PERSON", "affiants.first": "PERSON", "affiants.last": "PERSON", owners: "PERSON", "animals.name": "ANIMAL",
+  /* Street, unit and ZIP code of each address hide as ADDRESS. City and state get no label: alone they identify nobody and turn up in ordinary sentences. */
+  phomeStreet: "ADDRESS", phomeUnit: "ADDRESS", phomeZip: "ADDRESS", raddrStreet: "ADDRESS", raddrUnit: "ADDRESS", raddrZip: "ADDRESS",
+  pubAddrStreet: "ADDRESS", pubAddrUnit: "ADDRESS", pubAddrZip: "ADDRESS", stayAddrStreet: "ADDRESS", stayAddrUnit: "ADDRESS", stayAddrZip: "ADDRESS",
+  evictAddrStreet: "ADDRESS", evictAddrUnit: "ADDRESS", evictAddrZip: "ADDRESS", possHomeStreet: "ADDRESS", possHomeUnit: "ADDRESS", possHomeZip: "ADDRESS",
+  rplaces: "PLACE",
   pubEmail: "EMAIL", privEmail: "EMAIL", remail: "EMAIL",
   pcell: "PHONE", phomePh: "PHONE", pwork: "PHONE", rcell: "PHONE", rhomePh: "PHONE", rworkPh: "PHONE", "phones.num": "PHONE",
   rssn: "SSN", pdob: "DATE OF BIRTH", rdob: "DATE OF BIRTH", "hhPeople.dob": "DATE OF BIRTH", "inc.date": "DATE",
