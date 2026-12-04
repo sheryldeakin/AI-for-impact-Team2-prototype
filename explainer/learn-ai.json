@@ -1,0 +1,112 @@
+{
+  "_about": "The second lesson ('AI tools and legal text: why it is a grey area'). Built 29 November 2026 after Sheryl asked for more on AI: the tools found for defining vocabulary and for simplifying, their pros and cons, rulings for and against, why it is a legal grey area and why lawyers do not like it. Same shape as learn.json, with a higher word limit because she asked for more here; the first lesson links to it so the first lesson stays short. 'rests' lists the checked claims a part's own sentences rest on. Tools are described in their own pages' words; nothing here recommends one.",
+  "out": "ai-tools-lesson.html",
+  "limit": 135,
+  "title": "AI tools and legal text: why it is a grey area",
+  "lead": "A second short lesson. It covers the tools that explain legal words or rewrite legal text, what is good and bad about each kind, why nobody has ruled on them, and why many lawyers are wary of them.",
+  "time": "Seven short parts. About eight minutes.",
+  "learn": ["The three kinds of tool, with examples of each", "Why the law has not caught up, and what courts have decided so far", "Why many lawyers object, and what their critics answer"],
+  "eg": "Tools are described in their own words. Naming a tool here does not recommend it.",
+  "parts": [
+    {"h": "Three kinds of tool",
+     "idea": "Tools that help you read legal text do one of three things: define a word, rewrite a passage, or tell you what it means for you.",
+     "ladder": [
+       {"who": "Tools that define words", "gives": "Closest to legal information", "v": "may", "note": "Glossaries and dictionaries. The meaning is written once, by people, and is the same for everyone."},
+       {"who": "Tools that rewrite", "gives": "The grey area", "v": "unknown", "note": "They put a passage into plainer words, by people or by an AI model. The new words may not ask for the same thing."},
+       {"who": "Tools that tell you what to do", "gives": "Closest to legal advice", "v": "maynot", "note": "They apply the text to your situation. This is what the rules reserve for lawyers."}
+     ],
+     "eg": "A California appeals court's guide for people without lawyers lists this as an acceptable use of AI: [[ca-court-words]]",
+     "sort": {"q": "Which kind is this?", "choices": [["a", "Defines a word"], ["b", "Rewrites"], ["c", "Tells you what to do"]],
+       "items": [{"t": "A tool that turns a paragraph of a court order into simpler sentences", "a": "b", "why": "It rewrites. The words it produces are new ones that the court did not write."}]},
+     "remember": "Define, rewrite, or advise: know which one a tool is doing."},
+    {"h": "Tools that define words",
+     "idea": "A glossary gives you a meaning that people wrote and checked once. Its weakness is that a general meaning may not be your state's meaning.",
+     "rows": [
+       ["Indiana Judicial Branch glossary.", "The court's own definitions. Free. It says of itself: [[in-glossary]]"],
+       ["PlainLanguage.us.", "Marks the legal terms in text you paste and defines each from [[plainlanguage-us]] It says its meanings come from that glossary and [[plainlanguage-nomodel]]"],
+       ["Wex, from Cornell Law School.", "A free legal dictionary. It says: [[wex]]"],
+       ["Alaska's court glossaries.", "They carry the plainest warning of any we read: [[alaska-gloss]] and [[alaska-change]]"]
+     ],
+     "cards": [
+       {"kind": "info", "h": "Good", "p": "Free, written by people, and the same answer every time.", "who": "A safe place to start."},
+       {"kind": "advice", "h": "Not so good", "p": "General. You can know every word and still not know how they fit your case.", "who": "Check it is Indiana's meaning."}
+     ],
+     "remember": "For a definition, the court's own glossary comes first."},
+    {"h": "Tools that rewrite",
+     "idea": "A rewriting tool gives you easier sentences. Nobody checks that the easier sentences still say what the law says.",
+     "rows": [
+       ["PageGPT Legal Document Simplifier.", "An AI tool. In its words: [[pagegpt]]"],
+       ["Legalese Decoder.", "An AI tool. It says of itself that [[legalese-decoder]]"],
+       ["VeriLex.", "An AI tool built by a student. It says: [[verilex]]"],
+       ["Adobe Acrobat's AI Assistant.", "Explains contract language. Adobe says it [[adobe]]"],
+       ["Indiana Legal Help.", "Not AI. People wrote its plain explanations, and it says its material [[ilh-terms]]"]
+     ],
+     "cards": [
+       {"kind": "info", "h": "Good", "p": "Easier to read. In one study, people who read AI summaries of court rulings understood the main points better.", "who": "Getting the general idea."},
+       {"kind": "advice", "h": "Not so good", "p": "In another study, students who used an AI summary could not answer questions about the text correctly or fully. We found no study of how often a rewrite changes the legal meaning.", "who": "Anything you will rely on."}
+     ],
+     "rests": ["ash", "shostak"],
+     "remember": "A rewrite is easier to read. That is not the same as correct."},
+    {"h": "Why it is a grey area",
+     "idea": "The rules about who may explain the law were written for people. Nobody has decided how they apply to a tool that only defines or rewrites.",
+     "body": ["Indiana has no written definition of practicing law. In 2003 two federal agencies wrote to Indiana's state bar that its rule [[ftc-in-nodef]]", "Indiana's own rule for lawyers says the definition [[rpc55-varies]] A judge who now sits on the United States Supreme Court called such definitions [[gorsuch-broad]]", "Indiana's guide lets a non-lawyer give information on legal terms and bars interpretation. A rewrite sits between the two, and we found no court opinion anywhere on which side it falls."],
+     "eg": "The same 2003 letter used a tool that defines a word as its example: [[ftc-in-trustee]]",
+     "sort": {"q": "True or false?", "choices": [["true", "True"], ["false", "False"]],
+       "items": [{"t": "A court has ruled on whether a tool that rewrites legal text is practicing law.", "a": "false", "why": "False. We found no opinion on a tool that only defines or rewrites legal text. The rulings so far are about tools that prepare documents or give advice."}]},
+     "remember": "Grey means nobody has said yes, and nobody has said no."},
+    {"h": "Why many lawyers object",
+     "idea": "Lawyers who object say the problem is not reading help itself. It is that nobody stands behind the answer when it is wrong.",
+     "rows": [
+       ["Mistakes show up late.", "A Texas bar official said in 1999 that the problems would not [[ticer]]"],
+       ["A license is the check.", "Opponents of a Texas software law wrote: [[hro-licensing]]"],
+       ["Wrong answers sound right.", "A legal aid body in Australia says AI can [[vla-believable]]"],
+       ["A simpler wording can change rights.", "A law reform body wrote that plain English [[vlrc-rights]]"],
+       ["The rule's purpose.", "Indiana's rule for lawyers says [[rpc55-protects]]"]
+     ],
+     "eg": "In Indiana, the state bar's committee on this has the power to [[isba-upl]] We found no action by it against a reading tool.",
+     "remember": "The objection is about who answers for a mistake."},
+    {"h": "What the critics answer",
+     "idea": "Critics say the rules protect lawyers as much as the public, and that most people who need help cannot get a lawyer at all.",
+     "rows": [
+       ["No evidence of harm.", "Two federal agencies told Indiana's state bar in 2003 that they [[ftc-in-noharm]]"],
+       ["Who complains.", "The same judge wrote that [[gorsuch-complaints]]"],
+       ["Clear need not mean wrong.", "The same law reform body wrote that [[vlrc-precision]]"],
+       ["The gap.", "The Legal Services Corporation reported in 2022 that low-income Americans got no help, or not enough, for 92 of every 100 serious civil legal problems."]
+     ],
+     "rests": ["lsc-92"],
+     "eg": "The critics give ground too. The same agencies wrote in 2016 that such software [[ftc-nc-concede]]",
+     "sort": {"q": "Who said it: someone objecting, or a critic of the objection?", "choices": [["o", "Objecting"], ["c", "Critic"]],
+       "items": [
+         {"t": "A license is the only way to make sure legal advice comes from someone who knows the law.", "a": "o", "why": "Objecting. It is the case for keeping legal help with licensed lawyers."},
+         {"t": "Most complaints about non-lawyers come from lawyers, not from clients who were hurt.", "a": "c", "why": "A critic. It is the argument that the rules protect lawyers' work."}
+       ]},
+     "remember": "Both sides say they are protecting you. They disagree about from what."},
+    {"h": "What courts and regulators have decided",
+     "idea": "Rulings have gone both ways, and every one of them is about tools that prepare documents or give advice, not tools that define or rewrite.",
+     "cards": [
+       {"kind": "advice", "h": "Against a tool", "p": "1999: a Texas court banned a legal software program, and the ban was lifted the same year. 2007: a federal appeals court ruled against bankruptcy software that made choices for its users. 2025: the Federal Trade Commission ordered DoNotPay to pay $193,000 over its \"robot lawyer\" claims.", "who": "Mostly tools that chose or advised."},
+       {"kind": "info", "h": "For a tool", "p": "1999: Texas passed a law that software with a clear warning is not practicing law. 2016: North Carolina allowed form-filling websites, with conditions. 2021: Germany's top civil court allowed a contract generator. 2025: England approved a law firm run on AI.", "who": "Mostly with conditions."}
+     ],
+     "rests": ["parsons", "reynoso", "donotpay", "texas-software", "nc-software", "smartlaw", "sra"],
+     "eg": "The 2007 court limited its own ruling: [[reynoso]]",
+     "quiz": {"choices": [["true", "True"], ["false", "False"]],
+       "items": [
+         {"t": "A glossary is the kind of tool closest to legal information.", "a": "true", "why": "True. It gives a general meaning that people wrote once."},
+         {"t": "If a rewrite is easier to read, it means the same thing.", "a": "false", "why": "False. Simpler words can change what the law asks for, and nobody checks."},
+         {"t": "Indiana has a rule on what an AI tool may tell you.", "a": "false", "why": "False. We found none. Indiana's rules cover what you file."},
+         {"t": "Lawyers and their critics agree that people need help reading legal text.", "a": "true", "why": "True. They disagree about who should be allowed to give it."}
+       ],
+       "done": "You got {N} of {T} on the first try."},
+     "remember": "No ruling yet covers a tool that only defines or rewrites."}
+  ],
+  "end": {
+    "h": "Where to go next",
+    "lead": "For advice about your own case, a lawyer can do what a tool cannot.",
+    "more": [
+      ["legal-help-storyboard.html", "See it as a story", "Follow Sarah through thirteen questions, one at a time."],
+      ["legal-help-lesson.html", "Back to the first lesson", "Legal information and legal advice, and what a non-lawyer may tell you."],
+      ["who-can-tell-you-what.html#ai", "See every position on AI", "Who argues what, in their own words, with the sources."]
+    ],
+    "again": "Start this lesson again"
+  }
+}

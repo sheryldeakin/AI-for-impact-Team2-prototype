@@ -1,0 +1,440 @@
+{
+  "_about": "The question story ('Legal information and legal advice'). Twelve plain questions, each answer raising the next, in the order Sheryl set on 29 November 2026: 'should it start more simple at the beginning? when and why do i need a lawyer ... then going through those chatgpt examples of where it gets blurry ... it should almost take the form of my chatgpt chat but better and a smoother narrative'. Sarah asks; she is made up. Each step has the question (q), the answer in our own words (a), the room behind it (bg) and what the panel shows. In a, [[id]] is a quotation matched on its source by check_quotes.py and [[k:key]] is a sentence from the court's own documents. build_ask.py refuses an answer over the word limit, an unmatched quotation, and a room or panel type that does not exist. The swap in step 7 is ours, written to show the problem; it is in story.json and is not from any court document. Since 29 November the words come from the people in the scene (hers: 'if they're speach from sarah, it should be shown as a thought or speach bubble and same with lawyers ... more integrated with the scene not just cards ontop'): 'by' names who gives the answer (lawyer, clerk), and an answer with no 'by' is the page's own voice. Sarah thinks her question when she is alone and says it when someone is there. Steps 7 and 8 are hers, 29 November: 'we should show an example where we can give the definition of a word, but replacing the definition in the sentence is now legal interpretation'. The folded sentence in step 8 is ours, written to show the problem; the swap of 'a reasonable person' for 'most people' that stood here before is still on the other pages. On 30 November she asked for: step 8 to show that 'on purpose' is a legal interpretation and 'at least twice' a simplification that can mislead, 'which is why lawyers dont like it'; a heading by each number for what the step teaches ('t'); more on the debate about AI tools (steps 11 and 12); and an ending that is not a list of takeaways (step 13, who to ask for what). The same day, after she said the changes to parts 8, 10 and 12 'make it much better' and asked what else they apply to, she chose all of them: sourced reasons in parts 2 and 9, a sentence per place in part 3, a plain sentence under each definition in part 4, kind tags on parts 6 and 7, and a line on what can go wrong on the middle rung of part 11. She asked to be reminded to double-check parts 3 and 9.",
+  "limit": 36,
+  "title": "Legal information and legal advice",
+  "eyebrow": "For people going to court without a lawyer",
+  "lead": "Thirteen questions, one at a time. Each answer leads to the next. Scroll to follow Sarah as she asks them.",
+  "note": "Sarah, the clerk and the lawyer are made-up people. This page gives legal information, not legal advice.",
+  "asks": "Sarah asks",
+  "steps": [
+    {
+      "t": "You can go without a lawyer",
+      "bg": "home_worry",
+      "q": "Do I need a lawyer to go to court?",
+      "a": "No. You may represent yourself. Indiana's courts know that [[selfrep-choose]]. They still recommend a lawyer when you can get one.",
+      "rests": [
+        "selfrep-choose",
+        "selfrep-recommends"
+      ]
+    },
+    {
+      "t": "What a lawyer does",
+      "bg": "office_lawyer",
+      "q": "Then what is a lawyer for?",
+      "a": "I give legal advice. I look at your situation and tell you what to do. I am trained and licensed, and I am on your side.",
+      "panel": {
+        "type": "reasons",
+        "h": "Why advice is a lawyer's job",
+        "items": [
+          [
+            "Advice applies the law to you",
+            "Indiana's guide defines legal advice as [[advice-def]]."
+          ],
+          [
+            "The limit is there to protect people",
+            "The same guide says: [[protect-public]]"
+          ],
+          [
+            "Indiana's rules for lawyers agree",
+            "They say that [[rpc55-protects]]."
+          ]
+        ],
+        "so": "In plain words: a lawyer looks at your facts and tells you what to do, and is licensed to do it."
+      },
+      "rests": [
+        "advice-def",
+        "protect-public",
+        "rpc55-protects"
+      ],
+      "by": "lawyer"
+    },
+    {
+      "t": "Who else can help",
+      "bg": "hall_ask",
+      "q": "Can anyone else help me?",
+      "a": "Yes, with legal information. Indiana's guide says: [[anyone]] Librarians and advocates can give it too.",
+      "panel": {
+        "type": "list",
+        "h": "Who can give legal information",
+        "items": [
+          [
+            "The clerk's office",
+            "Explains the process, helps you read and complete the forms, and checks whether anything is missing."
+          ],
+          [
+            "The court's website and forms",
+            "Shows the official forms and instructions. It cannot answer a question about your situation."
+          ],
+          [
+            "A public library",
+            "Helps you find laws and forms. A librarian cannot help you fill in the form."
+          ],
+          [
+            "A domestic violence advocate",
+            "Plans for your safety, and can deliver the signed forms to the clerk for you."
+          ],
+          [
+            "A legal help kiosk",
+            "A public screen and printer for the state's legal help website."
+          ]
+        ]
+      },
+      "rests": [
+        "anyone",
+        "who-nonlawyers",
+        "process",
+        "clerk-statute",
+        "completeness",
+        "library",
+        "library-form",
+        "advocate-interview",
+        "advocate-deliver",
+        "kiosk-150"
+      ],
+      "by": "clerk"
+    },
+    {
+      "t": "Information and advice",
+      "bg": "hall_ask",
+      "q": "What is the difference?",
+      "a": "Legal information is what the law says and how the court works. It is the same for everyone. Legal advice is what you should do.",
+      "panel": {
+        "type": "two",
+        "cards": [
+          {
+            "v": "may",
+            "tag": "Legal information",
+            "id": "info-def",
+            "test": "The same answer for anyone who asks.",
+            "plain": "In plain words: what the law says and how the court works."
+          },
+          {
+            "v": "maynot",
+            "tag": "Legal advice",
+            "id": "advice-def",
+            "test": "The answer depends on your story.",
+            "plain": "In plain words: what the law means for you, and what you should do."
+          }
+        ]
+      },
+      "rests": [
+        "info-def",
+        "advice-def"
+      ],
+      "by": "clerk"
+    },
+    {
+      "t": "Telling them apart",
+      "bg": "hall_ask",
+      "q": "Can you show me?",
+      "a": "Here are three topics, each asked two ways. I can answer the first of each pair. The second depends on your story.",
+      "panel": {
+        "type": "pairs",
+        "heads": [
+          "Legal information",
+          "Legal advice"
+        ],
+        "rows": [
+          [
+            "What does Respondent mean?",
+            "Who should I name as the Respondent?"
+          ],
+          [
+            "How does the court process work?",
+            "Should I file a case?"
+          ],
+          [
+            "What does course of conduct mean?",
+            "Does what happened to me count?"
+          ]
+        ]
+      },
+      "rests": [
+        "terminology",
+        "process",
+        "whether-file"
+      ],
+      "by": "clerk"
+    },
+    {
+      "t": "Simpler words that are safe",
+      "bg": "home_glad",
+      "q": "That seems clear. So where is the problem?",
+      "a": "It starts when someone puts the law into simpler words. Often that is harmless. Here the court did it itself.",
+      "panel": {
+        "type": "swap",
+        "was": "the Respondent",
+        "now": "the other person",
+        "ask": "Is that the same thing?",
+        "ok": true,
+        "answer": "Yes. Both name the same person.",
+        "from": "The court's instructions say:",
+        "court": "defRespondent",
+        "tag": "Same meaning",
+        "v": "may"
+      }
+    },
+    {
+      "t": "A definition is information",
+      "bg": "hall_ask",
+      "by": "clerk",
+      "q": "So what does course of conduct mean?",
+      "a": "That I can tell you. The court's instructions define it, and a definition is legal information. Here it is, beside the sentence it comes from.",
+      "panel": {
+        "type": "sent",
+        "h": "From the court's instructions for the petition",
+        "term": 0,
+        "plain": "The definition sits beside the sentence. The sentence itself is unchanged.",
+        "tag": "A definition: legal information",
+        "v": "may"
+      },
+      "rests": [
+        "terminology"
+      ]
+    },
+    {
+      "t": "When simpler becomes interpretation",
+      "bg": "hall_no",
+      "by": "clerk",
+      "q": "So it means he harassed me on purpose at least twice?",
+      "a": "I cannot say yes to that. “On purpose” is your reading of the court's words, and “at least twice” leaves something out. Checking a rewrite against the law is a lawyer's job.",
+      "panel": {
+        "type": "simpler",
+        "court": "stalking",
+        "upto": "harassment",
+        "simple": "He harassed you on purpose at least twice.",
+        "label": "A simpler version (ours, to show the problem)",
+        "rows": [
+          [
+            "knowing or intentional",
+            "on purpose",
+            "A legal interpretation",
+            "maynot",
+            "The law names two states of mind. Choosing one everyday phrase for both decides what they mean."
+          ],
+          [
+            "repeated or continuing",
+            "at least twice",
+            "A simplification that can mislead",
+            "unknown",
+            "It is close, and easier to read. But “continuing” is gone, so someone harassed in one long stretch could wrongly rule herself out."
+          ]
+        ],
+        "lawyers": "This is why lawyers are wary of rewrites. A law reform commission that favors plain English says a simpler version [[vlrc-rights]]."
+      },
+      "rests": [
+        "no-interp",
+        "vlrc-rights"
+      ]
+    },
+    {
+      "t": "Nobody has drawn the line",
+      "bg": "court_ask",
+      "q": "Has anyone official said where the line is?",
+      "a": "Not exactly. Indiana's rule does not define what only a lawyer may do. We found no court ruling on a tool that only defines or rewords.",
+      "panel": {
+        "type": "reasons",
+        "h": "Who could have drawn the line, and has not",
+        "items": [
+          [
+            "Indiana's rule does not define it",
+            "In 2003 two federal agencies wrote of Indiana's rule: [[ftc-in-nodef]]"
+          ],
+          [
+            "It changes from state to state",
+            "Indiana's rules for lawyers say the definition of practicing law [[rpc55-varies]]."
+          ],
+          [
+            "No court has ruled on these tools",
+            "We looked for a ruling on a tool that only defines or rewords, and found none."
+          ]
+        ],
+        "so": "So each clerk, librarian and tool maker has to judge for themselves. A review of 25 years of this question found that [[greacen-confusion]]."
+      },
+      "rests": [
+        "ftc-in-nodef",
+        "rpc55-varies",
+        "greacen-confusion"
+      ]
+    },
+    {
+      "t": "Why court staff hold back",
+      "bg": "hall_no",
+      "q": "Is that why the clerk would not answer me?",
+      "a": "Yes, and I am sorry. Nobody has drawn the line clearly, and crossing it can be a crime. So when I cannot tell which side a question falls on, I stay safe and say less.",
+      "panel": {
+        "type": "reasons",
+        "h": "Why court staff hold back",
+        "items": [
+          [
+            "The line is unclear",
+            "A review of 25 years of this question found that [[greacen-confusion]]."
+          ],
+          [
+            "A wrong step is serious",
+            "Indiana's guide says: [[consequences]] It names the offense: a Class B misdemeanor."
+          ],
+          [
+            "They must not take sides",
+            "Indiana's courts say their staff [[impartial]]."
+          ]
+        ],
+        "so": "So they err on the side of caution. The same review describes the result: [[greacen-withhold]]. Indiana's guide puts it in one line: [[no-info-better]]."
+      },
+      "rests": [
+        "greacen-confusion",
+        "consequences",
+        "misdemeanor",
+        "impartial",
+        "greacen-withhold",
+        "no-info-better"
+      ],
+      "by": "clerk"
+    },
+    {
+      "t": "What AI tools do",
+      "bg": "night_unsure",
+      "q": "What if I ask an AI tool?",
+      "a": "It depends on what the tool does. Some only define words. Some rewrite sentences. Some will answer the question a clerk cannot. Each step down this list is less settled.",
+      "panel": {
+        "type": "ladder",
+        "h": "Three kinds of tool",
+        "rungs": [
+          {
+            "v": "may",
+            "tag": "Legal information",
+            "what": "Defines a word",
+            "eg": "Indiana's court glossary, Wex, PlainLanguage.us"
+          },
+          {
+            "v": "unknown",
+            "tag": "No court has ruled",
+            "what": "Rewrites or sums up",
+            "eg": "PageGPT, Legalese Decoder, VeriLex, Adobe Acrobat's AI Assistant",
+            "note": "A rewrite can change the meaning, as Sarah's own did. One of these tools says of itself: [[verilex]]"
+          },
+          {
+            "v": "maynot",
+            "tag": "Legal advice",
+            "what": "Answers about your own case",
+            "eg": "A general AI tool, such as ChatGPT, Claude or Gemini",
+            "note": "One maker's own rules restrict [[openai-policy]]."
+          }
+        ]
+      },
+      "rests": [
+        "in-glossary",
+        "wex",
+        "plainlanguage-us",
+        "pagegpt",
+        "legalese-decoder",
+        "verilex",
+        "adobe",
+        "openai-policy"
+      ]
+    },
+    {
+      "t": "Why people disagree about AI tools",
+      "bg": "office_lawyer",
+      "by": "lawyer",
+      "q": "Why do lawyers worry about AI tools?",
+      "a": "Because a wrong answer can sound right, and you could not tell. If I get it wrong, I answer for it. I am licensed, and a tool is not.",
+      "panel": {
+        "type": "debate",
+        "left": {
+          "h": "What worries lawyers",
+          "cards": [
+            "A wrong answer can sound just as sure as a right one.",
+            "Nobody answers for a tool's mistake. A lawyer has a license at stake.",
+            "Some legal mistakes do not show up until years later."
+          ]
+        },
+        "right": {
+          "h": "What others reply",
+          "cards": [
+            "Most people cannot get a lawyer. Low-income Americans get little or no help with 92 of every 100 serious legal problems.",
+            "Federal agencies told Indiana's bar they had seen no evidence that help from non-lawyers hurts people.",
+            "Complaints about non-lawyer help come mostly from lawyers, not from the people who were helped."
+          ]
+        },
+        "evidence": [
+          "What studies show so far is mixed. In one, AI summaries helped people understand a court ruling. In another, students who read an AI summary could not fully answer questions about the case."
+        ]
+      },
+      "rests": [
+        "ticer",
+        "hro-licensing",
+        "vla-believable",
+        "ftc-in-noharm",
+        "gorsuch-complaints",
+        "lsc-92",
+        "ash",
+        "shostak"
+      ]
+    },
+    {
+      "t": "Who to ask for what",
+      "bg": "home_end",
+      "q": "So what do I do now?",
+      "a": "Use each kind of help for what it does well. Ask freely about what the law says. Take your own situation to someone who is allowed to advise you.",
+      "panel": {
+        "type": "lists",
+        "cards": [
+          {
+            "v": "may",
+            "tag": "Ask the clerk, a library or the court's website",
+            "items": [
+              "What a legal word means",
+              "How the court process works",
+              "Whether anything is missing from your forms"
+            ]
+          },
+          {
+            "v": "site",
+            "tag": "Ask a lawyer or free legal aid",
+            "items": [
+              "Whether your situation counts",
+              "What words to put on the form",
+              "Whether to file a case"
+            ]
+          }
+        ]
+      },
+      "rests": [
+        "terminology",
+        "process",
+        "completeness",
+        "advice-def",
+        "what-words",
+        "whether-file"
+      ]
+    }
+  ],
+  "more": [
+    [
+      "https://indianalegalhelp.org/",
+      "Find free legal help",
+      "IndianaLegalHelp.org lists legal aid, clinics and forms for Indiana."
+    ],
+    [
+      "legal-help-lesson.html",
+      "Read it as a lesson",
+      "Legal information and legal advice in eight short parts, with what a non-lawyer may tell you."
+    ],
+    [
+      "ai-tools-lesson.html",
+      "More on AI tools",
+      "Tools that define, rewrite or advise, and what courts have decided about them."
+    ],
+    [
+      "who-can-tell-you-what.html",
+      "Everything on one page",
+      "Every place to turn, and the sources behind this page."
+    ]
+  ],
+  "speakers": {
+    "lawyer": "A lawyer",
+    "clerk": "The clerk"
+  },
+  "boardLead": "Thirteen questions, one at a time. Each answer leads to the next. Scroll down the page to follow Sarah as she asks them."
+}

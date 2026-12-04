@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What help can you get without a lawyer?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>/* Who can tell you what. Uses the site's design system: Public Sans, Source Serif 4 on the title
+   and the questions, 6px corners, navy and gold, --gold-soft as the one highlight. */
+:root{
+  --navy:#000F5D;--navy-2:#2b3a8a;--gold:#FEB903;--gold-soft:#FFF1C7;--gold-ink:#855207;
+  --bg:#ffffff;--card:#ffffff;--ink:#000F5D;--ink-2:#3d4870;--muted:#5c6685;--line:#d9dde8;--off:#f7f8fb;
+  --good:#0b6b0b;--good-bg:#e7f3e7;--stop:#8a1c1c;--stop-bg:#fbeaea;--none:#5b3fa0;--none-bg:#f3efff;--r:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1030;--card:#121a45;--ink:#eef1fb;--ink-2:#c3c9e4;--muted:#9aa3c7;--line:#2a3570;--off:#0e1538;
+  --gold-soft:#3a3010;--gold-ink:#ffd25a;--navy-2:#b9c4f5;--good:#7fe07f;--good-bg:#12331a;--stop:#ffb0b0;--stop-bg:#3a1414;--none:#c4b2ff;--none-bg:#211a46;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1030;--card:#121a45;--ink:#eef1fb;--ink-2:#c3c9e4;--muted:#9aa3c7;--line:#2a3570;--off:#0e1538;
+  --gold-soft:#3a3010;--gold-ink:#ffd25a;--navy-2:#b9c4f5;--good:#7fe07f;--good-bg:#12331a;--stop:#ffb0b0;--stop-bg:#3a1414;--none:#c4b2ff;--none-bg:#211a46;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/28px "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);font-weight:600;text-underline-offset:2px}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.eyebrow{margin:0 0 8px;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+q,.q{quotes:none;background:var(--gold-soft);padding:1px 4px;border-radius:3px;color:var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px 12px;z-index:60}
+
+/* masthead and the four kinds, which stay at the top */
+.bar{background:#000F5D;color:#fff;border-bottom:4px solid #FEB903}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.bar b{font-size:17px}.bar span{font-size:14px;color:#c9cfee}
+.line{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.line ol{list-style:none;margin:0 auto;padding:10px 32px;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.line a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;height:100%;font-weight:700;font-size:15px;line-height:20px}
+.line a small{font-weight:500;font-size:13px;line-height:17px;color:var(--muted)}
+.line li.on a{background:var(--gold-soft);border-color:var(--gold)}
+.line li.on a small{color:var(--ink-2)}
+.line .ends{grid-column:1 / -1;display:flex;justify-content:space-between;font-size:12px;line-height:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+.hero{padding:72px 0 56px}
+.hero h1{margin:0;font-size:clamp(44px,6vw,84px);line-height:1.02;letter-spacing:-.015em}
+.hero .lead{max-width:62ch;margin:22px 0 0;font-size:21px;line-height:33px;color:var(--ink-2)}
+.sarah{margin:36px 0 0;max-width:70ch;border-left:5px solid var(--gold);padding:4px 0 4px 20px;color:var(--ink-2)}
+.go{display:inline-block;margin-top:32px;background:#000F5D;color:#fff;border:2px solid #000F5D;border-radius:var(--r);padding:12px 24px;font-weight:700;text-decoration:none}
+.go:hover{background:#2b3a8a;border-color:#2b3a8a}
+:root[data-theme="dark"] .go{border-color:#b9c4f5}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 10px;font-size:34px;line-height:42px;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0 0 28px;max-width:70ch;color:var(--ink-2)}
+
+/* the four kinds */
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.kind{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+:root[data-theme="dark"] .kind{border-top-color:#b9c4f5}
+.kind h3{margin:0;font-size:21px;line-height:27px}
+.kind p{margin:0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.kind .eg{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:26px;color:var(--ink);min-height:52px}
+.kind .who{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.kind .who span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.arrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.arrow i{flex:1;height:2px;background:linear-gradient(90deg,var(--line),var(--ink));position:relative}
+.arrow i::after{content:"";position:absolute;right:-1px;top:-5px;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.note{margin:22px 0 0;max-width:80ch;font-size:15px;line-height:24px;color:var(--muted)}
+
+/* a scene: the question on the left, who she could ask on the right */
+.scene .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.ask{position:sticky;top:132px}
+.ask .n{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 14px}
+.ask h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(32px,3.6vw,50px);line-height:1.1;margin:0 0 18px}
+.ask h2::before{content:"\201C"}.ask h2::after{content:"\201D"}
+.ask .moment{margin:0 0 18px;color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;line-height:20px;font-weight:700;background:var(--gold-soft);color:var(--ink)}
+.point{margin:20px 0 0;padding:14px 16px;background:var(--off);border-radius:var(--r);font-size:16px;line-height:25px;color:var(--ink)}
+.answers{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.answers h3{margin:0 0 12px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ans{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--card)}
+.ans.site{border-color:var(--ink);border-left-width:5px}
+.ans-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.ans-h b{font-size:18px;line-height:24px}
+.ans p{margin:0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.ans .more{display:inline-block;margin-top:8px;font-size:14px}
+.v{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r);padding:2px 10px;font-size:13px;line-height:20px;font-weight:700;white-space:nowrap}
+.v::before{font-size:13px}
+.v.may{background:var(--good-bg);color:var(--good)}.v.may::before{content:"\2713"}
+.v.maynot,.v.doesnot{background:var(--stop-bg);color:var(--stop)}.v.maynot::before,.v.doesnot::before{content:"\2715"}
+.v.norule,.v.unknown{background:var(--none-bg);color:var(--none)}.v.norule::before,.v.unknown::before{content:"\25CB"}
+.v.site{background:var(--ink);color:var(--bg)}
+
+/* the two worked examples */
+.demo{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off);margin:0 0 16px}
+.demo h3{margin:0 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.court{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:31px;color:var(--ink)}
+.court button{font:inherit;background:none;border:0;padding:0;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.court button[aria-pressed="true"]{background:var(--gold-soft)}
+.court .undef{border-bottom:2px dotted var(--muted)}
+.court mark{background:var(--gold-soft);color:inherit;padding:1px 2px;border-radius:3px}
+.court mark sup{font-family:"Public Sans",system-ui,sans-serif;font-size:11px;font-weight:800;margin-left:2px}
+.def{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:16px;line-height:25px}
+.def .from{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.demo .after{margin:14px 0 0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.switch{display:inline-flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;margin:0 0 14px}
+.switch button{background:var(--card);border:0;padding:8px 16px;font-weight:700;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.changes{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:c}
+.changes li{counter-increment:c;display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15px;line-height:23px;color:var(--ink-2)}
+.changes li::before{content:counter(c);width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.changes b{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.three li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.three b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:25px;margin-bottom:6px}
+.three span{font-size:15px;line-height:23px;color:var(--ink-2)}
+
+/* at a glance */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:16px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:14px;background:var(--off)}
+tbody th{font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:600}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+
+/* every place to turn */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fam{margin:36px 0 14px;font-size:22px;line-height:28px}
+.fam small{font-weight:500;font-size:15px;color:var(--muted);margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.card.mine{border-color:var(--ink);border-top-width:4px}
+.card h4{margin:0;font-size:19px;line-height:25px}
+.card .runs{margin:-6px 0 0;font-size:14px;line-height:20px;color:var(--muted)}
+.card p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.card dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:4px 10px;font-size:14px;line-height:21px;border-top:1px solid var(--line);padding-top:10px}
+.card dt{font-weight:700;color:var(--muted)}.card dd{margin:0;color:var(--ink-2)}
+.pm{display:grid;grid-template-columns:20px 1fr;gap:4px 8px;font-size:15px;line-height:23px}
+.pm i{font-style:normal;font-weight:800}.pm .p{color:var(--good)}.pm .m{color:var(--stop)}
+.card .srcs{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:19px;display:flex;flex-direction:column;gap:3px}
+.lv{align-self:flex-start;border-radius:var(--r);padding:2px 10px;font-size:13px;line-height:20px;font-weight:700}
+.lv.info,.lv.defs{background:var(--good-bg);color:var(--good)}
+.lv.advice{background:var(--ink);color:var(--bg)}
+.lv.none{background:var(--none-bg);color:var(--none)}
+.lv.none-allowed{background:var(--stop-bg);color:var(--stop)}
+.lv.unread{background:var(--off);color:var(--muted);border:1px dashed var(--muted)}
+.card.unread{background:var(--off)}
+
+/* where this site stands */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{margin:0 0 10px;font-size:20px}
+.two ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink-2)}
+.stand p{max-width:72ch;color:var(--ink-2)}
+.sources{columns:2;column-gap:40px;font-size:14px;line-height:21px;padding-left:18px;color:var(--ink-2)}
+.sources li{break-inside:avoid;margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+
+@media (max-width:980px){
+  .kinds{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}
+  .scene .wrap{grid-template-columns:1fr;gap:24px}.ask{position:static}
+  .line a small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px;line-height:26px}.wrap{padding:0 16px}
+  .line ol{padding:8px 16px;gap:4px}.line a{padding:6px 6px;font-size:12px;line-height:15px}.line .ends{display:none}
+  .kinds,.cards,.two,.three{grid-template-columns:1fr}
+  .hero{padding:44px 0 36px}.hero .lead{font-size:18px;line-height:29px}
+  section{padding:44px 0}h2{font-size:27px;line-height:34px}
+  .sources{columns:1}
+  html{scroll-padding-top:70px}
+}
+@media print{.line{position:static}.ask{position:static}}
+
+/* where AI tools stand */
+.bykind .kind{gap:12px}.bykind .v{align-self:flex-start}
+.h3{margin:44px 0 14px;font-size:22px;line-height:28px}
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.side{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off)}
+.side h3{margin:0 0 6px;font-size:19px;line-height:25px}
+.side .why{margin:0 0 14px;font-size:15px;line-height:23px;color:var(--ink-2);min-height:92px}
+.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.voice{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
+.voice b{font-size:16px;line-height:22px}
+.voice .vw{font-size:13px;line-height:19px;color:var(--muted)}
+.voice p{margin:0;font-size:15px;line-height:24px;color:var(--ink-2)}
+.voice .vf{font-size:13px;line-height:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.force{border-radius:var(--r);padding:1px 8px;font-weight:700;background:var(--off);color:var(--muted);border:1px solid var(--line)}
+.force.rule,.force.policy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.force.proposed,.force.lawsuit{background:var(--none-bg);color:var(--none);border-color:transparent}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.tile b{font-size:34px;line-height:38px;font-weight:800;letter-spacing:-.01em}
+.tile p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.tile a{margin-top:auto;font-size:13px;line-height:19px}
+.plain{margin:0;padding-left:20px;max-width:80ch;display:flex;flex-direction:column;gap:10px;color:var(--ink-2)}
+@media (max-width:980px){.sides,.tiles{grid-template-columns:1fr 1fr}.side .why{min-height:0}}
+@media (max-width:640px){.sides,.tiles{grid-template-columns:1fr}}
+.go.alt{background:var(--card);color:var(--ink);border-color:var(--ink);margin-left:10px}
+.go.alt:hover{background:var(--gold-soft)}
+@media (max-width:640px){.go.alt{margin-left:0;margin-top:10px}}
+
+/* Walk with Sarah: one screen at a time. Adds to page.css. With scripts off, every screen shows
+   in order and every answer is open, so the page still reads from top to bottom. */
+.walk main{min-height:60vh}
+.narrow{max-width:860px}
+.screen{padding:48px 0 56px;border-top:1px solid var(--line)}
+.js .screen{display:none;border-top:0}
+.js .screen.on{display:block}
+.screen h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:0 0 18px}
+.screen h2:focus{outline:none}
+.screen h2 .big{font-size:clamp(46px,7vw,84px);line-height:1.02;letter-spacing:-.015em}
+.screen .lead{font-size:20px;line-height:31px;color:var(--ink-2);margin:0 0 22px;max-width:62ch}
+.screen.start .sarah{margin:28px 0 20px}
+
+/* the bar of four kinds: lit for this step, ticked once learned */
+.meter li:not(.ends){display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;font-weight:700;font-size:15px;line-height:20px;color:var(--muted)}
+.meter li small{font-weight:500;font-size:13px;line-height:17px;color:var(--muted)}
+.meter li.learned{color:var(--ink)}
+.meter li.learned span::before{content:"\2713";margin-right:6px;color:var(--good)}
+.meter li.on{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.meter li.on small{color:var(--ink-2)}
+
+/* a moment */
+.stage{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.think{margin:0 0 20px;font-size:21px;line-height:31px;color:var(--ink-2);border-left:5px solid var(--gold);padding-left:16px}
+.feel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.feel div{background:var(--off);border-radius:var(--r);padding:12px 14px}
+.feel dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.feel dd{margin:2px 0 0;font-size:17px;line-height:25px;color:var(--ink)}
+.try{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off);margin:0 0 16px}
+.try h3{margin:0 0 6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.try>p{margin:0 0 14px;font-size:18px;line-height:27px;color:var(--ink)}
+
+/* things to press */
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid var(--ink);background:var(--card);border-radius:var(--r);padding:9px 16px;font-weight:700;font-size:16px;line-height:22px;cursor:pointer;text-align:left}
+.opts button:hover{background:var(--gold-soft)}
+.opts button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.opts button.right{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.opts button.right::before{content:"\2713  "}
+.opts button.wrong{background:var(--stop-bg);color:var(--stop);border-color:var(--stop)}
+.opts button.wrong::before{content:"\2715  "}
+.fb{margin:12px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:16px;line-height:25px;color:var(--ink-2)}
+.js .fb{display:none}.js .fb.on{display:block}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.qs li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.qs li>b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:28px;font-weight:600;margin:0 0 12px}
+.qs .opts button{padding:6px 12px;font-size:15px;border-width:1px}
+.done{margin:20px 0 0;padding:16px 18px;background:var(--gold-soft);border-radius:var(--r);color:var(--ink)}
+
+/* who she could ask */
+.count{margin:10px 0 14px;font-size:14px;color:var(--muted)}
+.js .asking .ans{display:none}.js .asking .ans.on{display:block}
+.who button{font-size:16px}
+.after-ask{margin-top:24px}
+.js .after-ask{display:none}.js .after-ask.on{display:block}
+.real{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 16px}
+.real span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.real p{margin:0;color:var(--ink)}
+.lesson{border:1px solid var(--ink);border-top-width:4px;border-radius:var(--r);padding:20px 22px;background:var(--card)}
+.lesson h3{margin:0 0 8px;font-size:24px;line-height:30px}
+.lesson p{margin:0 0 10px;color:var(--ink-2)}
+.lesson .so{margin:0;font-weight:600;color:var(--ink)}
+.rows{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px}
+.rows li{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.rows .tag{justify-self:start}.rows p{margin:0;color:var(--ink-2)}
+
+/* Back and Next */
+.steps{position:sticky;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.steps .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.steps .go{margin:0;cursor:pointer;font:inherit;font-weight:700}
+.go.ghost{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.go.ghost:hover{background:var(--gold-soft)}
+.go[disabled]{opacity:.4;cursor:default}
+.where{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--muted);flex:1}
+.track{display:block;width:100%;max-width:320px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.track i{transition:width .25s ease}}
+.ends{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ends .go{margin:0;cursor:pointer;font:inherit;font-weight:700}
+html:not(.js) .steps{display:none}
+@media (max-width:640px){
+  .feel,.real{grid-template-columns:1fr}.rows li{grid-template-columns:1fr;gap:8px}
+  .screen{padding:28px 0 40px}.screen .lead{font-size:18px;line-height:28px}
+  .meter li:not(.ends){padding:6px;font-size:12px;line-height:15px}.meter li small{display:none}
+  .steps .go{padding:10px 16px}
+}
+
+/* The lesson: teaching material, one idea per part. Adds to page.css and walk.css. Wide margins,
+   large type, one column, and the same five pieces in the same order on every part. */
+.lesson .narrow{max-width:760px}
+.lesson .screen{padding:56px 0 64px}
+.lesson .screen h2{font-size:clamp(30px,4vw,44px);margin-bottom:22px}
+.lesson .screen h2 .cover{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.015em}
+.lesson .screen p{font-size:18px;line-height:29px;color:var(--ink-2);margin:0 0 16px}
+.will{border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin:8px 0 22px}
+.will h3{margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.will ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:18px;line-height:28px;color:var(--ink)}
+
+/* the idea, in one sentence */
+.lesson .screen .idea{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.35;color:var(--ink);border-left:5px solid var(--gold);padding:2px 0 2px 20px;margin:0 0 28px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px}
+.half{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+:root[data-theme="dark"] .half{border-top-color:#b9c4f5}
+.half h3{margin:0;font-size:22px;line-height:28px}
+.lesson .screen .half p{margin:0;font-size:17px;line-height:26px}
+.lesson .screen .half .said{font-size:15px;line-height:24px}
+.lesson .screen .half .who{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.lesson .screen .eg{background:var(--off);border-radius:var(--r);padding:14px 18px;color:var(--ink)}
+.eg>span:first-child,.remember>span:first-child{display:block;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lesson .try{margin:24px 0 0}
+.lesson .screen .try>p{color:var(--ink);font-size:19px;line-height:28px;margin-bottom:14px}
+.lesson .screen .fb{font-size:16px;line-height:25px;margin:12px 0 0}
+.lesson .qs li>b{font-size:20px;line-height:27px}
+.lesson .screen .remember{margin:28px 0 0;padding:16px 20px;background:var(--gold-soft);border-radius:var(--r);color:var(--ink);font-weight:600;font-size:19px;line-height:28px}
+.remember>span:first-child{color:var(--ink-2)}
+
+/* who can give what */
+.ladder{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:10px}
+.ladder li{border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+.ladder b{font-size:18px;line-height:25px}
+.lesson .screen .ladder p{grid-column:1 / -1;margin:0;font-size:16px;line-height:24px}
+.does{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:8px}
+.does li{border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;font-size:17px;line-height:26px;color:var(--ink-2)}
+.does b{color:var(--ink)}
+.next-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0 0}
+.next-card{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.next-card:hover{background:var(--gold-soft)}
+.next-card b{font-size:18px}.next-card span{font-weight:400;font-size:15px;line-height:23px;color:var(--ink-2)}
+@media (max-width:640px){.pair,.next-cards{grid-template-columns:1fr}.lesson .screen{padding:32px 0 44px}.ladder li{grid-template-columns:1fr}.ladder .v{justify-self:start}}
+.chips{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--line);background:var(--off);border-radius:999px;padding:6px 14px;font-size:16px;line-height:22px;font-weight:600;color:var(--ink)}
+ .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body class="walk lesson">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="bar"><div class="wrap"><b>Protection order e-filing</b><span>A class demonstration. Not a court service.</span></div></header>
+<main id="main">
+<section class="screen start" data-kind="" aria-labelledby="h0"><div class="wrap narrow"><p class="eyebrow">A short lesson</p><h2 id="h0" tabindex="-1"><span class="serif cover">What help can you get without a lawyer?</span></h2><p class="lead">A short lesson on the difference between legal information and legal advice, why the people who help you are careful about what they say, and where AI tools fit.</p><div class="will"><h3>You will learn</h3><ul><li>What legal information and legal advice are</li><li>What a non-lawyer may and may not tell you, and why they are careful</li><li>What AI tools can and cannot be trusted with</li></ul></div><p class="note">Eight short parts. About seven minutes. The examples follow Sarah, a made-up person asking for a protection order without a lawyer.</p></div></section>
+<section class="screen part" data-kind="" aria-labelledby="h1"><div class="wrap narrow"><p class="eyebrow">Part 1 of 8</p><h2 id="h1" tabindex="-1">Two kinds of help</h2><p class="idea">Help with the law comes in two kinds: legal information is about the law, and legal advice is about you.</p><div class="pair"><div class="half info"><h3>Legal information</h3><p>What the law, the forms and the court&#x27;s process say. It is the same for everyone.</p><p class="said">The court&#x27;s guide: <span class="q">“general factual information about the law and the legal process”</span>.</p><p class="who">Anyone may give it.</p></div><div class="half advice"><h3>Legal advice</h3><p>What you should do, given what happened to you.</p><p class="said">The court&#x27;s guide: <span class="q">“applying a person&#x27;s legal knowledge to another person&#x27;s specific fact pattern”</span>.</p><p class="who">Only a lawyer may give it.</p></div></div><p class="eg"><span>For example</span>Sarah asks &quot;Where do I file?&quot; That is information. She asks &quot;Does what happened to me count?&quot; That is advice.</p><div class="try"><h3>Try it</h3><p>Which kind is this?</p><ul class="qs"><li data-q><b>“Should I file for a protection order?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="advice" data-right="1">Legal advice</button></div><p class="fb">Legal advice. It asks what she should do, and the answer depends on her facts.</p></li></ul></div><p class="remember"><span>Remember</span>Ask yourself: is this about the law, or about me?</p></div></section>
+<section class="screen part" data-kind="" aria-labelledby="h2"><div class="wrap narrow"><p class="eyebrow">Part 2 of 8</p><h2 id="h2" tabindex="-1">Who is a non-lawyer?</h2><p class="idea">A non-lawyer is anyone who helps you with a legal problem and is not a lawyer. Most of the people you will meet are non-lawyers.</p><ul class="chips"><li>Court clerks and court staff</li><li>Domestic violence advocates</li><li>Librarians</li><li>Social workers</li><li>Case managers</li></ul><p>Indiana&#x27;s courts wrote a guide for them. It says a non-lawyer may explain how the court process works, point you to forms and to the meaning of legal words, and check your papers for anything missing.</p><p>It also says who gives the rest: <span class="q">“Only lawyers can give legal advice because it is one way to protect the public from harm.”</span></p><div class="try"><h3>Try it</h3><p>May a court clerk answer this?</p><ul class="qs"><li data-q><b>“Is anything missing from my forms?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="yes" data-right="1">Yes</button><button type="button" data-opt="no">No</button></div><p class="fb">Yes. Checking for something missing is information, and the guide lists it: <span class="q">“Review papers for completeness, including checking for signatures and notarization”</span>.</p></li></ul></div><p class="remember"><span>Remember</span>A non-lawyer may explain the law. Only a lawyer may apply it to you.</p></div></section>
+<section class="screen part" data-kind="" aria-labelledby="h3"><div class="wrap narrow"><p class="eyebrow">Part 3 of 8</p><h2 id="h3" tabindex="-1">The line is blurry</h2><p class="idea">The line between legal information and legal advice is not sharp. In between sits interpretation: saying what a rule means.</p><p>Giving the court&#x27;s own definition of a word is information. The court&#x27;s guide allows <span class="q">“information on legal terminology”</span>.</p><p>Putting a rule into simpler words is where it blurs, because simpler words can change what the law asks for. The guide lists this among what a non-lawyer may not do: <span class="q">“Provide legal interpretations of laws, judicial opinions or guidelines”</span>.</p><p class="eg"><span>For example</span>A national review of 25 years of these rules found that <span class="q">“considerable confusion remains”</span> about where the line falls.</p><div class="try" data-pick><h3>Try it</h3><p>Two simpler wordings. Which one keeps the meaning?</p><div class="opts"><button type="button" data-pickopt="0" data-right="1">Calling the Respondent &quot;the other person&quot;</button><button type="button" data-pickopt="1">Changing &quot;a reasonable person&quot; to &quot;most people&quot;</button></div><p class="fb" data-fb="0">Yes, this one keeps the meaning. The court&#x27;s own instructions do it: <span class="q">“The Petitioner must file a Petition in a court of record, against the other person, called the &quot;Respondent.&quot;”</span>.</p><p class="fb" data-fb="1">This one changes the meaning. &quot;A reasonable person&quot; is a legal test. &quot;Most people&quot; is a head count. The other wording is the safe one.</p></div><p class="remember"><span>Remember</span>A definition is the court&#x27;s meaning. A rewording is someone else&#x27;s.</p></div></section>
+<section class="screen part" data-kind="" aria-labelledby="h4"><div class="wrap narrow"><p class="eyebrow">Part 4 of 8</p><h2 id="h4" tabindex="-1">Why non-lawyers are careful</h2><p class="idea">Non-lawyers are often cautious about what they say, because the line is hard to see and crossing it has consequences for them.</p><p>The court&#x27;s guide says so plainly: <span class="q">“Practicing law without a license has consequences and can be illegal.”</span> It was written for people who <span class="q">“want guidance on what legal-related help they can safely give”</span>.</p><p>So when Sarah asks a clerk what to write, the guide gives the clerk these words: <span class="q">“It&#x27;s important you tell the court your story in your own words”</span> <span class="q">“I can&#x27;t tell you what to say to a court”</span>.</p><p>For advocates we found no Indiana rule that says how far they may go with the wording of a petition, which is a reason to hold back.</p><p class="eg"><span>For example</span>Clear rules help. The same national review found that <span class="q">“clarity on what court staff may and may not do frees them to help litigants understand and participate in the legal process”</span>.</p><div class="try" data-pick><h3>Try it</h3><p>A clerk tells Sarah &quot;I can&#x27;t tell you what to write.&quot; What is happening?</p><div class="opts"><button type="button" data-pickopt="0" data-right="1">The clerk is following the rule for non-lawyers</button><button type="button" data-pickopt="1">The clerk does not want to help</button></div><p class="fb" data-fb="0">Yes. Telling her what to write would be legal advice. The clerk may still explain the process and check for anything missing.</p><p class="fb" data-fb="1">It can feel that way, but it is the rule. Telling her what to write would be legal advice. The clerk may still explain the process and check for anything missing.</p></div><p class="remember"><span>Remember</span>&quot;I can&#x27;t tell you that&quot; is the rule speaking, not the person.</p></div></section>
+<section class="screen part" data-kind="" aria-labelledby="h5"><div class="wrap narrow"><p class="eyebrow">Part 5 of 8</p><h2 id="h5" tabindex="-1">AI tools: no rules yet</h2><p class="idea">AI tools are new. No Indiana court rule or bar opinion that we found says what an AI tool may tell you.</p><p>Indiana&#x27;s rules cover what you file, not the tool. Since 1 August 2026, signing a filing certifies that <span class="q">“any cited legal authority is authentic”</span>.</p><ul class="does"><li><b>General AI tools,</b> such as ChatGPT, Claude and Gemini. They answer anything, including what a non-lawyer may not.</li><li><b>Legal AI products</b> sold to people without lawyers. They describe themselves as not law firms.</li><li><b>AI built by a court.</b> Alaska&#x27;s courts built one. We found none in Indiana.</li><li><b>This site&#x27;s interactive guide</b> is not that kind of tool. It only shows sentences the court wrote.</li></ul><div class="try"><h3>Try it</h3><p>True or false?</p><ul class="qs"><li data-q><b>“Indiana has a rule that says what an AI tool may tell you.”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="true">True</button><button type="button" data-opt="false" data-right="1">False</button></div><p class="fb">False. We found no Indiana rule, court opinion or bar statement on it. Indiana&#x27;s rules cover what you file.</p></li></ul></div><p class="remember"><span>Remember</span>No rule stands behind an AI tool&#x27;s answer. Checking it is left to you.</p></div></section>
+<section class="screen part" data-kind="" aria-labelledby="h6"><div class="wrap narrow"><p class="eyebrow">Part 6 of 8</p><h2 id="h6" tabindex="-1">Where AI goes right, and where it goes wrong</h2><p class="idea">AI tools tend to do better at explaining the law in general than at the specifics of your case.</p><div class="pair"><div class="half info"><h3>Where it goes right</h3><p>General explanations. On a 2026 test built from real legal aid questions, AI models met most of the test&#x27;s points for explaining the law in general.</p><p class="said">One court&#x27;s advice: <span class="q">“Use AI for Understanding, Not Strategy”</span>.</p><p class="who">Understanding, in general.</p></div><div class="half advice"><h3>Where it goes wrong</h3><p>Specifics. On the same test they met under half the points for pointing to specific help. In 2026 an Indiana court found 14 made-up cases in one brief.</p><p class="said">Indiana&#x27;s Supreme Court says they produce citations <span class="q">“look real but do not exist”</span>.</p><p class="who">Your case, and anything you cite.</p></div></div><p class="eg"><span>For example</span>What you type into one is also not private the way a talk with a lawyer is.</p><div class="try"><h3>Try it</h3><p>Lower or higher risk?</p><ul class="qs"><li data-q><b>“Asking an AI tool what &quot;ex parte&quot; generally means”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="low" data-right="1">Lower risk</button><button type="button" data-opt="high">Higher risk</button></div><p class="fb">Lower risk. It is a general meaning, and you can check it against the court&#x27;s own definition.</p></li><li data-q><b>“Asking an AI tool for a court case to cite in your petition”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="low">Lower risk</button><button type="button" data-opt="high" data-right="1">Higher risk</button></div><p class="fb">Higher risk. This is where made-up cases come from, and your signature certifies the ones you cite are real.</p></li></ul></div><p class="remember"><span>Remember</span>Use AI to understand. Check anything you rely on or file.</p></div></section>
+<section class="screen part" data-kind="" aria-labelledby="h7"><div class="wrap narrow"><p class="eyebrow">Part 7 of 8</p><h2 id="h7" tabindex="-1">What this site does</h2><p class="idea">This site stays on the information side, on purpose.</p><ul class="does"><li><b>It shows</b> what the court&#x27;s forms and instructions say, and names the document.</li><li><b>It defines</b> words with the court&#x27;s own definitions, and says so when there is none.</li><li><b>It does not reword</b> the court&#x27;s sentences. It breaks them into parts.</li><li><b>It does not choose, write or predict.</b> It lists where to find a lawyer.</li></ul><p class="eg"><span>For example</span>That has a cost: some answers stay hard to read. We accept it because a simpler wording can change what the law asks of you.</p><p class="remember"><span>Remember</span>The site can show you the law. It cannot tell you what to do.</p></div></section>
+<section class="screen part" data-kind="" aria-labelledby="h8"><div class="wrap narrow"><p class="eyebrow">Part 8 of 8</p><h2 id="h8" tabindex="-1">Check what you learned</h2><p class="idea">Five questions. Choose the answer that fits each one.</p><ul class="qs" data-quiz><li data-q><b>“Where do I file my petition?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info" data-right="1">Legal information</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">Legal information. It is about the process, which is the same for everyone.</p></li><li data-q><b>“What does ex parte mean?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info" data-right="1">Legal information</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">Legal information. A definition is the general meaning of a legal word.</p></li><li data-q><b>“Do the two times he came to my door count as stalking?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="advice" data-right="1">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">Legal advice. It applies the law to what happened to her, so a non-lawyer may not answer it.</p></li><li data-q><b>“Can you put this rule in easier words for me?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="advice" data-right="1">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">This is the blurry part. A simpler wording can change the meaning, so a non-lawyer may not do it. It belongs with a lawyer.</p></li><li data-q><b>“Will the judge believe me?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody" data-right="1">Nobody can know</button></div><p class="fb">A prediction. Nobody outside the court can know.</p></li></ul><p class="done" data-done hidden>You got <span data-score>0</span> of 5 on the first try.</p><p class="remember"><span>Remember</span>Is it about the law, or about me?</p></div></section>
+<section class="screen end" data-kind="" aria-labelledby="h9"><div class="wrap narrow"><p class="eyebrow">The end of the lesson</p><h2 id="h9" tabindex="-1">Where to go next</h2><p class="lead">For advice about your own case, a lawyer can do what a non-lawyer, a website and this site cannot.</p><ul class="plain"><li><a href="https://www.indianalegalservices.org/" target="_blank" rel="noopener">Indiana Legal Services</a>. Free legal aid for people who qualify.</li><li><a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">Indiana Free Legal Answers</a>. Volunteer lawyers answer civil legal questions in writing, at no cost, for people who qualify.</li><li><a href="https://www.in.gov/courts/selfservice/legal-help/" target="_blank" rel="noopener">Finding legal help, Indiana Courts</a>. The court&#x27;s own list of free and paid legal help.</li></ul><div class="next-cards"><a class="next-card" href="ai-tools-lesson.html"><b>Learn more about AI tools</b><span>The tools that define or rewrite legal text, why it is a grey area, and why lawyers are wary.</span></a><a class="next-card" href="legal-help-storyboard.html"><b>See it as a story</b><span>Follow Sarah through thirteen questions, one at a time.</span></a><a class="next-card" href="who-can-tell-you-what.html"><b>See everything on one page</b><span>Every place to turn, where AI tools stand, and the sources.</span></a></div><p class="ends"><button type="button" class="go ghost" data-restart>Start the lesson again</button></p></div></section>
+</main>
+<nav class="steps" aria-label="Parts of the lesson"><div class="wrap narrow">
+  <button type="button" class="go ghost" data-back>Back</button>
+  <span class="where" aria-live="polite"><span data-where>Step 1 of 10</span><span class="track" aria-hidden="true"><i data-fill></i></span></span>
+  <button type="button" class="go" data-next>Next</button>
+</div></nav>
+<footer><div class="wrap narrow">This page is a class demonstration. It gives legal information, not legal advice. Quotations were matched against their sources on 29 November 2026. If you are in danger now, call 911.</div></footer>
+<script>/* Who can tell you what: the kind of help in view is lit in the bar at the top, the worked
+   examples switch, and the list of places to turn filters by family. Everything on the page is
+   readable with this script switched off; it only adds the lighting and the switches. */
+(function () {
+  "use strict";
+  function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* Light the kind of help the section in view is about. */
+  var pills = {}; all(".line li[data-kind]").forEach(function (li) { pills[li.getAttribute("data-kind")] = li; });
+  function light(kind) {
+    Object.keys(pills).forEach(function (k) {
+      pills[k].classList.toggle("on", k === kind);
+      var a = pills[k].querySelector("a");
+      if (k === kind) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  /* The section that crosses a line two fifths of the way down the window is the one in view. */
+  /* The step-by-step version lights its own bar (walk.js), so this part stands down there. */
+  var lit = document.body.classList.contains("walk") ? [] : all("[data-lights]"), queued = false;
+  function which() {
+    queued = false;
+    if (!lit.length) return;
+    var y = window.innerHeight * 0.4, kind = "";
+    lit.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) kind = s.getAttribute("data-lights"); });
+    light(kind);
+  }
+  window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(which); } }, { passive: true });
+  window.addEventListener("resize", which);
+  which();
+
+  /* The court's definitions: one term open at a time. */
+  all("[data-terms]").forEach(function (box) {
+    var out = box.querySelector(".def");
+    function show(b) {
+      all("button[data-def]", box).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      out.innerHTML = '<span class="from">' + b.getAttribute("data-from") + '</span><span class="q">“' + b.getAttribute("data-def") + "”</span>";
+    }
+    box.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("button[data-def]") : null; if (b) show(b); });
+  });
+
+  /* The court's words against a simpler version. */
+  all("[data-rewrite]").forEach(function (box) {
+    var views = { court: box.querySelector("[data-view='court']"), simple: box.querySelector("[data-view='simple']") };
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-show]") : null; if (!b) return;
+      var w = b.getAttribute("data-show");
+      all("button[data-show]", box).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      views.court.hidden = w !== "court"; views.simple.hidden = w !== "simple";
+    });
+  });
+
+  /* Filter the places to turn by family. */
+  var fl = document.querySelector(".filters");
+  if (fl) fl.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-fam]") : null; if (!b) return;
+    var f = b.getAttribute("data-fam");
+    all("button[data-fam]", fl).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    all("[data-family]").forEach(function (g) { g.hidden = f !== "all" && g.getAttribute("data-family") !== f; });
+    document.getElementById("shown").textContent = all("[data-family]:not([hidden]) .card").length;
+  });
+})();
+
+/* Walk with Sarah: shows one screen at a time, opens the answer for whoever the reader chooses,
+   marks a choice right or not and says why, and ticks each kind of help once its lesson has
+   been seen. Nothing is stored and nothing is sent. With this script off the page shows every
+   screen and every answer in order (see walk.css). */
+(function () {
+  "use strict";
+  function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var root = document.documentElement, screens = all(".screen"), at = 0, learned = {};
+  if (!screens.length) return;
+  root.classList.add("js");
+  var back = document.querySelector("[data-back]"), next = document.querySelector("[data-next]");
+  var where = document.querySelector("[data-where]"), bar = document.querySelector("[data-fill]");
+  var meter = {}; all(".meter li[data-kind]").forEach(function (li) { meter[li.getAttribute("data-kind")] = li; });
+
+  function paint() {
+    var kind = screens[at].getAttribute("data-kind");
+    Object.keys(meter).forEach(function (k) {
+      meter[k].classList.toggle("on", k === kind);
+      meter[k].classList.toggle("learned", !!learned[k]);
+      if (k === kind) meter[k].setAttribute("aria-current", "step"); else meter[k].removeAttribute("aria-current");
+    });
+  }
+  function show(n, quiet) {
+    at = Math.max(0, Math.min(screens.length - 1, n));
+    screens.forEach(function (s, i) { s.classList.toggle("on", i === at); });
+    back.disabled = at === 0;
+    next.disabled = at === screens.length - 1;
+    next.textContent = at === 0 ? "Begin" : "Next";
+    where.textContent = "Step " + (at + 1) + " of " + screens.length;
+    bar.style.width = (100 * at / (screens.length - 1)) + "%";
+    paint();
+    if (!quiet) {
+      window.scrollTo(0, 0);
+      var h = screens[at].querySelector("h2"); if (h) h.focus({ preventScroll: true });
+      try { history.replaceState(null, "", "#step-" + (at + 1)); } catch (e) { /* a file opened from disk may refuse */ }
+    }
+  }
+  back.addEventListener("click", function () { show(at - 1); });
+  next.addEventListener("click", function () { show(at + 1); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1);
+  });
+
+  /* Who she could ask: each choice opens that answer and leaves the earlier ones open. */
+  all("[data-asking]").forEach(function (box) {
+    var after = box.parentNode.querySelector("[data-after]"), opened = box.querySelector("[data-opened]");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-ask]") : null; if (!b) return;
+      b.setAttribute("aria-pressed", "true");
+      var a = box.querySelector("[data-answer='" + b.getAttribute("data-ask") + "']");
+      a.classList.add("on");
+      a.parentNode.insertBefore(a, a.parentNode.firstChild);
+      opened.textContent = all("button[aria-pressed='true']", box).length;
+      if (after && !after.classList.contains("on")) {
+        after.classList.add("on");
+        var L = after.querySelector("[data-learn]");
+        if (L) { learned[L.getAttribute("data-learn")] = true; paint(); }
+      }
+    });
+  });
+
+  /* Which wording keeps the meaning. */
+  all("[data-pick]").forEach(function (box) {
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-pickopt]") : null; if (!b) return;
+      all("button[data-pickopt]", box).forEach(function (x) { x.classList.remove("right", "wrong"); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      b.classList.add(b.hasAttribute("data-right") ? "right" : "wrong");
+      all(".fb", box).forEach(function (f) { f.classList.toggle("on", f.getAttribute("data-fb") === b.getAttribute("data-pickopt")); });
+    });
+  });
+
+  /* Sorting a question into a kind of help: the first choice is marked, the right one shown, the reason given. */
+  var score = 0;
+  all("li[data-q]").forEach(function (li) {
+    li.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-opt]") : null; if (!b || li.hasAttribute("data-answered")) return;
+      li.setAttribute("data-answered", "1");
+      var ok = b.hasAttribute("data-right");
+      b.classList.add(ok ? "right" : "wrong");
+      b.setAttribute("aria-pressed", "true");
+      all("button[data-opt]", li).forEach(function (x) { if (x.hasAttribute("data-right")) x.classList.add("right"); x.setAttribute("aria-disabled", "true"); });
+      var fb = li.querySelector(".fb");
+      fb.classList.add("on");
+      if (!fb.querySelector(".verdict")) fb.insertAdjacentHTML("afterbegin", '<b class="verdict">' + (ok ? "Yes. " : "Not quite. ") + "</b>");
+      var quiz = li.closest("[data-quiz]");
+      if (quiz) {
+        if (ok) score++;
+        var left = all("li[data-q]:not([data-answered])", quiz).length, done = document.querySelector("[data-done]");
+        if (!left && done) { done.querySelector("[data-score]").textContent = score; done.hidden = false; }
+      }
+    });
+  });
+
+  var restart = document.querySelector("[data-restart]");
+  if (restart) restart.addEventListener("click", function () { window.location.href = window.location.pathname; });
+
+  /* A link to a step (…#step-6) opens on that step, and so does changing the address by hand. */
+  function fromAddress(quiet) { var m = /#step-(\d+)/.exec(window.location.hash); show(m ? +m[1] - 1 : 0, quiet); }
+  window.addEventListener("hashchange", function () { fromAddress(false); });
+  fromAddress(true);
+})();
+</script>
+</body>
+</html>

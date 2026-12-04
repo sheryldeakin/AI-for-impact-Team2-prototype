@@ -1,0 +1,205 @@
+/* The scrolling version. A room fills the window and stays put (the stage) while caption cards
+   scroll over it. Each caption sets three things on the stage: data-scene (which picture),
+   data-bg (which room) and data-layer (what the panel over the room holds). Which room and
+   which layer show is written by build_scroll.py; everything here is how each picture moves.
+   All movement is a transition or an animation switched by those attributes, so with reduced
+   motion on the picture still changes, at once. With scripts off the picture is left out and
+   each step shows, as text, what it would have shown. Adds to page.css and learn.css. */
+.scrolly .hero{padding-bottom:28px}
+.scroll-cue{margin:28px 0 0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.scroll-cue span{animation:cue 1.6s ease-in-out infinite}}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ---- the frame: a full-window room, captions over it ---- */
+.scrolly-grid{position:relative}
+.stage-col{position:sticky;top:0;height:100vh;width:100%;z-index:0}
+.stage{position:absolute;inset:0;background:var(--off);overflow:hidden}
+.bg{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.bg svg{display:block;width:100%;height:100%}
+.count{position:absolute;right:22px;top:14px;z-index:5;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);background:var(--card);border-radius:999px;padding:3px 10px}
+.steps-col{position:relative;z-index:2;margin-top:-100vh;pointer-events:none}
+.step{min-height:100vh;display:flex;align-items:center;padding-left:max(28px,calc((100vw - 1240px) / 2))}
+/* page.css rules every section off with a line above it. A step is a section, and its line would
+   travel up across the pinned picture as the page scrolls. With scripts off the line is put back below. */
+.js .scrolly .step{border-top:0}
+/* The current caption is marked with a gold bar. The others are not faded: faded text fails contrast. */
+.step-in{pointer-events:auto;max-width:380px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:10px;padding:22px 24px;box-shadow:0 14px 40px rgba(0,15,93,.16);transition:border-color .3s}
+.step.on .step-in{border-left-color:var(--gold)}
+.step h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(26px,2.6vw,34px);line-height:1.15;margin:10px 0 10px}
+.step p{margin:0 0 12px;font-size:18px;line-height:28px;color:var(--ink-2)}
+.step p:last-of-type{margin-bottom:0}
+.step .eg-h{margin:14px 0 6px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.step .chips{margin:0}.step .chips li{font-size:14px;padding:4px 12px}
+.step .watch{margin-top:12px;font-size:16px;line-height:25px;background:var(--gold-soft);color:var(--ink);border-radius:var(--r);padding:10px 14px}
+.js .said{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.after{position:relative;z-index:3;background:var(--bg);padding-top:48px}
+
+/* ---- the panel over the room: a sheet of paper, then her phone's screen ---- */
+.panel{position:absolute;right:max(28px,calc((100vw - 1240px) / 2));top:50%;transform:translateY(-50%);width:min(40vw,500px);height:min(82vh,640px);
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,15,93,.18);overflow:hidden;
+  transition:opacity .5s ease,border-color .5s ease,border-width .5s ease,border-radius .5s ease,background .5s ease}
+.stage[data-layer=""] .panel{opacity:0}
+/* One of her thoughts floats without a sheet behind it. */
+.stage[data-layer="think"] .panel{background:none;border-color:transparent;box-shadow:none;overflow:visible}
+/* Her phone: the panel becomes its screen while a tool is doing the reading. */
+.stage[data-scene="swap"] .panel,.stage[data-scene="rewrite"] .panel,.stage[data-scene="advise"] .panel{border:10px solid #000F5D;border-radius:34px;background:var(--off)}
+.layer{position:absolute;inset:0;padding:34px 26px 24px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;display:flex;flex-direction:column}
+.paper-h{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* a thought */
+.l-think{justify-content:center}
+.thought{position:absolute;left:8px;right:8px;top:50%;margin:0;transform:translateY(-50%) scale(.92);opacity:0;transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.4,1);
+  background:var(--card);border:2px solid var(--ink);border-radius:26px;padding:26px 28px;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(24px,2.5vw,34px);line-height:1.25;color:var(--ink);box-shadow:0 14px 40px rgba(0,15,93,.18)}
+.thought::before,.thought::after{content:"";position:absolute;background:var(--card);border:2px solid var(--ink);border-radius:50%}
+.thought::before{width:22px;height:22px;left:-10px;bottom:-30px}
+.thought::after{width:12px;height:12px;left:-34px;bottom:-48px}
+.stage[data-scene="think1"] .thought[data-t="1"],.stage[data-scene="think2"] .thought[data-t="2"],.stage[data-scene="think3"] .thought[data-t="3"]{opacity:1;transform:translateY(-50%) scale(1)}
+
+/* one term, defined */
+.l-term{justify-content:center}
+.bigterm{margin:0 0 14px;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.1;color:var(--ink);align-self:flex-start;background:linear-gradient(var(--gold-soft),var(--gold-soft)) no-repeat 0 100%/0 46%;transition:background-size .6s ease .3s}
+.stage[data-scene="define"] .bigterm{background-size:100% 46%}
+.bigdef{margin:0 0 12px;font-size:clamp(19px,1.8vw,24px);line-height:1.45;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .45s ease .8s,transform .45s ease .8s}
+.l-term .from{margin:0;font-size:14px;color:var(--muted);opacity:0;transition:opacity .4s ease 1.3s}
+.stage[data-scene="define"] .bigdef{opacity:1;transform:none}
+.stage[data-scene="define"] .l-term .from{opacity:1}
+
+/* the sentence: its terms lit, then rewritten */
+.paper{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(15px,1.25vw,17px);line-height:1.6;color:var(--ink)}
+.term{border-radius:3px;transition:background .35s ease,box-shadow .35s ease;transition-delay:calc(var(--i) * .5s + .3s)}
+.stage[data-scene="sentence"] .term{background:var(--gold-soft);box-shadow:0 2px 0 var(--gold)}
+.chg s{text-decoration:none;transition:color .35s ease;transition-delay:calc(var(--i) * .45s)}
+.chg ins{display:none;text-decoration:none;font-family:"Public Sans",system-ui,sans-serif;font-weight:700;font-size:.9em;background:var(--gold-soft);border-radius:3px;padding:1px 6px;margin-left:5px}
+.stage[data-scene="rewrite"] .chg s{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.stage[data-scene="rewrite"] .chg ins{display:inline;animation:slide-in .4s ease both;animation-delay:calc(var(--i) * .45s + .2s)}
+@keyframes slide-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nocheck{position:absolute;left:26px;right:26px;bottom:22px;margin:0;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;
+  background:var(--card);border:2px solid var(--stop);border-radius:var(--r);padding:12px 16px;font-size:17px;line-height:25px;color:var(--ink);text-align:center}
+.nocheck b{color:var(--stop)}
+.stage[data-scene="rewrite"] .nocheck{opacity:1;transform:none;transition-delay:2s}
+
+/* one swap */
+.l-swap{justify-content:center;align-items:flex-start}
+.l-swap .was,.l-swap .now{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,36px);line-height:1.2;color:var(--ink)}
+.l-swap .was{transition:color .4s ease .5s}
+.stage[data-scene="swap"] .l-swap .was{text-decoration:line-through;text-decoration-thickness:3px;color:var(--muted)}
+.l-swap .arrow{margin:8px 0;font-size:28px;line-height:1;color:var(--muted);opacity:0;transition:opacity .3s ease .9s}
+.l-swap .now{align-self:flex-start;background:var(--gold-soft);border-radius:6px;padding:2px 10px;opacity:0;transform:translateY(-10px);transition:opacity .4s ease 1.1s,transform .4s ease 1.1s}
+.l-swap .ask{margin:26px 0 6px;font-size:19px;font-weight:700;color:var(--ink);opacity:0;transition:opacity .4s ease 1.9s}
+.l-swap .answer{margin:0;font-size:18px;line-height:27px;color:var(--ink);border-left:5px solid var(--stop);padding-left:14px;opacity:0;transform:translateX(-10px);transition:opacity .4s ease 2.6s,transform .4s ease 2.6s}
+.stage[data-scene="swap"] .l-swap .arrow,.stage[data-scene="swap"] .l-swap .now,.stage[data-scene="swap"] .l-swap .ask,.stage[data-scene="swap"] .l-swap .answer{opacity:1;transform:none}
+
+/* her question, the tool's answer, the stamp */
+.l-ask{justify-content:center;gap:16px}
+.l-ask .mine{margin:0;align-self:flex-end;max-width:82%;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 2px 16px;padding:14px 16px;font-size:18px;line-height:26px;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s ease .2s,transform .4s ease .2s}
+.bubble{align-self:flex-start;max-width:88%;background:var(--ink);color:var(--bg);border-radius:16px 16px 16px 2px;padding:16px 18px;font-size:18px;line-height:27px;opacity:0;transform:translateY(12px);transition:opacity .4s ease 1s,transform .4s ease 1s}
+.bubble em{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:19px;opacity:.85}
+.stamp{align-self:center;border:4px solid var(--stop);color:var(--stop);background:var(--card);font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:6px;transform:rotate(-8deg) scale(2.2);opacity:0;transition:opacity .2s ease,transform .25s cubic-bezier(.2,1.6,.4,1)}
+.stage[data-scene="advise"] .l-ask .mine,.stage[data-scene="advise"] .bubble{opacity:1;transform:none}
+.stage[data-scene="advise"] .stamp{opacity:1;transform:rotate(-8deg) scale(1);transition-delay:2s}
+
+/* the line from information to advice */
+.l-line{justify-content:center}
+.who{display:block}.who svg{display:block;overflow:visible}
+.cast3{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px}
+.cast3 .who{height:170px}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.track::before{content:"";position:absolute;left:16%;right:16%;top:21px;height:4px;background:linear-gradient(90deg,var(--good),var(--none) 50%,var(--stop))}
+.track li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative}
+.track li::before{content:"";width:42px;height:42px;border-radius:50%;background:var(--card);border:4px solid currentColor;display:block;margin-bottom:8px}
+.track .may{color:var(--good)}.track .unknown{color:var(--none)}.track .maynot{color:var(--stop)}
+.track b{font-size:20px;color:var(--ink)}.track span{font-size:15px;line-height:21px;color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){.stage[data-scene="line"] .track .unknown::before{animation:pulse 1.6s ease-in-out infinite}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(91,63,160,.45)}50%{box-shadow:0 0 0 16px rgba(91,63,160,0)}}
+
+/* the two sides: the objections first, then the replies */
+.l-sides{flex-direction:row;gap:16px;align-items:flex-start;padding-top:40px}
+.l-sides .col{flex:1;display:flex;flex-direction:column;gap:10px;transition:opacity .5s ease}
+.l-sides .col>.who{height:140px;margin-bottom:2px}
+.l-sides h3{margin:0 0 4px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.l-sides p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:16px;line-height:23px;font-weight:600;color:var(--ink);opacity:0;transition:opacity .4s ease,transform .4s ease;transition-delay:calc(var(--i) * .5s + .2s)}
+.l-sides .left p{border-left:5px solid var(--stop);transform:translateX(-24px)}
+.l-sides .right p{border-right:5px solid var(--good);transform:translateX(24px)}
+.stage[data-scene="object"] .l-sides .right{opacity:0}
+.stage[data-scene="object"] .l-sides .left p,.stage[data-scene="reply"] .l-sides p{opacity:1;transform:none}
+.stage[data-scene="reply"] .l-sides .left p{transition-delay:0s}
+
+/* the timeline: one line down the middle, rulings against a tool on the left, for a tool on the right */
+.l-time{justify-content:center;padding-top:64px}
+.key{position:absolute;left:0;right:0;top:34px;margin:0;display:grid;grid-template-columns:1fr 34px 1fr;font-size:13px;font-weight:700}
+.key .against{grid-column:1;grid-row:1;justify-self:end;color:var(--stop)}
+.key .for{grid-column:3;grid-row:1;justify-self:start;color:var(--good)}
+.key span{padding:0 6px}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;position:relative}
+.tl i{grid-column:2;grid-row:1;justify-self:center;width:18px;height:18px;border-radius:50%;border:3px solid var(--card);transform:scale(0);transition:transform .3s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(var(--i) * .3s)}
+.tl .for i{background:var(--good)}.tl .against i{background:var(--stop)}
+.tl span{grid-row:1;font-size:14px;line-height:19px;color:var(--ink-2);opacity:0;transition:opacity .35s ease,transform .35s ease;transition-delay:calc(var(--i) * .3s + .1s)}
+.tl span b{display:block;font-size:15px;color:var(--ink)}
+.tl .for span{grid-column:3;transform:translateX(14px)}
+.tl .against span{grid-column:1;text-align:right;transform:translateX(-14px)}
+.stage[data-scene="time"] .tl i{transform:scale(1)}
+.stage[data-scene="time"] .tl span{opacity:1;transform:none}
+
+/* what to remember */
+.l-rem{justify-content:center}
+.l-rem ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px;counter-reset:r}
+.l-rem li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(19px,2vw,26px);line-height:1.3;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease;transition-delay:calc(var(--i) * .7s)}
+.l-rem li::before{content:counter(r);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:"Public Sans",system-ui,sans-serif;font-size:18px;font-weight:800;display:grid;place-items:center}
+.stage[data-scene="rem"] .l-rem li{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){.scrolly *,.scrolly *::before,.scrolly *::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}}
+
+/* ---- scripts off: no picture, the steps read down the page with what each would have shown ---- */
+html:not(.js) .stage-col{display:none}
+html:not(.js) .steps-col{margin-top:0;pointer-events:auto}
+html:not(.js) .step{min-height:0;padding:28px 32px;border-top:1px solid var(--line)}
+html:not(.js) .step-in{max-width:760px;box-shadow:none;border:0;padding:0;background:none}
+html:not(.js) .said{margin-top:12px;border-left:4px solid var(--line);padding-left:14px;font-size:16px;line-height:25px;color:var(--ink-2)}
+
+/* ---- a phone: the panel on top, the room as a band under it with the people in view, the captions below ---- */
+@media (max-width:900px){
+  .stage-col{height:66vh;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .stage{background:var(--bg)}
+  .bg{top:auto;bottom:0;height:calc(26vh - 12px)}
+  .panel{left:10px;right:10px;top:8px;transform:none;width:auto;height:40vh;border-radius:10px;box-shadow:none}
+  .stage[data-scene="swap"] .panel,.stage[data-scene="rewrite"] .panel,.stage[data-scene="advise"] .panel{border-width:6px;border-radius:20px}
+  .count{top:auto;bottom:8px;right:10px}
+  .layer{padding:20px 12px 10px}
+  .paper-h{font-size:11px;margin-bottom:6px}
+  .thought{font-size:21px;padding:16px 18px;border-radius:20px}
+  .thought::before{left:14px;bottom:-22px;width:16px;height:16px}.thought::after{left:4px;bottom:-36px;width:9px;height:9px}
+  .bigterm{font-size:26px}.bigdef{font-size:17px}
+  .paper{padding:10px 12px;font-size:13.5px;line-height:1.5}
+  .nocheck{left:12px;right:12px;bottom:8px;font-size:14px;padding:8px 10px}
+  .l-swap .was,.l-swap .now{font-size:23px}.l-swap .ask{margin-top:14px;font-size:16px}.l-swap .answer{font-size:15px;line-height:22px}
+  .l-ask{gap:10px}.l-ask .mine,.bubble{font-size:15px;line-height:22px;padding:10px 12px}.stamp{font-size:15px}
+  .cast3 .who{height:84px}.cast3{margin-bottom:4px}
+  .track b{font-size:16px}.track span{font-size:12.5px;line-height:17px}
+  .l-sides{gap:8px;padding-top:22px}.l-sides .col{gap:5px}
+  .l-sides .col>.who{height:46px}.l-sides h3{font-size:11px}
+  .l-sides p{font-size:12px;line-height:15.5px;padding:6px 8px}
+  .l-time{padding-top:44px}.key{top:22px;font-size:11.5px;grid-template-columns:1fr 22px 1fr}
+  .tl{gap:4px}.tl li{grid-template-columns:1fr 22px 1fr}
+  .tl i{width:12px;height:12px;border-width:2px}
+  .tl span{font-size:11px;line-height:14px}.tl span b{display:inline;font-size:11.5px;margin-right:4px}
+  .l-rem ol{gap:12px}.l-rem li{grid-template-columns:32px 1fr;font-size:16px}.l-rem li::before{width:32px;height:32px;font-size:14px}
+  .steps-col{margin-top:0;pointer-events:auto;padding:0 14px}
+  .step{min-height:36vh;padding-left:0;align-items:flex-start;padding-top:14px}
+  .step-in{max-width:none;box-shadow:none;border:0;border-left:5px solid var(--line);border-radius:0;padding:4px 0 4px 16px;background:none}
+  .step h2{font-size:25px}.step p{font-size:17px;line-height:26px}
+}
+
+/* ---- captions that stay in one place and fade (body.fade, the live page) ----
+   Each caption is fixed at the same spot and only its opacity changes, so nothing slides past the
+   room. The one leaving fades out first, then the next fades in while the room behind cross-fades.
+   scroll.js lights a caption only while the picture is pinned, so none shows over the page's
+   opening or its end. A caption that is not lit is at opacity 0, not hidden, so it is still read
+   in order by a screen reader. With scripts off none of this applies. */
+.js .fade .step-in{position:fixed;left:max(28px,calc((100vw - 1240px) / 2));top:50%;transform:translateY(-50%);width:min(380px,calc(100vw - 56px));opacity:0;pointer-events:none;transition:opacity .35s ease}
+.js .fade .step.on .step-in{opacity:1;pointer-events:auto;transition:opacity .7s ease .3s}
+@media (max-width:900px){
+  .js .fade .step-in{left:14px;right:14px;width:auto;top:calc(66vh + 12px);transform:none;max-height:calc(34vh - 20px);overflow:auto}
+}

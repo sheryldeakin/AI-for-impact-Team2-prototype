@@ -23,7 +23,7 @@ The National Domestic Violence Hotline is free, confidential and open 24/7.
 
 ## Help with filing and legal questions
 
-- **Your county clerk's office.** The clerk can explain where and how to file. Court staff cannot give legal advice.
+- **Your county clerk's office.** The clerk can explain the process, help you read and complete the forms, and check whether anything is missing. Court staff cannot tell you what to write or whether to file.
 - **Indiana Self-Service Legal Center.** Information and forms for people representing themselves in court. [in.gov/courts/selfservice](https://www.in.gov/courts/selfservice/)
 - **Indiana Free Legal Answers.** Volunteer lawyers answer civil legal questions at no cost, for people who qualify. [indiana.freelegalanswers.org](https://indiana.freelegalanswers.org/)
 
@@ -36,7 +36,7 @@ These are the documents this site's questions and answers come from.
 - **PO-0104, Confidential Form.** [Open the form](https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1)
 - **PNW-0102, Notice of Exclusion.** [Open the form](https://www.in.gov/dA/82127dcf4c/center-bb-po-form-pnw-0102.pdf?language_id=1)
 - **Glossary of Legal Terms.** The Indiana Judicial Branch's own definitions. [Open the glossary](https://www.in.gov/courts/about/glossary/)
-- **Legal Information vs. Legal Advice.** The court's guide on what a helper who is not a lawyer may say. [Open the guide](https://www.in.gov/courts/publications/legal-info-guide/)
+- **Legal Information vs. Legal Advice.** The court's guide on what a non-lawyer may say. [Open the guide](https://www.in.gov/courts/publications/legal-info-guide/)
 
 ## Using this site more safely
 

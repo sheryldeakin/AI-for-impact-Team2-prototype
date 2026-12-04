@@ -1,0 +1,128 @@
+{
+  "_about": "The story: one made-up person, five questions. [[id]] is replaced by the quotation claims.json holds under that id, in quotation marks, and the build refuses if check_quotes.py did not find it on the live source. [[k:key]] is a sentence from the court's own forms, taken from src/petition-data.js, which the site's build checks word for word against the saved court documents. 'who' is an id in help.json. 'verdict' is may, maynot, norule or site.",
+  "title": "Who can tell you what",
+  "lead": "When you file for a protection order without a lawyer, you will have questions. Some anyone may answer. Some only a lawyer may answer. This page follows one person's five questions to show which is which, and who is there to ask.",
+  "sarah": "Sarah is a made-up person. For several weeks her neighbor has been harassing her. One evening he walks in through her unlocked back door. She calls the police, and the officer suggests she ask the court for a protection order herself. She does not have a lawyer.",
+  "kinds": [
+    {"id": "info", "name": "Legal information", "what": "What the law, the forms and the court's process say.", "eg": "\"Where do I file?\"", "who": "Anyone", "why": "Indiana's court guide defines it as [[info-def]] and says: [[anyone]]"},
+    {"id": "defs", "name": "Definitions and breakdowns", "what": "What a legal word means in general, and the parts a sentence is made of.", "eg": "\"What does respondent mean?\"", "who": "Anyone", "why": "The guide lets a non-lawyer give [[terminology]]. The meaning has to be the court's, not a guess."},
+    {"id": "interp", "name": "Interpretation", "what": "What a rule means, including a simpler wording that changes it.", "eg": "\"So it just means he bothered me twice?\"", "who": "A lawyer", "why": "The guide's list of what a non-lawyer may not do includes: [[no-interp]]"},
+    {"id": "advice", "name": "Legal advice", "what": "What you should do, given what happened to you.", "eg": "\"Does what he did count?\"", "who": "A lawyer", "why": "The guide defines it as [[advice-def]]"}
+  ],
+  "kindsNote": "Indiana's guide names two kinds of help: legal information and legal advice. This page splits each in two, because the middle is where the confusion is. The split is ours. The quotations are the court's.",
+  "scenes": [
+    {"kind": "info", "q": "Where do I even start?",
+     "moment": "While a locksmith changes her locks, Sarah searches on her phone for how to get a protection order in Indiana.",
+     "askers": [
+       {"who": "clerk", "verdict": "may", "says": "The clerk may give a [[process]] and hand her the forms. For protection orders Indiana law goes further and requires the clerk to give [[clerk-statute]]"},
+       {"who": "advocate", "verdict": "may", "says": "An advocate can sit down with her in a private office. The court's own page says: [[advocate-interview]]"},
+       {"who": "hotline", "verdict": "may", "says": "Someone answers day or night and can point her to help near her. The National Domestic Violence Hotline says it [[hotline-no-advice]]"},
+       {"who": "genai", "verdict": "norule", "says": "A general AI tool answers in seconds with a list of steps. No Indiana rule limits what it says to her, and nothing checks that the steps are Indiana's."},
+       {"who": "thissite", "verdict": "site", "says": "The first page lists what the petition will ask for. Each line has the court's own reason behind it."}
+     ],
+     "point": "This is legal information, and anyone may give it. What matters is whether it is Indiana's."},
+    {"kind": "defs", "q": "What does this word mean?",
+     "moment": "The instructions use words Sarah has not met before. One sentence defines stalking, and almost every part of it is a legal term.",
+     "demo": "terms",
+     "askers": [
+       {"who": "clerk", "verdict": "may", "says": "Court staff may point her to [[terminology]]"},
+       {"who": "ilh", "verdict": "may", "says": "The state's legal help site has a glossary of legal words."},
+       {"who": "library", "verdict": "may", "says": "A librarian can find the law and the glossary for her. Indiana's State Library says of librarians: [[library]]"},
+       {"who": "genai", "verdict": "norule", "says": "A general AI tool gives a meaning for any word at once. It may be an everyday meaning, or another state's, and nothing tells her which."},
+       {"who": "thissite", "verdict": "site", "says": "Words the court defines are bold and underlined. Tapping one shows the court's own sentence and names the document. Where the documents do not define a word, the guide says so."}
+     ],
+     "point": "A definition is still legal information. Its limit is that she can know every word and still not know how they fit together."},
+    {"kind": "interp", "q": "Can you just say it more simply?",
+     "moment": "She has read the definitions. The sentence is still hard. She wants someone to put it in plain words.",
+     "demo": "rewrite",
+     "askers": [
+       {"who": "clerk", "verdict": "maynot", "says": "The court's guide lists this among what a non-lawyer may not do: [[no-interp]]"},
+       {"who": "library", "verdict": "maynot", "says": "A librarian can hand her the text. Indiana's State Library says of librarians: [[library]]"},
+       {"who": "genai", "verdict": "norule", "says": "A general AI tool rewrites the sentence at once, and it reads well. Nothing checks that the simpler sentence still asks for the same things as the court's."},
+       {"who": "lawyer", "verdict": "may", "says": "A lawyer may explain what the sentence means, and what it means for her."},
+       {"who": "thissite", "verdict": "site", "says": "The guide keeps the court's sentence whole. It breaks the sentence into its parts and shows the court's definition of each term, one at a time. It does not reword."}
+     ],
+     "point": "Some rewording keeps the meaning and some changes it. Telling the two apart takes legal knowledge, which is why the court's guide leaves interpretation to lawyers."},
+    {"kind": "advice", "q": "Does what happened to me count? What should I write?",
+     "moment": "The petition asks her to describe what happened. She does not know which incidents matter, or how to put them.",
+     "askers": [
+       {"who": "clerk", "verdict": "maynot", "says": "The court's guide gives staff these words for this moment: [[own-words]] [[cant-say]]"},
+       {"who": "advocate", "verdict": "may", "says": "An advocate will interview her to gather what the filing needs, and most agencies will [[advocate-deliver]] for her. Advocates are not lawyers. We found no Indiana rule that says how far an advocate may go with the wording."},
+       {"who": "legalaid", "verdict": "may", "says": "This is what a lawyer is for. Free legal aid can advise her if she qualifies. Nationally, legal aid programs cannot give enough help for 71 of every 100 problems brought to them."},
+       {"who": "fla", "verdict": "may", "says": "A volunteer lawyer will answer her written question. The site warns: [[fla-promise]]"},
+       {"who": "genai", "verdict": "norule", "says": "A general AI tool will tell her whether it counts and write the whole description. What she types is not private the way a talk with a lawyer is. If it adds a law or a case, Indiana's Supreme Court warns these tools produce ones [[look-real]]"},
+       {"who": "thissite", "verdict": "site", "says": "It shows what the petition asks for, in the petition's words, and asks about one incident at a time. It writes nothing into her answers."}
+     ],
+     "point": "This is legal advice: the law applied to her facts. Only a lawyer may give it, and it is the hardest help to get."},
+    {"kind": "advice", "q": "Is my petition good enough? Will the judge grant it?",
+     "moment": "She has filled in everything she can. Before she sends it she wants to know if it will work.",
+     "demo": "three",
+     "askers": [
+       {"who": "clerk", "verdict": "may", "says": "Staff may [[completeness]] The guide's sample answer draws the line: [[missing-info]]"},
+       {"who": "lawyer", "verdict": "may", "says": "A lawyer may give an opinion on how strong her petition is. No lawyer can promise what a judge will do."},
+       {"who": "genai", "verdict": "norule", "says": "A general AI tool will rate her petition and predict the result, and it will sound sure. It has not seen her judge, her county or the other side."},
+       {"who": "thissite", "verdict": "site", "says": "The review page lists what the court's forms require that is not there yet, and links back to each question. It does not say whether the petition is good enough."}
+     ],
+     "point": "Three different questions hide in this one. Is anything missing? That is information. Is it strong enough? That is advice. Will it be granted? Nobody outside the court can know."}
+  ],
+  "terms": {
+    "intro": "From the court's instructions for the petition, page 3:",
+    "sentence": "stalking",
+    "list": [
+      {"term": "course of conduct", "key": "course", "from": "The same page says:"},
+      {"term": "harassment", "key": "harassment", "from": "Indiana Code 34-6-2-51.5, as quoted on the same page:"}
+    ],
+    "undefined": ["knowing or intentional", "a reasonable person"],
+    "hint": "Tap a bold, underlined term to see the court's own definition. A dotted underline marks a term the documents we hold do not define.",
+    "after": "She now has the court's meaning for {DEFINED} of the terms. The documents we hold do not define the other {UNDEFINED}. She can know every word and still wonder how they fit together, and whether they fit what happened to her."
+  },
+  "rewrite": {
+    "court": "stalking",
+    "simple": "The other person harassed you on purpose more than once, in a way that would make most people feel unsafe.",
+    "simpleNote": "We wrote this simpler version to show the problem. It is not from any court document and it is not on this site anywhere else.",
+    "changes": [
+      {"from": "knowing or intentional", "to": "on purpose", "why": "Two legal states of mind become one everyday phrase."},
+      {"from": "a reasonable person", "to": "most people", "why": "A legal test becomes a head count."},
+      {"from": "terrorized, frightened, intimidated, or threatened", "to": "unsafe", "why": "Four named feelings become one that the law does not use."},
+      {"from": "and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened", "to": "(left out)", "why": "The second half of the test is gone."}
+    ],
+    "keeps": "Not every simpler word changes the meaning. The court's own instructions call the Respondent \"the other person\": [[k:defRespondent]] That swap names the same person, and the court made it itself.",
+    "after": "The simpler sentence is easier to read. A person who relied on it could answer the court's real question wrongly."
+  },
+  "three": [
+    {"q": "Is anything missing?", "kind": "info", "a": "Legal information. Court staff may check, and this site lists it."},
+    {"q": "Is it strong enough?", "kind": "advice", "a": "Legal advice. A lawyer may say."},
+    {"q": "Will the judge grant it?", "kind": "none", "a": "A prediction. Nobody outside the court can know."}
+  ],
+  "matrix": {
+    "cols": ["Court staff", "An advocate", "A lawyer", "A general AI tool", "This site"],
+    "rows": [
+      ["Where do I start?", "may", "may", "may", "norule", "may"],
+      ["What does this word mean?", "may", "may", "may", "norule", "may"],
+      ["Can you say it more simply?", "maynot", "unknown", "may", "norule", "maynot"],
+      ["Does it count? What do I write?", "maynot", "unknown", "may", "norule", "maynot"],
+      ["Is anything missing?", "may", "unknown", "may", "norule", "may"],
+      ["Is it good enough?", "maynot", "unknown", "may", "norule", "maynot"]
+    ],
+    "note": "\"No rule of its own\" does not mean safe or unsafe. It means no Indiana rule we found limits what the tool says to you, so it will answer every row, and checking the answer is left to you. For advocates, we found no Indiana rule that draws the line."
+  },
+  "stand": {
+    "h": "Where this site stands, and why",
+    "p": [
+      "This site's interactive guide stays on the first two kinds of help. It shows what the court's documents say and what the court's own definitions are. It does not reword, choose, write or predict.",
+      "That has a cost. Some answers stay hard to read, and the site cannot tell you the thing you most want to know. We accept the cost because a simpler wording can change what the law asks of you, and because the court's guide says of the non-lawyers it is written for: [[no-info-better]]",
+      "A lawyer can do what this site cannot."
+    ],
+    "unknown": [
+      "We found no Indiana rule or ruling on a computer tool that rewrites court text in plainer words.",
+      "We found no Indiana rule that says how far a domestic violence advocate may go with the wording of a petition.",
+      "We found no study, from 2018 to 2026, of how well people filing alone understand protection order forms.",
+      "We found no figures for how accurate today's general AI tools are on protection order questions."
+    ],
+    "advice": [
+      ["Indiana Legal Services", "Free legal aid for people who qualify.", "https://www.indianalegalservices.org/"],
+      ["Indiana Free Legal Answers", "Volunteer lawyers answer civil legal questions in writing, at no cost, for people who qualify.", "https://indiana.freelegalanswers.org/"],
+      ["Finding legal help, Indiana Courts", "The court's own list of free and paid legal help.", "https://www.in.gov/courts/selfservice/legal-help/"]
+    ]
+  }
+}

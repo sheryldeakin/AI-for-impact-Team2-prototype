@@ -42,6 +42,8 @@ The interactive guide is the panel beside each page. It is not a chat program th
 
 Indiana draws a line between two kinds of help. Anyone may give legal information. Only a lawyer may give legal advice. This site stays on the information side. This page explains what that costs you and why we accept the cost.
 
+There are two other ways to read this: [as a story, one question at a time](legal-help-storyboard.html), or [as a short lesson with questions to try](legal-help-lesson.html). A second lesson covers [AI tools and legal text](ai-tools-lesson.html).
+
 ## The line, in the court's words
 
 The Indiana Judicial Branch publishes a guide for people who help the public without being lawyers. Its examples are librarians, social workers, case managers and advocates. This site follows it. ([Legal Information vs. Legal Advice](https://www.in.gov/courts/publications/legal-info-guide/))
@@ -52,7 +54,7 @@ The Indiana Judicial Branch publishes a guide for people who help the public wit
 > The law does not limit who can give legal information.
 >> Indiana Judicial Branch, Legal Information vs. Legal Advice
 
-The guide gives sample answers for a helper. Two of them are the reason this site works the way it does.
+The guide gives sample answers for a non-lawyer. Two of them are the reason this site works the way it does.
 
 > I won't be able to tell you if they are "right", but I can point any areas where I see missing information.
 >> The same guide, on being asked to check a person's completed forms
@@ -66,7 +68,7 @@ The guide gives sample answers for a helper. Two of them are the reason this sit
 |---|---|---|
 | "Is my petition good enough?" | Lists what is missing or does not meet a rule the forms state | Saying it is good enough is an opinion on your case |
 | "Which order should I ask for?" | Shows the court's definition of each one | Choosing applies the law to your facts |
-| "What should I write?" | Shows what the petition asks for, in its words | The court's guide lists this among what a helper may not do: "Tell a person what words to use when creating or completing forms to file in court." |
+| "What should I write?" | Shows what the petition asks for, in its words | The court's guide lists this among what a non-lawyer may not do: "Tell a person what words to use when creating or completing forms to file in court." |
 | "Will the judge grant it?" | Shows what the instructions say happens next | Nobody outside the court can know |
 
 ## Why the guide shows the court's words and not simpler ones
@@ -75,13 +77,23 @@ We would like to say things more simply. We do not, because a simpler word can c
 
 These three are illustrations of the problem. They are not quotations from Indiana's forms.
 
-- "knowing or intentional" rewritten as "deliberately"
-- "a reasonable person" rewritten as "most people"
-- "family or household member" rewritten as "someone you live with"
+- "knowing or intentional" rewritten as "deliberately". **A legal interpretation:** two states of mind become one everyday word.
+- "a reasonable person" rewritten as "most people". **A legal test becomes a head count.**
+- "repeated or continuing" rewritten as "at least twice". **A simplification that can mislead:** "continuing" is gone, so someone harassed in one long stretch could wrongly rule herself out.
 
 Each rewrite reads more easily. Each also swaps a legal test for an everyday idea that is close and different. A person who relied on the easy version could answer the real question wrongly.
 
+This is why lawyers are wary of rewrites. A law reform commission that favors plain English says a simpler version "would be unacceptable if it involved a change in the intended allocation of rights and duties". ([Victorian Law Reform Commission, Plain English and the Law](https://www.lawreform.vic.gov.au/?p=8218))
+
 The guide does two things in place of rewriting. It keeps the court's sentence whole. It also breaks the sentence into its parts, and shows the court's own definition of each term one at a time.
+
+## Why court staff, and this site, hold back
+
+1. **The line is unclear.** A review of 25 years of this question found that "considerable confusion remains". ([Legal Information vs. Legal Advice: A 25-Year Retrospective, Judicature](https://judicature.duke.edu/articles/legal-information-vs-legal-advice-a-25-year-retrospective/))
+2. **A wrong step is serious.** The court's guide says: "Practicing law without a license has consequences and can be illegal."
+3. **Court staff must not take sides.** Indiana's courts say their staff "must remain impartial". ([Representing Yourself in Court](https://www.in.gov/courts/selfservice/unrepresented/))
+
+So they err on the side of caution, and so does this site.
 
 ## What we do not know
 

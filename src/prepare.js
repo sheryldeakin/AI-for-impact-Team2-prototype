@@ -18,6 +18,8 @@
   "use strict";
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  /* The kinds of answer (inputs.js). A test that loads this file alone gets fields with no kind. */
+  var IN = root.INPUTS || { attrs: function () { return {}; }, note: function () { return ""; }, format: function (k, v) { return v; }, tidyAddress: function (v) { return { text: v, missing: [] }; }, hasPick: function () { return false; }, togglePick: function (v) { return v; } };
 
   /* Which options carry an "Explain" button, and the stored question each one asks. */
   var OPTION_HELP = {
@@ -103,11 +105,30 @@
       }).join("");
     }
 
+    /* A field that names its kind (`as`, see inputs.js) carries that kind's keyboard, its list to pick
+       from, and a line under it for a note about the answer's shape. The note never blocks. */
+    function noteFor(kind, value, spec) {
+      var ctx = spec && spec.notSameAs ? { other: a[spec.notSameAs], same: spec.same } : null;
+      return IN.note(kind, value, ctx);
+    }
     function textInput(label, value, attrs, area) {
-      var id = "f" + Math.random().toString(36).slice(2, 8);
+      var id = "f" + Math.random().toString(36).slice(2, 8), kind = attrs.as, K = kind ? IN.attrs(kind) : {}, extra = "", after = "";
+      if (kind) {
+        /* A list can depend on an earlier answer: the courts offered are the ones in the county already given. */
+        var list = typeof K.list === "function" ? K.list(a) : K.list;
+        if (list && !list.length) list = null;
+        extra = ' data-as="' + esc(kind) + '" autocomplete="off"' + (K.inputmode ? ' inputmode="' + K.inputmode + '"' : "") + (K.maxlength ? ' maxlength="' + K.maxlength + '"' : "") +
+          (list ? ' list="' + id + 'l"' : "") + (attrs.spec && attrs.spec.notSameAs ? ' data-other="' + esc(attrs.spec.notSameAs) + '"' : "") + ' aria-describedby="' + id + 'n"';
+        if (list) after += '<datalist id="' + id + 'l">' + list.map(function (o) { return '<option value="' + esc(o) + '">'; }).join("") + "</datalist>";
+        if (K.picks) after += '<div class="picks" role="group" aria-label="Quick choices">' + K.picks.map(function (p) {
+          return '<button type="button" class="pick' + (IN.hasPick(value, p) ? " on" : "") + '" data-timepick="' + esc(p) + '" aria-pressed="' + (IN.hasPick(value, p) ? "true" : "false") + '">' + esc(p) + "</button>";
+        }).join("") + "</div>";
+        after += '<p class="fmt" id="' + id + 'n" aria-live="polite">' + esc(noteFor(kind, value, attrs.spec)) + "</p>";
+      }
+      var ph = attrs.placeholder || K.placeholder || "";
       return '<div class="fld' + (attrs.wide ? " wide" : "") + '"><label for="' + id + '">' + esc(label) + '</label>' +
-        (area ? '<textarea id="' + id + '" rows="4"' : '<input id="' + id + '" type="text"') + ' placeholder="' + esc(attrs.placeholder || "") + '" data-f="' + esc(attrs.f) + '"' +
-        (attrs.rec != null ? ' data-rec="' + attrs.rec + '"' : "") + (attrs.k ? ' data-k="' + esc(attrs.k) + '"' : "") + (area ? ">" + esc(value) + "</textarea>" : ' value="' + esc(value) + '">') + "</div>";
+        (area ? '<textarea id="' + id + '" rows="4"' : '<input id="' + id + '" type="text"') + ' placeholder="' + esc(ph) + '" data-f="' + esc(attrs.f) + '"' + extra +
+        (attrs.rec != null ? ' data-rec="' + attrs.rec + '"' : "") + (attrs.k ? ' data-k="' + esc(attrs.k) + '"' : "") + (area ? ">" + esc(value) + "</textarea>" : ' value="' + esc(value) + '">') + after + "</div>";
     }
     function groupItems(items, get, prefix, rec) {
       return '<div class="grid">' + items.map(function (it) {
@@ -115,7 +136,7 @@
           var tag = ' data-f="' + esc(prefix + it.id) + '"' + (rec != null ? ' data-rec="' + rec + '"' : "") + ' data-single="1"';
           return '<div class="fld' + (it.wide ? " wide" : "") + '"><span class="lbl">' + esc(it.label) + "</span>" + optionList((rec != null ? "r" + rec : "g") + it.id, it.options, get(it.id), true, tag) + "</div>";
         }
-        return textInput(it.label, get(it.id) || "", { f: prefix + it.id, k: rec != null ? it.id : "", rec: rec, wide: it.wide, placeholder: it.placeholder });
+        return textInput(it.label, get(it.id) || "", { f: prefix + it.id, k: rec != null ? it.id : "", rec: rec, wide: it.wide, placeholder: it.placeholder, as: it.as, spec: it });
       }).join("") + "</div>";
     }
 
@@ -140,8 +161,8 @@
     function field(s) {
       var f = s.field, v = a[s.id];
       switch (f.type) {
-        case "text": return textInput(s.title, v || "", { f: s.id, placeholder: f.placeholder }, false).replace("<label for", '<label class="sr" for');
-        case "textarea": return textInput(s.title, v || "", { f: s.id }, true).replace("<label for", '<label class="sr" for');
+        case "text": return textInput(s.title, v || "", { f: s.id, placeholder: f.placeholder, as: f.as, spec: f }, false).replace("<label for", '<label class="sr" for');
+        case "textarea": return textInput(s.title, v || "", { f: s.id, as: f.as, spec: f }, true).replace("<label for", '<label class="sr" for');
         case "choice": {
           var short = isShort(f);
           var html = optionList(s.id, f.options.map(function (o) { return short ? Object.assign({}, o, { __short: true }) : o; }), v, true, ' data-f="' + s.id + '" data-single="1"');
@@ -196,7 +217,7 @@
       if (j === 0) {
         var years = [], y0 = new Date().getFullYear(); for (var y = y0; y > y0 - 30; y--) years.push(y);
         h = '<div class="sub-h"><h3>When was it?</h3><p>The petition asks for the “Date of Incident”.</p></div><div class="opts" role="radiogroup" aria-label="When was it?">' +
-          pick("exact", "I know the exact date", textInput("Date", r.exact != null ? r.exact : (r.mode ? "" : r.date), { f: "inc.exact", rec: i, k: "exact", placeholder: "MM/DD/YYYY" })) +
+          pick("exact", "I know the exact date", textInput("Date", r.exact != null ? r.exact : (r.mode ? "" : r.date), { f: "inc.exact", rec: i, k: "exact", as: "date" })) +
           pick("about", "I know about when", sel("Month", "month", MONTHS) + sel("Year", "year", years) + textInput("Anything else about when (optional)", r.dnote || "", { f: "inc.dnote", rec: i, k: "dnote" })) +
           pick("unsure", "I’m not sure yet", "") + '</div><p class="sub-note">“I’m not sure yet” is listed on the review page so you can come back to it.</p>';
       } else if (j === 1) {
@@ -380,13 +401,55 @@
     function setRec(list, i, k, val) { list[i] = list[i] || {}; list[i][k] = val; }
     function touch() { touched[stepId] = true; }
 
-    el.addEventListener("input", function (e) {
-      var t = e.target; if (!t.dataset || !t.dataset.f || t.type === "radio" || t.type === "checkbox") return;
+    /* What a typed field holds goes into the answers, whichever kind of step it sits in. */
+    function store(t) {
       var f = t.dataset.f;
       if (f.indexOf("inc.") === 0) { var ir = a.inc[+t.dataset.rec]; ir[t.dataset.k] = t.value; if (/^(exact|month|year|dnote)$/.test(t.dataset.k)) ir.date = incDate(ir); }
       else if (t.dataset.rec != null && f.indexOf(".") > 0) { var sid = f.split(".")[0]; a[sid] = a[sid] || []; setRec(a[sid], +t.dataset.rec, t.dataset.k, t.value); }
       else a[f] = t.value;
+    }
+    el.addEventListener("input", function (e) {
+      var t = e.target; if (!t.dataset || !t.dataset.f || t.type === "radio" || t.type === "checkbox") return;
+      store(t);
+      /* A note about the answer's shape goes away as soon as the answer is being changed. */
+      if (t.dataset.as) { var n = t.closest(".fld").querySelector(".fmt"); if (n && n.firstChild) n.textContent = ""; }
+      /* The tidied address is offered once the typing has stopped, while the person is still in the
+         field. Offering it only on the way out would move the Next button as it is being pressed. */
+      if (t.dataset.as === "address") { clearTimeout(idle); idle = setTimeout(function () { if (document.activeElement === t) settle(t); }, 1200); }
       touch(); refreshDynamic();
+    });
+    var idle = null;
+
+    /* Leaving a field of a known kind: the answer is tidied (a phone number's brackets, a date's
+       slashes, a county's capital letter), and a note is shown if it does not look like that kind
+       of answer. An address is never rewritten for the person: the tidied form is offered, and
+       they choose it or keep their own. */
+    function settle(t) {
+      var kind = t.dataset.as, slot = t.closest(".fld").querySelector(".fmt"); if (!kind || !slot) return;
+      var spec = t.dataset.other ? { notSameAs: t.dataset.other, same: (P.STEPS.filter(function (s) { return s.id === t.dataset.f; })[0] || { field: {} }).field.same } : null;
+      if (kind === "address") {
+        var tidy = IN.tidyAddress(t.value), offer = t.tagName === "TEXTAREA" ? tidy.text : tidy.text.replace(/\n/g, ", ");
+        if (offer && offer !== t.value.trim() && t.dataset.kept !== t.value) {
+          slot.innerHTML = '<span class="fmt-offer"><span class="ql-t">The same address, tidied</span><span class="fmt-offer-a">' + esc(offer).replace(/\n/g, "<br>") + '</span><span class="fmt-offer-b"><button type="button" class="btn ghost sm" data-usefmt="1">Use this</button><button type="button" class="link" data-keepfmt="1">Keep what I typed</button></span>' +
+            "<span>This only tidies spacing, capitals and the ZIP code. It is not checked against a list of real addresses.</span></span>" + (tidy.missing.length ? "<span>" + esc(IN.note("address", t.value)) + "</span>" : "");
+          slot._offer = offer;
+          return;
+        }
+        slot.textContent = IN.note("address", t.value);
+        return;
+      }
+      var tidied = IN.format(kind, t.value);
+      if (tidied !== t.value) { t.value = tidied; store(t); refreshDynamic(); }
+      slot.textContent = noteFor(kind, t.value, spec);
+    }
+    el.addEventListener("focusout", function (e) {
+      var t = e.target; if (!t.dataset || !t.dataset.as) return;
+      /* Choosing "Use this" moves focus out of the field; the offer must still be there to be clicked. */
+      var to = e.relatedTarget;
+      if (to && to.closest && to.closest(".fmt")) return;
+      /* On the way to Back, Next or Skip nothing new is put on the page, so the button stays where it is. */
+      if (t.dataset.as === "address" && to && to.dataset && to.dataset.nav) return;
+      settle(t);
     });
     el.addEventListener("change", function (e) {
       var t = e.target; if (!t.dataset || !t.dataset.f || (t.type !== "radio" && t.type !== "checkbox")) return;
@@ -400,6 +463,17 @@
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.dataset.q != null) { ask(ASKS[+b.dataset.q]); return; }
+      if (b.dataset.usefmt || b.dataset.keepfmt) {
+        var fld = b.closest(".fld"), box = fld.querySelector("[data-as]"), slot = fld.querySelector(".fmt");
+        if (b.dataset.usefmt) { box.value = slot._offer; store(box); touch(); refreshDynamic(); } else box.dataset.kept = box.value;
+        slot.textContent = IN.note("address", box.value); box.focus(); return;
+      }
+      if (b.dataset.timepick) {
+        var tf = b.closest(".fld").querySelector("[data-as]");
+        tf.value = IN.togglePick(tf.value, b.dataset.timepick); store(tf); touch();
+        [].forEach.call(b.parentNode.children, function (x) { var on = IN.hasPick(tf.value, x.dataset.timepick); x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+        refreshDynamic(); return;
+      }
       if (b.dataset.explain) { e.preventDefault(); var p = b.dataset.explain.split(":"); var sg = findSugg(OPTION_HELP[p[0]][p[1]]); if (sg) ask(sg); return; }
       if (b.dataset.tier) {
         var quotes = a.reason === "harassment" ? [b.dataset.tier, "harassAlone"] : [b.dataset.tier];

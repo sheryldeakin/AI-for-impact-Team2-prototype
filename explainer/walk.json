@@ -1,0 +1,82 @@
+{
+  "_about": "The step-by-step version ('Walk with Sarah'). One screen at a time. Each moment follows the storyboard's shape: how she feels, what she thinks, what she expects, what happens. 'scene' is the index of the question in story.json whose answers the reader can open (so the wording of every answer is the reference page's). 'lesson' is what the moment teaches. How Sarah feels and what she expects are ours; she is made up. [[id]] and [[k:key]] work as in story.json.",
+  "title": "Walk with Sarah",
+  "lead": "Sarah needs a protection order and has no lawyer. Walk through five moments with her. At each one you choose who she asks, and see what they may tell her and why.",
+  "howto": "It takes about five minutes. Nothing you choose is saved or sent anywhere.",
+  "sarah": "Sarah is a made-up person. For several weeks her neighbor has been harassing her. One evening he walks in through her unlocked back door. She calls the police, and the officer suggests she ask the court for a protection order herself.",
+  "ours": "How she feels and what she expects are our own words. Every quotation is from the source named beside it.",
+  "moments": [
+    {"scene": 0, "stage": "Deciding where to turn", "feel": "Anxious, overwhelmed", "thought": "How do I stop him from coming back?",
+     "expect": "There is one simple place to ask.", "reality": "There are many places to ask, and each may tell her different things.",
+     "prompt": "Who should she ask first? Choose one to see what it may tell her. Then try another.",
+     "lesson": {"kind": "info", "h": "That was legal information", "body": "Legal information is what the law, the forms and the court's process say. It is the same for everyone. Indiana's court guide defines it as [[info-def]] and says: [[anyone]]", "so": "Everyone she asked could answer. What differed was whether the answer was Indiana's."}},
+    {"scene": 1, "stage": "Reading the instructions", "feel": "Lost", "thought": "I don't know half of these words.",
+     "expect": "If I look up each word, I will understand the sentence.", "reality": "She can know every word and still not know how they fit together.",
+     "demo": "terms", "prompt": "Who could tell her what a word means?",
+     "lesson": {"kind": "defs", "h": "That was a definition", "body": "A definition is the general meaning of a legal word. It is still legal information, as long as the meaning is the court's and not a guess. The court's guide lets a non-lawyer give [[terminology]]", "so": "Definitions help with words. They do not say how the words apply to her."}},
+    {"scene": 2, "stage": "Asking for plain words", "feel": "Frustrated", "thought": "Why can't someone just say this simply?",
+     "expect": "Simpler words mean the same thing.", "reality": "Some do. Some change what the law asks for, and it takes legal knowledge to tell which.",
+     "pick": {"q": "Here are two simpler wordings. Which one keeps the meaning?",
+       "options": [
+         {"t": "Calling the Respondent \"the other person\"", "right": true, "why": "Yes, this one keeps the meaning. The court's own instructions do it: [[k:defRespondent]] It names the same person."},
+         {"t": "Changing \"a reasonable person\" to \"most people\"", "right": false, "why": "This one changes the meaning. \"A reasonable person\" is a legal test. \"Most people\" is a head count. The other wording is the safe one: the court's own instructions use it."}
+       ]},
+     "demo": "rewrite", "prompt": "Who may put the sentence in plain words for her?",
+     "lesson": {"kind": "interp", "h": "That was interpretation", "body": "Interpretation is saying what a rule means. Putting a rule in simpler words can be interpretation, because the simpler words may ask for something different. The court's guide lists this among what a non-lawyer may not do: [[no-interp]]", "so": "This is why the people at the court will hand her the sentence and not reword it."}},
+    {"scene": 3, "stage": "Telling her story on the form", "feel": "Unsure", "thought": "Do I just describe the worst thing that happened?",
+     "expect": "Someone will tell me what to write.", "reality": "The people allowed to tell her are lawyers. Everyone else has to stop short.",
+     "prompt": "Who may tell her whether it counts, and what to write?",
+     "lesson": {"kind": "advice", "h": "That was legal advice", "body": "Legal advice is the law applied to your own facts: whether what happened counts, what to write, whether to file. Indiana's guide defines it as [[advice-def]] Only a lawyer may give it.", "so": "It is the help she most wants and the hardest to get."}},
+    {"scene": 4, "stage": "Before she sends it", "feel": "Hopeful, nervous", "thought": "I've done everything they asked. Is it good enough?",
+     "expect": "Someone can tell me if this will work.", "reality": "Her one question is really three, and each has a different answer.",
+     "sort": {"q": "Her question hides three. For each one, choose what kind of answer it needs.",
+       "choices": [["info", "Legal information"], ["advice", "Legal advice"], ["nobody", "Nobody can know"]],
+       "items": [
+         {"t": "Is anything missing?", "a": "info", "why": "Legal information. Court staff may check, and the guide says so: [[completeness]]"},
+         {"t": "Is it strong enough?", "a": "advice", "why": "Legal advice. It is an opinion about her case, so a lawyer may give it."},
+         {"t": "Will the judge grant it?", "a": "nobody", "why": "A prediction. Nobody outside the court can know."}
+       ]},
+     "prompt": "Who could she ask before she sends it?"}
+  ],
+  "quiz": {
+    "h": "Check yourself",
+    "lead": "Six questions a person filing alone might ask. For each one, choose what kind of help it is asking for.",
+    "choices": [["info", "Legal information"], ["defs", "A definition"], ["interp", "Interpretation"], ["advice", "Legal advice"], ["nobody", "Nobody can know"]],
+    "items": [
+      {"t": "Where do I file my petition?", "a": "info", "why": "Legal information. It is about the process, which is the same for everyone."},
+      {"t": "What does ex parte mean?", "a": "defs", "why": "A definition. It asks for the general meaning of a legal word."},
+      {"t": "Can you put this rule in easier words?", "a": "interp", "why": "Interpretation. It asks someone to say what the rule means in words the court did not use."},
+      {"t": "Do the two times he came to my door count as stalking?", "a": "advice", "why": "Legal advice. It applies the law to what happened to her."},
+      {"t": "Did I leave anything blank that the form requires?", "a": "info", "why": "Legal information. Checking for something missing is allowed. The court's guide lists it: [[completeness]]"},
+      {"t": "Will the judge believe me?", "a": "nobody", "why": "A prediction. Nobody outside the court can know."}
+    ],
+    "done": "You got {N} of {T} on the first try. The point is the line itself: the further a question moves from the law in general toward your own case, the fewer people may answer it."
+  },
+  "site": {
+    "h": "Why this site works the way it does",
+    "lead": "This site's interactive guide follows the same line you just walked.",
+    "rows": [
+      ["info", "Shows what the forms and instructions say, and names the document."],
+      ["defs", "Shows the court's own definition when you tap a bold, underlined word. Where the documents do not define a word, it says so."],
+      ["interp", "Does not reword. It keeps the court's sentence whole and breaks it into parts."],
+      ["advice", "Does not choose, write or predict. It lists where to find a lawyer."]
+    ],
+    "cost": "That has a cost. Some answers stay hard to read, and the site cannot tell you the thing you most want to know. We accept the cost because a simpler wording can change what the law asks of you."
+  },
+  "ai": {
+    "h": "What about AI tools?",
+    "lead": "A general AI tool will answer every question on this walk, including the ones a non-lawyer at the court may not. No Indiana rule we found limits what it says to you. Indiana's rules cover what you file.",
+    "points": [
+      "Courts and regulators mostly agree an AI tool may give general legal information. An Arizona appeals court's guide for people without lawyers puts it in one sentence: [[az-judgment]]",
+      "On advice they disagree. Some want the rules changed so tools may advise, some would allow it with conditions, and some say advice should stay with lawyers.",
+      "What you type into one is not private the way a talk with a lawyer is, and Indiana's Supreme Court warns that these tools produce legal citations [[look-real]]"
+    ],
+    "more": "The full page sets out who holds each position, in their own words."
+  },
+  "end": {
+    "h": "Where to get advice about your own case",
+    "lead": "A lawyer can do what a non-lawyer, a website and this site cannot.",
+    "again": "Walk through it again",
+    "full": "See everything on one page"
+  }
+}

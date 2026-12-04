@@ -131,12 +131,22 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
       </div>
     </div>
     <div class="info-steps">
-      <div>
-        <h2>Step by step, with pictures</h2>
-        <p>Each screen in order, for a petitioner and for court staff, and what to do on it.</p>
-        <p>The interactive walkthroughs show the same steps on the pages themselves, with each part highlighted in turn.</p>
+      <div class="ways-h">
+        <h2>Learn how to use the site</h2>
+        <p>There are two ways to see every step. Each has one version for a petitioner and one for court staff.</p>
       </div>
-      <nav class="bg-links" aria-label="Step-by-step guides and interactive walkthroughs">__ST_LINKS__<a href="?tour=filer"><span>Interactive walkthrough for a petitioner</span><span aria-hidden="true">→</span></a><a href="?tour=clerk"><span>Interactive walkthrough for court staff</span><span aria-hidden="true">→</span></a></nav>
+      <div class="way">
+        <p class="eyebrow">Read</p>
+        <h3>Step-by-step guide, with pictures</h3>
+        <p>A page to read. It shows a picture of each screen in order and says what to do on it.</p>
+        <nav class="bg-links" aria-label="Step-by-step guides">__ST_LINKS__</nav>
+      </div>
+      <div class="way">
+        <p class="eyebrow">Try</p>
+        <h3>Interactive walkthrough</h3>
+        <p>The site itself, with one part highlighted at a time. It presses the buttons and gives made-up answers for you, and nothing is sent.</p>
+        <nav class="bg-links" aria-label="Interactive walkthroughs"><a href="?tour=filer"><span>For a petitioner, interactive walkthrough</span><span aria-hidden="true">→</span></a><a href="?tour=clerk"><span>For court staff, interactive walkthrough</span><span aria-hidden="true">→</span></a></nav>
+      </div>
     </div>
     <div class="info-low">
       <div class="about-site" id="about-site">

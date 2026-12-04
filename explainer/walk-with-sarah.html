@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk with Sarah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>/* Who can tell you what. Uses the site's design system: Public Sans, Source Serif 4 on the title
+   and the questions, 6px corners, navy and gold, --gold-soft as the one highlight. */
+:root{
+  --navy:#000F5D;--navy-2:#2b3a8a;--gold:#FEB903;--gold-soft:#FFF1C7;--gold-ink:#855207;
+  --bg:#ffffff;--card:#ffffff;--ink:#000F5D;--ink-2:#3d4870;--muted:#5c6685;--line:#d9dde8;--off:#f7f8fb;
+  --good:#0b6b0b;--good-bg:#e7f3e7;--stop:#8a1c1c;--stop-bg:#fbeaea;--none:#5b3fa0;--none-bg:#f3efff;--r:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1030;--card:#121a45;--ink:#eef1fb;--ink-2:#c3c9e4;--muted:#9aa3c7;--line:#2a3570;--off:#0e1538;
+  --gold-soft:#3a3010;--gold-ink:#ffd25a;--navy-2:#b9c4f5;--good:#7fe07f;--good-bg:#12331a;--stop:#ffb0b0;--stop-bg:#3a1414;--none:#c4b2ff;--none-bg:#211a46;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1030;--card:#121a45;--ink:#eef1fb;--ink-2:#c3c9e4;--muted:#9aa3c7;--line:#2a3570;--off:#0e1538;
+  --gold-soft:#3a3010;--gold-ink:#ffd25a;--navy-2:#b9c4f5;--good:#7fe07f;--good-bg:#12331a;--stop:#ffb0b0;--stop-bg:#3a1414;--none:#c4b2ff;--none-bg:#211a46;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/28px "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);font-weight:600;text-underline-offset:2px}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.eyebrow{margin:0 0 8px;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+q,.q{quotes:none;background:var(--gold-soft);padding:1px 4px;border-radius:3px;color:var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px 12px;z-index:60}
+
+/* masthead and the four kinds, which stay at the top */
+.bar{background:#000F5D;color:#fff;border-bottom:4px solid #FEB903}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.bar b{font-size:17px}.bar span{font-size:14px;color:#c9cfee}
+.line{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.line ol{list-style:none;margin:0 auto;padding:10px 32px;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.line a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;height:100%;font-weight:700;font-size:15px;line-height:20px}
+.line a small{font-weight:500;font-size:13px;line-height:17px;color:var(--muted)}
+.line li.on a{background:var(--gold-soft);border-color:var(--gold)}
+.line li.on a small{color:var(--ink-2)}
+.line .ends{grid-column:1 / -1;display:flex;justify-content:space-between;font-size:12px;line-height:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+.hero{padding:72px 0 56px}
+.hero h1{margin:0;font-size:clamp(44px,6vw,84px);line-height:1.02;letter-spacing:-.015em}
+.hero .lead{max-width:62ch;margin:22px 0 0;font-size:21px;line-height:33px;color:var(--ink-2)}
+.sarah{margin:36px 0 0;max-width:70ch;border-left:5px solid var(--gold);padding:4px 0 4px 20px;color:var(--ink-2)}
+.go{display:inline-block;margin-top:32px;background:#000F5D;color:#fff;border:2px solid #000F5D;border-radius:var(--r);padding:12px 24px;font-weight:700;text-decoration:none}
+.go:hover{background:#2b3a8a;border-color:#2b3a8a}
+:root[data-theme="dark"] .go{border-color:#b9c4f5}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 10px;font-size:34px;line-height:42px;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0 0 28px;max-width:70ch;color:var(--ink-2)}
+
+/* the four kinds */
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.kind{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+:root[data-theme="dark"] .kind{border-top-color:#b9c4f5}
+.kind h3{margin:0;font-size:21px;line-height:27px}
+.kind p{margin:0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.kind .eg{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:26px;color:var(--ink);min-height:52px}
+.kind .who{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.kind .who span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.arrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.arrow i{flex:1;height:2px;background:linear-gradient(90deg,var(--line),var(--ink));position:relative}
+.arrow i::after{content:"";position:absolute;right:-1px;top:-5px;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.note{margin:22px 0 0;max-width:80ch;font-size:15px;line-height:24px;color:var(--muted)}
+
+/* a scene: the question on the left, who she could ask on the right */
+.scene .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.ask{position:sticky;top:132px}
+.ask .n{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 14px}
+.ask h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(32px,3.6vw,50px);line-height:1.1;margin:0 0 18px}
+.ask h2::before{content:"\201C"}.ask h2::after{content:"\201D"}
+.ask .moment{margin:0 0 18px;color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;line-height:20px;font-weight:700;background:var(--gold-soft);color:var(--ink)}
+.point{margin:20px 0 0;padding:14px 16px;background:var(--off);border-radius:var(--r);font-size:16px;line-height:25px;color:var(--ink)}
+.answers{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.answers h3{margin:0 0 12px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ans{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--card)}
+.ans.site{border-color:var(--ink);border-left-width:5px}
+.ans-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.ans-h b{font-size:18px;line-height:24px}
+.ans p{margin:0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.ans .more{display:inline-block;margin-top:8px;font-size:14px}
+.v{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r);padding:2px 10px;font-size:13px;line-height:20px;font-weight:700;white-space:nowrap}
+.v::before{font-size:13px}
+.v.may{background:var(--good-bg);color:var(--good)}.v.may::before{content:"\2713"}
+.v.maynot,.v.doesnot{background:var(--stop-bg);color:var(--stop)}.v.maynot::before,.v.doesnot::before{content:"\2715"}
+.v.norule,.v.unknown{background:var(--none-bg);color:var(--none)}.v.norule::before,.v.unknown::before{content:"\25CB"}
+.v.site{background:var(--ink);color:var(--bg)}
+
+/* the two worked examples */
+.demo{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off);margin:0 0 16px}
+.demo h3{margin:0 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.court{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:31px;color:var(--ink)}
+.court button{font:inherit;background:none;border:0;padding:0;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.court button[aria-pressed="true"]{background:var(--gold-soft)}
+.court .undef{border-bottom:2px dotted var(--muted)}
+.court mark{background:var(--gold-soft);color:inherit;padding:1px 2px;border-radius:3px}
+.court mark sup{font-family:"Public Sans",system-ui,sans-serif;font-size:11px;font-weight:800;margin-left:2px}
+.def{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:16px;line-height:25px}
+.def .from{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.demo .after{margin:14px 0 0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.switch{display:inline-flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;margin:0 0 14px}
+.switch button{background:var(--card);border:0;padding:8px 16px;font-weight:700;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.changes{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:c}
+.changes li{counter-increment:c;display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15px;line-height:23px;color:var(--ink-2)}
+.changes li::before{content:counter(c);width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.changes b{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.three li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.three b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:25px;margin-bottom:6px}
+.three span{font-size:15px;line-height:23px;color:var(--ink-2)}
+
+/* at a glance */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:16px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:14px;background:var(--off)}
+tbody th{font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:600}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+
+/* every place to turn */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fam{margin:36px 0 14px;font-size:22px;line-height:28px}
+.fam small{font-weight:500;font-size:15px;color:var(--muted);margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.card.mine{border-color:var(--ink);border-top-width:4px}
+.card h4{margin:0;font-size:19px;line-height:25px}
+.card .runs{margin:-6px 0 0;font-size:14px;line-height:20px;color:var(--muted)}
+.card p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.card dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:4px 10px;font-size:14px;line-height:21px;border-top:1px solid var(--line);padding-top:10px}
+.card dt{font-weight:700;color:var(--muted)}.card dd{margin:0;color:var(--ink-2)}
+.pm{display:grid;grid-template-columns:20px 1fr;gap:4px 8px;font-size:15px;line-height:23px}
+.pm i{font-style:normal;font-weight:800}.pm .p{color:var(--good)}.pm .m{color:var(--stop)}
+.card .srcs{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:19px;display:flex;flex-direction:column;gap:3px}
+.lv{align-self:flex-start;border-radius:var(--r);padding:2px 10px;font-size:13px;line-height:20px;font-weight:700}
+.lv.info,.lv.defs{background:var(--good-bg);color:var(--good)}
+.lv.advice{background:var(--ink);color:var(--bg)}
+.lv.none{background:var(--none-bg);color:var(--none)}
+.lv.none-allowed{background:var(--stop-bg);color:var(--stop)}
+.lv.unread{background:var(--off);color:var(--muted);border:1px dashed var(--muted)}
+.card.unread{background:var(--off)}
+
+/* where this site stands */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{margin:0 0 10px;font-size:20px}
+.two ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink-2)}
+.stand p{max-width:72ch;color:var(--ink-2)}
+.sources{columns:2;column-gap:40px;font-size:14px;line-height:21px;padding-left:18px;color:var(--ink-2)}
+.sources li{break-inside:avoid;margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+
+@media (max-width:980px){
+  .kinds{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}
+  .scene .wrap{grid-template-columns:1fr;gap:24px}.ask{position:static}
+  .line a small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px;line-height:26px}.wrap{padding:0 16px}
+  .line ol{padding:8px 16px;gap:4px}.line a{padding:6px 6px;font-size:12px;line-height:15px}.line .ends{display:none}
+  .kinds,.cards,.two,.three{grid-template-columns:1fr}
+  .hero{padding:44px 0 36px}.hero .lead{font-size:18px;line-height:29px}
+  section{padding:44px 0}h2{font-size:27px;line-height:34px}
+  .sources{columns:1}
+  html{scroll-padding-top:70px}
+}
+@media print{.line{position:static}.ask{position:static}}
+
+/* where AI tools stand */
+.bykind .kind{gap:12px}.bykind .v{align-self:flex-start}
+.h3{margin:44px 0 14px;font-size:22px;line-height:28px}
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.side{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off)}
+.side h3{margin:0 0 6px;font-size:19px;line-height:25px}
+.side .why{margin:0 0 14px;font-size:15px;line-height:23px;color:var(--ink-2);min-height:92px}
+.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.voice{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
+.voice b{font-size:16px;line-height:22px}
+.voice .vw{font-size:13px;line-height:19px;color:var(--muted)}
+.voice p{margin:0;font-size:15px;line-height:24px;color:var(--ink-2)}
+.voice .vf{font-size:13px;line-height:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.force{border-radius:var(--r);padding:1px 8px;font-weight:700;background:var(--off);color:var(--muted);border:1px solid var(--line)}
+.force.rule,.force.policy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.force.proposed,.force.lawsuit{background:var(--none-bg);color:var(--none);border-color:transparent}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.tile b{font-size:34px;line-height:38px;font-weight:800;letter-spacing:-.01em}
+.tile p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.tile a{margin-top:auto;font-size:13px;line-height:19px}
+.plain{margin:0;padding-left:20px;max-width:80ch;display:flex;flex-direction:column;gap:10px;color:var(--ink-2)}
+@media (max-width:980px){.sides,.tiles{grid-template-columns:1fr 1fr}.side .why{min-height:0}}
+@media (max-width:640px){.sides,.tiles{grid-template-columns:1fr}}
+.go.alt{background:var(--card);color:var(--ink);border-color:var(--ink);margin-left:10px}
+.go.alt:hover{background:var(--gold-soft)}
+@media (max-width:640px){.go.alt{margin-left:0;margin-top:10px}}
+
+/* Walk with Sarah: one screen at a time. Adds to page.css. With scripts off, every screen shows
+   in order and every answer is open, so the page still reads from top to bottom. */
+.walk main{min-height:60vh}
+.narrow{max-width:860px}
+.screen{padding:48px 0 56px;border-top:1px solid var(--line)}
+.js .screen{display:none;border-top:0}
+.js .screen.on{display:block}
+.screen h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:0 0 18px}
+.screen h2:focus{outline:none}
+.screen h2 .big{font-size:clamp(46px,7vw,84px);line-height:1.02;letter-spacing:-.015em}
+.screen .lead{font-size:20px;line-height:31px;color:var(--ink-2);margin:0 0 22px;max-width:62ch}
+.screen.start .sarah{margin:28px 0 20px}
+
+/* the bar of four kinds: lit for this step, ticked once learned */
+.meter li:not(.ends){display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;font-weight:700;font-size:15px;line-height:20px;color:var(--muted)}
+.meter li small{font-weight:500;font-size:13px;line-height:17px;color:var(--muted)}
+.meter li.learned{color:var(--ink)}
+.meter li.learned span::before{content:"\2713";margin-right:6px;color:var(--good)}
+.meter li.on{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.meter li.on small{color:var(--ink-2)}
+
+/* a moment */
+.stage{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.think{margin:0 0 20px;font-size:21px;line-height:31px;color:var(--ink-2);border-left:5px solid var(--gold);padding-left:16px}
+.feel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.feel div{background:var(--off);border-radius:var(--r);padding:12px 14px}
+.feel dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.feel dd{margin:2px 0 0;font-size:17px;line-height:25px;color:var(--ink)}
+.try{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off);margin:0 0 16px}
+.try h3{margin:0 0 6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.try>p{margin:0 0 14px;font-size:18px;line-height:27px;color:var(--ink)}
+
+/* things to press */
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid var(--ink);background:var(--card);border-radius:var(--r);padding:9px 16px;font-weight:700;font-size:16px;line-height:22px;cursor:pointer;text-align:left}
+.opts button:hover{background:var(--gold-soft)}
+.opts button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.opts button.right{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.opts button.right::before{content:"\2713  "}
+.opts button.wrong{background:var(--stop-bg);color:var(--stop);border-color:var(--stop)}
+.opts button.wrong::before{content:"\2715  "}
+.fb{margin:12px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:16px;line-height:25px;color:var(--ink-2)}
+.js .fb{display:none}.js .fb.on{display:block}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.qs li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.qs li>b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:28px;font-weight:600;margin:0 0 12px}
+.qs .opts button{padding:6px 12px;font-size:15px;border-width:1px}
+.done{margin:20px 0 0;padding:16px 18px;background:var(--gold-soft);border-radius:var(--r);color:var(--ink)}
+
+/* who she could ask */
+.count{margin:10px 0 14px;font-size:14px;color:var(--muted)}
+.js .asking .ans{display:none}.js .asking .ans.on{display:block}
+.who button{font-size:16px}
+.after-ask{margin-top:24px}
+.js .after-ask{display:none}.js .after-ask.on{display:block}
+.real{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 16px}
+.real span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.real p{margin:0;color:var(--ink)}
+.lesson{border:1px solid var(--ink);border-top-width:4px;border-radius:var(--r);padding:20px 22px;background:var(--card)}
+.lesson h3{margin:0 0 8px;font-size:24px;line-height:30px}
+.lesson p{margin:0 0 10px;color:var(--ink-2)}
+.lesson .so{margin:0;font-weight:600;color:var(--ink)}
+.rows{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px}
+.rows li{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.rows .tag{justify-self:start}.rows p{margin:0;color:var(--ink-2)}
+
+/* Back and Next */
+.steps{position:sticky;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.steps .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.steps .go{margin:0;cursor:pointer;font:inherit;font-weight:700}
+.go.ghost{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.go.ghost:hover{background:var(--gold-soft)}
+.go[disabled]{opacity:.4;cursor:default}
+.where{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--muted);flex:1}
+.track{display:block;width:100%;max-width:320px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.track i{transition:width .25s ease}}
+.ends{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ends .go{margin:0;cursor:pointer;font:inherit;font-weight:700}
+html:not(.js) .steps{display:none}
+@media (max-width:640px){
+  .feel,.real{grid-template-columns:1fr}.rows li{grid-template-columns:1fr;gap:8px}
+  .screen{padding:28px 0 40px}.screen .lead{font-size:18px;line-height:28px}
+  .meter li:not(.ends){padding:6px;font-size:12px;line-height:15px}.meter li small{display:none}
+  .steps .go{padding:10px 16px}
+}
+ .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body class="walk">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="wrap"><b>Protection order e-filing</b><span>A class demonstration. Not a court service.</span></div></header>
+<div class="line meter" role="group" aria-label="The four kinds of help. The one this step is about is highlighted."><ol><li data-kind="info"><span>Legal information</span><small>Anyone</small></li><li data-kind="defs"><span>Definitions and breakdowns</span><small>Anyone</small></li><li data-kind="interp"><span>Interpretation</span><small>A lawyer</small></li><li data-kind="advice"><span>Legal advice</span><small>A lawyer</small></li><li class="ends" aria-hidden="true"><span>About the law in general</span><span>About you</span></li></ol></div>
+<main id="main">
+<section class="screen start" data-kind="" aria-labelledby="h0"><div class="wrap narrow"><p class="eyebrow">Legal information and legal advice</p><h2 id="h0" tabindex="-1"><span class="serif big">Walk with Sarah</span></h2><p class="lead">Sarah needs a protection order and has no lawyer. Walk through five moments with her. At each one you choose who she asks, and see what they may tell her and why.</p><p class="sarah">Sarah is a made-up person. For several weeks her neighbor has been harassing her. One evening he walks in through her unlocked back door. She calls the police, and the officer suggests she ask the court for a protection order herself.</p><p class="note">It takes about five minutes. Nothing you choose is saved or sent anywhere. How she feels and what she expects are our own words. Every quotation is from the source named beside it.</p></div></section>
+<section class="screen who" data-kind="info" aria-labelledby="h1"><div class="wrap narrow"><p class="eyebrow">Moment 1 of 5</p><h2 id="h1" tabindex="-1">“Where do I even start?”</h2><p class="stage">Deciding where to turn</p><p class="think">“How do I stop him from coming back?”</p><dl class="feel"><div><dt>How she feels</dt><dd>Anxious, overwhelmed</dd></div><div><dt>What she expects</dt><dd>There is one simple place to ask.</dd></div></dl><p class="lead">Who should she ask first? Choose one to see what it may tell her. Then try another.</p><div class="asking" data-asking><div class="opts who" role="group" aria-label="Who she could ask"><button type="button" data-ask="0">The clerk&#x27;s office</button><button type="button" data-ask="1">A domestic violence advocate</button><button type="button" data-ask="2">A hotline</button><button type="button" data-ask="3">A general AI tool, such as ChatGPT, Claude or Gemini</button><button type="button" data-ask="4">This site&#x27;s interactive guide</button></div><p class="count" aria-live="polite"><span data-opened>0</span> of 5 opened</p><ul class="answers" aria-live="polite"><li class="ans" data-answer="0"><div class="ans-h"><b>The clerk&#x27;s office</b><span class="v may">May answer</span></div><p>The clerk may give a <span class="q">“General explanation of how the court process works”</span> and hand her the forms. For protection orders Indiana law goes further and requires the clerk to give <span class="q">“clerical assistance in reading or completing the forms and filing the petition”</span>.</p><a class="more" href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Source: Legal Information vs. Legal Advice, Indiana Judicial Branch</a></li><li class="ans" data-answer="1"><div class="ans-h"><b>A domestic violence advocate</b><span class="v may">May answer</span></div><p>An advocate can sit down with her in a private office. The court&#x27;s own page says: <span class="q">“The advocate will interview you to discover the necessary information for the court filing”</span>.</p><a class="more" href="https://www.in.gov/courts/selfservice/protection-orders/" target="_blank" rel="noopener">Source: Protection orders, Indiana Courts</a></li><li class="ans" data-answer="2"><div class="ans-h"><b>A hotline</b><span class="v may">May answer</span></div><p>Someone answers day or night and can point her to help near her. The National Domestic Violence Hotline says it <span class="q">“doesn&#x27;t give legal advice”</span>.</p><a class="more" href="https://www.thehotline.org/get-help/domestic-violence-legal-help/" target="_blank" rel="noopener">Source: Legal help, National Domestic Violence Hotline</a></li><li class="ans" data-answer="3"><div class="ans-h"><b>A general AI tool, such as ChatGPT, Claude or Gemini</b><span class="v norule">No rule of its own</span></div><p>A general AI tool answers in seconds with a list of steps. No Indiana rule limits what it says to her, and nothing checks that the steps are Indiana&#x27;s.</p><a class="more" href="https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf" target="_blank" rel="noopener">Source: Order amending Trial Rules 11, 11.1 and 11.2, Indiana Supreme Court</a></li><li class="ans site" data-answer="4"><div class="ans-h"><b>This site&#x27;s interactive guide</b><span class="v site">This site</span></div><p>The first page lists what the petition will ask for. Each line has the court&#x27;s own reason behind it.</p></li></ul></div><div class="after-ask" data-after><div class="real"><span>What she expected</span><p>There is one simple place to ask.</p><span>What happens</span><p>There are many places to ask, and each may tell her different things.</p></div><div class="lesson" data-learn="info"><p class="eyebrow">What this moment teaches</p><h3>That was legal information</h3><p>Legal information is what the law, the forms and the court&#x27;s process say. It is the same for everyone. Indiana&#x27;s court guide defines it as <span class="q">“general factual information about the law and the legal process”</span> and says: <span class="q">“The law does not limit who can give legal information”</span>.</p><p class="so">Everyone she asked could answer. What differed was whether the answer was Indiana&#x27;s.</p></div></div></div></section>
+<section class="screen moment" data-kind="defs" aria-labelledby="h2"><div class="wrap narrow"><p class="eyebrow">Moment 2 of 5</p><h2 id="h2" tabindex="-1">“What does this word mean?”</h2><p class="stage">Reading the instructions</p><p class="think">“I don&#x27;t know half of these words.”</p><dl class="feel"><div><dt>How she feels</dt><dd>Lost</dd></div><div><dt>What she expects</dt><dd>If I look up each word, I will understand the sentence.</dd></div></dl><div class="demo" data-terms><h3>From the court&#x27;s instructions for the petition, page 3:</h3><p class="court">“A <span class="undef">knowing or intentional</span> <button type="button" data-def="The term &quot;course of conduct&quot; means two (2) or more incidents." data-from="The same page says:" aria-pressed="true">course of conduct</button> involving repeated or continuing <button type="button" data-def="Conduct directed toward a victim that includes but is not limited to repeated or continuing impermissible contact that would cause a reasonable person to suffer emotional distress and that actually causes the victim to suffer emotional distress." data-from="Indiana Code 34-6-2-51.5, as quoted on the same page:" aria-pressed="false">harassment</button> of another person that would cause <span class="undef">a reasonable person</span> to feel terrorized, frightened, intimidated, or threatened and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened.”</p><p class="def" aria-live="polite"><span class="from">The same page says:</span><span class="q">“The term &quot;course of conduct&quot; means two (2) or more incidents.”</span></p><p class="after">Tap a bold, underlined term to see the court&#x27;s own definition. A dotted underline marks a term the documents we hold do not define.</p><p class="after">She now has the court&#x27;s meaning for two of the terms. The documents we hold do not define the other two. She can know every word and still wonder how they fit together, and whether they fit what happened to her.</p></div></div></section>
+<section class="screen who" data-kind="defs" aria-labelledby="h3"><div class="wrap narrow"><p class="eyebrow">Moment 2 of 5 · who she could ask</p><h2 id="h3" tabindex="-1">“What does this word mean?”</h2><p class="lead">Who could tell her what a word means?</p><div class="asking" data-asking><div class="opts who" role="group" aria-label="Who she could ask"><button type="button" data-ask="0">The clerk&#x27;s office</button><button type="button" data-ask="1">IndianaLegalHelp.org</button><button type="button" data-ask="2">A public library</button><button type="button" data-ask="3">A general AI tool, such as ChatGPT, Claude or Gemini</button><button type="button" data-ask="4">This site&#x27;s interactive guide</button></div><p class="count" aria-live="polite"><span data-opened>0</span> of 5 opened</p><ul class="answers" aria-live="polite"><li class="ans" data-answer="0"><div class="ans-h"><b>The clerk&#x27;s office</b><span class="v may">May answer</span></div><p>Court staff may point her to <span class="q">“information on legal terminology”</span>.</p><a class="more" href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Source: Legal Information vs. Legal Advice, Indiana Judicial Branch</a></li><li class="ans" data-answer="1"><div class="ans-h"><b>IndianaLegalHelp.org</b><span class="v may">May answer</span></div><p>The state&#x27;s legal help site has a glossary of legal words.</p><a class="more" href="https://indianalegalhelp.org/" target="_blank" rel="noopener">Source: Indiana Legal Help</a></li><li class="ans" data-answer="2"><div class="ans-h"><b>A public library</b><span class="v may">May answer</span></div><p>A librarian can find the law and the glossary for her. Indiana&#x27;s State Library says of librarians: <span class="q">“they cannot offer interpretations or recommended courses of action”</span>.</p><a class="more" href="https://secure.in.gov/library/files/2025-Legal-Assistance-in-the-Library.docx" target="_blank" rel="noopener">Source: Understanding the role of librarians in legal information services, Indiana State Library, 2025</a></li><li class="ans" data-answer="3"><div class="ans-h"><b>A general AI tool, such as ChatGPT, Claude or Gemini</b><span class="v norule">No rule of its own</span></div><p>A general AI tool gives a meaning for any word at once. It may be an everyday meaning, or another state&#x27;s, and nothing tells her which.</p><a class="more" href="https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf" target="_blank" rel="noopener">Source: Order amending Trial Rules 11, 11.1 and 11.2, Indiana Supreme Court</a></li><li class="ans site" data-answer="4"><div class="ans-h"><b>This site&#x27;s interactive guide</b><span class="v site">This site</span></div><p>Words the court defines are bold and underlined. Tapping one shows the court&#x27;s own sentence and names the document. Where the documents do not define a word, the guide says so.</p></li></ul></div><div class="after-ask" data-after><div class="real"><span>What she expected</span><p>If I look up each word, I will understand the sentence.</p><span>What happens</span><p>She can know every word and still not know how they fit together.</p></div><div class="lesson" data-learn="defs"><p class="eyebrow">What this moment teaches</p><h3>That was a definition</h3><p>A definition is the general meaning of a legal word. It is still legal information, as long as the meaning is the court&#x27;s and not a guess. The court&#x27;s guide lets a non-lawyer give <span class="q">“information on legal terminology”</span>.</p><p class="so">Definitions help with words. They do not say how the words apply to her.</p></div></div></div></section>
+<section class="screen moment" data-kind="interp" aria-labelledby="h4"><div class="wrap narrow"><p class="eyebrow">Moment 3 of 5</p><h2 id="h4" tabindex="-1">“Can you just say it more simply?”</h2><p class="stage">Asking for plain words</p><p class="think">“Why can&#x27;t someone just say this simply?”</p><dl class="feel"><div><dt>How she feels</dt><dd>Frustrated</dd></div><div><dt>What she expects</dt><dd>Simpler words mean the same thing.</dd></div></dl><div class="try" data-pick><h3>Try it</h3><p>Here are two simpler wordings. Which one keeps the meaning?</p><div class="opts"><button type="button" data-pickopt="0" data-right="1">Calling the Respondent &quot;the other person&quot;</button><button type="button" data-pickopt="1">Changing &quot;a reasonable person&quot; to &quot;most people&quot;</button></div><p class="fb" data-fb="0">Yes, this one keeps the meaning. The court&#x27;s own instructions do it: <span class="q">“The Petitioner must file a Petition in a court of record, against the other person, called the &quot;Respondent.&quot;”</span> It names the same person.</p><p class="fb" data-fb="1">This one changes the meaning. &quot;A reasonable person&quot; is a legal test. &quot;Most people&quot; is a head count. The other wording is the safe one: the court&#x27;s own instructions use it.</p></div><div class="demo" data-rewrite><h3>The same sentence, two ways</h3><div class="switch" role="group" aria-label="Which version to show"><button type="button" data-show="court" aria-pressed="true">The court's words</button><button type="button" data-show="simple" aria-pressed="false">A simpler version</button></div><div data-view="court"><p class="court">“A <mark>knowing or intentional<sup>1</sup></mark> course of conduct involving repeated or continuing harassment of another person that would cause <mark>a reasonable person<sup>2</sup></mark> to feel <mark>terrorized, frightened, intimidated, or threatened<sup>3</sup></mark> <mark>and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened<sup>4</sup></mark>.”</p></div><div data-view="simple" hidden><p class="court">“The other person harassed you <mark>on purpose<sup>1</sup></mark> more than once, in a way that would make <mark>most people<sup>2</sup></mark> feel <mark>unsafe<sup>3</sup></mark>.”</p><p class="after">We wrote this simpler version to show the problem. It is not from any court document and it is not on this site anywhere else.</p></div><ol class="changes"><li><span><b>knowing or intentional</b> became <b>on purpose</b>. Two legal states of mind become one everyday phrase.</span></li><li><span><b>a reasonable person</b> became <b>most people</b>. A legal test becomes a head count.</span></li><li><span><b>terrorized, frightened, intimidated, or threatened</b> became <b>unsafe</b>. Four named feelings become one that the law does not use.</span></li><li><span><b>and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened</b> became <b>(left out)</b>. The second half of the test is gone.</span></li></ol><p class="after">The simpler sentence is easier to read. A person who relied on it could answer the court&#x27;s real question wrongly.</p><p class="after">Not every simpler word changes the meaning. The court&#x27;s own instructions call the Respondent &quot;the other person&quot;: <span class="q">“The Petitioner must file a Petition in a court of record, against the other person, called the &quot;Respondent.&quot;”</span> That swap names the same person, and the court made it itself.</p></div></div></section>
+<section class="screen who" data-kind="interp" aria-labelledby="h5"><div class="wrap narrow"><p class="eyebrow">Moment 3 of 5 · who she could ask</p><h2 id="h5" tabindex="-1">“Can you just say it more simply?”</h2><p class="lead">Who may put the sentence in plain words for her?</p><div class="asking" data-asking><div class="opts who" role="group" aria-label="Who she could ask"><button type="button" data-ask="0">The clerk&#x27;s office</button><button type="button" data-ask="1">A public library</button><button type="button" data-ask="2">A general AI tool, such as ChatGPT, Claude or Gemini</button><button type="button" data-ask="3">A private lawyer</button><button type="button" data-ask="4">This site&#x27;s interactive guide</button></div><p class="count" aria-live="polite"><span data-opened>0</span> of 5 opened</p><ul class="answers" aria-live="polite"><li class="ans" data-answer="0"><div class="ans-h"><b>The clerk&#x27;s office</b><span class="v maynot">May not</span></div><p>The court&#x27;s guide lists this among what a non-lawyer may not do: <span class="q">“Provide legal interpretations of laws, judicial opinions or guidelines”</span>.</p><a class="more" href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Source: Legal Information vs. Legal Advice, Indiana Judicial Branch</a></li><li class="ans" data-answer="1"><div class="ans-h"><b>A public library</b><span class="v maynot">May not</span></div><p>A librarian can hand her the text. Indiana&#x27;s State Library says of librarians: <span class="q">“they cannot offer interpretations or recommended courses of action”</span>.</p><a class="more" href="https://secure.in.gov/library/files/2025-Legal-Assistance-in-the-Library.docx" target="_blank" rel="noopener">Source: Understanding the role of librarians in legal information services, Indiana State Library, 2025</a></li><li class="ans" data-answer="2"><div class="ans-h"><b>A general AI tool, such as ChatGPT, Claude or Gemini</b><span class="v norule">No rule of its own</span></div><p>A general AI tool rewrites the sentence at once, and it reads well. Nothing checks that the simpler sentence still asks for the same things as the court&#x27;s.</p><a class="more" href="https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf" target="_blank" rel="noopener">Source: Order amending Trial Rules 11, 11.1 and 11.2, Indiana Supreme Court</a></li><li class="ans" data-answer="3"><div class="ans-h"><b>A private lawyer</b><span class="v may">May answer</span></div><p>A lawyer may explain what the sentence means, and what it means for her.</p><a class="more" href="https://www.in.gov/courts/selfservice/legal-help/" target="_blank" rel="noopener">Source: Finding legal help, Indiana Courts</a></li><li class="ans site" data-answer="4"><div class="ans-h"><b>This site&#x27;s interactive guide</b><span class="v site">This site</span></div><p>The guide keeps the court&#x27;s sentence whole. It breaks the sentence into its parts and shows the court&#x27;s definition of each term, one at a time. It does not reword.</p></li></ul></div><div class="after-ask" data-after><div class="real"><span>What she expected</span><p>Simpler words mean the same thing.</p><span>What happens</span><p>Some do. Some change what the law asks for, and it takes legal knowledge to tell which.</p></div><div class="lesson" data-learn="interp"><p class="eyebrow">What this moment teaches</p><h3>That was interpretation</h3><p>Interpretation is saying what a rule means. Putting a rule in simpler words can be interpretation, because the simpler words may ask for something different. The court&#x27;s guide lists this among what a non-lawyer may not do: <span class="q">“Provide legal interpretations of laws, judicial opinions or guidelines”</span>.</p><p class="so">This is why the people at the court will hand her the sentence and not reword it.</p></div></div></div></section>
+<section class="screen who" data-kind="advice" aria-labelledby="h6"><div class="wrap narrow"><p class="eyebrow">Moment 4 of 5</p><h2 id="h6" tabindex="-1">“Does what happened to me count? What should I write?”</h2><p class="stage">Telling her story on the form</p><p class="think">“Do I just describe the worst thing that happened?”</p><dl class="feel"><div><dt>How she feels</dt><dd>Unsure</dd></div><div><dt>What she expects</dt><dd>Someone will tell me what to write.</dd></div></dl><p class="lead">Who may tell her whether it counts, and what to write?</p><div class="asking" data-asking><div class="opts who" role="group" aria-label="Who she could ask"><button type="button" data-ask="0">The clerk&#x27;s office</button><button type="button" data-ask="1">A domestic violence advocate</button><button type="button" data-ask="2">Free legal aid</button><button type="button" data-ask="3">Indiana Free Legal Answers</button><button type="button" data-ask="4">A general AI tool, such as ChatGPT, Claude or Gemini</button><button type="button" data-ask="5">This site&#x27;s interactive guide</button></div><p class="count" aria-live="polite"><span data-opened>0</span> of 6 opened</p><ul class="answers" aria-live="polite"><li class="ans" data-answer="0"><div class="ans-h"><b>The clerk&#x27;s office</b><span class="v maynot">May not</span></div><p>The court&#x27;s guide gives staff these words for this moment: <span class="q">“It&#x27;s important you tell the court your story in your own words”</span> <span class="q">“I can&#x27;t tell you what to say to a court”</span>.</p><a class="more" href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Source: Legal Information vs. Legal Advice, Indiana Judicial Branch</a></li><li class="ans" data-answer="1"><div class="ans-h"><b>A domestic violence advocate</b><span class="v may">May answer</span></div><p>An advocate will interview her to gather what the filing needs, and most agencies will <span class="q">“deliver the signed forms to the clerk”</span> for her. Advocates are not lawyers. We found no Indiana rule that says how far an advocate may go with the wording.</p><a class="more" href="https://www.in.gov/courts/selfservice/protection-orders/" target="_blank" rel="noopener">Source: Protection orders, Indiana Courts</a></li><li class="ans" data-answer="2"><div class="ans-h"><b>Free legal aid</b><span class="v may">May answer</span></div><p>This is what a lawyer is for. Free legal aid can advise her if she qualifies. Nationally, legal aid programs cannot give enough help for 71 of every 100 problems brought to them.</p><a class="more" href="https://www.indianalegalservices.org/eligibility-guidelines/" target="_blank" rel="noopener">Source: Eligibility guidelines, Indiana Legal Services</a></li><li class="ans" data-answer="3"><div class="ans-h"><b>Indiana Free Legal Answers</b><span class="v may">May answer</span></div><p>A volunteer lawyer will answer her written question. The site warns: <span class="q">“promise you will have an answer before that day”</span>.</p><a class="more" href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">Source: Indiana Free Legal Answers</a></li><li class="ans" data-answer="4"><div class="ans-h"><b>A general AI tool, such as ChatGPT, Claude or Gemini</b><span class="v norule">No rule of its own</span></div><p>A general AI tool will tell her whether it counts and write the whole description. What she types is not private the way a talk with a lawyer is. If it adds a law or a case, Indiana&#x27;s Supreme Court warns these tools produce ones <span class="q">“look real but do not exist”</span>.</p><a class="more" href="https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf" target="_blank" rel="noopener">Source: Order amending Trial Rules 11, 11.1 and 11.2, Indiana Supreme Court</a></li><li class="ans site" data-answer="5"><div class="ans-h"><b>This site&#x27;s interactive guide</b><span class="v site">This site</span></div><p>It shows what the petition asks for, in the petition&#x27;s words, and asks about one incident at a time. It writes nothing into her answers.</p></li></ul></div><div class="after-ask" data-after><div class="real"><span>What she expected</span><p>Someone will tell me what to write.</p><span>What happens</span><p>The people allowed to tell her are lawyers. Everyone else has to stop short.</p></div><div class="lesson" data-learn="advice"><p class="eyebrow">What this moment teaches</p><h3>That was legal advice</h3><p>Legal advice is the law applied to your own facts: whether what happened counts, what to write, whether to file. Indiana&#x27;s guide defines it as <span class="q">“applying a person&#x27;s legal knowledge to another person&#x27;s specific fact pattern”</span> Only a lawyer may give it.</p><p class="so">It is the help she most wants and the hardest to get.</p></div></div></div></section>
+<section class="screen moment" data-kind="advice" aria-labelledby="h7"><div class="wrap narrow"><p class="eyebrow">Moment 5 of 5</p><h2 id="h7" tabindex="-1">“Is my petition good enough? Will the judge grant it?”</h2><p class="stage">Before she sends it</p><p class="think">“I&#x27;ve done everything they asked. Is it good enough?”</p><dl class="feel"><div><dt>How she feels</dt><dd>Hopeful, nervous</dd></div><div><dt>What she expects</dt><dd>Someone can tell me if this will work.</dd></div></dl><div class="try"><h3>Try it</h3><p>Her question hides three. For each one, choose what kind of answer it needs.</p><ul class="qs"><li data-q><b>“Is anything missing?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info" data-right="1">Legal information</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">Legal information. Court staff may check, and the guide says so: <span class="q">“Review papers for completeness, including checking for signatures and notarization”</span>.</p></li><li data-q><b>“Is it strong enough?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="advice" data-right="1">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">Legal advice. It is an opinion about her case, so a lawyer may give it.</p></li><li data-q><b>“Will the judge grant it?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody" data-right="1">Nobody can know</button></div><p class="fb">A prediction. Nobody outside the court can know.</p></li></ul></div></div></section>
+<section class="screen who" data-kind="advice" aria-labelledby="h8"><div class="wrap narrow"><p class="eyebrow">Moment 5 of 5 · who she could ask</p><h2 id="h8" tabindex="-1">“Is my petition good enough? Will the judge grant it?”</h2><p class="lead">Who could she ask before she sends it?</p><div class="asking" data-asking><div class="opts who" role="group" aria-label="Who she could ask"><button type="button" data-ask="0">The clerk&#x27;s office</button><button type="button" data-ask="1">A private lawyer</button><button type="button" data-ask="2">A general AI tool, such as ChatGPT, Claude or Gemini</button><button type="button" data-ask="3">This site&#x27;s interactive guide</button></div><p class="count" aria-live="polite"><span data-opened>0</span> of 4 opened</p><ul class="answers" aria-live="polite"><li class="ans" data-answer="0"><div class="ans-h"><b>The clerk&#x27;s office</b><span class="v may">May answer</span></div><p>Staff may <span class="q">“Review papers for completeness, including checking for signatures and notarization”</span> The guide&#x27;s sample answer draws the line: <span class="q">“I won&#x27;t be able to tell you if they are &quot;right&quot;, but I can point any areas where I see missing information”</span>.</p><a class="more" href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Source: Legal Information vs. Legal Advice, Indiana Judicial Branch</a></li><li class="ans" data-answer="1"><div class="ans-h"><b>A private lawyer</b><span class="v may">May answer</span></div><p>A lawyer may give an opinion on how strong her petition is. No lawyer can promise what a judge will do.</p><a class="more" href="https://www.in.gov/courts/selfservice/legal-help/" target="_blank" rel="noopener">Source: Finding legal help, Indiana Courts</a></li><li class="ans" data-answer="2"><div class="ans-h"><b>A general AI tool, such as ChatGPT, Claude or Gemini</b><span class="v norule">No rule of its own</span></div><p>A general AI tool will rate her petition and predict the result, and it will sound sure. It has not seen her judge, her county or the other side.</p><a class="more" href="https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf" target="_blank" rel="noopener">Source: Order amending Trial Rules 11, 11.1 and 11.2, Indiana Supreme Court</a></li><li class="ans site" data-answer="3"><div class="ans-h"><b>This site&#x27;s interactive guide</b><span class="v site">This site</span></div><p>The review page lists what the court&#x27;s forms require that is not there yet, and links back to each question. It does not say whether the petition is good enough.</p></li></ul></div><div class="after-ask" data-after><div class="real"><span>What she expected</span><p>Someone can tell me if this will work.</p><span>What happens</span><p>Her one question is really three, and each has a different answer.</p></div><div class="lesson"><p class="eyebrow">What this moment teaches</p><p>Three different questions hide in this one. Is anything missing? That is information. Is it strong enough? That is advice. Will it be granted? Nobody outside the court can know.</p></div></div></div></section>
+<section class="screen quiz" data-kind="" aria-labelledby="h9"><div class="wrap narrow"><p class="eyebrow">Check yourself</p><h2 id="h9" tabindex="-1">Check yourself</h2><p class="lead">Six questions a person filing alone might ask. For each one, choose what kind of help it is asking for.</p><ul class="qs" data-quiz><li data-q><b>“Where do I file my petition?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info" data-right="1">Legal information</button><button type="button" data-opt="defs">A definition</button><button type="button" data-opt="interp">Interpretation</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">Legal information. It is about the process, which is the same for everyone.</p></li><li data-q><b>“What does ex parte mean?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="defs" data-right="1">A definition</button><button type="button" data-opt="interp">Interpretation</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">A definition. It asks for the general meaning of a legal word.</p></li><li data-q><b>“Can you put this rule in easier words?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="defs">A definition</button><button type="button" data-opt="interp" data-right="1">Interpretation</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">Interpretation. It asks someone to say what the rule means in words the court did not use.</p></li><li data-q><b>“Do the two times he came to my door count as stalking?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="defs">A definition</button><button type="button" data-opt="interp">Interpretation</button><button type="button" data-opt="advice" data-right="1">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">Legal advice. It applies the law to what happened to her.</p></li><li data-q><b>“Did I leave anything blank that the form requires?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info" data-right="1">Legal information</button><button type="button" data-opt="defs">A definition</button><button type="button" data-opt="interp">Interpretation</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody">Nobody can know</button></div><p class="fb">Legal information. Checking for something missing is allowed. The court&#x27;s guide lists it: <span class="q">“Review papers for completeness, including checking for signatures and notarization”</span>.</p></li><li data-q><b>“Will the judge believe me?”</b><div class="opts" role="group" aria-label="Choose one"><button type="button" data-opt="info">Legal information</button><button type="button" data-opt="defs">A definition</button><button type="button" data-opt="interp">Interpretation</button><button type="button" data-opt="advice">Legal advice</button><button type="button" data-opt="nobody" data-right="1">Nobody can know</button></div><p class="fb">A prediction. Nobody outside the court can know.</p></li></ul><p class="done" data-done hidden>You got <span data-score>0</span> of 6 on the first try. The point is the line itself: the further a question moves from the law in general toward your own case, the fewer people may answer it.</p></div></section>
+<section class="screen" data-kind="" aria-labelledby="h10"><div class="wrap narrow"><p class="eyebrow">This site</p><h2 id="h10" tabindex="-1">Why this site works the way it does</h2><p class="lead">This site&#x27;s interactive guide follows the same line you just walked.</p><ul class="rows"><li><span class="tag">Legal information</span><p>Shows what the forms and instructions say, and names the document.</p></li><li><span class="tag">Definitions and breakdowns</span><p>Shows the court&#x27;s own definition when you tap a bold, underlined word. Where the documents do not define a word, it says so.</p></li><li><span class="tag">Interpretation</span><p>Does not reword. It keeps the court&#x27;s sentence whole and breaks it into parts.</p></li><li><span class="tag">Legal advice</span><p>Does not choose, write or predict. It lists where to find a lawyer.</p></li></ul><p class="point">That has a cost. Some answers stay hard to read, and the site cannot tell you the thing you most want to know. We accept the cost because a simpler wording can change what the law asks of you.</p></div></section>
+<section class="screen" data-kind="" aria-labelledby="h11"><div class="wrap narrow"><p class="eyebrow">AI tools</p><h2 id="h11" tabindex="-1">What about AI tools?</h2><p class="lead">A general AI tool will answer every question on this walk, including the ones a non-lawyer at the court may not. No Indiana rule we found limits what it says to you. Indiana&#x27;s rules cover what you file.</p><ul class="plain"><li>Courts and regulators mostly agree an AI tool may give general legal information. An Arizona appeals court&#x27;s guide for people without lawyers puts it in one sentence: <span class="q">“AI tools can share general legal information, but they do not have the human judgment needed to give advice for your specific situation”</span>.</li><li>On advice they disagree. Some want the rules changed so tools may advise, some would allow it with conditions, and some say advice should stay with lawyers.</li><li>What you type into one is not private the way a talk with a lawyer is, and Indiana&#x27;s Supreme Court warns that these tools produce legal citations <span class="q">“look real but do not exist”</span>.</li></ul><h3 class="h3">The three positions on advice</h3><ul class="plain"><li><b>Change the rules so tools may advise.</b> Most people with a legal problem get no help at all, and the rules meant to protect them also stop better tools from being built.</li><li><b>Allow it, with conditions.</b> The help is worth having if someone qualified stands behind it and the person knows what they are using.</li><li><b>Hold the line: advice is for lawyers.</b> The person least able to check an answer is the one relying on it, and when it is wrong there is nobody to complain to.</li></ul><p class="note">The full page sets out who holds each position, in their own words. <a href="who-can-tell-you-what.html#ai">Where AI tools stand</a></p></div></section>
+<section class="screen end" data-kind="" aria-labelledby="h12"><div class="wrap narrow"><p class="eyebrow">The end of the walk</p><h2 id="h12" tabindex="-1">Where to get advice about your own case</h2><p class="lead">A lawyer can do what a non-lawyer, a website and this site cannot.</p><ul class="plain"><li><a href="https://www.indianalegalservices.org/" target="_blank" rel="noopener">Indiana Legal Services</a>. Free legal aid for people who qualify.</li><li><a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">Indiana Free Legal Answers</a>. Volunteer lawyers answer civil legal questions in writing, at no cost, for people who qualify.</li><li><a href="https://www.in.gov/courts/selfservice/legal-help/" target="_blank" rel="noopener">Finding legal help, Indiana Courts</a>. The court&#x27;s own list of free and paid legal help.</li></ul><p class="ends"><button type="button" class="go ghost" data-restart>Walk through it again</button><a class="go" href="who-can-tell-you-what.html">See everything on one page</a></p></div></section>
+</main>
+<nav class="steps" aria-label="Steps"><div class="wrap narrow">
+  <button type="button" class="go ghost" data-back>Back</button>
+  <span class="where" aria-live="polite"><span data-where>Step 1 of 13</span><span class="track" aria-hidden="true"><i data-fill></i></span></span>
+  <button type="button" class="go" data-next>Next</button>
+</div></nav>
+<footer><div class="wrap narrow">This page is a class demonstration. It gives legal information, not legal advice. Quotations were matched against their sources on 25 November 2026. If you are in danger now, call 911.</div></footer>
+<script>/* Who can tell you what: the kind of help in view is lit in the bar at the top, the worked
+   examples switch, and the list of places to turn filters by family. Everything on the page is
+   readable with this script switched off; it only adds the lighting and the switches. */
+(function () {
+  "use strict";
+  function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* Light the kind of help the section in view is about. */
+  var pills = {}; all(".line li[data-kind]").forEach(function (li) { pills[li.getAttribute("data-kind")] = li; });
+  function light(kind) {
+    Object.keys(pills).forEach(function (k) {
+      pills[k].classList.toggle("on", k === kind);
+      var a = pills[k].querySelector("a");
+      if (k === kind) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  /* The section that crosses a line two fifths of the way down the window is the one in view. */
+  /* The step-by-step version lights its own bar (walk.js), so this part stands down there. */
+  var lit = document.body.classList.contains("walk") ? [] : all("[data-lights]"), queued = false;
+  function which() {
+    queued = false;
+    if (!lit.length) return;
+    var y = window.innerHeight * 0.4, kind = "";
+    lit.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) kind = s.getAttribute("data-lights"); });
+    light(kind);
+  }
+  window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(which); } }, { passive: true });
+  window.addEventListener("resize", which);
+  which();
+
+  /* The court's definitions: one term open at a time. */
+  all("[data-terms]").forEach(function (box) {
+    var out = box.querySelector(".def");
+    function show(b) {
+      all("button[data-def]", box).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      out.innerHTML = '<span class="from">' + b.getAttribute("data-from") + '</span><span class="q">“' + b.getAttribute("data-def") + "”</span>";
+    }
+    box.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("button[data-def]") : null; if (b) show(b); });
+  });
+
+  /* The court's words against a simpler version. */
+  all("[data-rewrite]").forEach(function (box) {
+    var views = { court: box.querySelector("[data-view='court']"), simple: box.querySelector("[data-view='simple']") };
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-show]") : null; if (!b) return;
+      var w = b.getAttribute("data-show");
+      all("button[data-show]", box).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      views.court.hidden = w !== "court"; views.simple.hidden = w !== "simple";
+    });
+  });
+
+  /* Filter the places to turn by family. */
+  var fl = document.querySelector(".filters");
+  if (fl) fl.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-fam]") : null; if (!b) return;
+    var f = b.getAttribute("data-fam");
+    all("button[data-fam]", fl).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    all("[data-family]").forEach(function (g) { g.hidden = f !== "all" && g.getAttribute("data-family") !== f; });
+    document.getElementById("shown").textContent = all("[data-family]:not([hidden]) .card").length;
+  });
+})();
+
+/* Walk with Sarah: shows one screen at a time, opens the answer for whoever the reader chooses,
+   marks a choice right or not and says why, and ticks each kind of help once its lesson has
+   been seen. Nothing is stored and nothing is sent. With this script off the page shows every
+   screen and every answer in order (see walk.css). */
+(function () {
+  "use strict";
+  function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var root = document.documentElement, screens = all(".screen"), at = 0, learned = {};
+  if (!screens.length) return;
+  root.classList.add("js");
+  var back = document.querySelector("[data-back]"), next = document.querySelector("[data-next]");
+  var where = document.querySelector("[data-where]"), bar = document.querySelector("[data-fill]");
+  var meter = {}; all(".meter li[data-kind]").forEach(function (li) { meter[li.getAttribute("data-kind")] = li; });
+
+  function paint() {
+    var kind = screens[at].getAttribute("data-kind");
+    Object.keys(meter).forEach(function (k) {
+      meter[k].classList.toggle("on", k === kind);
+      meter[k].classList.toggle("learned", !!learned[k]);
+      if (k === kind) meter[k].setAttribute("aria-current", "step"); else meter[k].removeAttribute("aria-current");
+    });
+  }
+  function show(n, quiet) {
+    at = Math.max(0, Math.min(screens.length - 1, n));
+    screens.forEach(function (s, i) { s.classList.toggle("on", i === at); });
+    back.disabled = at === 0;
+    next.disabled = at === screens.length - 1;
+    next.textContent = at === 0 ? "Begin" : "Next";
+    where.textContent = "Step " + (at + 1) + " of " + screens.length;
+    bar.style.width = (100 * at / (screens.length - 1)) + "%";
+    paint();
+    if (!quiet) {
+      window.scrollTo(0, 0);
+      var h = screens[at].querySelector("h2"); if (h) h.focus({ preventScroll: true });
+      try { history.replaceState(null, "", "#step-" + (at + 1)); } catch (e) { /* a file opened from disk may refuse */ }
+    }
+  }
+  back.addEventListener("click", function () { show(at - 1); });
+  next.addEventListener("click", function () { show(at + 1); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1);
+  });
+
+  /* Who she could ask: each choice opens that answer and leaves the earlier ones open. */
+  all("[data-asking]").forEach(function (box) {
+    var after = box.parentNode.querySelector("[data-after]"), opened = box.querySelector("[data-opened]");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-ask]") : null; if (!b) return;
+      b.setAttribute("aria-pressed", "true");
+      var a = box.querySelector("[data-answer='" + b.getAttribute("data-ask") + "']");
+      a.classList.add("on");
+      a.parentNode.insertBefore(a, a.parentNode.firstChild);
+      opened.textContent = all("button[aria-pressed='true']", box).length;
+      if (after && !after.classList.contains("on")) {
+        after.classList.add("on");
+        var L = after.querySelector("[data-learn]");
+        if (L) { learned[L.getAttribute("data-learn")] = true; paint(); }
+      }
+    });
+  });
+
+  /* Which wording keeps the meaning. */
+  all("[data-pick]").forEach(function (box) {
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-pickopt]") : null; if (!b) return;
+      all("button[data-pickopt]", box).forEach(function (x) { x.classList.remove("right", "wrong"); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      b.classList.add(b.hasAttribute("data-right") ? "right" : "wrong");
+      all(".fb", box).forEach(function (f) { f.classList.toggle("on", f.getAttribute("data-fb") === b.getAttribute("data-pickopt")); });
+    });
+  });
+
+  /* Sorting a question into a kind of help: the first choice is marked, the right one shown, the reason given. */
+  var score = 0;
+  all("li[data-q]").forEach(function (li) {
+    li.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-opt]") : null; if (!b || li.hasAttribute("data-answered")) return;
+      li.setAttribute("data-answered", "1");
+      var ok = b.hasAttribute("data-right");
+      b.classList.add(ok ? "right" : "wrong");
+      b.setAttribute("aria-pressed", "true");
+      all("button[data-opt]", li).forEach(function (x) { if (x.hasAttribute("data-right")) x.classList.add("right"); x.setAttribute("aria-disabled", "true"); });
+      var fb = li.querySelector(".fb");
+      fb.classList.add("on");
+      if (!fb.querySelector(".verdict")) fb.insertAdjacentHTML("afterbegin", '<b class="verdict">' + (ok ? "Yes. " : "Not quite. ") + "</b>");
+      var quiz = li.closest("[data-quiz]");
+      if (quiz) {
+        if (ok) score++;
+        var left = all("li[data-q]:not([data-answered])", quiz).length, done = document.querySelector("[data-done]");
+        if (!left && done) { done.querySelector("[data-score]").textContent = score; done.hidden = false; }
+      }
+    });
+  });
+
+  var restart = document.querySelector("[data-restart]");
+  if (restart) restart.addEventListener("click", function () { window.location.href = window.location.pathname; });
+
+  /* A link to a step (…#step-6) opens on that step, and so does changing the address by hand. */
+  function fromAddress(quiet) { var m = /#step-(\d+)/.exec(window.location.hash); show(m ? +m[1] - 1 : 0, quiet); }
+  window.addEventListener("hashchange", function () { fromAddress(false); });
+  fromAddress(true);
+})();
+</script>
+</body>
+</html>

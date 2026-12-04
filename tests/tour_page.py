@@ -130,9 +130,11 @@ def main():
         # The entry links.
         pg.goto(PAGE)
         pg.locator(".hero-link").click()
-        rows = pg.evaluate("Array.from(document.querySelectorAll('#info .bg-links[aria-label*=walkthroughs] > *')).filter(e => e.getBoundingClientRect().height > 20).map(e => e.tagName + ' ' + (e.getAttribute('href') || '') + ' ' + getComputedStyle(e).display)")
-        check(rows[2:] == ["A ?tour=filer flex", "A ?tour=clerk flex"] and len(rows) == 4,
-              "the step-by-step list holds two guides, then an interactive walkthrough for each role", "the step-by-step list is %s" % rows)
+        ways = pg.evaluate("Array.from(document.querySelectorAll('#info .info-steps .way')).map(w => [w.querySelector('h3').textContent, w.querySelector('p:not(.eyebrow)').textContent.length > 40, Array.from(w.querySelectorAll('.bg-links > *')).filter(e => e.getBoundingClientRect().height > 20).map(e => e.tagName + ' ' + (e.getAttribute('href') || ''))])")
+        check(ways == [["Step-by-step guide, with pictures", True, ["BUTTON ", "BUTTON "]], ["Interactive walkthrough", True, ["A ?tour=filer", "A ?tour=clerk"]]],
+              "How this site works shows two ways to learn the site, each named, described and linked for both roles", "the two ways are %s" % ways)
+        tops = pg.evaluate("Array.from(document.querySelectorAll('#info .info-steps .way')).map(w => Math.round(w.getBoundingClientRect().top))")
+        check(len(tops) == 2 and tops[0] == tops[1], "the two ways sit side by side", "the two ways are not side by side: %s" % tops)
         check(pg.locator("#info .bg-links a[href='?tour=filer']").count() == 1 and pg.locator("#info .bg-links a[href='?tour=clerk']").count() == 1,
               "How this site works links both walkthroughs", "How this site works does not link both walkthroughs")
         pg.locator("#info [data-doc='st'][data-n='0']").click()

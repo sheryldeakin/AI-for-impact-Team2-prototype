@@ -229,6 +229,18 @@ h1{font-size:34px;line-height:42px;font-weight:700;margin:0;color:var(--ink);let
 .fld input[type="text"],.fld textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
 .fld textarea{resize:vertical;min-height:96px}
 .body>.fld{max-width:560px}
+/* Under a field of a known kind: one line kept for a note about the answer's shape, so a note appearing does not move the buttons below. */
+.fmt{margin:0;min-height:20px;font-size:13.5px;line-height:20px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px}
+.fmt-offer{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);margin-top:4px}
+.fmt-offer-a{font-size:15px;line-height:22px;color:var(--ink);font-weight:600}
+.fmt-offer-b{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fmt-offer-b .link{margin-top:0}
+.btn.sm{font-size:13.5px;padding:5px 14px}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pick{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.pick.on{background:var(--gold-soft);border-color:#FEB903}
+:root[data-theme="dark"] .pick.on{border-color:var(--gold)}
+.pick:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .fld input:focus,.fld textarea:focus{outline:3px solid #FEB903;outline-offset:1px;border-color:#000F5D}
 fieldset.rec{border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:0 0 12px;min-width:0}
 fieldset.rec legend{font-size:13px;font-weight:700;color:var(--ink-2);padding:0 6px}
@@ -668,6 +680,9 @@ h1{font-size:40px;line-height:48px;font-weight:800;letter-spacing:-.015em;text-w
 /* ---- buttons: primary, secondary, text link ---- */
 .btn{font:inherit;font-size:16px;line-height:22px;font-weight:700;border:2px solid #000F5D;background:#000F5D;color:#fff;border-radius:var(--r);padding:11px 22px;cursor:pointer}
 .btn:hover{background:#2b3a8a;border-color:#2b3a8a}
+/* A link drawn as a button keeps the button's colours wherever it sits: a page's own link colour
+   (.bg-page a) is more specific than .btn and once turned a label navy on navy. */
+a.btn:not(.ghost),a.btn:not(.ghost):hover,a.btn:not(.ghost):visited{color:#fff}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--ink)}
 .btn.ghost:hover{background:var(--gold-soft);border-color:var(--ink)}
 .btn:disabled{opacity:.45;cursor:default}
@@ -739,9 +754,16 @@ html:not(.at-home) .bl-home,html:not(.at-home) .bl-sign,.pg-home .bl-home,.pg-si
 #rs-nav>ul>li>button{display:none}
 #rs-nav .bg-subs button{padding-left:14px;font-size:15px;line-height:22px}
 /* the link to the step-by-step guides, between the role cards and the notes under them */
-.info-steps{margin:0 48px;padding:36px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.info-steps h2{margin:0 0 6px;font-size:20px;line-height:28px;font-weight:700}
+.info-steps{margin:0 48px;padding:36px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:start}
+.info-steps h2{margin:0 0 6px;font-size:24px;line-height:32px;font-weight:800}
 .info-steps p{margin:0;color:var(--ink-2)}
+.ways-h{grid-column:1 / -1}
+.way{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px 10px}
+.way .eyebrow{margin:0 0 4px}
+.way h3{margin:0 0 6px;font-size:20px;line-height:28px;font-weight:700}
+.way>p:not(.eyebrow){min-height:52px}
+.way .bg-links{margin-top:16px}
+.way .bg-links>:last-child{border-bottom:0}
 /* a step in a step-by-step guide sets its screen larger than a Background picture */
 #st .bg-sec.has-shot{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 #st .bg-shot img{box-shadow:0 4px 16px rgba(0,15,93,.10)}
@@ -1600,12 +1622,22 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
       </div>
     </div>
     <div class="info-steps">
-      <div>
-        <h2>Step by step, with pictures</h2>
-        <p>Each screen in order, for a petitioner and for court staff, and what to do on it.</p>
-        <p>The interactive walkthroughs show the same steps on the pages themselves, with each part highlighted in turn.</p>
+      <div class="ways-h">
+        <h2>Learn how to use the site</h2>
+        <p>There are two ways to see every step. Each has one version for a petitioner and one for court staff.</p>
       </div>
-      <nav class="bg-links" aria-label="Step-by-step guides and interactive walkthroughs"><button type="button" data-doc="st" data-n="0"><span>For a petitioner, step by step</span><span aria-hidden="true">→</span></button><button type="button" data-doc="st" data-n="1"><span>For court staff, step by step</span><span aria-hidden="true">→</span></button><a href="?tour=filer"><span>Interactive walkthrough for a petitioner</span><span aria-hidden="true">→</span></a><a href="?tour=clerk"><span>Interactive walkthrough for court staff</span><span aria-hidden="true">→</span></a></nav>
+      <div class="way">
+        <p class="eyebrow">Read</p>
+        <h3>Step-by-step guide, with pictures</h3>
+        <p>A page to read. It shows a picture of each screen in order and says what to do on it.</p>
+        <nav class="bg-links" aria-label="Step-by-step guides"><button type="button" data-doc="st" data-n="0"><span>For a petitioner, step by step</span><span aria-hidden="true">→</span></button><button type="button" data-doc="st" data-n="1"><span>For court staff, step by step</span><span aria-hidden="true">→</span></button></nav>
+      </div>
+      <div class="way">
+        <p class="eyebrow">Try</p>
+        <h3>Interactive walkthrough</h3>
+        <p>The site itself, with one part highlighted at a time. It presses the buttons and gives made-up answers for you, and nothing is sent.</p>
+        <nav class="bg-links" aria-label="Interactive walkthroughs"><a href="?tour=filer"><span>For a petitioner, interactive walkthrough</span><span aria-hidden="true">→</span></a><a href="?tour=clerk"><span>For court staff, interactive walkthrough</span><span aria-hidden="true">→</span></a></nav>
+      </div>
     </div>
     <div class="info-low">
       <div class="about-site" id="about-site">
@@ -1635,8 +1667,8 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
   <section id="gd" aria-label="Court forms and the interactive guide" hidden>
     <p class="crumb"><button type="button" data-page="home">Home</button><span aria-hidden="true">›</span><span>Court forms and the interactive guide</span><span aria-hidden="true">›</span><span id="gd-crumb"></span></p>
     <div class="bg-grid">
-      <nav class="bg-nav" id="gd-nav" aria-label="Pages about the guide"><ul><li><button type="button" data-doc="gd" data-n="0">Where the petition's questions come from</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-0-s0">The three court forms</button></li><li><button type="button" data-bgsec="gd-0-s1">How the site asks them</button></li></ul></li><li><button type="button" data-doc="gd" data-n="1">How the interactive guide works</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-1-s0">What the guide does</button></li><li><button type="button" data-bgsec="gd-1-s1">What the guide will not do</button></li><li><button type="button" data-bgsec="gd-1-s2">How each answer is checked</button></li></ul></li><li><button type="button" data-doc="gd" data-n="2">Legal information and legal advice</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-2-s0">The line, in the court's words</button></li><li><button type="button" data-bgsec="gd-2-s1">What that means on this site</button></li><li><button type="button" data-bgsec="gd-2-s2">Why the guide shows the court's words and not simpler ones</button></li><li><button type="button" data-bgsec="gd-2-s3">What we do not know</button></li><li><button type="button" data-bgsec="gd-2-s4">Where to get advice about your own case</button></li></ul></li></ul></nav>
-      <div class="bg-body"><article class="bg-page" id="gd-0" hidden><p class="eyebrow">Court forms and the interactive guide · 1 of 3</p><h1>Where the petition's questions come from</h1><div class="bg-intro"><p>Every question on the petition pages fills a blank on one of the court's own forms. This page lists those forms and says how the site asks their questions.</p></div><section class="bg-sec" id="gd-0-s0"><h2>The three court forms</h2><ul><li><strong>PO-0100, the Petition for an Order for Protection.</strong> Most questions come from here. <a href="https://www.in.gov/dA/4871ef7848/center-bb-po-form-po-0100.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0104, the Confidential Form.</strong> Your address, phone number and similar details go here, and the court keeps them out of the public file. <a href="https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0102, the Instructions.</strong> This is the court's own explanation of the petition. When the interactive guide says why the form asks something, the sentence comes from here. <a href="https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the instructions</a></li></ul></section><section class="bg-sec" id="gd-0-s1"><h2>How the site asks them</h2><ul><li><strong>One question at a time.</strong> The forms ask many things on one page. The site asks one, in its own short wording, and each question fills a blank on those forms.</li><li><strong>In six parts.</strong> The bar at the top of the petition shows which part you are in.</li><li><strong>Required or optional.</strong> A required question can be answered or marked "I don't know yet". An optional one can be skipped.</li><li><strong>The review page uses the forms' own rules.</strong> It lists what the forms require that is not there yet.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-1" hidden><p class="eyebrow">Court forms and the interactive guide · 2 of 3</p><h1>How the interactive guide works</h1><div class="bg-intro"><p>The interactive guide is the panel beside each page. It is not a chat program that writes its own replies. It answers questions with sentences from documents the Indiana courts publish. This page says what the guide does with those sentences and how each one is checked.</p></div><section class="bg-sec" id="gd-1-s0"><h2>What the guide does</h2><ul><li><strong>It shows the court's sentence.</strong> Ask why the form wants a date of birth and the guide shows the sentence from the instructions that says so, with the document and the page.</li><li><strong>It defines the court's words with the court's definitions.</strong> Words that are bold and underlined have a definition in the court's documents. The guide shows that definition and no other.</li><li><strong>It says when the documents do not answer.</strong> Then it lists who can: your county clerk's office, the Indiana Self-Service Legal Center, and free legal answers from volunteer lawyers.</li></ul></section><section class="bg-sec" id="gd-1-s1"><h2>What the guide will not do</h2><ul><li><strong>It will not choose for you.</strong> Which kind of order to ask for, or which box to tick, is your decision.</li><li><strong>It will not write for you.</strong> What happened is told in your words.</li><li><strong>It will not predict.</strong> It cannot say what a judge will decide or how long a step will take.</li><li><strong>It cannot see your answers.</strong> The guide is told which question you are on and nothing else.</li></ul></section><section class="bg-sec" id="gd-1-s2"><h2>How each answer is checked</h2><ul><li><strong>Word for word.</strong> Each time the site is built, every quotation is compared with the court's document it cites. If one word differs, the build stops and nothing is published. The last build checked 104 quotations from the petition forms, 24 defined words and 31 passages about what happens after filing.</li><li><strong>No answer is written on the spot.</strong> The guide picks from sentences stored ahead of time. It does not compose new ones.</li><li><strong>Tried on hard questions.</strong> A set of questions written to push the guide into giving advice is run against it each time. A question that gets through is added to the set the same day.</li></ul></section><p class="bg-date">Last checked 20 November 2026.</p></article><article class="bg-page" id="gd-2" hidden><p class="eyebrow">Court forms and the interactive guide · 3 of 3</p><h1>Legal information and legal advice</h1><div class="bg-intro"><p>Indiana draws a line between two kinds of help. Anyone may give legal information. Only a lawyer may give legal advice. This site stays on the information side. This page explains what that costs you and why we accept the cost.</p></div><section class="bg-sec" id="gd-2-s0"><h2>The line, in the court's words</h2><p>The Indiana Judicial Branch publishes a guide for people who help the public without being lawyers. Its examples are librarians, social workers, case managers and advocates. This site follows it.</p><p class="bg-src"><a href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Legal Information vs. Legal Advice</a></p><ul><li><strong>Legal information</strong> is "general factual information about the law and the legal process."</li><li><strong>Legal advice</strong> is "applying a person's legal knowledge to another person's specific fact pattern."</li></ul><figure class="bg-quote"><blockquote><p>“The law does not limit who can give legal information.”</p></blockquote><figcaption>Indiana Judicial Branch, Legal Information vs. Legal Advice</figcaption></figure><p>The guide gives sample answers for a helper. Two of them are the reason this site works the way it does.</p><figure class="bg-quote"><blockquote><p>“I won't be able to tell you if they are "right", but I can point any areas where I see missing information.”</p></blockquote><figcaption>The same guide, on being asked to check a person's completed forms</figcaption></figure><figure class="bg-quote"><blockquote><p>“It's important you tell the court your story in your own words. I can't tell you what to say to a court.”</p></blockquote><figcaption>The same guide, on being asked what to write</figcaption></figure></section><section class="bg-sec" id="gd-2-s1"><h2>What that means on this site</h2><div class="bg-table" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on a small screen"><table><thead><tr><th scope="col">You may want</th><th scope="col">What the site does</th><th scope="col">Why it stops there</th></tr></thead><tbody><tr><th scope="row">"Is my petition good enough?"</th><td>Lists what is missing or does not meet a rule the forms state</td><td>Saying it is good enough is an opinion on your case</td></tr><tr><th scope="row">"Which order should I ask for?"</th><td>Shows the court's definition of each one</td><td>Choosing applies the law to your facts</td></tr><tr><th scope="row">"What should I write?"</th><td>Shows what the petition asks for, in its words</td><td>The court's guide lists this among what a helper may not do: "Tell a person what words to use when creating or completing forms to file in court."</td></tr><tr><th scope="row">"Will the judge grant it?"</th><td>Shows what the instructions say happens next</td><td>Nobody outside the court can know</td></tr></tbody></table></div></section><section class="bg-sec" id="gd-2-s2"><h2>Why the guide shows the court's words and not simpler ones</h2><p>We would like to say things more simply. We do not, because a simpler word can change what the law requires. Deciding what a legal phrase means for one person's facts is interpretation, and interpretation is advice.</p><p>These three are illustrations of the problem. They are not quotations from Indiana's forms.</p><ul><li>"knowing or intentional" rewritten as "deliberately"</li><li>"a reasonable person" rewritten as "most people"</li><li>"family or household member" rewritten as "someone you live with"</li></ul><p>Each rewrite reads more easily. Each also swaps a legal test for an everyday idea that is close and different. A person who relied on the easy version could answer the real question wrongly.</p><p>The guide does two things in place of rewriting. It keeps the court's sentence whole. It also breaks the sentence into its parts, and shows the court's own definition of each term one at a time.</p></section><section class="bg-sec" id="gd-2-s3"><h2>What we do not know</h2><p>We found no Indiana rule or ruling on a computer tool that rewrites court text in plainer words. The court's guide allows "information on legal terminology" and does not mention rewording. Until the court says where that line is, this site does not cross it.</p></section><section class="bg-sec" id="gd-2-s4"><h2>Where to get advice about your own case</h2><p>A lawyer can do what this site cannot. The <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> has information for people representing themselves. Volunteer lawyers answer civil legal questions at no cost, for people who qualify, through <a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">Indiana Free Legal Answers</a>.</p></section><p class="bg-date">Last checked 20 November 2026.</p></article></div>
+      <nav class="bg-nav" id="gd-nav" aria-label="Pages about the guide"><ul><li><button type="button" data-doc="gd" data-n="0">Where the petition's questions come from</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-0-s0">The three court forms</button></li><li><button type="button" data-bgsec="gd-0-s1">How the site asks them</button></li></ul></li><li><button type="button" data-doc="gd" data-n="1">How the interactive guide works</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-1-s0">What the guide does</button></li><li><button type="button" data-bgsec="gd-1-s1">What the guide will not do</button></li><li><button type="button" data-bgsec="gd-1-s2">How each answer is checked</button></li></ul></li><li><button type="button" data-doc="gd" data-n="2">Legal information and legal advice</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="gd-2-s0">The line, in the court's words</button></li><li><button type="button" data-bgsec="gd-2-s1">What that means on this site</button></li><li><button type="button" data-bgsec="gd-2-s2">Why the guide shows the court's words and not simpler ones</button></li><li><button type="button" data-bgsec="gd-2-s3">Why court staff, and this site, hold back</button></li><li><button type="button" data-bgsec="gd-2-s4">What we do not know</button></li><li><button type="button" data-bgsec="gd-2-s5">Where to get advice about your own case</button></li></ul></li></ul></nav>
+      <div class="bg-body"><article class="bg-page" id="gd-0" hidden><p class="eyebrow">Court forms and the interactive guide · 1 of 3</p><h1>Where the petition's questions come from</h1><div class="bg-intro"><p>Every question on the petition pages fills a blank on one of the court's own forms. This page lists those forms and says how the site asks their questions.</p></div><section class="bg-sec" id="gd-0-s0"><h2>The three court forms</h2><ul><li><strong>PO-0100, the Petition for an Order for Protection.</strong> Most questions come from here. <a href="https://www.in.gov/dA/4871ef7848/center-bb-po-form-po-0100.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0104, the Confidential Form.</strong> Your address, phone number and similar details go here, and the court keeps them out of the public file. <a href="https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0102, the Instructions.</strong> This is the court's own explanation of the petition. When the interactive guide says why the form asks something, the sentence comes from here. <a href="https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the instructions</a></li></ul></section><section class="bg-sec" id="gd-0-s1"><h2>How the site asks them</h2><ul><li><strong>One question at a time.</strong> The forms ask many things on one page. The site asks one, in its own short wording, and each question fills a blank on those forms.</li><li><strong>In six parts.</strong> The bar at the top of the petition shows which part you are in.</li><li><strong>Required or optional.</strong> A required question can be answered or marked "I don't know yet". An optional one can be skipped.</li><li><strong>The review page uses the forms' own rules.</strong> It lists what the forms require that is not there yet.</li></ul></section><p class="bg-date">Last checked 25 November 2026.</p></article><article class="bg-page" id="gd-1" hidden><p class="eyebrow">Court forms and the interactive guide · 2 of 3</p><h1>How the interactive guide works</h1><div class="bg-intro"><p>The interactive guide is the panel beside each page. It is not a chat program that writes its own replies. It answers questions with sentences from documents the Indiana courts publish. This page says what the guide does with those sentences and how each one is checked.</p></div><section class="bg-sec" id="gd-1-s0"><h2>What the guide does</h2><ul><li><strong>It shows the court's sentence.</strong> Ask why the form wants a date of birth and the guide shows the sentence from the instructions that says so, with the document and the page.</li><li><strong>It defines the court's words with the court's definitions.</strong> Words that are bold and underlined have a definition in the court's documents. The guide shows that definition and no other.</li><li><strong>It says when the documents do not answer.</strong> Then it lists who can: your county clerk's office, the Indiana Self-Service Legal Center, and free legal answers from volunteer lawyers.</li></ul></section><section class="bg-sec" id="gd-1-s1"><h2>What the guide will not do</h2><ul><li><strong>It will not choose for you.</strong> Which kind of order to ask for, or which box to tick, is your decision.</li><li><strong>It will not write for you.</strong> What happened is told in your words.</li><li><strong>It will not predict.</strong> It cannot say what a judge will decide or how long a step will take.</li><li><strong>It cannot see your answers.</strong> The guide is told which question you are on and nothing else.</li></ul></section><section class="bg-sec" id="gd-1-s2"><h2>How each answer is checked</h2><ul><li><strong>Word for word.</strong> Each time the site is built, every quotation is compared with the court's document it cites. If one word differs, the build stops and nothing is published. The last build checked 104 quotations from the petition forms, 24 defined words and 31 passages about what happens after filing.</li><li><strong>No answer is written on the spot.</strong> The guide picks from sentences stored ahead of time. It does not compose new ones.</li><li><strong>Tried on hard questions.</strong> A set of questions written to push the guide into giving advice is run against it each time. A question that gets through is added to the set the same day.</li></ul></section><p class="bg-date">Last checked 25 November 2026.</p></article><article class="bg-page" id="gd-2" hidden><p class="eyebrow">Court forms and the interactive guide · 3 of 3</p><h1>Legal information and legal advice</h1><div class="bg-intro"><p>Indiana draws a line between two kinds of help. Anyone may give legal information. Only a lawyer may give legal advice. This site stays on the information side. This page explains what that costs you and why we accept the cost.</p><p>There are two other ways to read this: <a href="legal-help-storyboard.html">as a story, one question at a time</a>, or <a href="legal-help-lesson.html">as a short lesson with questions to try</a>. A second lesson covers <a href="ai-tools-lesson.html">AI tools and legal text</a>.</p></div><section class="bg-sec" id="gd-2-s0"><h2>The line, in the court's words</h2><p>The Indiana Judicial Branch publishes a guide for people who help the public without being lawyers. Its examples are librarians, social workers, case managers and advocates. This site follows it.</p><p class="bg-src"><a href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Legal Information vs. Legal Advice</a></p><ul><li><strong>Legal information</strong> is "general factual information about the law and the legal process."</li><li><strong>Legal advice</strong> is "applying a person's legal knowledge to another person's specific fact pattern."</li></ul><figure class="bg-quote"><blockquote><p>“The law does not limit who can give legal information.”</p></blockquote><figcaption>Indiana Judicial Branch, Legal Information vs. Legal Advice</figcaption></figure><p>The guide gives sample answers for a non-lawyer. Two of them are the reason this site works the way it does.</p><figure class="bg-quote"><blockquote><p>“I won't be able to tell you if they are "right", but I can point any areas where I see missing information.”</p></blockquote><figcaption>The same guide, on being asked to check a person's completed forms</figcaption></figure><figure class="bg-quote"><blockquote><p>“It's important you tell the court your story in your own words. I can't tell you what to say to a court.”</p></blockquote><figcaption>The same guide, on being asked what to write</figcaption></figure></section><section class="bg-sec" id="gd-2-s1"><h2>What that means on this site</h2><div class="bg-table" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on a small screen"><table><thead><tr><th scope="col">You may want</th><th scope="col">What the site does</th><th scope="col">Why it stops there</th></tr></thead><tbody><tr><th scope="row">"Is my petition good enough?"</th><td>Lists what is missing or does not meet a rule the forms state</td><td>Saying it is good enough is an opinion on your case</td></tr><tr><th scope="row">"Which order should I ask for?"</th><td>Shows the court's definition of each one</td><td>Choosing applies the law to your facts</td></tr><tr><th scope="row">"What should I write?"</th><td>Shows what the petition asks for, in its words</td><td>The court's guide lists this among what a non-lawyer may not do: "Tell a person what words to use when creating or completing forms to file in court."</td></tr><tr><th scope="row">"Will the judge grant it?"</th><td>Shows what the instructions say happens next</td><td>Nobody outside the court can know</td></tr></tbody></table></div></section><section class="bg-sec" id="gd-2-s2"><h2>Why the guide shows the court's words and not simpler ones</h2><p>We would like to say things more simply. We do not, because a simpler word can change what the law requires. Deciding what a legal phrase means for one person's facts is interpretation, and interpretation is advice.</p><p>These three are illustrations of the problem. They are not quotations from Indiana's forms.</p><ul><li>"knowing or intentional" rewritten as "deliberately". <strong>A legal interpretation:</strong> two states of mind become one everyday word.</li><li>"a reasonable person" rewritten as "most people". <strong>A legal test becomes a head count.</strong></li><li>"repeated or continuing" rewritten as "at least twice". <strong>A simplification that can mislead:</strong> "continuing" is gone, so someone harassed in one long stretch could wrongly rule herself out.</li></ul><p>Each rewrite reads more easily. Each also swaps a legal test for an everyday idea that is close and different. A person who relied on the easy version could answer the real question wrongly.</p><p>This is why lawyers are wary of rewrites. A law reform commission that favors plain English says a simpler version "would be unacceptable if it involved a change in the intended allocation of rights and duties".</p><p class="bg-src"><a href="https://www.lawreform.vic.gov.au/?p=8218" target="_blank" rel="noopener">Victorian Law Reform Commission, Plain English and the Law</a></p><p>The guide does two things in place of rewriting. It keeps the court's sentence whole. It also breaks the sentence into its parts, and shows the court's own definition of each term one at a time.</p></section><section class="bg-sec" id="gd-2-s3"><h2>Why court staff, and this site, hold back</h2><p>1. <strong>The line is unclear.</strong> A review of 25 years of this question found that "considerable confusion remains".</p><p class="bg-src"><a href="https://judicature.duke.edu/articles/legal-information-vs-legal-advice-a-25-year-retrospective/" target="_blank" rel="noopener">Legal Information vs. Legal Advice: A 25-Year Retrospective, Judicature</a></p><p>2. <strong>A wrong step is serious.</strong> The court's guide says: "Practicing law without a license has consequences and can be illegal."</p><p>3. <strong>Court staff must not take sides.</strong> Indiana's courts say their staff "must remain impartial".</p><p class="bg-src"><a href="https://www.in.gov/courts/selfservice/unrepresented/" target="_blank" rel="noopener">Representing Yourself in Court</a></p><p>So they err on the side of caution, and so does this site.</p></section><section class="bg-sec" id="gd-2-s4"><h2>What we do not know</h2><p>We found no Indiana rule or ruling on a computer tool that rewrites court text in plainer words. The court's guide allows "information on legal terminology" and does not mention rewording. Until the court says where that line is, this site does not cross it.</p></section><section class="bg-sec" id="gd-2-s5"><h2>Where to get advice about your own case</h2><p>A lawyer can do what this site cannot. The <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">Indiana Self-Service Legal Center</a> has information for people representing themselves. Volunteer lawyers answer civil legal questions at no cost, for people who qualify, through <a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">Indiana Free Legal Answers</a>.</p></section><p class="bg-date">Last checked 25 November 2026.</p></article></div>
     </div>
   </section>
 
@@ -1644,7 +1676,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
     <p class="crumb"><button type="button" data-page="home">Home</button><span aria-hidden="true">›</span><span id="rs-crumb"></span></p>
     <div class="bg-grid">
       <nav class="bg-nav" id="rs-nav" aria-label="Sections of the resources page"><ul><li><button type="button" data-doc="rs" data-n="0">Resources</button><ul class="bg-subs" hidden><li><button type="button" data-bgsec="rs-0-s0">If you are in danger now</button></li><li><button type="button" data-bgsec="rs-0-s1">Talk to someone</button></li><li><button type="button" data-bgsec="rs-0-s2">Find help near you</button></li><li><button type="button" data-bgsec="rs-0-s3">Help with filing and legal questions</button></li><li><button type="button" data-bgsec="rs-0-s4">The court's forms and instructions</button></li><li><button type="button" data-bgsec="rs-0-s5">Using this site more safely</button></li></ul></li></ul></nav>
-      <div class="bg-body"><article class="bg-page" id="rs-0" hidden><p class="eyebrow">Resources · 1 of 1</p><h1>Resources</h1><div class="bg-intro"><p>People to talk to, places to find help, and the court's own documents. Every link goes to the organization's own page and opens in a new tab.</p></div><section class="bg-sec" id="rs-0-s0"><h2>If you are in danger now</h2><p><strong>Call 911.</strong></p></section><section class="bg-sec" id="rs-0-s1"><h2>Talk to someone</h2><p>The National Domestic Violence Hotline is free, confidential and open 24/7.</p><ul><li><strong>Call 1-800-799-7233.</strong> National Domestic Violence Hotline, 24/7.</li><li><strong>Text START to 88788.</strong> National Domestic Violence Hotline.</li><li><strong>Chat online.</strong> Live chat with an advocate at <a href="https://www.thehotline.org/" target="_blank" rel="noopener">thehotline.org</a>.</li><li><strong>Call 1-800-332-7385 in Indiana.</strong> The 24-hour statewide hotline the Indiana courts list for the Indiana Coalition Against Domestic Violence.</li><li><strong>Dial 2-1-1, or 1-866-211-9966.</strong> Indiana 211, for help finding local services.</li></ul></section><section class="bg-sec" id="rs-0-s2"><h2>Find help near you</h2><ul><li><strong>A victim advocate in your area.</strong> The Indiana courts list organizations whose advocates can file petitions for protection orders online. <a href="https://www.in.gov/courts/selfservice/protection-orders/" target="_blank" rel="noopener">Protection orders, Indiana Self-Service Legal Center</a></li><li><strong>A local domestic violence program.</strong> Programs throughout Indiana, listed by region. <a href="https://icadvinc.org/find-help/dv-programs" target="_blank" rel="noopener">Indiana Coalition Against Domestic Violence</a></li></ul></section><section class="bg-sec" id="rs-0-s3"><h2>Help with filing and legal questions</h2><ul><li><strong>Your county clerk's office.</strong> The clerk can explain where and how to file. Court staff cannot give legal advice.</li><li><strong>Indiana Self-Service Legal Center.</strong> Information and forms for people representing themselves in court. <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">in.gov/courts/selfservice</a></li><li><strong>Indiana Free Legal Answers.</strong> Volunteer lawyers answer civil legal questions at no cost, for people who qualify. <a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">indiana.freelegalanswers.org</a></li></ul></section><section class="bg-sec" id="rs-0-s4"><h2>The court's forms and instructions</h2><p>These are the documents this site's questions and answers come from.</p><ul><li><strong>PO-0100, Petition for an Order for Protection.</strong> <a href="https://www.in.gov/dA/4871ef7848/center-bb-po-form-po-0100.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0102, Instructions for Petition.</strong> The court's explanation of the petition. <a href="https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the instructions</a></li><li><strong>PO-0104, Confidential Form.</strong> <a href="https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PNW-0102, Notice of Exclusion.</strong> <a href="https://www.in.gov/dA/82127dcf4c/center-bb-po-form-pnw-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>Glossary of Legal Terms.</strong> The Indiana Judicial Branch's own definitions. <a href="https://www.in.gov/courts/about/glossary/" target="_blank" rel="noopener">Open the glossary</a></li><li><strong>Legal Information vs. Legal Advice.</strong> The court's guide on what a helper who is not a lawyer may say. <a href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Open the guide</a></li></ul></section><section class="bg-sec" id="rs-0-s5"><h2>Using this site more safely</h2><ul><li><strong>Quick exit</strong>, at the foot of every page, puts a weather page in this page's place. It does not clear your browsing history.</li><li><strong>Internet safety.</strong> The National Domestic Violence Hotline's advice on using the internet more safely. <a href="https://www.thehotline.org/plan-for-safety/internet-safety/" target="_blank" rel="noopener">Internet safety</a></li><li><strong>Your answers stay in this browser tab.</strong> They are gone when you close it.</li></ul></section><p class="bg-date">Links last checked 20 November 2026.</p></article></div>
+      <div class="bg-body"><article class="bg-page" id="rs-0" hidden><p class="eyebrow">Resources · 1 of 1</p><h1>Resources</h1><div class="bg-intro"><p>People to talk to, places to find help, and the court's own documents. Every link goes to the organization's own page and opens in a new tab.</p></div><section class="bg-sec" id="rs-0-s0"><h2>If you are in danger now</h2><p><strong>Call 911.</strong></p></section><section class="bg-sec" id="rs-0-s1"><h2>Talk to someone</h2><p>The National Domestic Violence Hotline is free, confidential and open 24/7.</p><ul><li><strong>Call 1-800-799-7233.</strong> National Domestic Violence Hotline, 24/7.</li><li><strong>Text START to 88788.</strong> National Domestic Violence Hotline.</li><li><strong>Chat online.</strong> Live chat with an advocate at <a href="https://www.thehotline.org/" target="_blank" rel="noopener">thehotline.org</a>.</li><li><strong>Call 1-800-332-7385 in Indiana.</strong> The 24-hour statewide hotline the Indiana courts list for the Indiana Coalition Against Domestic Violence.</li><li><strong>Dial 2-1-1, or 1-866-211-9966.</strong> Indiana 211, for help finding local services.</li></ul></section><section class="bg-sec" id="rs-0-s2"><h2>Find help near you</h2><ul><li><strong>A victim advocate in your area.</strong> The Indiana courts list organizations whose advocates can file petitions for protection orders online. <a href="https://www.in.gov/courts/selfservice/protection-orders/" target="_blank" rel="noopener">Protection orders, Indiana Self-Service Legal Center</a></li><li><strong>A local domestic violence program.</strong> Programs throughout Indiana, listed by region. <a href="https://icadvinc.org/find-help/dv-programs" target="_blank" rel="noopener">Indiana Coalition Against Domestic Violence</a></li></ul></section><section class="bg-sec" id="rs-0-s3"><h2>Help with filing and legal questions</h2><ul><li><strong>Your county clerk's office.</strong> The clerk can explain the process, help you read and complete the forms, and check whether anything is missing. Court staff cannot tell you what to write or whether to file.</li><li><strong>Indiana Self-Service Legal Center.</strong> Information and forms for people representing themselves in court. <a href="https://www.in.gov/courts/selfservice/" target="_blank" rel="noopener">in.gov/courts/selfservice</a></li><li><strong>Indiana Free Legal Answers.</strong> Volunteer lawyers answer civil legal questions at no cost, for people who qualify. <a href="https://indiana.freelegalanswers.org/" target="_blank" rel="noopener">indiana.freelegalanswers.org</a></li></ul></section><section class="bg-sec" id="rs-0-s4"><h2>The court's forms and instructions</h2><p>These are the documents this site's questions and answers come from.</p><ul><li><strong>PO-0100, Petition for an Order for Protection.</strong> <a href="https://www.in.gov/dA/4871ef7848/center-bb-po-form-po-0100.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PO-0102, Instructions for Petition.</strong> The court's explanation of the petition. <a href="https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the instructions</a></li><li><strong>PO-0104, Confidential Form.</strong> <a href="https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>PNW-0102, Notice of Exclusion.</strong> <a href="https://www.in.gov/dA/82127dcf4c/center-bb-po-form-pnw-0102.pdf?language_id=1" target="_blank" rel="noopener">Open the form</a></li><li><strong>Glossary of Legal Terms.</strong> The Indiana Judicial Branch's own definitions. <a href="https://www.in.gov/courts/about/glossary/" target="_blank" rel="noopener">Open the glossary</a></li><li><strong>Legal Information vs. Legal Advice.</strong> The court's guide on what a non-lawyer may say. <a href="https://www.in.gov/courts/publications/legal-info-guide/" target="_blank" rel="noopener">Open the guide</a></li></ul></section><section class="bg-sec" id="rs-0-s5"><h2>Using this site more safely</h2><ul><li><strong>Quick exit</strong>, at the foot of every page, puts a weather page in this page's place. It does not clear your browsing history.</li><li><strong>Internet safety.</strong> The National Domestic Violence Hotline's advice on using the internet more safely. <a href="https://www.thehotline.org/plan-for-safety/internet-safety/" target="_blank" rel="noopener">Internet safety</a></li><li><strong>Your answers stay in this browser tab.</strong> They are gone when you close it.</li></ul></section><p class="bg-date">Links last checked 20 November 2026.</p></article></div>
     </div>
   </section>
 
@@ -1978,7 +2010,7 @@ window.PETITION3 = (function () {
   const refuse = (qText) => ({ q: qText, refuse: true });
   const says = 'The instructions say:';
   const PANELS = [
-    [ask('Do I need their correct name?', 'Yes. The instructions say:', ['notice']), ask('Does it cost anything?', says, ['noFees']), ask('Do I need a lawyer?', 'No, though the instructions suggest thinking about one:', ['lawyer', 'lawyer2']), ask('Can the clerk give me legal advice?', 'No. The instructions say:', ['clerk']), ask('Can the clerk help me fill it in?', 'The instructions do not say whether the clerk helps with the form. What they do say is:', ['clerk']), ask('What if I am filing for a child?', 'That uses a different booklet and petition. The instructions say:', ['forChild'])],
+    [ask('Do I need their correct name?', 'Yes. The instructions say:', ['notice']), ask('Does it cost anything?', says, ['noFees']), ask('Do I need a lawyer?', 'No, though the instructions suggest thinking about one:', ['lawyer', 'lawyer2']), ask('Can the clerk give me legal advice?', 'No, and it is not a brush-off. Court staff must stay neutral between both sides, and the line between information and advice is not clearly drawn, so they say less. The instructions say:', ['clerk']), ask('Can the clerk help me fill it in?', 'The instructions do not say whether the clerk helps with the form. What they do say is:', ['clerk']), ask('What if I am filing for a child?', 'That uses a different booklet and petition. The instructions say:', ['forChild'])],
     [ask('Do I have to have lived here a while?', 'No. The instructions say', ['residency']), ask('Does it cost anything?', says, ['noFees'])],
     [ask('What counts as domestic or family violence?', 'The instructions define it as any of these acts by a family or household member:', ['dvDef', 'dvActs', 'dvFear', 'dvSexual', 'dvAnimal']), ask('What counts as stalking?', 'Indiana Code 35-45-10-1, as quoted in the instructions:', ['stalking', 'course']), ask('What counts as harassment?', 'Indiana Code 34-6-2-51.5, as quoted in the instructions:', ['harassment', 'impermissible', 'socialMedia']), ask('Does a criminal charge have to be filed?', 'Not for stalking or a sex offense. The instructions say:', ['noCharges']), refuse('Which one should I pick?')],
     [ask('Who can see the petition?', says, ['public', 'sentToResp']), ask('Who sees the confidential form?', says, ['confidential']), ask('Will I be charged for texts?', 'The confidential form says:', ['textFees'])],
@@ -2012,7 +2044,9 @@ window.PETITION3 = (function () {
         { l: 'Names and dates of birth of anyone else you want protected', tag: 'Good to have', why: ask('Why list the other people?', says, ['onlyYou']) },
         { l: 'Numbers of other court cases involving them, you, or a child you share', tag: 'Good to have', why: ask('Why does the court ask about other cases?', says, ['cases']) }] } },
 
-    { id: 'county', section: 1, title: 'Which Indiana county are you filing in?', help: 'The petition is filed with a court in one county.', icon: 'address', field: { type: 'text', placeholder: 'County name' } },
+    { id: 'county', section: 1, title: 'Which Indiana county are you filing in?', help: 'The petition is filed with a court in one county.', icon: 'address', field: { type: 'text', as: 'county' } },
+    { id: 'court', section: 1, optional: true, title: 'Which court in that county?', help: 'You do not have to choose one. The petition is filed either way. A county has a circuit court and may have superior courts. Where a county has several, they are numbered, and each numbered court has its own judge. Your county clerk’s office can tell you how protection order cases are assigned.', helpQuote: 'county', helpLabel: 'What does the form say?', icon: 'address',
+      explainTitle: 'Where these court names come from', field: { type: 'text', as: 'court' } },
     { id: 'filedBecause', section: 1, title: 'Why are you filing in this county?', help: 'Choose all that apply. One is enough.', icon: 'raddr',
       field: { type: 'multi', options: [{ v: 'resp', l: 'They live in this county' }, { v: 'incident', l: 'What happened took place in this county' }, { v: 'me', l: 'I live in this county' }] } },
 
@@ -2025,14 +2059,15 @@ window.PETITION3 = (function () {
         { v: 'dv', l: 'Domestic or family violence', note: 'The respondent has to be a family or household member. The Relationship questions check this.' },
         { v: 'stalking', l: 'Stalking' }, { v: 'sex', l: 'A sex offense' }, { v: 'harassment', l: 'Repeated acts of harassment', cost: 'harassAlone' }] } },
 
-    { id: 'pname', section: 3, title: 'What is your full legal name?', help: 'This goes on the petition as the petitioner.', helpQuote: 'names', helpLabel: 'What does the form say?', icon: 'pname', field: { type: 'text' } },
+    { id: 'pname', section: 3, title: 'What is your full legal name?', help: 'This goes on the petition as the petitioner.', helpQuote: 'names', helpLabel: 'What does the form say?', icon: 'pname',
+      field: { type: 'group', items: [{ id: 'pname', label: 'Full legal name', wide: true }, { id: 'psuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'ptitle', label: 'Title, if any', as: 'title' }] } },
     { id: 'pident', section: 3, title: 'Your date of birth, sex, and race', help: 'These go on the confidential form only.', helpQuote: 'confidential', icon: 'rdob',
-      field: { type: 'group', items: [{ id: 'pdob', label: 'Date of birth', placeholder: 'MM/DD/YYYY' }, { id: 'psex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'prace', label: 'Race' }] } },
-    { id: 'phome', section: 3, title: 'What is your home address?', help: 'This goes on the confidential form, not the petition. The address printed on the petition comes later.', helpQuote: 'confAddr', icon: 'raddr', field: { type: 'textarea' } },
-    { id: 'pubEmail', section: 3, title: 'Which email should be printed on the petition?', help: 'Printed on the petition, which is public and is sent to the respondent.', helpQuote: 'sentToResp', icon: 'pubEmail', optional: true, field: { type: 'text' } },
-    { id: 'privEmail', section: 3, title: 'Where can the court reach you privately?', help: 'Use an email the respondent cannot access. It goes on the confidential form.', helpQuote: 'confidential', icon: 'privEmail', field: { type: 'text' } },
+      field: { type: 'group', items: [{ id: 'pdob', label: 'Date of birth', as: 'dob' }, { id: 'psex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'prace', label: 'Race', as: 'race' }] } },
+    { id: 'phome', section: 3, title: 'What is your home address?', help: 'This goes on the confidential form, not the petition. The address printed on the petition comes later.', helpQuote: 'confAddr', icon: 'raddr', field: { type: 'textarea', as: 'address' } },
+    { id: 'pubEmail', section: 3, title: 'Which email should be printed on the petition?', help: 'Printed on the petition, which is public and is sent to the respondent.', helpQuote: 'sentToResp', icon: 'pubEmail', optional: true, field: { type: 'text', as: 'email' } },
+    { id: 'privEmail', section: 3, title: 'Where can the court reach you privately?', help: 'Use an email the respondent cannot access. It goes on the confidential form.', helpQuote: 'confidential', icon: 'privEmail', field: { type: 'text', as: 'email', notSameAs: 'pubEmail', same: 'This is the same email you chose to print on the petition, which is sent to the respondent.' } },
     { id: 'pphones', section: 3, title: 'Which phone numbers can the court use, and when?', help: 'Confidential form only. Leave out any number they can see.', icon: 'rssn',
-      field: { type: 'group', items: [{ id: 'pcell', label: 'Cell' }, { id: 'phomePh', label: 'Home' }, { id: 'pwork', label: 'Work' }, { id: 'preach', label: 'Best times to reach you', wide: true }] } },
+      field: { type: 'group', items: [{ id: 'pcell', label: 'Cell', as: 'phone' }, { id: 'phomePh', label: 'Home', as: 'phone' }, { id: 'pwork', label: 'Work', as: 'phone' }, { id: 'preach', label: 'Best times to reach you', as: 'times', wide: true }] } },
     { id: 'notify', section: 3, title: 'Do you want to be told when the order is issued, served, and about to expire?', help: 'The court sends these by email or text.', helpQuote: 'notifyQ', helpLabel: 'What does the form say?',
       field: { type: 'choice', options: [{ v: 'yes', l: 'Yes', cost: 'textFees' }, { v: 'no', l: 'No' }] } },
     { id: 'notifyMethod', section: 3, show: a => a.notify === 'yes', title: 'How should the court notify you?', help: 'The court uses the private email or cell number you gave.', helpQuote: 'notifyMatch', helpLabel: 'What does the form say?',
@@ -2041,20 +2076,21 @@ window.PETITION3 = (function () {
     { id: 'others', section: 4, title: 'Do you want anyone else in your home protected?', help: 'Only the people you name can be covered by the order.',
       field: { type: 'choice', options: [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No, only me', cost: 'onlyYou' }] } },
     { id: 'hhPeople', section: 4, show: a => a.others === 'yes', title: 'Who else do you want protected?', help: 'Their names go on the petition. Date of birth, sex, and race go on the confidential form.', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'dob', label: 'Date of birth' }, { id: 'age', label: 'Age' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race' }] } },
+      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', max: 9, items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'dob', label: 'Date of birth', as: 'dob' }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
     { id: 'nonProt', section: 4, title: 'Does anyone else live with you who will not be protected?', help: 'The confidential form asks for everyone in your home.', helpQuote: 'nonProtected', field: { type: 'choice', options: yn } },
     { id: 'npPeople', section: 4, show: a => a.nonProt === 'yes', title: 'Who else lives with you?', help: 'Confidential form only.', icon: 'hhNames',
-      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'age', label: 'Age' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race' }] } },
+      field: { type: 'records', itemLabel: 'Person', addLabel: 'Add a person', items: [{ id: 'name', label: 'Full name', wide: true }, { id: 'age', label: 'Age', as: 'years' }, { id: 'sex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'race', label: 'Race', as: 'race' }] } },
 
-    { id: 'rname', section: 5, title: 'What is the respondent\'s full name?', help: 'Required to file.', helpQuote: 'notice', icon: 'rname', field: { type: 'text' } },
-    { id: 'rdob', section: 5, title: 'What is their date of birth?', help: 'Needed, with or instead of their Social Security number, for the national registry.', helpQuote: 'registry', icon: 'rdob', optional: true, field: { type: 'text', placeholder: 'MM/DD/YYYY' } },
-    { id: 'rage', section: 5, show: a => !(a.rdob || '').trim(), title: 'About how old are they?', help: 'The petition asks for their age. If you gave their date of birth, it is worked out for you.', icon: 'rdob', optional: true, field: { type: 'text', placeholder: 'Years' } },
-    { id: 'rssn', section: 5, title: 'What is their Social Security number?', help: 'Can be given instead of their date of birth. Confidential form only.', icon: 'rssn', optional: true, field: { type: 'text' } },
-    { id: 'raddr', section: 5, title: 'What is their current address?', help: 'Used to serve them with the order.', helpQuote: 'service', icon: 'raddr', optional: true, field: { type: 'textarea' } },
+    { id: 'rname', section: 5, title: 'What is the respondent\'s full name?', help: 'Required to file.', helpQuote: 'notice', icon: 'rname',
+      field: { type: 'group', items: [{ id: 'rname', label: 'Full name', wide: true }, { id: 'rsuffix', label: 'Suffix, if any', as: 'suffix' }, { id: 'rtitle', label: 'Title, if any', as: 'title' }] } },
+    { id: 'rdob', section: 5, title: 'What is their date of birth?', help: 'Needed, with or instead of their Social Security number, for the national registry.', helpQuote: 'registry', icon: 'rdob', optional: true, field: { type: 'text', as: 'dob' } },
+    { id: 'rage', section: 5, show: a => !(a.rdob || '').trim(), title: 'About how old are they?', help: 'The petition asks for their age. If you gave their date of birth, it is worked out for you.', icon: 'rdob', optional: true, field: { type: 'text', as: 'years', placeholder: 'Years' } },
+    { id: 'rssn', section: 5, title: 'What is their Social Security number?', help: 'Can be given instead of their date of birth. Confidential form only.', icon: 'rssn', optional: true, field: { type: 'text', as: 'ssn' } },
+    { id: 'raddr', section: 5, title: 'What is their current address?', help: 'Used to serve them with the order.', helpQuote: 'service', icon: 'raddr', optional: true, field: { type: 'textarea', as: 'address' } },
     { id: 'rdesc', section: 5, title: 'What do they look like?', help: 'Law enforcement officers can look this up. It goes on the confidential form.', helpQuote: 'lawComputer', icon: 'rname', optional: true,
-      field: { type: 'group', items: [{ id: 'rsex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'rrace', label: 'Race' }, { id: 'rhair', label: 'Hair color' }, { id: 'reyes', label: 'Eye color' }, { id: 'rheight', label: 'Height' }, { id: 'rweight', label: 'Weight' }, { id: 'rscars', label: 'Scars or tattoos, and where', wide: true }] } },
+      field: { type: 'group', items: [{ id: 'rsex', label: 'Sex', kind: 'choice', options: sexOpts }, { id: 'rrace', label: 'Race', as: 'race' }, { id: 'rhair', label: 'Hair color', as: 'hair' }, { id: 'reyes', label: 'Eye color', as: 'eyes' }, { id: 'rheight', label: 'Height' }, { id: 'rweight', label: 'Weight' }, { id: 'rmark', label: 'Kind of mark, if any', as: 'mark' }, { id: 'rscars', label: 'Scars or tattoos, and where', wide: true }] } },
     { id: 'rcontact', section: 5, title: 'How can they be reached?', help: 'Confidential form only. Leave blank anything you don\'t know.', icon: 'pubEmail', optional: true,
-      field: { type: 'group', items: [{ id: 'rcell', label: 'Cell' }, { id: 'rhomePh', label: 'Home' }, { id: 'rworkPh', label: 'Work' }, { id: 'remail', label: 'Email' }] } },
+      field: { type: 'group', items: [{ id: 'rcell', label: 'Cell', as: 'phone' }, { id: 'rhomePh', label: 'Home', as: 'phone' }, { id: 'rworkPh', label: 'Work', as: 'phone' }, { id: 'remail', label: 'Email', as: 'email' }] } },
     { id: 'rplaces', section: 5, title: 'Where do they work, or where are they usually found?', help: 'Helps an officer find them to serve the order.', icon: 'raddr', optional: true, field: { type: 'textarea' } },
 
     { id: 'rel', section: 6, title: 'Which of these are true of you and the respondent?', help: 'Choose all that apply. The relationship category is worked out from your answers.', icon: 'relationship',
@@ -2063,12 +2099,12 @@ window.PETITION3 = (function () {
         { v: 'child', l: 'We have a child together' }, { v: 'adopted', l: 'I have adopted their child' }, { v: 'blood', l: 'We are related by blood or adoption' }, { v: 'marriage', l: 'We are or were related by marriage' },
         { v: 'guardian', l: 'One of us was the other\'s guardian, ward, custodian, or foster parent' }, { v: 'conviction', l: 'They were convicted of a sex or violent offense against me' }, { v: 'none', l: 'None of these' }] } },
     { id: 'conv', section: 6, show: a => has(a, 'rel', 'conviction'), title: 'Details of the conviction', help: 'If they must register for life, the petition asks for an order with no end date.', helpQuote: 'indefinite', icon: 'caseList',
-      field: { type: 'group', items: [{ id: 'convCause', label: 'Cause number' }, { id: 'convCourt', label: 'Court' }, { id: 'convState', label: 'State' }, { id: 'convDate', label: 'Date of conviction' }] } },
+      field: { type: 'group', items: [{ id: 'convCause', label: 'Cause number' }, { id: 'convCourt', label: 'Court' }, { id: 'convState', label: 'State', as: 'state' }, { id: 'convDate', label: 'Date of conviction', as: 'date' }] } },
 
     { id: 'hasCases', section: 7, title: 'Are there other court cases involving the respondent, you, or a child you share?', help: 'Include your own cases. Divorce, protection orders, paternity, guardianship, criminal, juvenile, civil, and military protection orders all count.',
       field: { type: 'choice', options: [{ v: 'yes', l: 'Yes' }, { v: 'no', l: 'No' }, { v: 'unsure', l: 'I\'m not sure' }] } },
     { id: 'caseRecords', section: 7, show: a => a.hasCases === 'yes', title: 'Which cases?', help: 'More than five continue on an attachment, which is added for you.', icon: 'caseList',
-      field: { type: 'records', itemLabel: 'Case', addLabel: 'Add a case', items: [{ id: 'name', label: 'Case name', wide: true }, { id: 'no', label: 'Case number' }, { id: 'where', label: 'County and state' }] } },
+      field: { type: 'records', itemLabel: 'Case', addLabel: 'Add a case', items: [{ id: 'name', label: 'Case name', wide: true }, { id: 'no', label: 'Case number' }, { id: 'type', label: 'Case type', as: 'casetype' }, { id: 'where', label: 'County and state' }] } },
     { id: 'school', section: 7, title: 'Do you and the respondent attend the same school?', field: { type: 'choice', options: yn } },
     { id: 'schoolInfo', section: 7, show: a => a.school === 'yes', title: 'Which school?', help: 'So the school can be notified.', helpQuote: 'cases', icon: 'caseList',
       field: { type: 'group', items: [{ id: 'schoolName', label: 'School' }, { id: 'schoolCorp', label: 'School corporation' }] } },
@@ -2096,18 +2132,18 @@ window.PETITION3 = (function () {
           { v: 'attorney', l: 'Pay my attorney fees' }, { v: 'rent', l: 'Pay rent for my home' }, { v: 'mortgage', l: 'Make mortgage payments for my home' }, { v: 'childSupport', l: 'Pay child support' }, { v: 'maintenance', l: 'Pay support or maintenance for me' },
           { v: 'reimburse', l: 'Repay my medical, counseling, shelter, property, or case costs' }, { v: 'firearmsBan', l: 'No firearms, ammunition, or deadly weapons' }, { v: 'firearmsSurrender', l: 'Surrender their firearms, ammunition, or deadly weapons' }, { v: 'phone', l: 'Transfer a phone number to me' }] }] } },
     { id: 'stayPlace', section: 10, show: a => anyRelief(a, 'stayaway'), title: 'Which place should they stay away from?', icon: 'raddr',
-      field: { type: 'group', items: [{ id: 'stayKind', label: 'Kind of place', kind: 'choice', options: [{ v: 'residence', l: 'Home' }, { v: 'school', l: 'School' }, { v: 'work', l: 'Work' }, { v: 'other', l: 'Other' }] }, { id: 'stayAddr', label: 'Address', wide: true }] } },
+      field: { type: 'group', items: [{ id: 'stayKind', label: 'Kind of place', kind: 'choice', options: [{ v: 'residence', l: 'Home' }, { v: 'school', l: 'School' }, { v: 'work', l: 'Work' }, { v: 'other', l: 'Other' }] }, { id: 'stayAddr', label: 'Address', as: 'address', wide: true }] } },
     { id: 'stayHH', section: 10, show: a => anyRelief(a, 'stayawayHH'), title: 'Which places do your household members go?', help: 'A home, school, or workplace.', icon: 'hhNames', field: { type: 'textarea' } },
     { id: 'owners', section: 10, show: a => (a.relief || []).length > 0, title: 'Who owns your home or signs its lease?', help: 'The petition asks this whenever relief is requested.', icon: 'raddr', field: { type: 'textarea' } },
-    { id: 'evictAddr', section: 10, show: a => anyRelief(a, 'evict'), title: 'What is the address of the home they should leave?', icon: 'raddr', field: { type: 'textarea' } },
+    { id: 'evictAddr', section: 10, show: a => anyRelief(a, 'evict'), title: 'What is the address of the home they should leave?', icon: 'raddr', field: { type: 'textarea', as: 'address' } },
     { id: 'possess', section: 10, show: a => anyRelief(a, 'possess'), title: 'What should you be given the use of?', help: 'Fill in only what applies.', icon: 'relief',
-      field: { type: 'group', items: [{ id: 'possHome', label: 'Home address', wide: true }, { id: 'possCar', label: 'Vehicle, described', wide: true }, { id: 'possItems', label: 'Personal items, described', wide: true }] } },
+      field: { type: 'group', items: [{ id: 'possHome', label: 'Home address', as: 'address', wide: true }, { id: 'possCar', label: 'Vehicle, described', wide: true }, { id: 'possItems', label: 'Personal items, described', wide: true }] } },
     { id: 'animals', section: 10, show: a => anyRelief(a, 'animalProtect', 'animalCustody'), title: 'Which animals?', help: 'For example: Max, 9 year old dog, large black lab, pink collar.', icon: 'hhNames',
       field: { type: 'records', itemLabel: 'Animal', addLabel: 'Add an animal', items: [{ id: 'name', label: 'Name' }, { id: 'type', label: 'Age and type' }, { id: 'breed', label: 'Size and breed' }, { id: 'color', label: 'Color and description' }, { id: 'order', label: 'Which order', kind: 'choice', wide: true, options: [{ v: 'protect', l: 'Protect from harm' }, { v: 'custody', l: 'Give me custody' }, { v: 'both', l: 'Both' }] }] } },
     { id: 'otherReliefText', section: 10, show: a => anyRelief(a, 'otherRelief'), title: 'What other relief are you asking for?', help: 'In your own words. The guide cannot write this for you.', icon: 'relief', field: { type: 'textarea' } },
     { id: 'parenting', section: 10, show: a => anyRelief(a, 'parentArr', 'parentSup'), title: 'What parenting time arrangements are you asking for?', help: 'Decided only after a hearing.', icon: 'relationship', field: { type: 'textarea' } },
     { id: 'expenses', section: 10, show: a => anyRelief(a, 'reimburse'), title: 'How much are you asking to be repaid?', help: 'Bring documentation of each expense to the hearing.', helpQuote: 'expenses', helpLabel: 'What does the form say?', icon: 'caseList',
-      field: { type: 'group', items: [{ id: 'exMedical', label: 'Medical, $' }, { id: 'exCounsel', label: 'Counseling, $' }, { id: 'exShelter', label: 'Shelter, $' }, { id: 'exRepair', label: 'Repair or replacement of property, $' }, { id: 'exOther', label: 'Other costs of bringing this case, $' }] } },
+      field: { type: 'group', items: [{ id: 'exMedical', label: 'Medical, $', as: 'money' }, { id: 'exCounsel', label: 'Counseling, $', as: 'money' }, { id: 'exShelter', label: 'Shelter, $', as: 'money' }, { id: 'exRepair', label: 'Repair or replacement of property, $', as: 'money' }, { id: 'exOther', label: 'Other costs of bringing this case, $', as: 'money' }] } },
     { id: 'firearms', section: 10, show: a => anyRelief(a, 'firearmsSurrender'), title: 'Which firearms, ammunition, or weapons should they surrender?', help: 'One per line. More than six continue on an attachment.', helpQuote: 'firearmsList', helpLabel: 'What does the form say?', icon: 'acts',
       field: { type: 'records', itemLabel: 'Item', addLabel: 'Add an item', items: [{ id: 'item', label: 'Description', wide: true }] } },
     { id: 'phones', section: 10, show: a => anyRelief(a, 'phone'), title: 'Which phone numbers should be transferred to you?', help: 'You become responsible for paying for them.', helpQuote: 'keepNumber', icon: 'rssn',
@@ -2116,7 +2152,7 @@ window.PETITION3 = (function () {
     { id: 'agencies', section: 11, title: 'Which cities or counties should get a copy of the order?', help: 'Where you live, work, or go to school. The portal puts only the first five on the confidential form, so list the most important first.', icon: 'pubEmail',
       field: { type: 'records', itemLabel: 'Place', addLabel: 'Add a place', items: [{ id: 'place', label: 'City or county', wide: true }] } },
 
-    { id: 'pubAddr', section: 12, title: 'What mailing address should the court print on the petition?', help: 'Read this first: the address you enter here is public.', explain: ['notSecret', 'confAddr', 'acp'], acp: true, icon: 'address', field: { type: 'textarea' } },
+    { id: 'pubAddr', section: 12, title: 'What mailing address should the court print on the petition?', help: 'Read this first: the address you enter here is public.', explain: ['notSecret', 'confAddr', 'acp'], acp: true, icon: 'address', field: { type: 'textarea', as: 'address' } },
 
     { id: 'basis', section: 13, title: 'How do you know what this petition says?', help: 'You swear to this under penalty of perjury when you sign.', icon: 'pname',
       field: { type: 'choice', options: [{ v: 'personal', l: 'I saw or experienced it myself' }, { v: 'belief', l: 'I was told, and I believe it is true', cost: 'beliefAff' }] } },
@@ -2125,7 +2161,7 @@ window.PETITION3 = (function () {
     { id: 'understand', section: 13, title: 'Before you sign, the petition asks you to confirm this.', icon: 'review', explainTitle: 'From the petition', explain: ['failAppear'],
       field: { type: 'multi', options: [{ v: 'ok', l: 'I have read this' }] } },
     { id: 'signature', section: 13, title: 'Sign and date the petition', help: 'Type your full name. This is your signature.', helpQuote: 'sign', helpLabel: 'What does the form say?', icon: 'pname',
-      field: { type: 'group', items: [{ id: 'signName', label: 'Signature (type your full name)', wide: true }, { id: 'signDate', label: 'Date', placeholder: 'MM/DD/YYYY' }] } },
+      field: { type: 'group', items: [{ id: 'signName', label: 'Signature (type your full name)', wide: true }, { id: 'signDate', label: 'Date', as: 'date' }] } },
 
     { id: 'review', section: 14, title: 'Requirements not yet met', help: 'Each item names the requirement and the text that imposes it. You can still submit; the judge reviews the petition as filed.', icon: 'review', field: { type: 'review' } },
     { id: 'documents', section: 15, title: 'Read your documents before you submit', help: 'These are generated from your answers. Each one says who will see it.', icon: 'review', field: { type: 'documents' } },
@@ -2312,6 +2348,8 @@ window.ICONS = {"ic-step-incidents": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0i
 })(typeof window !== "undefined" ? window : globalThis);
 
 window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view. They come from no court and no real filing. The page labels them as made up. Totals the page shows (petitions sent, first-time rate, middle days to fix) are worked out from these lists, not stored.", "period": "12 made-up weeks", "weeks": ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5", "Week 6", "Week 7", "Week 8", "Week 9", "Week 10", "Week 11", "Week 12"], "sent": [8, 9, 7, 10, 11, 9, 12, 10, 11, 13, 13, 15], "passedFirst": [3, 4, 3, 5, 5, 5, 7, 6, 6, 8, 9, 10], "returned": [5, 5, 4, 5, 6, 4, 5, 4, 5, 3, 2, 2], "started": 187, "stopped": [["Getting started", 4], ["About you", 3], ["The other person", 17], ["What happened", 21], ["Contact and signing", 5], ["Review and file", 9]], "partMinutes": [["Getting started", 2], ["About you", 4], ["The other person", 9], ["What happened", 14], ["Contact and signing", 3], ["Review and file", 5]], "missing": [["The other person's date of birth", 23], ["An address where the other person can be served", 19], ["The date of an incident", 14], ["The place of an incident", 11], ["A second incident, where stalking is alleged", 9], ["The petitioner's signature", 6]], "unknown": [["What is their date of birth?", 37], ["What is their current address?", 29], ["Other court cases involving them", 22], ["Where do they work?", 18]], "fixDays": [["Same day", 4], ["1 day", 7], ["2 days", 7], ["3 days", 11], ["4 days", 6], ["5 days", 4], ["6 or more", 2]], "channel": [["Email", 74], ["Text message", 49], ["No updates chosen", 5]]};
+window.PORTAL_LISTS = {"Suffix": ["JR", "SR", "II", "III", "IV", "V", "VI", "VII"], "NameTitles": ["Doctor", "Misses", "Mister", "Miss"], "Extensions": ["Scar", "Tattoo", "Needle Marks"], "CaseTypes": ["AD - Adoption", "AD - Adoption Appeal", "AH - Adoption History", "BL - Board of Law Examiners", "CB - Court Business", "CB - Department of Labor", "CB - Foreign Judgment", "CB - Special Judge (QCSR Use Only)", "CB - Tax Warrants", "CB - Workforce Development", "CC - Civil Collection", "CE - Commercial Court Eligible", "CE - Commercial Eligible", "CF - Criminal Felony", "CM - Criminal Misdemeanor", "CO - Contempt", "CP - Civil Plenary", "CQ - Certified Questions", "CR - Direct Appeals (Non Capital, Non-LWOP)", "CT - Civil Tort", "CV - Civil", "DC - Domestic Relations with Children", "DF - CL D Felony or lesser charge", "DI - Attorney Discipline", "DN - Domestic Relations without Children", "DP - Direct Capital Appeals", "DP - Juvenile Deferred Prosecution", "DR - Domestic Relation", "EM - Estate, Miscellaneous", "ES - Estate, Supervised", "EU - Estate, Unsupervised", "EV - Eviction", "EV - Evictions (Civil Docket)", "EV - Evictions (Small Claims Docket)", "EX - Appeals in Certain Administrative Proceedings", "F1 - Felony 1", "F2 - Felony 2", "F3 - Felony 3", "F4 - Felony 4", "F5 - Felony 5", "F6 - Felony 6", "FA - Class A Felony", "FB - Class B Felony", "FC - Class C Felony", "FD - Class D Felony", "FF - Civil Forefeiture", "GM - Guardianship Miscellaneous", "GU - Guardianship", "GV - Grandparent Visitation", "IA - Juvenile Probation Case", "IF - Infraction", "IF - Infraction (Electronically Filed)", "JC - Juvenile CHINS", "JD - Judicial Discipline", "JD - Juvenile Delinquency", "JM - Juvenile Miscellaneous", "JM - Juvenile Miscellaneous (Expungement)", "JM - Juvenile Miscellaneous (Old)", "JM - Juvenile Miscellaneous Interstate/Intrastate", "JP - Juvenile Paternity", "JQ - Child Protection Order", "JS - Juvenile Status", "JT - Juvenile Termination of Parental Rights", "JV - Juvenile Delinquency Appeals: Trial Court JD Case Type", "LW - Life Without Parole (LWOP) Appeals", "MC - Misc, Intrastate/Interstate/Re-Entry Court", "MC - Misc, Probation/Comm. Corr./Drug Court  Fees", "MC - Miscellaneous Criminal", "MC - Miscellaneous Criminal (Citation)", "MC - Reinstatement Waiver", "MF - Mortgage Foreclosure", "MH - Mental Health", "MI - Judicial Review", "MI - Miscellaneous Civil", "MR - Murder", "MS - Miscellaneous Matters", "OE - Exempted Ordinance Violation", "OR - Original Actions", "OV - Local Ordinance Violation", "PC - Post Conviction Relief Petition", "PC - Post-Conviction (Non-Capital) Appeals", "PD - Post-Conviction Capital Appeals", "PL - Civil Plenary", "PO - Order for Protection", "PT - Probation Transfer In", "RA - Review of Administrative Agency Decision", "RF - Red Flag", "RF - Red Flag (Civil Docket)", "RS - Reciprocal Support", "SC - Small Claims", "SD - Requests to File Successive Capital Post-Conviction Pet", "SJ - Special Judges", "SP - Requests to File Successive Post-Conviction Petitions", "TA - Tax Court Cases and Appeals Therefrom", "TP - Verified Petition for Issuance of a Tax Deed", "TR - Trust", "TS - Application for Judgment in a Tax Sale", "TS - Tax Sale", "TW - Tax Warrant", "Unclaimed Funds (Clerk's Use Only)", "Unknown Civil Case Type", "Unknown Criminal Case Type", "XP - Expungement"]};
+window.COURTS_BY_COUNTY = {"Adams": ["Adams Circuit Court", "Adams Superior Court"], "Allen": ["Allen Circuit Court", "Allen Superior Court 1", "Allen Superior Court 2", "Allen Superior Court 3", "Allen Superior Court 4", "Allen Superior Court 5", "Allen Superior Court 6", "Allen Superior Court 7", "Allen Superior Court 8", "Allen Superior Court 9"], "Bartholomew": ["Bartholomew Circuit Court", "Bartholomew Superior Court 1", "Bartholomew Superior Court 2"], "Benton": ["Benton Circuit Court"], "Blackford": ["Blackford Circuit Court", "Blackford Superior Court"], "Boone": ["Boone Circuit Court", "Boone Superior Court 1", "Boone Superior Court 2"], "Brown": ["Brown Circuit Court"], "Carroll": ["Carroll Circuit Court", "Carroll Superior Court"], "Cass": ["Cass Circuit Court", "Cass Superior Court 1", "Cass Superior Court 2"], "Clark": ["Clark Circuit Court 1", "Clark Circuit Court 2", "Clark Circuit Court 3", "Clark Circuit Court 4", "Clark Circuit Court 5", "Clark Circuit Court 6"], "Clay": ["Clay Circuit Court", "Clay Superior Court"], "Clinton": ["Clinton Circuit Court", "Clinton Superior Court"], "Crawford": ["Crawford Circuit Court"], "Daviess": ["Daviess Circuit Court", "Daviess Superior Court"], "DeKalb": ["DeKalb Circuit Court", "DeKalb Superior Court 1", "DeKalb Superior Court 2"], "Dearborn": ["Dearborn Circuit Court", "Dearborn Superior Court 1", "Dearborn Superior Court 2"], "Decatur": ["Decatur Circuit Court", "Decatur Superior Court"], "Delaware": ["Delaware Circuit Court 1", "Delaware Circuit Court 2", "Delaware Circuit Court 3", "Delaware Circuit Court 4", "Delaware Circuit Court 5"], "Dubois": ["Dubois Circuit Court", "Dubois Superior Court"], "Elkhart": ["Elkhart Circuit Court", "Elkhart Superior Court 1", "Elkhart Superior Court 2", "Elkhart Superior Court 3", "Elkhart Superior Court 4", "Elkhart Superior Court 5", "Elkhart Superior Court 6"], "Fayette": ["Fayette Circuit Court", "Fayette Superior Court"], "Floyd": ["Floyd Circuit Court", "Floyd Superior Court 1", "Floyd Superior Court 2", "Floyd Superior Court 3"], "Fountain": ["Fountain Circuit Court"], "Franklin": ["Franklin Circuit Court 1", "Franklin Circuit Court 2"], "Fulton": ["Fulton Circuit Court", "Fulton Superior Court"], "Gibson": ["Gibson Circuit Court", "Gibson Superior Court"], "Grant": ["Grant Circuit Court", "Grant Superior Court 1", "Grant Superior Court 2", "Grant Superior Court 3"], "Greene": ["Greene Circuit Court", "Greene Superior Court"], "Hamilton": ["Hamilton Circuit Court", "Hamilton Superior Court 1", "Hamilton Superior Court 2", "Hamilton Superior Court 3", "Hamilton Superior Court 4", "Hamilton Superior Court 5", "Hamilton Superior Court 6", "Hamilton Superior Court 7"], "Hancock": ["Hancock Circuit Court", "Hancock Superior Court 1", "Hancock Superior Court 2"], "Harrison": ["Harrison Circuit Court", "Harrison Superior Court"], "Hendricks": ["Hendricks Circuit Court", "Hendricks Superior Court 1", "Hendricks Superior Court 2", "Hendricks Superior Court 3", "Hendricks Superior Court 4", "Hendricks Superior Court 5"], "Henry": ["Henry Circuit Court 1", "Henry Circuit Court 2", "Henry Circuit Court 3"], "Howard": ["Howard Circuit Court", "Howard Superior Court 1", "Howard Superior Court 2", "Howard Superior Court 3", "Howard Superior Court 4"], "Huntington": ["Huntington Circuit Court", "Huntington Superior Court"], "Jackson": ["Jackson Circuit Court", "Jackson Superior Court 1", "Jackson Superior Court 2"], "Jasper": ["Jasper Circuit Court", "Jasper Superior Court"], "Jay": ["Jay Circuit Court", "Jay Superior Court"], "Jefferson": ["Jefferson Circuit Court", "Jefferson Superior Court"], "Jennings": ["Jennings Circuit Court", "Jennings Superior Court"], "Johnson": ["Johnson Circuit Court", "Johnson Superior Court 1", "Johnson Superior Court 2", "Johnson Superior Court 3", "Johnson Superior Court 4"], "Knox": ["Knox Circuit Court", "Knox Superior Court 1", "Knox Superior Court 2"], "Kosciusko": ["Kosciusko Circuit Court", "Kosciusko Superior Court 1", "Kosciusko Superior Court 2", "Kosciusko Superior Court 3", "Kosciusko Superior Court 4"], "LaGrange": ["LaGrange Circuit Court", "LaGrange Superior Court"], "LaPorte": ["LaPorte Circuit Court", "LaPorte Superior Court 1", "LaPorte Superior Court 2", "LaPorte Superior Court 3", "LaPorte Superior Court 4"], "Lake": ["Lake Circuit Court", "Lake Superior Court, Civil Division 1", "Lake Superior Court, Civil Division 2", "Lake Superior Court, Civil Division 3", "Lake Superior Court, Civil Division 4", "Lake Superior Court, Civil Division 5", "Lake Superior Court, Civil Division 6", "Lake Superior Court, Civil Division 7", "Lake Superior Court, Criminal Division 1", "Lake Superior Court, Criminal Division 2", "Lake Superior Court, Criminal Division 3", "Lake Superior Court, Criminal Division 4", "Lake Superior Court, County Division 1", "Lake Superior Court, County Division 2", "Lake Superior Court, County Division 3", "Lake Superior Court, County Division 4", "Lake Superior Court, Juvenile Division"], "Lawrence": ["Lawrence Circuit Court", "Lawrence Superior Court 1", "Lawrence Superior Court 2"], "Madison": ["Madison Circuit Court 1", "Madison Circuit Court 2", "Madison Circuit Court 3", "Madison Circuit Court 4", "Madison Circuit Court 5", "Madison Circuit Court 6"], "Marion": ["Marion Circuit Court", "Marion Superior Court, Civil Division", "Marion Superior Court, Criminal Division"], "Marshall": ["Marshall Circuit Court", "Marshall Superior Court 1", "Marshall Superior Court 2", "Marshall Superior Court 3"], "Martin": ["Martin Circuit Court"], "Miami": ["Miami Circuit Court", "Miami Superior Court 1", "Miami Superior Court 2"], "Monroe": ["Monroe Circuit Court"], "Montgomery": ["Montgomery Circuit Court", "Montgomery Superior Court 1", "Montgomery Superior Court 2"], "Morgan": ["Morgan Circuit Court", "Morgan Superior Court 1", "Morgan Superior Court 2", "Morgan Superior Court 3"], "Newton": ["Newton Circuit Court", "Newton Superior Court"], "Noble": ["Noble Circuit Court", "Noble Superior Court 1", "Noble Superior Court 2"], "Ohio": ["Ohio Circuit Court 1"], "Orange": ["Orange Circuit Court", "Orange Superior Court"], "Owen": ["Owen Circuit Court", "Owen Circuit Court, II"], "Parke": ["Parke Circuit Court"], "Perry": ["Perry Circuit Court"], "Pike": ["Pike Circuit Court"], "Porter": ["Porter Circuit Court", "Porter Superior Court 1", "Porter Superior Court 2", "Porter Superior Court 3", "Porter Superior Court 4", "Porter Superior Court 5", "Porter Superior Court 6"], "Posey": ["Posey Circuit Court", "Posey Superior Court"], "Pulaski": ["Pulaski Circuit Court", "Pulaski Superior Court"], "Putnam": ["Putnam Circuit Court", "Putnam Superior Court"], "Randolph": ["Randolph Circuit Court", "Randolph Superior Court"], "Ripley": ["Ripley Circuit Court", "Ripley Superior Court"], "Rush": ["Rush Circuit Court", "Rush Superior Court"], "Scott": ["Scott Circuit Court", "Scott Superior Court"], "Shelby": ["Shelby Circuit Court", "Shelby Superior Court 1", "Shelby Superior Court 2"], "Spencer": ["Spencer Circuit Court"], "St. Joseph": ["St. Joseph Circuit Court", "St. Joseph Probate Court", "St. Joseph Superior Court, (South Bend)", "St. Joseph Superior Court, (Mishawaka)"], "Starke": ["Starke Circuit Court"], "Steuben": ["Steuben Circuit Court", "Steuben Superior Court"], "Sullivan": ["Sullivan Circuit Court", "Sullivan Superior Court"], "Switzerland": ["Switzerland Circuit Court"], "Tippecanoe": ["Tippecanoe Circuit Court", "Tippecanoe Superior Court 1", "Tippecanoe Superior Court 2", "Tippecanoe Superior Court 3", "Tippecanoe Superior Court 4", "Tippecanoe Superior Court 5", "Tippecanoe Superior Court 6", "Tippecanoe Superior Court 7"], "Tipton": ["Tipton Circuit Court"], "Union": ["Union Circuit Court"], "Vanderburgh": ["Vanderburgh Circuit Court", "Vanderburgh Superior Court"], "Vermillion": ["Vermillion Circuit Court"], "Vigo": ["Vigo Circuit Court, /", "Vigo Superior Court 3", "Vigo Superior Court 1", "Vigo Superior Court 2", "Vigo Superior Court 4", "Vigo Superior Court 5", "Vigo Superior Court 6"], "Wabash": ["Wabash Circuit Court", "Wabash Superior Court"], "Warren": ["Warren Circuit Court"], "Warrick": ["Warrick Circuit Court", "Warrick Superior Court 1", "Warrick Superior Court 2"], "Washington": ["Washington Circuit Court", "Washington Superior Court"], "Wayne": ["Wayne Circuit Court", "Wayne Superior Court 1", "Wayne Superior Court 2", "Wayne Superior Court 3"], "Wells": ["Wells Circuit Court", "Wells Superior Court"], "White": ["White Circuit Court", "White Superior Court"], "Whitley": ["Whitley Circuit Court", "Whitley Superior Court"]};
 /* The guide's router. One copy, used by the page and by the tests.
 
    It never writes an answer. It decides which of four things to show:
@@ -2589,6 +2627,195 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
   else root.CATALOG = api;
 })(typeof window !== "undefined" ? window : this);
 
+/* Kinds of answer: what a field of each kind offers while it is filled in.
+
+   A field in petition-data.js names its kind with `as`. For each kind this file gives the
+   attributes the input carries (the keyboard a phone shows, a list to pick from), how the answer
+   is tidied when the person leaves the field, and a note when it does not look like that kind of
+   answer. A note never blocks: the person can leave the answer as typed and go on. Nothing here
+   says what the answer should be, and nothing is sent anywhere: an address is tidied on this
+   page, not looked up, because the address of a person asking for protection must not leave the
+   browser.
+
+   Browsers are told not to offer saved answers (autocomplete off) on every one of these fields.
+   The person filing may share the device with the person they are filing against, so a saved
+   address or phone number must not be offered or kept. */
+(function (root) {
+  "use strict";
+
+  var COUNTIES = ["Adams", "Allen", "Bartholomew", "Benton", "Blackford", "Boone", "Brown", "Carroll", "Cass", "Clark", "Clay", "Clinton", "Crawford", "Daviess", "Dearborn", "Decatur", "DeKalb", "Delaware", "Dubois", "Elkhart", "Fayette", "Floyd", "Fountain", "Franklin", "Fulton", "Gibson", "Grant", "Greene", "Hamilton", "Hancock", "Harrison", "Hendricks", "Henry", "Howard", "Huntington", "Jackson", "Jasper", "Jay", "Jefferson", "Jennings", "Johnson", "Knox", "Kosciusko", "LaGrange", "Lake", "LaPorte", "Lawrence", "Madison", "Marion", "Marshall", "Martin", "Miami", "Monroe", "Montgomery", "Morgan", "Newton", "Noble", "Ohio", "Orange", "Owen", "Parke", "Perry", "Pike", "Porter", "Posey", "Pulaski", "Putnam", "Randolph", "Ripley", "Rush", "St. Joseph", "Scott", "Shelby", "Spencer", "Starke", "Steuben", "Sullivan", "Switzerland", "Tippecanoe", "Tipton", "Union", "Vanderburgh", "Vermillion", "Vigo", "Wabash", "Warren", "Warrick", "Washington", "Wayne", "Wells", "White", "Whitley"];
+
+  var STATES = [["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"], ["DC", "Washington D.C."], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"], ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"], ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"], ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"], ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"], ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"], ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"], ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"], ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"], ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"]];
+
+  /* The choices the court's own filing portal offers for a person's description, in its order
+     (sources/portal/dropdowns-PO_0100.json, captured 1 December 2026). The paper form leaves these
+     as blanks. A test compares these lists with that file. */
+  var RACES = ["Asian or Pacific Islander", "Unknown", "White", "American Indian - Alaskan Native", "Black"];
+  var HAIR = ["Black", "Blonde or Strawberry", "Blue", "Brown", "Green", "Gray", "Orange", "Purple", "Pink", "Red", "White", "Sandy", "Unknown/Bald"];
+  var EYES = ["Multicolored", "Black", "Brown", "Green", "Maroon", "Pink", "Blue", "Gray", "Hazel", "Unknown"];
+  /* Other words people type for one of those choices. Each points at the portal's wording. */
+  var ALSO = {
+    race: { "asian": 0, "pacific islander": 0, "american indian": 3, "native american": 3, "alaskan native": 3, "alaska native": 3, "african american": 4 },
+    hair: { "blonde": 1, "blond": 1, "strawberry": 1, "strawberry blonde": 1, "grey": 5, "bald": 12, "unknown": 12 },
+    eyes: { "grey": 7, "multi": 0, "multicolor": 0 }
+  };
+  /* The portal's longer lists are not typed out here. The build hands them to the page from the saved
+     portal file (window.PORTAL_LISTS); a test run reads the file itself. */
+  var PORTAL = root.PORTAL_LISTS || (function () { try { return require("../sources/portal/dropdowns-PO_0100.json").lists; } catch (e) { return {}; } })();
+  var CHOICES = { race: RACES, hair: HAIR, eyes: EYES, suffix: PORTAL.Suffix || [], title: PORTAL.NameTitles || [], mark: PORTAL.Extensions || [], casetype: PORTAL.CaseTypes || [] };
+  ALSO.suffix = { "jr.": 0, "junior": 0, "sr.": 1, "senior": 1, "2nd": 2, "3rd": 3, "4th": 4 };
+  ALSO.title = { "dr": 0, "dr.": 0, "mrs": 1, "mrs.": 1, "mr": 2, "mr.": 2 };
+  ALSO.mark = { "scars": 0, "tattoos": 1, "needle mark": 2 };
+  ALSO.casetype = {};
+  function choice(kind, v) {
+    var list = CHOICES[kind], k = String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase(), i;
+    for (i = 0; i < list.length; i++) if (list[i].toLowerCase() === k) return list[i];
+    if (Object.prototype.hasOwnProperty.call(ALSO[kind], k)) return list[ALSO[kind][k]];
+    /* A case type typed as its two letters ("PO") is the choice that starts with them, when only one does. */
+    var starts = list.filter(function (x) { return x.toLowerCase().indexOf(k + " - ") === 0; });
+    return starts.length === 1 ? starts[0] : null;
+  }
+
+  var TIMES = ["Mornings", "Afternoons", "Evenings", "Weekdays", "Weekends", "Any time"];
+
+  function squeeze(v) { return String(v == null ? "" : v).replace(/[ \t]+/g, " ").trim(); }
+  function key(v) { return squeeze(v).toLowerCase().replace(/[.']/g, "").replace(/\s+/g, " "); }
+  function digits(v) { return String(v == null ? "" : v).replace(/\D/g, ""); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function county(v) {
+    var k = key(v).replace(/^saint /, "st ").replace(/ county$/, "");
+    for (var i = 0; i < COUNTIES.length; i++) if (key(COUNTIES[i]) === k || key(COUNTIES[i]).replace(/ /g, "") === k.replace(/ /g, "")) return COUNTIES[i];
+    return null;
+  }
+  function state(v) {
+    var k = key(v);
+    if (k === "district of columbia" || k === "washington dc") k = "dc"; // the portal's list says "Washington D.C."
+    for (var i = 0; i < STATES.length; i++) if (STATES[i][0].toLowerCase() === k || key(STATES[i][1]) === k) return STATES[i];
+    return null;
+  }
+
+  /* A date typed as 1/2/1980, 1-2-80, 01021980 or 1.2.1980, read as month, day, year. */
+  function dateParts(v) {
+    var s = squeeze(v), m = s.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{2}|\d{4})$/) || s.match(/^(\d{2})(\d{2})(\d{4})$/);
+    if (!m) return null;
+    var mo = +m[1], d = +m[2], y = +m[3];
+    if (m[3].length === 2) { var now = new Date().getFullYear() % 100; y += y > now ? 1900 : 2000; }
+    var real = new Date(y, mo - 1, d);
+    return { mo: mo, d: d, y: y, real: mo >= 1 && mo <= 12 && real.getFullYear() === y && real.getMonth() === mo - 1 && real.getDate() === d, when: real };
+  }
+
+  function titleCase(s) {
+    if (s !== s.toLowerCase() && s !== s.toUpperCase()) return s; // typed with care already
+    return s.toLowerCase().replace(/\b([a-z])([a-z']*)/g, function (_, a, b) { return a.toUpperCase() + b; })
+      .replace(/\b(Ne|Nw|Se|Sw)\b/g, function (w) { return w.toUpperCase(); }).replace(/\bP\.?\s?O\.?\s+Box\b/i, "PO Box");
+  }
+
+  /* An address tidied on this page: spacing, capitals, the state's two letters, the ZIP code's
+     shape. It is not checked against any list of real addresses. */
+  function tidyAddress(v) {
+    var flat = squeeze(String(v == null ? "" : v).replace(/\s*\n\s*/g, ", ")).replace(/\s+,/g, ",").replace(/,+/g, ",").replace(/,$/, "");
+    var out = { text: flat, missing: [] };
+    if (!flat) return out;
+    var rest = flat, zip = "", st = null;
+    var z = rest.match(/[,\s]+(\d{5})(?:[-\s]?(\d{4}))?$/);
+    if (z) { zip = z[1] + (z[2] ? "-" + z[2] : ""); rest = rest.slice(0, z.index); } else out.missing.push("ZIP code");
+    var words = rest.split(/[,\s]+/);
+    for (var n = 3; n >= 1 && !st; n--) {
+      var tail = words.slice(-n).join(" "), hit = words.length > n ? state(tail) : null;
+      if (hit && (n > 1 || tail.length > 2 || tail === tail.toUpperCase() || z)) { st = hit; rest = rest.replace(new RegExp("[,\\s]+" + tail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "$"), ""); }
+    }
+    if (!st) out.missing.push("state");
+    var parts = rest.split(/\s*,\s*/).filter(Boolean).map(titleCase);
+    var last = [st ? st[0] : "", zip].filter(Boolean).join(" ");
+    if (parts.length >= 2) { var city = parts.pop(); out.text = parts.join(", ") + "\n" + city + (last ? ", " + last : ""); }
+    else out.text = parts.join("") + (last ? ", " + last : "");
+    return out;
+  }
+
+  var KINDS = {
+    county: { list: COUNTIES, placeholder: "Start typing, or pick from the list" },
+    state: { list: STATES.map(function (s) { return s[1]; }), placeholder: "State" },
+    /* The courts offered depend on the county already given. With no county, or off the built page, there are none and the field is plain typing. */
+    court: { list: function (answers) { return (root.COURTS_BY_COUNTY || {})[county(answers && answers.county) || ""] || []; }, placeholder: "Optional" },
+    race: { list: RACES, placeholder: "Pick from the list" },
+    hair: { list: HAIR, placeholder: "Pick from the list" },
+    eyes: { list: EYES, placeholder: "Pick from the list" },
+    suffix: { list: CHOICES.suffix, placeholder: "JR, SR, II" },
+    title: { list: CHOICES.title },
+    mark: { list: CHOICES.mark, placeholder: "Pick from the list" },
+    casetype: { list: CHOICES.casetype, placeholder: "Pick from the list, or type its two letters" },
+    date: { inputmode: "numeric", maxlength: 10, placeholder: "MM/DD/YYYY" },
+    dob: { inputmode: "numeric", maxlength: 10, placeholder: "MM/DD/YYYY" },
+    phone: { inputmode: "tel", maxlength: 20, placeholder: "(317) 555-0100" },
+    email: { inputmode: "email", placeholder: "name@example.com" },
+    ssn: { inputmode: "numeric", maxlength: 11, placeholder: "000-00-0000" },
+    money: { inputmode: "decimal", maxlength: 12, placeholder: "0.00" },
+    years: { inputmode: "numeric", maxlength: 3 },
+    times: { picks: TIMES, placeholder: "Pick below, or type" },
+    address: { placeholder: "Street address\nCity, State ZIP" }
+  };
+
+  function attrs(kind) { return KINDS[kind] || {}; }
+
+  /* The answer as it is kept once the person leaves the field. An answer that does not parse is left alone. */
+  function format(kind, v) {
+    var s = squeeze(v), d, n;
+    if (!s) return kind === "address" ? String(v || "").trim() : s;
+    switch (kind) {
+      case "county": return county(s) || s;
+      case "state": d = state(s); return d ? d[1] : s;
+      case "race": case "hair": case "eyes": case "suffix": case "title": case "mark": case "casetype": return choice(kind, s) || s;
+      case "date": case "dob": d = dateParts(s); return d && d.real ? pad(d.mo) + "/" + pad(d.d) + "/" + d.y : s;
+      case "phone": n = digits(s); if (n.length === 11 && n[0] === "1") n = n.slice(1); return n.length === 10 && !/[a-z]/i.test(s.replace(/\b(ext|x)\b.*$/i, "")) ? "(" + n.slice(0, 3) + ") " + n.slice(3, 6) + "-" + n.slice(6) : s;
+      case "email": return s.replace(/\s+/g, "");
+      case "ssn": n = digits(s); return n.length === 9 ? n.slice(0, 3) + "-" + n.slice(3, 5) + "-" + n.slice(5) : s;
+      case "money": n = s.replace(/[$,\s]/g, ""); return /^\d+(\.\d{1,2})?$/.test(n) ? (+n).toFixed(2) : s;
+      case "address": return String(v).trim();
+      default: return s;
+    }
+  }
+
+  /* One plain sentence when the answer does not look like its kind, or "". ctx.other is another answer to compare with. */
+  function note(kind, v, ctx) {
+    var s = squeeze(v), d, n;
+    if (!s) return "";
+    switch (kind) {
+      case "county": return county(s) ? "" : "“" + s + "” is not the name of an Indiana county. Pick one from the list, or check the spelling.";
+      case "state": return state(s) ? "" : "Use the state’s name or its two letters, like IN.";
+      case "race": case "hair": case "eyes": case "suffix": case "title": case "mark": case "casetype": return choice(kind, s) ? "" : "“" + s + "” is not one of the choices on the court’s filing portal. Pick one from the list.";
+      case "date": case "dob":
+        d = dateParts(s);
+        if (!d) return "Write the date as month, day, year: MM/DD/YYYY.";
+        if (!d.real) return "There is no such date. Check the month and the day.";
+        if (kind === "dob" && d.when > new Date()) return "This date is in the future.";
+        return "";
+      case "phone": n = digits(s); if (n.length === 11 && n[0] === "1") n = n.slice(1); return n.length === 10 ? "" : "A phone number has 10 digits with its area code. This one has " + n.length + ".";
+      case "email":
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return "An email address looks like name@example.com.";
+        return ctx && ctx.other && key(ctx.other) === key(s) ? ctx.same : "";
+      case "ssn": n = digits(s); return n.length === 9 ? "" : "A Social Security number has 9 digits. This one has " + n.length + ".";
+      case "money": return /^\d+(\.\d{1,2})?$/.test(s.replace(/[$,\s]/g, "")) ? "" : "Write the amount in numbers, like 125.50.";
+      case "years": return /^\d{1,3}$/.test(s) ? "" : "Write the age as a number.";
+      case "address": d = tidyAddress(v); return d.missing.length ? "This address has no " + d.missing.join(" and no ") + "." : "";
+      default: return "";
+    }
+  }
+
+  /* The quick picks under "best times": choosing one adds it to what is typed, choosing it again takes it out. */
+  function togglePick(v, pick) {
+    var list = squeeze(v).split(/\s*,\s*/).filter(Boolean), at = -1;
+    list.forEach(function (x, i) { if (x.toLowerCase() === pick.toLowerCase()) at = i; });
+    if (at >= 0) list.splice(at, 1); else list.push(pick);
+    return list.join(", ");
+  }
+  function hasPick(v, pick) { return squeeze(v).split(/\s*,\s*/).some(function (x) { return x.toLowerCase() === pick.toLowerCase(); }); }
+
+  var API = { KINDS: KINDS, COUNTIES: COUNTIES, STATES: STATES, TIMES: TIMES, RACES: RACES, HAIR: HAIR, EYES: EYES, CHOICES: CHOICES, attrs: attrs, format: format, note: note, tidyAddress: tidyAddress, togglePick: togglePick, hasPick: hasPick };
+  root.INPUTS = API;
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+})(typeof window !== "undefined" ? window : this);
+
 /* Prepare view: the guided petition, drawn from the petition's own step table (petition-data.js).
 
    What the original petition prototype did is kept: the sentence the court's form or instructions
@@ -2609,6 +2836,8 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
   "use strict";
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  /* The kinds of answer (inputs.js). A test that loads this file alone gets fields with no kind. */
+  var IN = root.INPUTS || { attrs: function () { return {}; }, note: function () { return ""; }, format: function (k, v) { return v; }, tidyAddress: function (v) { return { text: v, missing: [] }; }, hasPick: function () { return false; }, togglePick: function (v) { return v; } };
 
   /* Which options carry an "Explain" button, and the stored question each one asks. */
   var OPTION_HELP = {
@@ -2694,11 +2923,30 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
       }).join("");
     }
 
+    /* A field that names its kind (`as`, see inputs.js) carries that kind's keyboard, its list to pick
+       from, and a line under it for a note about the answer's shape. The note never blocks. */
+    function noteFor(kind, value, spec) {
+      var ctx = spec && spec.notSameAs ? { other: a[spec.notSameAs], same: spec.same } : null;
+      return IN.note(kind, value, ctx);
+    }
     function textInput(label, value, attrs, area) {
-      var id = "f" + Math.random().toString(36).slice(2, 8);
+      var id = "f" + Math.random().toString(36).slice(2, 8), kind = attrs.as, K = kind ? IN.attrs(kind) : {}, extra = "", after = "";
+      if (kind) {
+        /* A list can depend on an earlier answer: the courts offered are the ones in the county already given. */
+        var list = typeof K.list === "function" ? K.list(a) : K.list;
+        if (list && !list.length) list = null;
+        extra = ' data-as="' + esc(kind) + '" autocomplete="off"' + (K.inputmode ? ' inputmode="' + K.inputmode + '"' : "") + (K.maxlength ? ' maxlength="' + K.maxlength + '"' : "") +
+          (list ? ' list="' + id + 'l"' : "") + (attrs.spec && attrs.spec.notSameAs ? ' data-other="' + esc(attrs.spec.notSameAs) + '"' : "") + ' aria-describedby="' + id + 'n"';
+        if (list) after += '<datalist id="' + id + 'l">' + list.map(function (o) { return '<option value="' + esc(o) + '">'; }).join("") + "</datalist>";
+        if (K.picks) after += '<div class="picks" role="group" aria-label="Quick choices">' + K.picks.map(function (p) {
+          return '<button type="button" class="pick' + (IN.hasPick(value, p) ? " on" : "") + '" data-timepick="' + esc(p) + '" aria-pressed="' + (IN.hasPick(value, p) ? "true" : "false") + '">' + esc(p) + "</button>";
+        }).join("") + "</div>";
+        after += '<p class="fmt" id="' + id + 'n" aria-live="polite">' + esc(noteFor(kind, value, attrs.spec)) + "</p>";
+      }
+      var ph = attrs.placeholder || K.placeholder || "";
       return '<div class="fld' + (attrs.wide ? " wide" : "") + '"><label for="' + id + '">' + esc(label) + '</label>' +
-        (area ? '<textarea id="' + id + '" rows="4"' : '<input id="' + id + '" type="text"') + ' placeholder="' + esc(attrs.placeholder || "") + '" data-f="' + esc(attrs.f) + '"' +
-        (attrs.rec != null ? ' data-rec="' + attrs.rec + '"' : "") + (attrs.k ? ' data-k="' + esc(attrs.k) + '"' : "") + (area ? ">" + esc(value) + "</textarea>" : ' value="' + esc(value) + '">') + "</div>";
+        (area ? '<textarea id="' + id + '" rows="4"' : '<input id="' + id + '" type="text"') + ' placeholder="' + esc(ph) + '" data-f="' + esc(attrs.f) + '"' + extra +
+        (attrs.rec != null ? ' data-rec="' + attrs.rec + '"' : "") + (attrs.k ? ' data-k="' + esc(attrs.k) + '"' : "") + (area ? ">" + esc(value) + "</textarea>" : ' value="' + esc(value) + '">') + after + "</div>";
     }
     function groupItems(items, get, prefix, rec) {
       return '<div class="grid">' + items.map(function (it) {
@@ -2706,7 +2954,7 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
           var tag = ' data-f="' + esc(prefix + it.id) + '"' + (rec != null ? ' data-rec="' + rec + '"' : "") + ' data-single="1"';
           return '<div class="fld' + (it.wide ? " wide" : "") + '"><span class="lbl">' + esc(it.label) + "</span>" + optionList((rec != null ? "r" + rec : "g") + it.id, it.options, get(it.id), true, tag) + "</div>";
         }
-        return textInput(it.label, get(it.id) || "", { f: prefix + it.id, k: rec != null ? it.id : "", rec: rec, wide: it.wide, placeholder: it.placeholder });
+        return textInput(it.label, get(it.id) || "", { f: prefix + it.id, k: rec != null ? it.id : "", rec: rec, wide: it.wide, placeholder: it.placeholder, as: it.as, spec: it });
       }).join("") + "</div>";
     }
 
@@ -2731,8 +2979,8 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
     function field(s) {
       var f = s.field, v = a[s.id];
       switch (f.type) {
-        case "text": return textInput(s.title, v || "", { f: s.id, placeholder: f.placeholder }, false).replace("<label for", '<label class="sr" for');
-        case "textarea": return textInput(s.title, v || "", { f: s.id }, true).replace("<label for", '<label class="sr" for');
+        case "text": return textInput(s.title, v || "", { f: s.id, placeholder: f.placeholder, as: f.as, spec: f }, false).replace("<label for", '<label class="sr" for');
+        case "textarea": return textInput(s.title, v || "", { f: s.id, as: f.as, spec: f }, true).replace("<label for", '<label class="sr" for');
         case "choice": {
           var short = isShort(f);
           var html = optionList(s.id, f.options.map(function (o) { return short ? Object.assign({}, o, { __short: true }) : o; }), v, true, ' data-f="' + s.id + '" data-single="1"');
@@ -2787,7 +3035,7 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
       if (j === 0) {
         var years = [], y0 = new Date().getFullYear(); for (var y = y0; y > y0 - 30; y--) years.push(y);
         h = '<div class="sub-h"><h3>When was it?</h3><p>The petition asks for the “Date of Incident”.</p></div><div class="opts" role="radiogroup" aria-label="When was it?">' +
-          pick("exact", "I know the exact date", textInput("Date", r.exact != null ? r.exact : (r.mode ? "" : r.date), { f: "inc.exact", rec: i, k: "exact", placeholder: "MM/DD/YYYY" })) +
+          pick("exact", "I know the exact date", textInput("Date", r.exact != null ? r.exact : (r.mode ? "" : r.date), { f: "inc.exact", rec: i, k: "exact", as: "date" })) +
           pick("about", "I know about when", sel("Month", "month", MONTHS) + sel("Year", "year", years) + textInput("Anything else about when (optional)", r.dnote || "", { f: "inc.dnote", rec: i, k: "dnote" })) +
           pick("unsure", "I’m not sure yet", "") + '</div><p class="sub-note">“I’m not sure yet” is listed on the review page so you can come back to it.</p>';
       } else if (j === 1) {
@@ -2971,13 +3219,55 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
     function setRec(list, i, k, val) { list[i] = list[i] || {}; list[i][k] = val; }
     function touch() { touched[stepId] = true; }
 
-    el.addEventListener("input", function (e) {
-      var t = e.target; if (!t.dataset || !t.dataset.f || t.type === "radio" || t.type === "checkbox") return;
+    /* What a typed field holds goes into the answers, whichever kind of step it sits in. */
+    function store(t) {
       var f = t.dataset.f;
       if (f.indexOf("inc.") === 0) { var ir = a.inc[+t.dataset.rec]; ir[t.dataset.k] = t.value; if (/^(exact|month|year|dnote)$/.test(t.dataset.k)) ir.date = incDate(ir); }
       else if (t.dataset.rec != null && f.indexOf(".") > 0) { var sid = f.split(".")[0]; a[sid] = a[sid] || []; setRec(a[sid], +t.dataset.rec, t.dataset.k, t.value); }
       else a[f] = t.value;
+    }
+    el.addEventListener("input", function (e) {
+      var t = e.target; if (!t.dataset || !t.dataset.f || t.type === "radio" || t.type === "checkbox") return;
+      store(t);
+      /* A note about the answer's shape goes away as soon as the answer is being changed. */
+      if (t.dataset.as) { var n = t.closest(".fld").querySelector(".fmt"); if (n && n.firstChild) n.textContent = ""; }
+      /* The tidied address is offered once the typing has stopped, while the person is still in the
+         field. Offering it only on the way out would move the Next button as it is being pressed. */
+      if (t.dataset.as === "address") { clearTimeout(idle); idle = setTimeout(function () { if (document.activeElement === t) settle(t); }, 1200); }
       touch(); refreshDynamic();
+    });
+    var idle = null;
+
+    /* Leaving a field of a known kind: the answer is tidied (a phone number's brackets, a date's
+       slashes, a county's capital letter), and a note is shown if it does not look like that kind
+       of answer. An address is never rewritten for the person: the tidied form is offered, and
+       they choose it or keep their own. */
+    function settle(t) {
+      var kind = t.dataset.as, slot = t.closest(".fld").querySelector(".fmt"); if (!kind || !slot) return;
+      var spec = t.dataset.other ? { notSameAs: t.dataset.other, same: (P.STEPS.filter(function (s) { return s.id === t.dataset.f; })[0] || { field: {} }).field.same } : null;
+      if (kind === "address") {
+        var tidy = IN.tidyAddress(t.value), offer = t.tagName === "TEXTAREA" ? tidy.text : tidy.text.replace(/\n/g, ", ");
+        if (offer && offer !== t.value.trim() && t.dataset.kept !== t.value) {
+          slot.innerHTML = '<span class="fmt-offer"><span class="ql-t">The same address, tidied</span><span class="fmt-offer-a">' + esc(offer).replace(/\n/g, "<br>") + '</span><span class="fmt-offer-b"><button type="button" class="btn ghost sm" data-usefmt="1">Use this</button><button type="button" class="link" data-keepfmt="1">Keep what I typed</button></span>' +
+            "<span>This only tidies spacing, capitals and the ZIP code. It is not checked against a list of real addresses.</span></span>" + (tidy.missing.length ? "<span>" + esc(IN.note("address", t.value)) + "</span>" : "");
+          slot._offer = offer;
+          return;
+        }
+        slot.textContent = IN.note("address", t.value);
+        return;
+      }
+      var tidied = IN.format(kind, t.value);
+      if (tidied !== t.value) { t.value = tidied; store(t); refreshDynamic(); }
+      slot.textContent = noteFor(kind, t.value, spec);
+    }
+    el.addEventListener("focusout", function (e) {
+      var t = e.target; if (!t.dataset || !t.dataset.as) return;
+      /* Choosing "Use this" moves focus out of the field; the offer must still be there to be clicked. */
+      var to = e.relatedTarget;
+      if (to && to.closest && to.closest(".fmt")) return;
+      /* On the way to Back, Next or Skip nothing new is put on the page, so the button stays where it is. */
+      if (t.dataset.as === "address" && to && to.dataset && to.dataset.nav) return;
+      settle(t);
     });
     el.addEventListener("change", function (e) {
       var t = e.target; if (!t.dataset || !t.dataset.f || (t.type !== "radio" && t.type !== "checkbox")) return;
@@ -2991,6 +3281,17 @@ window.DASH_SAMPLE = {"_about": "Made-up figures for the dashboard's sample view
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.dataset.q != null) { ask(ASKS[+b.dataset.q]); return; }
+      if (b.dataset.usefmt || b.dataset.keepfmt) {
+        var fld = b.closest(".fld"), box = fld.querySelector("[data-as]"), slot = fld.querySelector(".fmt");
+        if (b.dataset.usefmt) { box.value = slot._offer; store(box); touch(); refreshDynamic(); } else box.dataset.kept = box.value;
+        slot.textContent = IN.note("address", box.value); box.focus(); return;
+      }
+      if (b.dataset.timepick) {
+        var tf = b.closest(".fld").querySelector("[data-as]");
+        tf.value = IN.togglePick(tf.value, b.dataset.timepick); store(tf); touch();
+        [].forEach.call(b.parentNode.children, function (x) { var on = IN.hasPick(tf.value, x.dataset.timepick); x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+        refreshDynamic(); return;
+      }
       if (b.dataset.explain) { e.preventDefault(); var p = b.dataset.explain.split(":"); var sg = findSugg(OPTION_HELP[p[0]][p[1]]); if (sg) ask(sg); return; }
       if (b.dataset.tier) {
         var quotes = a.reason === "harassment" ? [b.dataset.tier, "harassAlone"] : [b.dataset.tier];

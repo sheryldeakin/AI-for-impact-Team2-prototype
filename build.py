@@ -163,6 +163,8 @@ def background_pages(fname="background.md", prefix="bg", label="Background", exp
     def inline(s):
         s = html.escape(s, quote=False)
         s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
+        # A page of this site's own, deployed beside this one (the explainer pages): opened in the same tab.
+        s = re.sub(r"\[([^\]]+)\]\(([\w-]+\.html)\)", r'<a href="\2">\1</a>', s)
         s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
         if "](" in s or "**" in s or "[[" in s:
             raise SystemExit("background.md: a link or bold mark could not be read: " + s[:80])
@@ -318,7 +320,13 @@ def main():
     parts.append("window.ICONS = " + json.dumps(petition_icons()) + ";")
     parts.append(read(os.path.join(SRC, "clerk-asks.js")))
     parts.append("window.DASH_SAMPLE = " + json.dumps(json.loads(read(os.path.join(SRC, "dashboard-sample.json"))), ensure_ascii=False) + ";")
-    for name in ("guide.js", "terms.js", "catalog.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "app.js", "tour.js"):
+    # The court portal's own longer lists (suffix, title, kind of mark, case type), from the saved portal file.
+    portal = json.loads(read(os.path.join(HERE, "sources", "portal", "dropdowns-PO_0100.json")))["lists"]
+    parts.append("window.PORTAL_LISTS = " + json.dumps({k: portal[k] for k in ("Suffix", "NameTitles", "Extensions", "CaseTypes")}, ensure_ascii=False) + ";")
+    # Each county's courts, from the court directory; a list read off the portal itself replaces the directory's.
+    courts = json.loads(read(os.path.join(HERE, "sources", "court-directory", "courts-by-county.json")))
+    parts.append("window.COURTS_BY_COUNTY = " + json.dumps(dict(courts["counties"], **courts["seen_on_portal"]), ensure_ascii=False) + ";")
+    for name in ("guide.js", "terms.js", "catalog.js", "inputs.js", "prepare.js", "tracker.js", "filing.js", "clerk.js", "metrics.js", "dashboard.js", "app.js", "tour.js"):
         parts.append(read(os.path.join(SRC, name)))
     style = "\n".join(read(os.path.join(SRC, n)) for n in ("style.css", "prepare.css", "system.css"))
     page = read(os.path.join(SRC, "shell.html"))
@@ -328,7 +336,7 @@ def main():
     bg_links, bg_nav, bg_pages = background_pages()
     page = page.replace("__BG_LINKS__", bg_links).replace("__BG_NAV__", bg_nav).replace("__BG_PAGES__", bg_pages)
     counts = {"QUOTES": len(quotes), "TERMS": n_terms, "REGISTER": len(reg["entries"])}
-    gd_links, gd_nav, gd_pages = background_pages("guide.md", "gd", "Court forms and the interactive guide", 3,"Last checked 20 November 2026.", counts)
+    gd_links, gd_nav, gd_pages = background_pages("guide.md", "gd", "Court forms and the interactive guide", 3,"Last checked 25 November 2026.", counts)
     page = page.replace("__GD_LINKS__", gd_links).replace("__GD_NAV__", gd_nav).replace("__GD_PAGES__", gd_pages)
     rs_links, rs_nav, rs_pages = background_pages("resources.md", "rs", "Resources", 1, "Links last checked 20 November 2026.")
     page = page.replace("__RS_NAV__", rs_nav).replace("__RS_PAGES__", rs_pages)
@@ -340,9 +348,9 @@ def main():
         sys.exit("build refused: src/logo.png is not a plain PNG, or it carries a content-credentials block")
     page = page.replace("__LOGO__", "data:image/png;base64," + base64.b64encode(logo).decode("ascii"))
     # The panel beside each page is called the interactive guide, never a chatbot or an assistant.
-    banned = sorted(set(m.group(0).lower() for m in re.finditer(r"chat ?bot|virtual assistant", re.sub(r"<script[\s\S]*?</script>", "", page), re.I)))
+    banned = sorted(set(m.group(0).lower() for m in re.finditer(r"chat ?bot|virtual assistant|\bhelpers?\b", re.sub(r"<script[\s\S]*?</script>", "", page), re.I)))
     if banned:
-        sys.exit("build refused: the page calls the guide a " + ", ".join(banned))
+        sys.exit("build refused: the page uses a word it must not (the guide is the interactive guide, and people who are not lawyers are non-lawyers): " + ", ".join(banned))
     left = sorted(set(re.findall(r"__[A-Z_]{3,}__", page)))
     if left:
         sys.exit("build refused: unfilled placeholders " + ", ".join(left))

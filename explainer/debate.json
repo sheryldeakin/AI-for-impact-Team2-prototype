@@ -1,0 +1,225 @@
+{
+ "_about": "The section 'Where AI tools stand'. Every [[id]] is a quotation in claims-debate.json or claims.json that check_quotes.py matched on its live source. 'force' says what kind of statement it is: rule (a court rule or order in force), policy (a body's or company's own policy in force), proposed, lawsuit, or view (commentary, a report or a guide with no legal force). Positions come from a survey of the debate run 25 November 2026 (project/ai-legal-help-debate-research.md in the notes).",
+ "h": "Where AI tools stand",
+ "lead": "A general AI tool will answer all five of Sarah's questions. Whether it should is argued over, and the argument is different for each kind of help. Courts and regulators mostly agree at one end and disagree at the other.",
+ "example": "The clearest statement of the common ground comes from a Michigan court workgroup, which says tools for the public cannot give legal advice but [[michigan]] An Arizona appeals court's guide for people without lawyers puts the line in one sentence: [[az-judgment]]",
+ "byKind": [
+  {
+   "kind": "info",
+   "stance": "Widely supported",
+   "v": "may",
+   "text": "The Chief Justice of the United States wrote in 2023: [[roberts]] The Illinois Supreme Court's policy says the use of AI by people in its courts [[illinois]] We found nobody arguing that AI tools should be barred from giving general legal information."
+  },
+  {
+   "kind": "defs",
+   "stance": "Supported where it is mentioned",
+   "v": "may",
+   "text": "Only one court body we found names this kind on its own, the Michigan workgroup quoted above. In one company's survey of 1,002 adults in the United States, [[rev-43]], the highest of any use it asked about. We found nobody arguing against it."
+  },
+  {
+   "kind": "interp",
+   "stance": "Allowed with warnings",
+   "v": "unknown",
+   "text": "Queensland's courts tell people without lawyers that AI tools cannot be relied on for advice, and add that [[queensland-explain]] The usual warning is the one a law reform body in Victoria gives: [[vlrc]] We found no position anywhere on rewriting legal text in plainer words."
+  },
+  {
+   "kind": "advice",
+   "stance": "Disputed",
+   "v": "maynot",
+   "text": "This is where the disagreement is. The three positions are set out below."
+  }
+ ],
+ "sides": [
+  {
+   "h": "Change the rules so tools may advise",
+   "why": "Most people with a legal problem get no help at all, and the rules meant to protect them also stop better tools from being built.",
+   "voices": [
+    {
+     "who": "National Center for State Courts and Thomson Reuters Institute",
+     "what": "Court-support organization, white paper",
+     "when": "August 2025",
+     "force": "view",
+     "says": "[[ncsc]]",
+     "url": "https://www.ncsc.org/sites/default/files/media/document/AI_UPL_WhitePaper.pdf"
+    },
+    {
+     "who": "David and Nora Freeman Engstrom",
+     "what": "Law professors, Stanford",
+     "when": "November 2024",
+     "force": "view",
+     "says": "The rules against practicing law without a license [[engstrom]]",
+     "url": "https://www.abajournal.com/voice/article/we-should-focus-onand-invest-inai-that-serves-people-without-lawyers"
+    },
+    {
+     "who": "A tenant who represented herself",
+     "what": "Interviewed by NBC News",
+     "when": "2025",
+     "force": "view",
+     "says": "She told NBC News she never [[nbc-user]]",
+     "url": "https://www.nbcnews.com/tech/innovation/ai-chatgpt-court-law-legal-lawyer-self-represent-pro-se-attorney-rcna230401"
+    }
+   ]
+  },
+  {
+   "h": "Allow it, with conditions",
+   "why": "The help is worth having if someone qualified stands behind it and the person knows what they are using.",
+   "voices": [
+    {
+     "who": "Solicitors Regulation Authority, England and Wales",
+     "what": "Lawyer regulator, approving an AI-run law firm for small debt claims",
+     "when": "2025",
+     "force": "policy",
+     "says": "Named lawyers stay responsible, and [[sra]]",
+     "url": "https://www.sra.org.uk/sra/news/press/garfield-ai-authorised/"
+    },
+    {
+     "who": "Colorado's lawyer regulator",
+     "what": "Policy on when it will not prosecute",
+     "when": "2025",
+     "force": "policy",
+     "says": "It will generally not act against a tool that has listed protections for users, and says of its own policy: [[colorado-policy]]",
+     "url": "https://www.coloradolegalregulation.com/PDF/UPL/UPL%20Non-Prosecution%20Policy.pdf"
+    },
+    {
+     "who": "OpenAI and Anthropic",
+     "what": "The companies' own rules for people who build on their tools",
+     "when": "Read November 2026",
+     "force": "policy",
+     "says": "OpenAI bars building tools that give [[openai-policy]] without a licensed professional involved. Anthropic's says: [[anthropic-policy]]",
+     "url": "https://openai.com/policies/usage-policies/",
+     "url2": "https://www.anthropic.com/legal/aup"
+    },
+    {
+     "who": "People asked in England and Wales",
+     "what": "Survey of 1,000 adults for the Legal Services Board",
+     "when": "June 2026",
+     "force": "view",
+     "says": "[[lsb-57]]",
+     "url": "https://legalservicesboard.org.uk/research-2/ai-in-legal-services-consumer-expectations-and-existing-standards"
+    }
+   ]
+  },
+  {
+   "h": "Hold the line: advice is for lawyers",
+   "why": "The person least able to check an answer is the one relying on it, and when it is wrong there is nobody to complain to.",
+   "voices": [
+    {
+     "who": "Arizona Court of Appeals",
+     "what": "Guide for people without lawyers",
+     "when": "2025 to 2026",
+     "force": "view",
+     "says": "[[az-understanding]]",
+     "url": "https://coa1.azcourts.gov/Portals/1/89/Self%20Represented%20Guides/Things%20to%20Know%20About%20Using%20Artificial%20Intelligence.pdf"
+    },
+    {
+     "who": "Legal Services Board, England and Wales",
+     "what": "Oversight regulator",
+     "when": "June 2026",
+     "force": "view",
+     "says": "[[lsb-complain]]",
+     "url": "https://legalservicesboard.org.uk/news/24947"
+    },
+    {
+     "who": "A Utah Supreme Court workgroup",
+     "what": "Court committee, working document",
+     "when": "January 2026",
+     "force": "view",
+     "says": "It describes large general tools [[utah-recourse]]",
+     "url": "https://www.utcourts.gov/content/dam/committees/regulatory_reform/agendas/January%2016,%202026%20Reg%20Reform%20AI_Legal%20Tech%20Agenda.pdf"
+    },
+    {
+     "who": "A New York Senate bill",
+     "what": "Not enacted",
+     "when": "Introduced 2025",
+     "force": "proposed",
+     "says": "As first written, it would make the company behind an AI tool liable if the tool were allowed to [[ny-bill-text]] that would be practicing law without a license if a person gave it.",
+     "url": "https://legislation.nysenate.gov/pdf/bills/2025/S7263"
+    },
+    {
+     "who": "Nippon Life v. OpenAI",
+     "what": "Lawsuit in federal court in Illinois, undecided",
+     "when": "Filed March 2026",
+     "force": "lawsuit",
+     "says": "A legal ethics journal's account says the complaint [[nippon]] We have not read the court filing.",
+     "url": "https://www.law.georgetown.edu/legal-ethics-journal/blog/gpt-esquire-how-the-nippon-case-may-shape-the-future-of-ai-in-pro-se-litigation/"
+    },
+    {
+     "who": "National Network to End Domestic Violence",
+     "what": "Its guide for survivors",
+     "when": "Read November 2026",
+     "force": "view",
+     "says": "[[safetynet-advice]]",
+     "url": "https://www.techsafety.org/the-safety-net-survivors-guide-to-ai"
+    }
+   ]
+  }
+ ],
+ "shared": "Both ends start from the same fact: people are already using these tools. A guide for judges in England and Wales says of them: [[uk-judiciary-only]] The sides differ on whether the answer is to bring the tools under rules or to keep advice with lawyers.",
+ "evidenceH": "What has been measured",
+ "evidence": [
+  {
+   "n": "76.4%",
+   "t": "The best of 23 AI models on a test built from real legal aid questions, against a pass mark of 80%. The models met most of the test's points for general explanations of the law and under half for pointing to specific help.",
+   "src": "Vals AI, November 2026. A company's benchmark.",
+   "ids": [
+    "vals-top",
+    "vals-split"
+   ],
+   "url": "https://www.vals.ai/benchmarks/a2j"
+  },
+  {
+   "n": "69% to 88%",
+   "t": "How often three AI models from 2023 made up law when asked specific questions about court cases. These are older models and lawyers' questions, not the ones a person filing alone asks.",
+   "src": "Stanford, January 2024.",
+   "ids": [
+    "stanford-halluc"
+   ],
+   "url": "https://hai.stanford.edu/news/hallucinating-law-legal-mistakes-large-language-models-are-pervasive"
+  },
+  {
+   "n": "294",
+   "t": "Court cases in the United States in 2025 where a person without a lawyer filed something with made-up law in it, as counted by one researcher.",
+   "src": "The Indiana Lawyer, February 2026.",
+   "ids": [
+    "il-294"
+   ],
+   "url": "https://www.theindianalawyer.com/articles/ai-use-by-pro-se-litigants-presents-challenges-for-courts"
+  },
+  {
+   "n": "16.3%",
+   "t": "People in the United Kingdom with a legal dispute in the last two years who used an AI tool for it: 233 of 1,428.",
+   "src": "JUSTICE, survey of December 2025 to January 2026.",
+   "ids": [
+    "uk-justice"
+   ],
+   "url": "https://justice.org.uk/reports/what-ai-chatbots-can-teach-us-about-unmet-legal-needs"
+  },
+  {
+   "n": "288 people",
+   "t": "In three experiments, when people were not told who wrote the legal advice, they were more willing to act on the AI model's than on the lawyer's.",
+   "src": "Schneiders and others, 2025.",
+   "ids": [
+    "schneiders-act"
+   ],
+   "url": "https://arxiv.org/abs/2409.07871"
+  },
+  {
+   "n": "None found",
+   "t": "Studies of whether people without lawyers who used an AI tool did better or worse in their case. A 2026 report on England and Wales says use is growing faster than independent evidence about its effects.",
+   "src": "Nuffield Foundation, July 2026.",
+   "ids": [
+    "nuffield"
+   ],
+   "url": "https://www.nuffieldfoundation.org/wp-content/uploads/2026/07/AI-and-justice.pdf"
+  }
+ ],
+ "indianaH": "In Indiana",
+ "indiana": [
+  "Indiana's rules are about what you file, not about the tool. Since 1 August 2026, the signature of a person without a lawyer certifies that [[tr11-authentic]]",
+  "The Supreme Court's model order for judges begins from how things are: [[model-recognizes]]",
+  "A Hamilton County judge who sits on the court's AI committee told a reporter about the people whose AI-written papers reach him: [[bloch]]",
+  "Indiana's guide on legal information and legal advice is written for people who help the public. It does not mention AI or software.",
+  "We found no Indiana rule, court opinion or bar statement on whether software may give legal help to the public."
+ ],
+ "notFound": "Also not found: any state bar or attorney general action against an AI company for giving legal help, any court ruling that a general AI tool practiced law, and any law review article arguing for a ban."
+}

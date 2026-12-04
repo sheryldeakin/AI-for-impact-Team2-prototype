@@ -28,6 +28,9 @@ h1{font-size:40px;line-height:48px;font-weight:800;letter-spacing:-.015em;text-w
 /* ---- buttons: primary, secondary, text link ---- */
 .btn{font:inherit;font-size:16px;line-height:22px;font-weight:700;border:2px solid #000F5D;background:#000F5D;color:#fff;border-radius:var(--r);padding:11px 22px;cursor:pointer}
 .btn:hover{background:#2b3a8a;border-color:#2b3a8a}
+/* A link drawn as a button keeps the button's colours wherever it sits: a page's own link colour
+   (.bg-page a) is more specific than .btn and once turned a label navy on navy. */
+a.btn:not(.ghost),a.btn:not(.ghost):hover,a.btn:not(.ghost):visited{color:#fff}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--ink)}
 .btn.ghost:hover{background:var(--gold-soft);border-color:var(--ink)}
 .btn:disabled{opacity:.45;cursor:default}
@@ -99,9 +102,16 @@ html:not(.at-home) .bl-home,html:not(.at-home) .bl-sign,.pg-home .bl-home,.pg-si
 #rs-nav>ul>li>button{display:none}
 #rs-nav .bg-subs button{padding-left:14px;font-size:15px;line-height:22px}
 /* the link to the step-by-step guides, between the role cards and the notes under them */
-.info-steps{margin:0 48px;padding:36px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.info-steps h2{margin:0 0 6px;font-size:20px;line-height:28px;font-weight:700}
+.info-steps{margin:0 48px;padding:36px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:start}
+.info-steps h2{margin:0 0 6px;font-size:24px;line-height:32px;font-weight:800}
 .info-steps p{margin:0;color:var(--ink-2)}
+.ways-h{grid-column:1 / -1}
+.way{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px 10px}
+.way .eyebrow{margin:0 0 4px}
+.way h3{margin:0 0 6px;font-size:20px;line-height:28px;font-weight:700}
+.way>p:not(.eyebrow){min-height:52px}
+.way .bg-links{margin-top:16px}
+.way .bg-links>:last-child{border-bottom:0}
 /* a step in a step-by-step guide sets its screen larger than a Background picture */
 #st .bg-sec.has-shot{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 #st .bg-shot img{box-shadow:0 4px 16px rgba(0,15,93,.10)}

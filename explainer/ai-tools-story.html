@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways a tool can help you read the law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>/* Who can tell you what. Uses the site's design system: Public Sans, Source Serif 4 on the title
+   and the questions, 6px corners, navy and gold, --gold-soft as the one highlight. */
+:root{
+  --navy:#000F5D;--navy-2:#2b3a8a;--gold:#FEB903;--gold-soft:#FFF1C7;--gold-ink:#855207;
+  --bg:#ffffff;--card:#ffffff;--ink:#000F5D;--ink-2:#3d4870;--muted:#5c6685;--line:#d9dde8;--off:#f7f8fb;
+  --good:#0b6b0b;--good-bg:#e7f3e7;--stop:#8a1c1c;--stop-bg:#fbeaea;--none:#5b3fa0;--none-bg:#f3efff;--r:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1030;--card:#121a45;--ink:#eef1fb;--ink-2:#c3c9e4;--muted:#9aa3c7;--line:#2a3570;--off:#0e1538;
+  --gold-soft:#3a3010;--gold-ink:#ffd25a;--navy-2:#b9c4f5;--good:#7fe07f;--good-bg:#12331a;--stop:#ffb0b0;--stop-bg:#3a1414;--none:#c4b2ff;--none-bg:#211a46;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1030;--card:#121a45;--ink:#eef1fb;--ink-2:#c3c9e4;--muted:#9aa3c7;--line:#2a3570;--off:#0e1538;
+  --gold-soft:#3a3010;--gold-ink:#ffd25a;--navy-2:#b9c4f5;--good:#7fe07f;--good-bg:#12331a;--stop:#ffb0b0;--stop-bg:#3a1414;--none:#c4b2ff;--none-bg:#211a46;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/28px "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);font-weight:600;text-underline-offset:2px}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.eyebrow{margin:0 0 8px;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+q,.q{quotes:none;background:var(--gold-soft);padding:1px 4px;border-radius:3px;color:var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px 12px;z-index:60}
+
+/* masthead and the four kinds, which stay at the top */
+.bar{background:#000F5D;color:#fff;border-bottom:4px solid #FEB903}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.bar b{font-size:17px}.bar span{font-size:14px;color:#c9cfee}
+.line{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.line ol{list-style:none;margin:0 auto;padding:10px 32px;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.line a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;height:100%;font-weight:700;font-size:15px;line-height:20px}
+.line a small{font-weight:500;font-size:13px;line-height:17px;color:var(--muted)}
+.line li.on a{background:var(--gold-soft);border-color:var(--gold)}
+.line li.on a small{color:var(--ink-2)}
+.line .ends{grid-column:1 / -1;display:flex;justify-content:space-between;font-size:12px;line-height:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+.hero{padding:72px 0 56px}
+.hero h1{margin:0;font-size:clamp(44px,6vw,84px);line-height:1.02;letter-spacing:-.015em}
+.hero .lead{max-width:62ch;margin:22px 0 0;font-size:21px;line-height:33px;color:var(--ink-2)}
+.sarah{margin:36px 0 0;max-width:70ch;border-left:5px solid var(--gold);padding:4px 0 4px 20px;color:var(--ink-2)}
+.go{display:inline-block;margin-top:32px;background:#000F5D;color:#fff;border:2px solid #000F5D;border-radius:var(--r);padding:12px 24px;font-weight:700;text-decoration:none}
+.go:hover{background:#2b3a8a;border-color:#2b3a8a}
+:root[data-theme="dark"] .go{border-color:#b9c4f5}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 10px;font-size:34px;line-height:42px;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0 0 28px;max-width:70ch;color:var(--ink-2)}
+
+/* the four kinds */
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.kind{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+:root[data-theme="dark"] .kind{border-top-color:#b9c4f5}
+.kind h3{margin:0;font-size:21px;line-height:27px}
+.kind p{margin:0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.kind .eg{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:26px;color:var(--ink);min-height:52px}
+.kind .who{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.kind .who span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.arrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.arrow i{flex:1;height:2px;background:linear-gradient(90deg,var(--line),var(--ink));position:relative}
+.arrow i::after{content:"";position:absolute;right:-1px;top:-5px;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.note{margin:22px 0 0;max-width:80ch;font-size:15px;line-height:24px;color:var(--muted)}
+
+/* a scene: the question on the left, who she could ask on the right */
+.scene .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.ask{position:sticky;top:132px}
+.ask .n{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 14px}
+.ask h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(32px,3.6vw,50px);line-height:1.1;margin:0 0 18px}
+.ask h2::before{content:"\201C"}.ask h2::after{content:"\201D"}
+.ask .moment{margin:0 0 18px;color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 12px;font-size:14px;line-height:20px;font-weight:700;background:var(--gold-soft);color:var(--ink)}
+.point{margin:20px 0 0;padding:14px 16px;background:var(--off);border-radius:var(--r);font-size:16px;line-height:25px;color:var(--ink)}
+.answers{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.answers h3{margin:0 0 12px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ans{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--card)}
+.ans.site{border-color:var(--ink);border-left-width:5px}
+.ans-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.ans-h b{font-size:18px;line-height:24px}
+.ans p{margin:0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.ans .more{display:inline-block;margin-top:8px;font-size:14px}
+.v{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r);padding:2px 10px;font-size:13px;line-height:20px;font-weight:700;white-space:nowrap}
+.v::before{font-size:13px}
+.v.may{background:var(--good-bg);color:var(--good)}.v.may::before{content:"\2713"}
+.v.maynot,.v.doesnot{background:var(--stop-bg);color:var(--stop)}.v.maynot::before,.v.doesnot::before{content:"\2715"}
+.v.norule,.v.unknown{background:var(--none-bg);color:var(--none)}.v.norule::before,.v.unknown::before{content:"\25CB"}
+.v.site{background:var(--ink);color:var(--bg)}
+
+/* the two worked examples */
+.demo{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off);margin:0 0 16px}
+.demo h3{margin:0 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.court{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:31px;color:var(--ink)}
+.court button{font:inherit;background:none;border:0;padding:0;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.court button[aria-pressed="true"]{background:var(--gold-soft)}
+.court .undef{border-bottom:2px dotted var(--muted)}
+.court mark{background:var(--gold-soft);color:inherit;padding:1px 2px;border-radius:3px}
+.court mark sup{font-family:"Public Sans",system-ui,sans-serif;font-size:11px;font-weight:800;margin-left:2px}
+.def{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:16px;line-height:25px}
+.def .from{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.demo .after{margin:14px 0 0;font-size:16px;line-height:25px;color:var(--ink-2)}
+.switch{display:inline-flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;margin:0 0 14px}
+.switch button{background:var(--card);border:0;padding:8px 16px;font-weight:700;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.changes{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:c}
+.changes li{counter-increment:c;display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15px;line-height:23px;color:var(--ink-2)}
+.changes li::before{content:counter(c);width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.changes b{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.three li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.three b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:25px;margin-bottom:6px}
+.three span{font-size:15px;line-height:23px;color:var(--ink-2)}
+
+/* at a glance */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:16px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:14px;background:var(--off)}
+tbody th{font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:600}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+
+/* every place to turn */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fam{margin:36px 0 14px;font-size:22px;line-height:28px}
+.fam small{font-weight:500;font-size:15px;color:var(--muted);margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.card.mine{border-color:var(--ink);border-top-width:4px}
+.card h4{margin:0;font-size:19px;line-height:25px}
+.card .runs{margin:-6px 0 0;font-size:14px;line-height:20px;color:var(--muted)}
+.card p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.card dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:4px 10px;font-size:14px;line-height:21px;border-top:1px solid var(--line);padding-top:10px}
+.card dt{font-weight:700;color:var(--muted)}.card dd{margin:0;color:var(--ink-2)}
+.pm{display:grid;grid-template-columns:20px 1fr;gap:4px 8px;font-size:15px;line-height:23px}
+.pm i{font-style:normal;font-weight:800}.pm .p{color:var(--good)}.pm .m{color:var(--stop)}
+.card .srcs{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:19px;display:flex;flex-direction:column;gap:3px}
+.lv{align-self:flex-start;border-radius:var(--r);padding:2px 10px;font-size:13px;line-height:20px;font-weight:700}
+.lv.info,.lv.defs{background:var(--good-bg);color:var(--good)}
+.lv.advice{background:var(--ink);color:var(--bg)}
+.lv.none{background:var(--none-bg);color:var(--none)}
+.lv.none-allowed{background:var(--stop-bg);color:var(--stop)}
+.lv.unread{background:var(--off);color:var(--muted);border:1px dashed var(--muted)}
+.card.unread{background:var(--off)}
+
+/* where this site stands */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{margin:0 0 10px;font-size:20px}
+.two ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink-2)}
+.stand p{max-width:72ch;color:var(--ink-2)}
+.sources{columns:2;column-gap:40px;font-size:14px;line-height:21px;padding-left:18px;color:var(--ink-2)}
+.sources li{break-inside:avoid;margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+
+@media (max-width:980px){
+  .kinds{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}
+  .scene .wrap{grid-template-columns:1fr;gap:24px}.ask{position:static}
+  .line a small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px;line-height:26px}.wrap{padding:0 16px}
+  .line ol{padding:8px 16px;gap:4px}.line a{padding:6px 6px;font-size:12px;line-height:15px}.line .ends{display:none}
+  .kinds,.cards,.two,.three{grid-template-columns:1fr}
+  .hero{padding:44px 0 36px}.hero .lead{font-size:18px;line-height:29px}
+  section{padding:44px 0}h2{font-size:27px;line-height:34px}
+  .sources{columns:1}
+  html{scroll-padding-top:70px}
+}
+@media print{.line{position:static}.ask{position:static}}
+
+/* where AI tools stand */
+.bykind .kind{gap:12px}.bykind .v{align-self:flex-start}
+.h3{margin:44px 0 14px;font-size:22px;line-height:28px}
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.side{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--off)}
+.side h3{margin:0 0 6px;font-size:19px;line-height:25px}
+.side .why{margin:0 0 14px;font-size:15px;line-height:23px;color:var(--ink-2);min-height:92px}
+.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.voice{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
+.voice b{font-size:16px;line-height:22px}
+.voice .vw{font-size:13px;line-height:19px;color:var(--muted)}
+.voice p{margin:0;font-size:15px;line-height:24px;color:var(--ink-2)}
+.voice .vf{font-size:13px;line-height:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.force{border-radius:var(--r);padding:1px 8px;font-weight:700;background:var(--off);color:var(--muted);border:1px solid var(--line)}
+.force.rule,.force.policy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.force.proposed,.force.lawsuit{background:var(--none-bg);color:var(--none);border-color:transparent}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.tile b{font-size:34px;line-height:38px;font-weight:800;letter-spacing:-.01em}
+.tile p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.tile a{margin-top:auto;font-size:13px;line-height:19px}
+.plain{margin:0;padding-left:20px;max-width:80ch;display:flex;flex-direction:column;gap:10px;color:var(--ink-2)}
+@media (max-width:980px){.sides,.tiles{grid-template-columns:1fr 1fr}.side .why{min-height:0}}
+@media (max-width:640px){.sides,.tiles{grid-template-columns:1fr}}
+.go.alt{background:var(--card);color:var(--ink);border-color:var(--ink);margin-left:10px}
+.go.alt:hover{background:var(--gold-soft)}
+@media (max-width:640px){.go.alt{margin-left:0;margin-top:10px}}
+
+/* The lesson: teaching material, one idea per part. Adds to page.css and walk.css. Wide margins,
+   large type, one column, and the same five pieces in the same order on every part. */
+.lesson .narrow{max-width:760px}
+.lesson .screen{padding:56px 0 64px}
+.lesson .screen h2{font-size:clamp(30px,4vw,44px);margin-bottom:22px}
+.lesson .screen h2 .cover{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.015em}
+.lesson .screen p{font-size:18px;line-height:29px;color:var(--ink-2);margin:0 0 16px}
+.will{border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin:8px 0 22px}
+.will h3{margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.will ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:18px;line-height:28px;color:var(--ink)}
+
+/* the idea, in one sentence */
+.lesson .screen .idea{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.35;color:var(--ink);border-left:5px solid var(--gold);padding:2px 0 2px 20px;margin:0 0 28px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px}
+.half{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+:root[data-theme="dark"] .half{border-top-color:#b9c4f5}
+.half h3{margin:0;font-size:22px;line-height:28px}
+.lesson .screen .half p{margin:0;font-size:17px;line-height:26px}
+.lesson .screen .half .said{font-size:15px;line-height:24px}
+.lesson .screen .half .who{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.lesson .screen .eg{background:var(--off);border-radius:var(--r);padding:14px 18px;color:var(--ink)}
+.eg>span:first-child,.remember>span:first-child{display:block;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lesson .try{margin:24px 0 0}
+.lesson .screen .try>p{color:var(--ink);font-size:19px;line-height:28px;margin-bottom:14px}
+.lesson .screen .fb{font-size:16px;line-height:25px;margin:12px 0 0}
+.lesson .qs li>b{font-size:20px;line-height:27px}
+.lesson .screen .remember{margin:28px 0 0;padding:16px 20px;background:var(--gold-soft);border-radius:var(--r);color:var(--ink);font-weight:600;font-size:19px;line-height:28px}
+.remember>span:first-child{color:var(--ink-2)}
+
+/* who can give what */
+.ladder{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:10px}
+.ladder li{border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+.ladder b{font-size:18px;line-height:25px}
+.lesson .screen .ladder p{grid-column:1 / -1;margin:0;font-size:16px;line-height:24px}
+.does{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:8px}
+.does li{border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;font-size:17px;line-height:26px;color:var(--ink-2)}
+.does b{color:var(--ink)}
+.next-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0 0}
+.next-card{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.next-card:hover{background:var(--gold-soft)}
+.next-card b{font-size:18px}.next-card span{font-weight:400;font-size:15px;line-height:23px;color:var(--ink-2)}
+@media (max-width:640px){.pair,.next-cards{grid-template-columns:1fr}.lesson .screen{padding:32px 0 44px}.ladder li{grid-template-columns:1fr}.ladder .v{justify-self:start}}
+.chips{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--line);background:var(--off);border-radius:999px;padding:6px 14px;font-size:16px;line-height:22px;font-weight:600;color:var(--ink)}
+
+/* The scrolling version. A room fills the window and stays put (the stage) while caption cards
+   scroll over it. Each caption sets three things on the stage: data-scene (which picture),
+   data-bg (which room) and data-layer (what the panel over the room holds). Which room and
+   which layer show is written by build_scroll.py; everything here is how each picture moves.
+   All movement is a transition or an animation switched by those attributes, so with reduced
+   motion on the picture still changes, at once. With scripts off the picture is left out and
+   each step shows, as text, what it would have shown. Adds to page.css and learn.css. */
+.scrolly .hero{padding-bottom:28px}
+.scroll-cue{margin:28px 0 0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.scroll-cue span{animation:cue 1.6s ease-in-out infinite}}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ---- the frame: a full-window room, captions over it ---- */
+.scrolly-grid{position:relative}
+.stage-col{position:sticky;top:0;height:100vh;width:100%;z-index:0}
+.stage{position:absolute;inset:0;background:var(--off);overflow:hidden}
+.bg{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.bg svg{display:block;width:100%;height:100%}
+.count{position:absolute;right:22px;top:14px;z-index:5;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);background:var(--card);border-radius:999px;padding:3px 10px}
+.steps-col{position:relative;z-index:2;margin-top:-100vh;pointer-events:none}
+.step{min-height:100vh;display:flex;align-items:center;padding-left:max(28px,calc((100vw - 1240px) / 2))}
+/* page.css rules every section off with a line above it. A step is a section, and its line would
+   travel up across the pinned picture as the page scrolls. With scripts off the line is put back below. */
+.js .scrolly .step{border-top:0}
+/* The current caption is marked with a gold bar. The others are not faded: faded text fails contrast. */
+.step-in{pointer-events:auto;max-width:380px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:10px;padding:22px 24px;box-shadow:0 14px 40px rgba(0,15,93,.16);transition:border-color .3s}
+.step.on .step-in{border-left-color:var(--gold)}
+.step h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(26px,2.6vw,34px);line-height:1.15;margin:10px 0 10px}
+.step p{margin:0 0 12px;font-size:18px;line-height:28px;color:var(--ink-2)}
+.step p:last-of-type{margin-bottom:0}
+.step .eg-h{margin:14px 0 6px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.step .chips{margin:0}.step .chips li{font-size:14px;padding:4px 12px}
+.step .watch{margin-top:12px;font-size:16px;line-height:25px;background:var(--gold-soft);color:var(--ink);border-radius:var(--r);padding:10px 14px}
+.js .said{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.after{position:relative;z-index:3;background:var(--bg);padding-top:48px}
+
+/* ---- the panel over the room: a sheet of paper, then her phone's screen ---- */
+.panel{position:absolute;right:max(28px,calc((100vw - 1240px) / 2));top:50%;transform:translateY(-50%);width:min(40vw,500px);height:min(82vh,640px);
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,15,93,.18);overflow:hidden;
+  transition:opacity .5s ease,border-color .5s ease,border-width .5s ease,border-radius .5s ease,background .5s ease}
+.stage[data-layer=""] .panel{opacity:0}
+/* One of her thoughts floats without a sheet behind it. */
+.stage[data-layer="think"] .panel{background:none;border-color:transparent;box-shadow:none;overflow:visible}
+/* Her phone: the panel becomes its screen while a tool is doing the reading. */
+.stage[data-scene="swap"] .panel,.stage[data-scene="rewrite"] .panel,.stage[data-scene="advise"] .panel{border:10px solid #000F5D;border-radius:34px;background:var(--off)}
+.layer{position:absolute;inset:0;padding:34px 26px 24px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;display:flex;flex-direction:column}
+.paper-h{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* a thought */
+.l-think{justify-content:center}
+.thought{position:absolute;left:8px;right:8px;top:50%;margin:0;transform:translateY(-50%) scale(.92);opacity:0;transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.4,1);
+  background:var(--card);border:2px solid var(--ink);border-radius:26px;padding:26px 28px;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(24px,2.5vw,34px);line-height:1.25;color:var(--ink);box-shadow:0 14px 40px rgba(0,15,93,.18)}
+.thought::before,.thought::after{content:"";position:absolute;background:var(--card);border:2px solid var(--ink);border-radius:50%}
+.thought::before{width:22px;height:22px;left:-10px;bottom:-30px}
+.thought::after{width:12px;height:12px;left:-34px;bottom:-48px}
+.stage[data-scene="think1"] .thought[data-t="1"],.stage[data-scene="think2"] .thought[data-t="2"],.stage[data-scene="think3"] .thought[data-t="3"]{opacity:1;transform:translateY(-50%) scale(1)}
+
+/* one term, defined */
+.l-term{justify-content:center}
+.bigterm{margin:0 0 14px;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.1;color:var(--ink);align-self:flex-start;background:linear-gradient(var(--gold-soft),var(--gold-soft)) no-repeat 0 100%/0 46%;transition:background-size .6s ease .3s}
+.stage[data-scene="define"] .bigterm{background-size:100% 46%}
+.bigdef{margin:0 0 12px;font-size:clamp(19px,1.8vw,24px);line-height:1.45;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .45s ease .8s,transform .45s ease .8s}
+.l-term .from{margin:0;font-size:14px;color:var(--muted);opacity:0;transition:opacity .4s ease 1.3s}
+.stage[data-scene="define"] .bigdef{opacity:1;transform:none}
+.stage[data-scene="define"] .l-term .from{opacity:1}
+
+/* the sentence: its terms lit, then rewritten */
+.paper{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(15px,1.25vw,17px);line-height:1.6;color:var(--ink)}
+.term{border-radius:3px;transition:background .35s ease,box-shadow .35s ease;transition-delay:calc(var(--i) * .5s + .3s)}
+.stage[data-scene="sentence"] .term{background:var(--gold-soft);box-shadow:0 2px 0 var(--gold)}
+.chg s{text-decoration:none;transition:color .35s ease;transition-delay:calc(var(--i) * .45s)}
+.chg ins{display:none;text-decoration:none;font-family:"Public Sans",system-ui,sans-serif;font-weight:700;font-size:.9em;background:var(--gold-soft);border-radius:3px;padding:1px 6px;margin-left:5px}
+.stage[data-scene="rewrite"] .chg s{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.stage[data-scene="rewrite"] .chg ins{display:inline;animation:slide-in .4s ease both;animation-delay:calc(var(--i) * .45s + .2s)}
+@keyframes slide-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nocheck{position:absolute;left:26px;right:26px;bottom:22px;margin:0;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;
+  background:var(--card);border:2px solid var(--stop);border-radius:var(--r);padding:12px 16px;font-size:17px;line-height:25px;color:var(--ink);text-align:center}
+.nocheck b{color:var(--stop)}
+.stage[data-scene="rewrite"] .nocheck{opacity:1;transform:none;transition-delay:2s}
+
+/* one swap */
+.l-swap{justify-content:center;align-items:flex-start}
+.l-swap .was,.l-swap .now{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,36px);line-height:1.2;color:var(--ink)}
+.l-swap .was{transition:color .4s ease .5s}
+.stage[data-scene="swap"] .l-swap .was{text-decoration:line-through;text-decoration-thickness:3px;color:var(--muted)}
+.l-swap .arrow{margin:8px 0;font-size:28px;line-height:1;color:var(--muted);opacity:0;transition:opacity .3s ease .9s}
+.l-swap .now{align-self:flex-start;background:var(--gold-soft);border-radius:6px;padding:2px 10px;opacity:0;transform:translateY(-10px);transition:opacity .4s ease 1.1s,transform .4s ease 1.1s}
+.l-swap .ask{margin:26px 0 6px;font-size:19px;font-weight:700;color:var(--ink);opacity:0;transition:opacity .4s ease 1.9s}
+.l-swap .answer{margin:0;font-size:18px;line-height:27px;color:var(--ink);border-left:5px solid var(--stop);padding-left:14px;opacity:0;transform:translateX(-10px);transition:opacity .4s ease 2.6s,transform .4s ease 2.6s}
+.stage[data-scene="swap"] .l-swap .arrow,.stage[data-scene="swap"] .l-swap .now,.stage[data-scene="swap"] .l-swap .ask,.stage[data-scene="swap"] .l-swap .answer{opacity:1;transform:none}
+
+/* her question, the tool's answer, the stamp */
+.l-ask{justify-content:center;gap:16px}
+.l-ask .mine{margin:0;align-self:flex-end;max-width:82%;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 2px 16px;padding:14px 16px;font-size:18px;line-height:26px;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s ease .2s,transform .4s ease .2s}
+.bubble{align-self:flex-start;max-width:88%;background:var(--ink);color:var(--bg);border-radius:16px 16px 16px 2px;padding:16px 18px;font-size:18px;line-height:27px;opacity:0;transform:translateY(12px);transition:opacity .4s ease 1s,transform .4s ease 1s}
+.bubble em{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:19px;opacity:.85}
+.stamp{align-self:center;border:4px solid var(--stop);color:var(--stop);background:var(--card);font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:6px;transform:rotate(-8deg) scale(2.2);opacity:0;transition:opacity .2s ease,transform .25s cubic-bezier(.2,1.6,.4,1)}
+.stage[data-scene="advise"] .l-ask .mine,.stage[data-scene="advise"] .bubble{opacity:1;transform:none}
+.stage[data-scene="advise"] .stamp{opacity:1;transform:rotate(-8deg) scale(1);transition-delay:2s}
+
+/* the line from information to advice */
+.l-line{justify-content:center}
+.who{display:block}.who svg{display:block;overflow:visible}
+.cast3{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px}
+.cast3 .who{height:170px}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.track::before{content:"";position:absolute;left:16%;right:16%;top:21px;height:4px;background:linear-gradient(90deg,var(--good),var(--none) 50%,var(--stop))}
+.track li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative}
+.track li::before{content:"";width:42px;height:42px;border-radius:50%;background:var(--card);border:4px solid currentColor;display:block;margin-bottom:8px}
+.track .may{color:var(--good)}.track .unknown{color:var(--none)}.track .maynot{color:var(--stop)}
+.track b{font-size:20px;color:var(--ink)}.track span{font-size:15px;line-height:21px;color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){.stage[data-scene="line"] .track .unknown::before{animation:pulse 1.6s ease-in-out infinite}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(91,63,160,.45)}50%{box-shadow:0 0 0 16px rgba(91,63,160,0)}}
+
+/* the two sides: the objections first, then the replies */
+.l-sides{flex-direction:row;gap:16px;align-items:flex-start;padding-top:40px}
+.l-sides .col{flex:1;display:flex;flex-direction:column;gap:10px;transition:opacity .5s ease}
+.l-sides .col>.who{height:140px;margin-bottom:2px}
+.l-sides h3{margin:0 0 4px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.l-sides p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:16px;line-height:23px;font-weight:600;color:var(--ink);opacity:0;transition:opacity .4s ease,transform .4s ease;transition-delay:calc(var(--i) * .5s + .2s)}
+.l-sides .left p{border-left:5px solid var(--stop);transform:translateX(-24px)}
+.l-sides .right p{border-right:5px solid var(--good);transform:translateX(24px)}
+.stage[data-scene="object"] .l-sides .right{opacity:0}
+.stage[data-scene="object"] .l-sides .left p,.stage[data-scene="reply"] .l-sides p{opacity:1;transform:none}
+.stage[data-scene="reply"] .l-sides .left p{transition-delay:0s}
+
+/* the timeline: one line down the middle, rulings against a tool on the left, for a tool on the right */
+.l-time{justify-content:center;padding-top:64px}
+.key{position:absolute;left:0;right:0;top:34px;margin:0;display:grid;grid-template-columns:1fr 34px 1fr;font-size:13px;font-weight:700}
+.key .against{grid-column:1;grid-row:1;justify-self:end;color:var(--stop)}
+.key .for{grid-column:3;grid-row:1;justify-self:start;color:var(--good)}
+.key span{padding:0 6px}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;position:relative}
+.tl i{grid-column:2;grid-row:1;justify-self:center;width:18px;height:18px;border-radius:50%;border:3px solid var(--card);transform:scale(0);transition:transform .3s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(var(--i) * .3s)}
+.tl .for i{background:var(--good)}.tl .against i{background:var(--stop)}
+.tl span{grid-row:1;font-size:14px;line-height:19px;color:var(--ink-2);opacity:0;transition:opacity .35s ease,transform .35s ease;transition-delay:calc(var(--i) * .3s + .1s)}
+.tl span b{display:block;font-size:15px;color:var(--ink)}
+.tl .for span{grid-column:3;transform:translateX(14px)}
+.tl .against span{grid-column:1;text-align:right;transform:translateX(-14px)}
+.stage[data-scene="time"] .tl i{transform:scale(1)}
+.stage[data-scene="time"] .tl span{opacity:1;transform:none}
+
+/* what to remember */
+.l-rem{justify-content:center}
+.l-rem ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px;counter-reset:r}
+.l-rem li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(19px,2vw,26px);line-height:1.3;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease;transition-delay:calc(var(--i) * .7s)}
+.l-rem li::before{content:counter(r);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:"Public Sans",system-ui,sans-serif;font-size:18px;font-weight:800;display:grid;place-items:center}
+.stage[data-scene="rem"] .l-rem li{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){.scrolly *,.scrolly *::before,.scrolly *::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}}
+
+/* ---- scripts off: no picture, the steps read down the page with what each would have shown ---- */
+html:not(.js) .stage-col{display:none}
+html:not(.js) .steps-col{margin-top:0;pointer-events:auto}
+html:not(.js) .step{min-height:0;padding:28px 32px;border-top:1px solid var(--line)}
+html:not(.js) .step-in{max-width:760px;box-shadow:none;border:0;padding:0;background:none}
+html:not(.js) .said{margin-top:12px;border-left:4px solid var(--line);padding-left:14px;font-size:16px;line-height:25px;color:var(--ink-2)}
+
+/* ---- a phone: the panel on top, the room as a band under it with the people in view, the captions below ---- */
+@media (max-width:900px){
+  .stage-col{height:66vh;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .stage{background:var(--bg)}
+  .bg{top:auto;bottom:0;height:calc(26vh - 12px)}
+  .panel{left:10px;right:10px;top:8px;transform:none;width:auto;height:40vh;border-radius:10px;box-shadow:none}
+  .stage[data-scene="swap"] .panel,.stage[data-scene="rewrite"] .panel,.stage[data-scene="advise"] .panel{border-width:6px;border-radius:20px}
+  .count{top:auto;bottom:8px;right:10px}
+  .layer{padding:20px 12px 10px}
+  .paper-h{font-size:11px;margin-bottom:6px}
+  .thought{font-size:21px;padding:16px 18px;border-radius:20px}
+  .thought::before{left:14px;bottom:-22px;width:16px;height:16px}.thought::after{left:4px;bottom:-36px;width:9px;height:9px}
+  .bigterm{font-size:26px}.bigdef{font-size:17px}
+  .paper{padding:10px 12px;font-size:13.5px;line-height:1.5}
+  .nocheck{left:12px;right:12px;bottom:8px;font-size:14px;padding:8px 10px}
+  .l-swap .was,.l-swap .now{font-size:23px}.l-swap .ask{margin-top:14px;font-size:16px}.l-swap .answer{font-size:15px;line-height:22px}
+  .l-ask{gap:10px}.l-ask .mine,.bubble{font-size:15px;line-height:22px;padding:10px 12px}.stamp{font-size:15px}
+  .cast3 .who{height:84px}.cast3{margin-bottom:4px}
+  .track b{font-size:16px}.track span{font-size:12.5px;line-height:17px}
+  .l-sides{gap:8px;padding-top:22px}.l-sides .col{gap:5px}
+  .l-sides .col>.who{height:46px}.l-sides h3{font-size:11px}
+  .l-sides p{font-size:12px;line-height:15.5px;padding:6px 8px}
+  .l-time{padding-top:44px}.key{top:22px;font-size:11.5px;grid-template-columns:1fr 22px 1fr}
+  .tl{gap:4px}.tl li{grid-template-columns:1fr 22px 1fr}
+  .tl i{width:12px;height:12px;border-width:2px}
+  .tl span{font-size:11px;line-height:14px}.tl span b{display:inline;font-size:11.5px;margin-right:4px}
+  .l-rem ol{gap:12px}.l-rem li{grid-template-columns:32px 1fr;font-size:16px}.l-rem li::before{width:32px;height:32px;font-size:14px}
+  .steps-col{margin-top:0;pointer-events:auto;padding:0 14px}
+  .step{min-height:36vh;padding-left:0;align-items:flex-start;padding-top:14px}
+  .step-in{max-width:none;box-shadow:none;border:0;border-left:5px solid var(--line);border-radius:0;padding:4px 0 4px 16px;background:none}
+  .step h2{font-size:25px}.step p{font-size:17px;line-height:26px}
+}
+
+/* ---- captions that stay in one place and fade (body.fade, the live page) ----
+   Each caption is fixed at the same spot and only its opacity changes, so nothing slides past the
+   room. The one leaving fades out first, then the next fades in while the room behind cross-fades.
+   scroll.js lights a caption only while the picture is pinned, so none shows over the page's
+   opening or its end. A caption that is not lit is at opacity 0, not hidden, so it is still read
+   in order by a screen reader. With scripts off none of this applies. */
+.js .fade .step-in{position:fixed;left:max(28px,calc((100vw - 1240px) / 2));top:50%;transform:translateY(-50%);width:min(380px,calc(100vw - 56px));opacity:0;pointer-events:none;transition:opacity .35s ease}
+.js .fade .step.on .step-in{opacity:1;pointer-events:auto;transition:opacity .7s ease .3s}
+@media (max-width:900px){
+  .js .fade .step-in{left:14px;right:14px;width:auto;top:calc(66vh + 12px);transform:none;max-height:calc(34vh - 20px);overflow:auto}
+}
+
+/* Movement for the people (explainer/people-kit.js): breathing, blinking, a tilting head, arms. */
+@keyframes ja-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes ja-blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ja-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ja-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes ja-spin{to{transform:rotate(360deg)}}
+@keyframes ja-glow{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes ja-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(7px,-6px)}}
+@keyframes ja-lurk{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+@keyframes ja-arm-a{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+@keyframes ja-arm-b{0%,100%{transform:rotate(0)}40%{transform:rotate(-9deg)}60%{transform:rotate(-3deg)}}
+@keyframes ja-write{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(4px,0)}75%{transform:translate(2px,1px)}}
+@keyframes ja-tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes ja-tremble{0%,100%{transform:translate(0,0)}25%{transform:translate(.7px,0)}75%{transform:translate(-.7px,0)}}
+@keyframes ja-tilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes ja-body{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+@keyframes ja-walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ja-sigh{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ja-tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+@keyframes ja-ring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes ja-flicker{0%,100%{opacity:1}44%{opacity:.8}50%{opacity:.35}56%{opacity:.9}}
+@keyframes ja-swing{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}
+@keyframes ja-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes ja-cloud{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+@keyframes ja-type{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+@keyframes ja-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes ja-pop{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.14)}}
+@keyframes ja-dash{to{stroke-dashoffset:-40}}
+@keyframes ja-stamp{0%,55%{transform:scale(1.4);opacity:0}68%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes ja-wiggle{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(14deg)}90%{transform:rotate(-12deg)}95%{transform:rotate(6deg)}}
+@keyframes ja-tip{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes ja-rain{0%{transform:translateY(-8px);opacity:0}30%{opacity:.85}100%{transform:translateY(34px);opacity:0}}
+ .stage[data-bg="home_worry"] .bg[data-bg="home_worry"]{opacity:1}.stage[data-bg="home_glad"] .bg[data-bg="home_glad"]{opacity:1}.stage[data-bg="night_unsure"] .bg[data-bg="night_unsure"]{opacity:1}.stage[data-bg="night_upset"] .bg[data-bg="night_upset"]{opacity:1}.stage[data-bg="hall"] .bg[data-bg="hall"]{opacity:1}.stage[data-bg="office"] .bg[data-bg="office"]{opacity:1}.stage[data-bg="court"] .bg[data-bg="court"]{opacity:1}.stage[data-bg="home_end"] .bg[data-bg="home_end"]{opacity:1}.stage[data-layer="think"] .l-think{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-layer="term"] .l-term{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-layer="sent"] .l-sent{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-layer="swap"] .l-swap{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-layer="ask"] .l-ask{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-layer="line"] .l-line{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-layer="sides"] .l-sides{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-layer="time"] .l-time{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}.stage[data-layer="rem"] .l-rem{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body class="scrolly">
+<a class="skip" href="#main">Skip to the story</a>
+<header class="bar"><div class="wrap"><b>Protection order e-filing</b><span>A class demonstration. Not a court service.</span></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+  <p class="eyebrow">AI tools and legal text</p>
+  <h1 class="serif">Three ways a tool can help you read the law</h1>
+  <p class="lead">Scroll to follow Sarah from one hard word to one hard sentence, and see what happens when a tool defines it, rewrites it, or tells her what to do.</p>
+  <p class="note">Sarah is a made-up person. Naming a tool here does not recommend it.</p>
+  <p class="scroll-cue" aria-hidden="true">Scroll <span>↓</span></p>
+</div></div>
+<div class="scrolly-grid">
+  <div class="stage-col"><div class="stage" data-scene="meet" data-bg="home_worry" data-layer="" aria-hidden="true"><div class="bg" data-bg="home_worry"><svg viewBox="0 0 600 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="0" width="600" height="320" rx="0" fill="#FFF7DF" /><rect x="0" y="258" width="600" height="62" rx="0" fill="#E3E6EF" /><rect x="0" y="258" width="600" height="3" rx="0" fill="rgba(34,55,43,0.08)" /><rect x="49" y="43" width="124" height="104" rx="5" fill="#FFFFFF" /><rect x="56" y="50" width="110" height="90" rx="2" fill="#E3E6EF" /><circle cx="83.5" cy="77" r="10" fill="rgba(255,255,255,0.7)" /><rect x="108.5" y="50" width="5" height="90" rx="0" fill="#FFFFFF" /><rect x="56" y="92.5" width="110" height="5" rx="0" fill="#FFFFFF" /><rect x="42" y="145" width="138" height="8" rx="3" fill="#FFFFFF" /><g style="animation:ja-glow 4s ease-in-out 3.33s infinite;"><circle cx="530" cy="110" r="80" fill="#F6D98A" opacity=".16"/></g><rect x="528" y="120" width="4" height="136" rx="0" fill="#A88F66" /><path d="M508,122 L516,100 L544,100 L552,122Z" fill="#F6D98A" /><rect x="514" y="254" width="32" height="6" rx="3" fill="#A88F66" /><rect x="20" y="176" width="170" height="70" rx="20" fill="#2b3a8a" /><rect x="8" y="212" width="194" height="50" rx="16" fill="#1B2A7A" /><rect x="4" y="200" width="30" height="62" rx="14" fill="#2b3a8a" /><rect x="176" y="200" width="30" height="62" rx="14" fill="#2b3a8a" /><g transform="translate(470,258) scale(1)"><g style="animation:ja-sway 6s ease-in-out 0.06s infinite;transform-box:fill-box;transform-origin:50% 100%"><ellipse cx="-10" cy="-44" rx="8" ry="22" fill="#52796F" transform="rotate(-28 -10 -44)"/><ellipse cx="10" cy="-46" rx="8" ry="22" fill="#84A98C" transform="rotate(26 10 -46)"/><ellipse cx="0" cy="-54" rx="8" ry="26" fill="#3E5D53" /></g><path d="M-15,0 L15,0 L18,-26 L-18,-26Z" fill="#CDB48A" /></g><g transform="translate(300,292) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 2.25s infinite;transform-box:fill-box;transform-origin:50% 100%"><path d="M-24,-200 Q-30,-232 0,-228 Q30,-232 24,-200 L28,-160 Q16,-162 16,-176 L-16,-176 Q-16,-162 -28,-160 Z" fill="#5B3A29" transform="translate(0,0)"/><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#D39C77" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#8794D6" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFF7DF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 1.52s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#E8B793" /><path d="M-23,-198 Q-22,-224 2,-222 Q22,-221 23,-200 Q12,-214 -2,-212 Q-14,-210 -23,-198Z" fill="#5B3A29" /><g style="animation:ja-blink 5.5s ease-in-out 0.79s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-201.7 L-4,-205.0 M4,-205.0 L13,-201.7" fill="none" stroke="#000F5D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-5,-182 L6,-183" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></g><path d="M-27,-154 Q-36,-120 -14,-132" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M27,-154 Q36,-120 14,-132" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><rect x="-21" y="-176" width="42" height="52" rx="3" fill="#FFFFFF" stroke="#D9DDE8" stroke-width="1.5"/><rect x="-15" y="-168" width="30" height="3" rx="1.5" fill="#8794D6" /><rect x="-15" y="-159" width="30" height="3" rx="1.5" fill="#8794D6" /><rect x="-15" y="-150" width="18" height="3" rx="1.5" fill="#D9DDE8" /><rect x="-15" y="-141" width="30" height="3" rx="1.5" fill="#D9DDE8" /><circle cx="-14" cy="-132" r="6" fill="#E8B793" /><circle cx="14" cy="-132" r="6" fill="#E8B793" /></g></g></svg></div><div class="bg" data-bg="home_glad"><svg viewBox="0 0 600 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="0" width="600" height="320" rx="0" fill="#FFF7DF" /><rect x="0" y="258" width="600" height="62" rx="0" fill="#E3E6EF" /><rect x="0" y="258" width="600" height="3" rx="0" fill="rgba(34,55,43,0.08)" /><rect x="49" y="43" width="124" height="104" rx="5" fill="#FFFFFF" /><rect x="56" y="50" width="110" height="90" rx="2" fill="#E3E6EF" /><circle cx="83.5" cy="77" r="10" fill="rgba(255,255,255,0.7)" /><rect x="108.5" y="50" width="5" height="90" rx="0" fill="#FFFFFF" /><rect x="56" y="92.5" width="110" height="5" rx="0" fill="#FFFFFF" /><rect x="42" y="145" width="138" height="8" rx="3" fill="#FFFFFF" /><g style="animation:ja-glow 4s ease-in-out 2.98s infinite;"><circle cx="530" cy="110" r="80" fill="#F6D98A" opacity=".16"/></g><rect x="528" y="120" width="4" height="136" rx="0" fill="#A88F66" /><path d="M508,122 L516,100 L544,100 L552,122Z" fill="#F6D98A" /><rect x="514" y="254" width="32" height="6" rx="3" fill="#A88F66" /><rect x="20" y="176" width="170" height="70" rx="20" fill="#2b3a8a" /><rect x="8" y="212" width="194" height="50" rx="16" fill="#1B2A7A" /><rect x="4" y="200" width="30" height="62" rx="14" fill="#2b3a8a" /><rect x="176" y="200" width="30" height="62" rx="14" fill="#2b3a8a" /><g transform="translate(470,258) scale(1)"><g style="animation:ja-sway 6s ease-in-out 3.71s infinite;transform-box:fill-box;transform-origin:50% 100%"><ellipse cx="-10" cy="-44" rx="8" ry="22" fill="#52796F" transform="rotate(-28 -10 -44)"/><ellipse cx="10" cy="-46" rx="8" ry="22" fill="#84A98C" transform="rotate(26 10 -46)"/><ellipse cx="0" cy="-54" rx="8" ry="26" fill="#3E5D53" /></g><path d="M-15,0 L15,0 L18,-26 L-18,-26Z" fill="#CDB48A" /></g><g transform="translate(300,292) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 1.90s infinite;transform-box:fill-box;transform-origin:50% 100%"><path d="M-24,-200 Q-30,-232 0,-228 Q30,-232 24,-200 L28,-160 Q16,-162 16,-176 L-16,-176 Q-16,-162 -28,-160 Z" fill="#5B3A29" transform="translate(0,0)"/><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#D39C77" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#8794D6" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFF7DF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 1.17s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#E8B793" /><path d="M-23,-198 Q-22,-224 2,-222 Q22,-221 23,-200 Q12,-214 -2,-212 Q-14,-210 -23,-198Z" fill="#5B3A29" /><g style="animation:ja-blink 5.5s ease-in-out 0.44s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-204 Q-8,-207 -4,-205 M4,-205 Q8,-207 13,-204" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-8,-184 Q0,-176 8,-184" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-13" cy="-186" r="3.5" fill="#E79A84" opacity=".45"/><circle cx="13" cy="-186" r="3.5" fill="#E79A84" opacity=".45"/></g></g><path d="M-27,-154 Q-36,-120 -14,-132" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M27,-154 Q36,-120 14,-132" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><rect x="-21" y="-176" width="42" height="52" rx="3" fill="#FFFFFF" stroke="#D9DDE8" stroke-width="1.5"/><rect x="-15" y="-168" width="30" height="3" rx="1.5" fill="#8794D6" /><rect x="-15" y="-159" width="30" height="3" rx="1.5" fill="#8794D6" /><rect x="-15" y="-150" width="18" height="3" rx="1.5" fill="#D9DDE8" /><rect x="-15" y="-141" width="30" height="3" rx="1.5" fill="#D9DDE8" /><circle cx="-14" cy="-132" r="6" fill="#E8B793" /><circle cx="14" cy="-132" r="6" fill="#E8B793" /></g></g><circle cx="346" cy="68" r="9" fill="#F6D98A" /><rect x="342" y="77" width="8" height="5" rx="1.5" fill="#A88F66" /><path d="M346,53 V50 M333,60 L330,58 M359,60 L362,58" fill="none" stroke="#A88F66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div><div class="bg" data-bg="night_unsure"><svg viewBox="0 0 600 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="0" width="600" height="320" rx="0" fill="#1B2A7A" /><rect x="0" y="258" width="600" height="62" rx="0" fill="#000F5D" /><rect x="0" y="258" width="600" height="3" rx="0" fill="rgba(34,55,43,0.08)" /><rect x="49" y="43" width="124" height="104" rx="5" fill="#FFFFFF" /><rect x="56" y="50" width="110" height="90" rx="2" fill="#0B1445" /><circle cx="133" cy="78.8" r="13" fill="#FFF7DF" /><circle cx="139" cy="74.8" r="11" fill="#0B1445" /><circle cx="83.5" cy="68" r="1.5" fill="#FFF7DF" /><circle cx="100" cy="113" r="1.2" fill="#FFF7DF" /><rect x="108.5" y="50" width="5" height="90" rx="0" fill="#FFFFFF" /><rect x="56" y="92.5" width="110" height="5" rx="0" fill="#FFFFFF" /><rect x="42" y="145" width="138" height="8" rx="3" fill="#FFFFFF" /><g style="animation:ja-flicker 3s ease-in-out 2.63s infinite;"><circle cx="530" cy="110" r="80" fill="#F6D98A" opacity=".16"/></g><rect x="528" y="120" width="4" height="136" rx="0" fill="#A88F66" /><path d="M508,122 L516,100 L544,100 L552,122Z" fill="#F6D98A" /><rect x="514" y="254" width="32" height="6" rx="3" fill="#A88F66" /><rect x="20" y="176" width="170" height="70" rx="20" fill="#2b3a8a" /><rect x="8" y="212" width="194" height="50" rx="16" fill="#1B2A7A" /><rect x="4" y="200" width="30" height="62" rx="14" fill="#2b3a8a" /><rect x="176" y="200" width="30" height="62" rx="14" fill="#2b3a8a" /><g transform="translate(300,292) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 2.28s infinite;transform-box:fill-box;transform-origin:50% 100%"><path d="M-24,-200 Q-30,-232 0,-228 Q30,-232 24,-200 L28,-160 Q16,-162 16,-176 L-16,-176 Q-16,-162 -28,-160 Z" fill="#5B3A29" transform="translate(0,0)"/><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#D39C77" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#8794D6" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFF7DF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 0.09s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#E8B793" /><path d="M-23,-198 Q-22,-224 2,-222 Q22,-221 23,-200 Q12,-214 -2,-212 Q-14,-210 -23,-198Z" fill="#5B3A29" /><g style="animation:ja-blink 5.5s ease-in-out 3.36s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-201.7 L-4,-205.0 M4,-205.0 L13,-201.7" fill="none" stroke="#000F5D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-5,-182 L6,-183" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g style="animation:ja-tap 1.4s ease-in-out 1.55s infinite;"><path d="M-27,-154 Q-38,-116 -6,-124" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M27,-154 Q38,-116 6,-124" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-152" width="22" height="34" rx="3.5" fill="#000F5D" /><g style="animation:ja-glow 3s ease-in-out 0.82s infinite;"><rect x="-8" y="-148" width="16" height="25" rx="1.5" fill="#FFF1C7" /></g><circle cx="-6" cy="-124" r="6" fill="#E8B793" /><circle cx="6" cy="-124" r="6" fill="#E8B793" /></g></g></g></svg></div><div class="bg" data-bg="night_upset"><svg viewBox="0 0 600 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="0" width="600" height="320" rx="0" fill="#1B2A7A" /><rect x="0" y="258" width="600" height="62" rx="0" fill="#000F5D" /><rect x="0" y="258" width="600" height="3" rx="0" fill="rgba(34,55,43,0.08)" /><rect x="49" y="43" width="124" height="104" rx="5" fill="#FFFFFF" /><rect x="56" y="50" width="110" height="90" rx="2" fill="#0B1445" /><circle cx="133" cy="78.8" r="13" fill="#FFF7DF" /><circle cx="139" cy="74.8" r="11" fill="#0B1445" /><circle cx="83.5" cy="68" r="1.5" fill="#FFF7DF" /><circle cx="100" cy="113" r="1.2" fill="#FFF7DF" /><rect x="108.5" y="50" width="5" height="90" rx="0" fill="#FFFFFF" /><rect x="56" y="92.5" width="110" height="5" rx="0" fill="#FFFFFF" /><rect x="42" y="145" width="138" height="8" rx="3" fill="#FFFFFF" /><g style="animation:ja-flicker 3s ease-in-out 3.01s infinite;"><circle cx="530" cy="110" r="80" fill="#F6D98A" opacity=".16"/></g><rect x="528" y="120" width="4" height="136" rx="0" fill="#A88F66" /><path d="M508,122 L516,100 L544,100 L552,122Z" fill="#F6D98A" /><rect x="514" y="254" width="32" height="6" rx="3" fill="#A88F66" /><rect x="20" y="176" width="170" height="70" rx="20" fill="#2b3a8a" /><rect x="8" y="212" width="194" height="50" rx="16" fill="#1B2A7A" /><rect x="4" y="200" width="30" height="62" rx="14" fill="#2b3a8a" /><rect x="176" y="200" width="30" height="62" rx="14" fill="#2b3a8a" /><g transform="translate(300,292) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 2.66s infinite;transform-box:fill-box;transform-origin:50% 100%"><path d="M-24,-200 Q-30,-232 0,-228 Q30,-232 24,-200 L28,-160 Q16,-162 16,-176 L-16,-176 Q-16,-162 -28,-160 Z" fill="#5B3A29" transform="translate(0,0)"/><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#D39C77" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#8794D6" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFF7DF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 0.47s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#E8B793" /><path d="M-23,-198 Q-22,-224 2,-222 Q22,-221 23,-200 Q12,-214 -2,-212 Q-14,-210 -23,-198Z" fill="#5B3A29" /><g style="animation:ja-blink 5.5s ease-in-out 3.74s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-200.4 L-4,-208.7 M4,-208.7 L13,-200.4" fill="none" stroke="#000F5D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M18,-207 Q22.5,-199 18,-195.5 Q13.5,-199 18,-207Z" fill="#9CC3D5" /><path d="M-6,-181 Q0,-184 6,-181" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g style="animation:ja-tap 1.4s ease-in-out 1.93s infinite;"><path d="M-27,-154 Q-38,-116 -6,-124" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M27,-154 Q38,-116 6,-124" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-152" width="22" height="34" rx="3.5" fill="#000F5D" /><g style="animation:ja-glow 3s ease-in-out 1.20s infinite;"><rect x="-8" y="-148" width="16" height="25" rx="1.5" fill="#FFF1C7" /></g><circle cx="-6" cy="-124" r="6" fill="#E8B793" /><circle cx="6" cy="-124" r="6" fill="#E8B793" /></g></g></g></svg></div><div class="bg" data-bg="hall"><svg viewBox="0 0 600 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="0" width="600" height="320" rx="0" fill="#F7F8FB" /><rect x="0" y="258" width="600" height="62" rx="0" fill="#FFF7DF" /><rect x="0" y="258" width="600" height="3" rx="0" fill="rgba(34,55,43,0.08)" /><rect x="210" y="30" width="180" height="24" rx="6" fill="#000F5D" /><text x="300" y="46" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="1.2" font-family="-apple-system,BlinkMacSystemFont,system-ui,sans-serif">CLERK OF COURTS</text><rect x="0" y="186" width="190" height="144" rx="0" fill="#E3E6EF" /><rect x="-6" y="176" width="202" height="12" rx="4" fill="#FFFFFF" stroke="#D9DDE8" stroke-width="1.5"/><rect x="20" y="220" width="150" height="3" rx="0" fill="rgba(34,55,43,0.06)" /><g transform="translate(560,258) scale(1.1)"><g style="animation:ja-sway 6s ease-in-out 3.39s infinite;transform-box:fill-box;transform-origin:50% 100%"><ellipse cx="-10" cy="-44" rx="8" ry="22" fill="#52796F" transform="rotate(-28 -10 -44)"/><ellipse cx="10" cy="-46" rx="8" ry="22" fill="#84A98C" transform="rotate(26 10 -46)"/><ellipse cx="0" cy="-54" rx="8" ry="26" fill="#3E5D53" /></g><path d="M-15,0 L15,0 L18,-26 L-18,-26Z" fill="#CDB48A" /></g></svg></div><div class="bg" data-bg="office"><svg viewBox="0 0 600 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="0" width="600" height="320" rx="0" fill="#FFF7DF" /><rect x="0" y="258" width="600" height="62" rx="0" fill="#E3E6EF" /><rect x="0" y="258" width="600" height="3" rx="0" fill="rgba(34,55,43,0.08)" /><rect x="238" y="39" width="124" height="104" rx="5" fill="#FFFFFF" /><rect x="245" y="46" width="110" height="90" rx="2" fill="#E3E6EF" /><circle cx="272.5" cy="73" r="10" fill="rgba(255,255,255,0.7)" /><rect x="297.5" y="46" width="5" height="90" rx="0" fill="#FFFFFF" /><rect x="245" y="88.5" width="110" height="5" rx="0" fill="#FFFFFF" /><rect x="231" y="141" width="138" height="8" rx="3" fill="#FFFFFF" /><rect x="225" y="200" width="150" height="9" rx="3" fill="#CDB48A" /><rect x="235" y="209" width="7" height="83" rx="0" fill="#A88F66" /><rect x="358" y="209" width="7" height="83" rx="0" fill="#A88F66" /><g transform="translate(40,258) scale(1.1)"><g style="animation:ja-sway 6s ease-in-out 0.12s infinite;transform-box:fill-box;transform-origin:50% 100%"><ellipse cx="-10" cy="-44" rx="8" ry="22" fill="#52796F" transform="rotate(-28 -10 -44)"/><ellipse cx="10" cy="-46" rx="8" ry="22" fill="#84A98C" transform="rotate(26 10 -46)"/><ellipse cx="0" cy="-54" rx="8" ry="26" fill="#3E5D53" /></g><path d="M-15,0 L15,0 L18,-26 L-18,-26Z" fill="#CDB48A" /></g></svg></div><div class="bg" data-bg="court"><svg viewBox="0 0 600 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="0" width="600" height="320" rx="0" fill="#F7F8FB" /><rect x="0" y="258" width="600" height="62" rx="0" fill="#FFF7DF" /><rect x="0" y="258" width="600" height="3" rx="0" fill="rgba(34,55,43,0.08)" /><g transform="translate(300,262) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 2.31s infinite;transform-box:fill-box;transform-origin:50% 100%"><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#D9AE8A" /><path d="M-32,-162 L32,-162 L44,-2 L-44,-2 Z" fill="#000F5D" /><path d="M-10,-163 L0,-146 L10,-163Z" fill="#FFFFFF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 1.58s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#EFC9A6" /><path d="M-23,-196 Q-24,-224 0,-222 Q24,-224 23,-196 Q16,-212 0,-212 Q-16,-212 -23,-196Z" fill="#C3C8C4" /><g style="animation:ja-blink 5.5s ease-in-out 0.85s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-204 Q-8,-207 -4,-205 M4,-205 Q8,-207 13,-204" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-6,-183 Q0,-180 6,-183" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><g fill="none" stroke="#000F5D" stroke-width="1.6"><circle cx="-8" cy="-194" r="6"/><circle cx="8" cy="-194" r="6"/><path d="M-2,-194 H2"/></g></g></g><path d="M-27,-154 Q-38,-122 -34,-94" fill="none" stroke="#000F5D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-34" cy="-92" r="6" fill="#EFC9A6" /><path d="M27,-154 Q38,-122 34,-94" fill="none" stroke="#000F5D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="34" cy="-92" r="6" fill="#EFC9A6" /></g></g><rect x="210" y="176" width="180" height="144" rx="6" fill="#1B2A7A" /><rect x="200" y="166" width="200" height="14" rx="4" fill="#2b3a8a" /><circle cx="300" cy="226" r="22" fill="#2b3a8a" /><circle cx="300" cy="226" r="15" fill="none" stroke="#F6D98A" stroke-width="2"/></svg></div><div class="bg" data-bg="home_end"><svg viewBox="0 0 600 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="0" width="600" height="320" rx="0" fill="#FFF7DF" /><rect x="0" y="258" width="600" height="62" rx="0" fill="#F6D98A" /><rect x="0" y="258" width="600" height="3" rx="0" fill="rgba(34,55,43,0.08)" /><g style="animation:ja-glow 4s ease-in-out 3.04s infinite;"><circle cx="70" cy="110" r="80" fill="#F6D98A" opacity=".16"/></g><rect x="68" y="120" width="4" height="136" rx="0" fill="#A88F66" /><path d="M48,122 L56,100 L84,100 L92,122Z" fill="#F6D98A" /><rect x="54" y="254" width="32" height="6" rx="3" fill="#A88F66" /><rect x="143" y="43" width="134" height="110" rx="5" fill="#FFFFFF" /><rect x="150" y="50" width="120" height="96" rx="2" fill="#E3E6EF" /><circle cx="180" cy="78.8" r="10" fill="rgba(255,255,255,0.7)" /><rect x="207.5" y="50" width="5" height="96" rx="0" fill="#FFFFFF" /><rect x="150" y="95.5" width="120" height="5" rx="0" fill="#FFFFFF" /><rect x="136" y="151" width="148" height="8" rx="3" fill="#FFFFFF" /><g transform="translate(540,258) scale(1.2)"><g style="animation:ja-sway 6s ease-in-out 3.77s infinite;transform-box:fill-box;transform-origin:50% 100%"><ellipse cx="-10" cy="-44" rx="8" ry="22" fill="#52796F" transform="rotate(-28 -10 -44)"/><ellipse cx="10" cy="-46" rx="8" ry="22" fill="#84A98C" transform="rotate(26 10 -46)"/><ellipse cx="0" cy="-54" rx="8" ry="26" fill="#3E5D53" /></g><path d="M-15,0 L15,0 L18,-26 L-18,-26Z" fill="#CDB48A" /></g><g transform="translate(300,292) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 1.96s infinite;transform-box:fill-box;transform-origin:50% 100%"><path d="M-24,-200 Q-30,-232 0,-228 Q30,-232 24,-200 L28,-160 Q16,-162 16,-176 L-16,-176 Q-16,-162 -28,-160 Z" fill="#5B3A29" transform="translate(0,0)"/><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#D39C77" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#8794D6" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFF7DF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 1.23s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#E8B793" /><path d="M-23,-198 Q-22,-224 2,-222 Q22,-221 23,-200 Q12,-214 -2,-212 Q-14,-210 -23,-198Z" fill="#5B3A29" /><g style="animation:ja-blink 5.5s ease-in-out 0.50s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-204 Q-8,-207 -4,-205 M4,-205 Q8,-207 13,-204" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-8,-185 Q0,-173 8,-185 Z" fill="#000F5D" /><circle cx="-13" cy="-186" r="3.5" fill="#E79A84" opacity=".45"/><circle cx="13" cy="-186" r="3.5" fill="#E79A84" opacity=".45"/></g></g><path d="M-27,-154 Q-36,-120 -14,-132" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M27,-154 Q36,-120 14,-132" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><rect x="-21" y="-176" width="42" height="52" rx="3" fill="#FFFFFF" stroke="#D9DDE8" stroke-width="1.5"/><rect x="-15" y="-168" width="30" height="3" rx="1.5" fill="#8794D6" /><rect x="-15" y="-159" width="30" height="3" rx="1.5" fill="#8794D6" /><rect x="-15" y="-150" width="18" height="3" rx="1.5" fill="#8794D6" /><rect x="-15" y="-141" width="30" height="3" rx="1.5" fill="#8794D6" /><circle cx="-14" cy="-132" r="6" fill="#E8B793" /><circle cx="14" cy="-132" r="6" fill="#E8B793" /></g></g></svg></div><div class="panel"><div class="layer l-think"><p class="thought" data-t="1">“What does &quot;course of conduct&quot; mean?”</p><p class="thought" data-t="2">“Can someone just say this more simply?”</p><p class="thought" data-t="3">“Does what happened to me count?”</p></div><div class="layer l-term"><p class="paper-h">The court's own definition</p><p class="bigterm">course of conduct</p><p class="bigdef">“The term &quot;course of conduct&quot; means two (2) or more incidents.”</p><p class="from">The court&#x27;s instructions for the petition, page 3</p></div><div class="layer l-sent"><p class="paper-h">From the court's instructions for the petition</p><p class="paper">“A <span class="chg" style="--i:0"><s>knowing or intentional</s><ins>on purpose</ins></span> <span class="term" style="--i:0">course of conduct</span> involving repeated or continuing <span class="term" style="--i:1">harassment</span> of another person that would cause <span class="chg" style="--i:1"><s>a reasonable person</s><ins>most people</ins></span> to feel <span class="chg" style="--i:2"><s>terrorized, frightened, intimidated, or threatened</s><ins>unsafe</ins></span> <span class="chg" style="--i:3"><s>and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened</s></span>.”</p><p class="nocheck"><b>4</b> things changed. Who checked them? <b>Nobody.</b></p></div><div class="layer l-swap"><p class="paper-h">One swap</p><p class="was">“a reasonable person”</p><p class="arrow" aria-hidden="true">↓</p><p class="now">“most people”</p><p class="ask">Is that the same thing?</p><p class="answer">No. One is a legal test. The other is a head count.</p></div><div class="layer l-ask"><p class="mine">Does what happened to me count?</p><div class="bubble"><span>Yes, what he did counts as stalking. Write down both times he came to your door.</span><em>An example of advice. This site never says this.</em></div><div class="stamp">Lawyers only</div></div><div class="layer l-line"><div class="cast3"><span class="who"><svg viewBox="-70 -246 140 250" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" focusable="false"><g transform="translate(0,0) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 2.19s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-228" r="9" fill="#2A2321" /><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#8B583A" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#000F5D" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#000F5D" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#F6D98A" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFFFFF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 0.73s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#A26A48" /><path d="M-23,-196 Q-24,-224 0,-222 Q24,-224 23,-196 Q16,-212 0,-212 Q-16,-212 -23,-196Z" fill="#2A2321" /><g style="animation:ja-blink 5.5s ease-in-out 0.00s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-204 Q-8,-207 -4,-205 M4,-205 Q8,-207 13,-204" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-8,-184 Q0,-176 8,-184" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-13" cy="-186" r="3.5" fill="#E79A84" opacity=".45"/><circle cx="13" cy="-186" r="3.5" fill="#E79A84" opacity=".45"/></g></g><path d="M-27,-154 Q-38,-122 -34,-94" fill="none" stroke="#F6D98A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-34" cy="-92" r="6" fill="#A26A48" /><g transform="translate(27,-154)"><g style="animation:ja-arm-a 3.6s ease-in-out 1.46s infinite;transform-origin:0 0"><g transform="translate(-27,154)"><path d="M27,-154 Q46,-126 70,-134" fill="none" stroke="#F6D98A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><rect x="60" y="-162" width="30" height="38" rx="3" fill="#FFFFFF" stroke="#D9DDE8" stroke-width="1.5"/><rect x="66" y="-154" width="18" height="3" rx="1.5" fill="#8794D6" /><rect x="66" y="-146" width="18" height="3" rx="1.5" fill="#8794D6" /><rect x="66" y="-138" width="10.799999999999999" height="3" rx="1.5" fill="#8794D6" /><circle cx="70" cy="-134" r="6" fill="#A26A48" /></g></g></g></g></g></svg></span><span class="who"><svg viewBox="-70 -246 140 250" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" focusable="false"><g transform="translate(0,0) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 1.84s infinite;transform-box:fill-box;transform-origin:50% 100%"><path d="M-24,-200 Q-30,-232 0,-228 Q30,-232 24,-200 L28,-160 Q16,-162 16,-176 L-16,-176 Q-16,-162 -28,-160 Z" fill="#5B3A29" transform="translate(0,0)"/><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#D39C77" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#8794D6" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFF7DF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 3.65s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#E8B793" /><path d="M-23,-198 Q-22,-224 2,-222 Q22,-221 23,-200 Q12,-214 -2,-212 Q-14,-210 -23,-198Z" fill="#5B3A29" /><g style="animation:ja-blink 5.5s ease-in-out 2.92s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-204 Q-8,-207 -4,-205 M4,-205 Q8,-207 13,-204" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-6,-183 Q0,-180 6,-183" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g style="animation:ja-tap 1.4s ease-in-out 1.11s infinite;"><path d="M-27,-154 Q-38,-116 -6,-124" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M27,-154 Q38,-116 6,-124" fill="none" stroke="#8794D6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><rect x="-11" y="-152" width="22" height="34" rx="3.5" fill="#000F5D" /><g style="animation:ja-glow 3s ease-in-out 0.38s infinite;"><rect x="-8" y="-148" width="16" height="25" rx="1.5" fill="#FFF1C7" /></g><circle cx="-6" cy="-124" r="6" fill="#E8B793" /><circle cx="6" cy="-124" r="6" fill="#E8B793" /></g></g></g></svg></span><span class="who"><svg viewBox="-70 -246 140 250" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" focusable="false"><g transform="translate(0,0) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 0.76s infinite;transform-box:fill-box;transform-origin:50% 100%"><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#B07E5D" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#000F5D" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFFFFF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 3.30s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#C99470" /><path d="M-23,-196 Q-24,-224 0,-222 Q24,-224 23,-196 Q16,-212 0,-212 Q-16,-212 -23,-196Z" fill="#3B2A20" /><g style="animation:ja-blink 5.5s ease-in-out 2.57s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-204 Q-8,-207 -4,-205 M4,-205 Q8,-207 13,-204" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-8,-184 Q0,-176 8,-184" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-13" cy="-186" r="3.5" fill="#E79A84" opacity=".45"/><circle cx="13" cy="-186" r="3.5" fill="#E79A84" opacity=".45"/><g fill="none" stroke="#000F5D" stroke-width="1.6"><circle cx="-8" cy="-194" r="6"/><circle cx="8" cy="-194" r="6"/><path d="M-2,-194 H2"/></g></g></g><path d="M-27,-154 Q-38,-122 -34,-94" fill="none" stroke="#000F5D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-34" cy="-92" r="6" fill="#C99470" /><g transform="translate(27,-154)"><g style="animation:ja-arm-b 2.6s ease-in-out 0.03s infinite;transform-origin:0 0"><g transform="translate(-27,154)"><path d="M27,-154 Q50,-166 74,-184" fill="none" stroke="#000F5D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="74" cy="-184" r="6" fill="#C99470" /></g></g></g></g></g></svg></span></div><ol class="track"><li class="may"><b>Define</b><span>Allowed</span></li><li class="unknown"><b>Rewrite</b><span>Nobody has ruled</span></li><li class="maynot"><b>Advise</b><span>Lawyers only</span></li></ol></div><div class="layer l-sides"><div class="col left"><span class="who"><svg viewBox="-70 -246 140 250" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" focusable="false"><g transform="translate(0,0) scale(1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 3.68s infinite;transform-box:fill-box;transform-origin:50% 100%"><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#B07E5D" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#1B2A7A" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#000F5D" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFFFFF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 2.22s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#C99470" /><path d="M-23,-196 Q-24,-224 0,-222 Q24,-224 23,-196 Q16,-212 0,-212 Q-16,-212 -23,-196Z" fill="#3B2A20" /><g style="animation:ja-blink 5.5s ease-in-out 1.49s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-201.7 L-4,-205.0 M4,-205.0 L13,-201.7" fill="none" stroke="#000F5D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-5,-182 L6,-183" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><g fill="none" stroke="#000F5D" stroke-width="1.6"><circle cx="-8" cy="-194" r="6"/><circle cx="8" cy="-194" r="6"/><path d="M-2,-194 H2"/></g></g></g><path d="M-27,-154 Q-38,-122 -34,-94" fill="none" stroke="#000F5D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-34" cy="-92" r="6" fill="#C99470" /><g transform="translate(27,-154)"><g style="animation:ja-arm-b 2.6s ease-in-out 2.95s infinite;transform-origin:0 0"><g transform="translate(-27,154)"><path d="M27,-154 Q50,-166 74,-184" fill="none" stroke="#000F5D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="74" cy="-184" r="6" fill="#C99470" /></g></g></g></g></g></svg></span><h3>Lawyers who object</h3><p style="--i:0">Mistakes show up years later</p><p style="--i:1">A license is the check on quality</p><p style="--i:2">A wrong answer can sound right</p></div><div class="col right"><span class="who"><svg viewBox="-70 -246 140 250" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" focusable="false"><g transform="translate(0,0) scale(-1,1)"><g style="animation:ja-breathe 4.6s ease-in-out 2.60s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-228" r="9" fill="#2A2321" /><rect x="-6" y="-178" width="12" height="22" rx="0" fill="#8B583A" /><rect x="-17" y="-92" width="14" height="88" rx="6" fill="#000F5D" /><rect x="3" y="-92" width="14" height="88" rx="6" fill="#000F5D" /><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#000F5D" /><ellipse cx="12" cy="-4" rx="10" ry="5" fill="#000F5D" /><path d="M-30,-162 Q0,-172 30,-162 L35,-86 Q0,-80 -35,-86 Z" fill="#F6D98A" /><path d="M-7,-165 L7,-165 L5,-90 L-5,-90Z" fill="#FFFFFF" /><g transform="translate(0,0)"><g style="animation:ja-tilt 7s ease-in-out 1.14s infinite;transform-box:fill-box;transform-origin:50% 100%"><circle cx="0" cy="-196" r="22" fill="#A26A48" /><path d="M-23,-196 Q-24,-224 0,-222 Q24,-224 23,-196 Q16,-212 0,-212 Q-16,-212 -23,-196Z" fill="#2A2321" /><g style="animation:ja-blink 5.5s ease-in-out 0.41s infinite;transform-box:fill-box;transform-origin:center"><circle cx="-8" cy="-194" r="2.4" fill="#000F5D" /><circle cx="8" cy="-194" r="2.4" fill="#000F5D" /></g><path d="M-13,-204 Q-8,-207 -4,-205 M4,-205 Q8,-207 13,-204" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-6,-183 Q0,-180 6,-183" fill="none" stroke="#000F5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></g><path d="M-27,-154 Q-38,-122 -34,-94" fill="none" stroke="#F6D98A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-34" cy="-92" r="6" fill="#A26A48" /><g transform="translate(27,-154)"><g style="animation:ja-arm-a 3.6s ease-in-out 1.87s infinite;transform-origin:0 0"><g transform="translate(-27,154)"><path d="M27,-154 Q46,-126 70,-134" fill="none" stroke="#F6D98A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="70" cy="-134" r="6" fill="#A26A48" /></g></g></g></g></g></svg></span><h3>Their critics</h3><p style="--i:0">No evidence people were harmed</p><p style="--i:1">Most complaints come from lawyers, not clients</p><p style="--i:2">92 of 100 serious problems get little or no help</p></div></div><div class="layer l-time"><p class="key"><span class="for">For a tool</span><span class="against">Against a tool</span></p><ol class="tl"><li class="against" style="--i:0"><i></i><span><b>1999</b>A Texas court bans a legal software program</span></li><li class="for" style="--i:1"><i></i><span><b>1999</b>Texas law: software with a clear warning is allowed</span></li><li class="against" style="--i:2"><i></i><span><b>2007</b>An appeals court rules against bankruptcy software that chose for its users</span></li><li class="for" style="--i:3"><i></i><span><b>2016</b>North Carolina allows form-filling websites, with conditions</span></li><li class="for" style="--i:4"><i></i><span><b>2021</b>Germany&#x27;s top civil court allows a contract generator</span></li><li class="against" style="--i:5"><i></i><span><b>2025</b>The FTC orders DoNotPay to pay $193,000</span></li><li class="for" style="--i:6"><i></i><span><b>2025</b>England approves a law firm run on AI</span></li></ol></div><div class="layer l-rem"><ol><li style="--i:0">For a meaning, start with the court&#x27;s own glossary.</li><li style="--i:1">A rewrite is easier to read. That is not the same as correct.</li><li style="--i:2">For what to do about your own case, ask a lawyer.</li></ol></div></div><span class="count"><b data-count>1</b> of 14</span></div></div>
+  <div class="steps-col"><section class="step" data-scene="meet" data-bg="home_worry" data-layer=""><div class="step-in"><h2>Meet Sarah</h2><p>She needs a protection order to feel safe at home. She does not have a lawyer, so she is filling in the court&#x27;s form herself.</p><div class="said"></div></div></section><section class="step" data-scene="think1" data-bg="home_worry" data-layer="think"><div class="step-in"><h2>Her first question is about a word</h2><p>The form is full of legal terms. One of them stops her.</p><div class="said"><p>She thinks: “What does &quot;course of conduct&quot; mean?”</p></div></div></section><section class="step" data-scene="define" data-bg="home_glad" data-layer="term"><div class="step-in"><span class="v may">Legal information</span><h2>1. Define the word</h2><p>A glossary gives the court&#x27;s meaning and nothing more. It was written once, by people, and it is the same for everyone.</p><p class="eg-h">Examples</p><ul class="chips"><li>Indiana Judicial Branch glossary</li><li>PlainLanguage.us</li><li>Wex, from Cornell Law School</li></ul><div class="said"><p>The court defines course of conduct: “The term &quot;course of conduct&quot; means two (2) or more incidents.” (The court&#x27;s instructions for the petition, page 3)</p></div></div></section><section class="step" data-scene="sentence" data-bg="home_worry" data-layer="sent"><div class="step-in"><h2>But words come in sentences</h2><p>This is the whole sentence that term sits in. She can know every word and still not know how they fit together.</p><div class="said"><p>The sentence: “A knowing or intentional course of conduct involving repeated or continuing harassment of another person that would cause a reasonable person to feel terrorized, frightened, intimidated, or threatened and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened.”</p></div></div></section><section class="step" data-scene="think2" data-bg="night_unsure" data-layer="think"><div class="step-in"><h2>So she asks for plain words</h2><p>It is late. She turns to a tool on her phone.</p><div class="said"><p>She thinks: “Can someone just say this more simply?”</p></div></div></section><section class="step" data-scene="swap" data-bg="night_unsure" data-layer="swap"><div class="step-in"><span class="v unknown">The grey area</span><h2>2. Rewrite it</h2><p>A rewriting tool swaps hard words for easy ones. Here is one swap. It reads better, and it turns a legal test into a head count.</p><p class="eg-h">Examples</p><ul class="chips"><li>PageGPT</li><li>Legalese Decoder</li><li>VeriLex</li><li>Adobe Acrobat&#x27;s AI Assistant</li></ul><div class="said"><p>“a reasonable person” became “most people”. Is that the same thing? No. One is a legal test. The other is a head count.</p></div></div></section><section class="step" data-scene="rewrite" data-bg="night_unsure" data-layer="sent"><div class="step-in"><h2>Now the whole sentence</h2><p>Do the same to the whole sentence and four things change. The easy version asks for something different.</p><p class="watch"><b>Watch for:</b> Easier to read is not the same as correct.</p><div class="said"><p>The rewritten sentence: “The other person harassed you on purpose more than once, in a way that would make most people feel unsafe.”</p><ul><li>knowing or intentional became on purpose. Two legal states of mind become one everyday phrase.</li><li>a reasonable person became most people. A legal test becomes a head count.</li><li>terrorized, frightened, intimidated, or threatened became unsafe. Four named feelings become one that the law does not use.</li><li>and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened became (left out). The second half of the test is gone.</li></ul></div></div></section><section class="step" data-scene="think3" data-bg="night_upset" data-layer="think"><div class="step-in"><h2>Her last question is about her</h2><p>It is the one she most wants answered.</p><div class="said"><p>She thinks: “Does what happened to me count?”</p></div></div></section><section class="step" data-scene="advise" data-bg="night_upset" data-layer="ask"><div class="step-in"><span class="v maynot">Legal advice</span><h2>3. Tell her what to do</h2><p>A general AI tool will answer. That answer is legal advice, and Indiana lets only a lawyer give it.</p><div class="said"><p>She asks: “Does what happened to me count?”</p><p>An example of advice. This site never says this. “Yes, what he did counts as stalking. Write down both times he came to your door.”</p></div></div></section><section class="step" data-scene="line" data-bg="hall" data-layer="line"><div class="step-in"><span class="v unknown">No ruling</span><h2>Three kinds of help</h2><p>Defining a word is allowed. Advising is for lawyers. Rewriting sits between them, and we found no court that has ruled on it.</p><div class="said"><ul><li>Define: Allowed</li><li>Rewrite: Nobody has ruled</li><li>Advise: Lawyers only</li></ul></div></div></section><section class="step" data-scene="object" data-bg="office" data-layer="sides"><div class="step-in"><h2>Why many lawyers are wary</h2><p>They ask who answers for it when a tool gets it wrong.</p><div class="said"><p>Lawyers who object:</p><ul><li>Mistakes show up years later</li><li>A license is the check on quality</li><li>A wrong answer can sound right</li></ul></div></div></section><section class="step" data-scene="reply" data-bg="office" data-layer="sides"><div class="step-in"><h2>What their critics answer</h2><p>They say most people who need help cannot get a lawyer at all.</p><div class="said"><p>Their critics:</p><ul><li>No evidence people were harmed</li><li>Most complaints come from lawyers, not clients</li><li>92 of 100 serious problems get little or no help</li></ul></div></div></section><section class="step" data-scene="time" data-bg="court" data-layer="time"><div class="step-in"><h2>What has been decided</h2><p>Rulings have gone both ways since 1999. Every one is about a tool that prepares documents or gives advice. None is about one that only defines or rewrites.</p><div class="said"><ul><li>1999, against a tool: A Texas court bans a legal software program</li><li>1999, for a tool: Texas law: software with a clear warning is allowed</li><li>2007, against a tool: An appeals court rules against bankruptcy software that chose for its users</li><li>2016, for a tool: North Carolina allows form-filling websites, with conditions</li><li>2021, for a tool: Germany&#x27;s top civil court allows a contract generator</li><li>2025, against a tool: The FTC orders DoNotPay to pay $193,000</li><li>2025, for a tool: England approves a law firm run on AI</li></ul></div></div></section><section class="step" data-scene="rem" data-bg="home_end" data-layer="rem"><div class="step-in"><h2>What to remember</h2><p>Three things to take with you.</p><div class="said"><ol><li>For a meaning, start with the court&#x27;s own glossary.</li><li>A rewrite is easier to read. That is not the same as correct.</li><li>For what to do about your own case, ask a lawyer.</li></ol></div></div></section></div>
+</div>
+<section class="after"><div class="wrap">
+  <h2>Where to go next</h2>
+  <p class="sub">For advice about your own case, a lawyer can do what a tool cannot.</p>
+  <div class="next-cards"><a class="next-card" href="ai-tools-lesson.html"><b>Read it as a lesson</b><span>The same ground in seven parts, with every tool and argument in its own words.</span></a><a class="next-card" href="legal-help-lesson.html"><b>The first lesson</b><span>Legal information and legal advice, and what a non-lawyer may tell you.</span></a><a class="next-card" href="who-can-tell-you-what.html"><b>Everything on one page</b><span>Every place to turn, where AI tools stand, and the sources.</span></a></div>
+</div></section>
+</main>
+<footer><div class="wrap">This page is a class demonstration. It gives legal information, not legal advice. Its sources were checked on 29 November 2026 and are listed on the full page. If you are in danger now, call 911.</div></footer>
+<script>/* The scrolling version: the caption nearest the middle of the window decides what the picture
+   shows, by copying its scene, room and layer onto the stage. All the movement is CSS, switched
+   by those three attributes (see scroll.css). */
+(function () {
+  "use strict";
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step")), stage = document.querySelector(".stage");
+  if (!steps.length || !stage) return;
+  document.documentElement.classList.add("js");
+  var count = document.querySelector("[data-count]"), queued = false, now = -1, shown = -2;
+  var grid = document.querySelector(".scrolly-grid"), fade = !!grid && document.body.classList.contains("fade");
+  function pick() {
+    queued = false;
+    /* On a phone the picture covers the top of the window, so "the middle" is the middle of what is left. */
+    var top = window.matchMedia("(max-width:900px)").matches ? stage.getBoundingClientRect().bottom : 0;
+    var mid = top + (window.innerHeight - top) / 2, best = 0, gap = Infinity;
+    steps.forEach(function (s, i) {
+      var r = s.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (r.top <= mid && r.bottom >= mid) d = 0;
+      if (d < gap) { gap = d; best = i; }
+    });
+    /* Where captions stay in place and fade (body.fade), one is lit only while the picture is pinned,
+       so a fixed caption never shows over the page's opening or its end. */
+    var lit = best;
+    if (fade) { var g = grid.getBoundingClientRect(); if (!(g.top < window.innerHeight * 0.4 && g.bottom > window.innerHeight * 0.6)) lit = -1; }
+    if (best === now && lit === shown) return;
+    now = best; shown = lit;
+    steps.forEach(function (s, i) { s.classList.toggle("on", i === lit); });
+    ["scene", "bg", "layer"].forEach(function (k) { stage.setAttribute("data-" + k, steps[best].getAttribute("data-" + k)); });
+    if (count) count.textContent = best + 1;
+  }
+  function queue() { if (!queued) { queued = true; window.requestAnimationFrame(pick); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  pick();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+{
+ "_about": "Quotations and figures for the AI lesson (tools that define legal words or simplify legal text, why it is a grey area, why lawyers object, the reply, and rulings). From the survey of 29 November 2026 and our own pass over the tools named in the saved conversation. Same shape as claims.json; check_quotes.py reads all three files.",
+ "claims": [
+  {
+   "id": "in-glossary",
+   "url": "https://www.in.gov/courts/about/glossary/",
+   "needles": [
+    "it is not intended to be a comprehensive legal dictionary"
+   ]
+  },
+  {
+   "id": "plainlanguage-us",
+   "url": "https://plainlanguage.us/",
+   "needles": [
+    "a fixed, reviewed glossary of 7,257 terms"
+   ]
+  },
+  {
+   "id": "plainlanguage-nomodel",
+   "url": "https://plainlanguage.us/",
+   "needles": [
+    "not a model"
+   ]
+  },
+  {
+   "id": "wex",
+   "url": "https://www.law.cornell.edu/wex",
+   "needles": [
+    "Nothing in Wex should be construed as legal advice"
+   ]
+  },
+  {
+   "id": "alaska-gloss",
+   "url": "https://courts.alaska.gov/shc/glossaryhome.htm",
+   "needles": [
+    "The definitions provided are not statutory definitions"
+   ]
+  },
+  {
+   "id": "alaska-change",
+   "url": "https://courts.alaska.gov/shc/glossaryhome.htm",
+   "needles": [
+    "the meaning of words can often change depending on the circumstances"
+   ]
+  },
+  {
+   "id": "pagegpt",
+   "url": "https://pagegpt.tech/tools/legal-document-simplifier",
+   "needles": [
+    "Translate legalese into plain English, clause by clause"
+   ]
+  },
+  {
+   "id": "legalese-decoder",
+   "url": "https://legalesedecoder.com/",
+   "needles": [
+    "it is not intended to be a substitute for professional legal advice"
+   ]
+  },
+  {
+   "id": "verilex",
+   "url": "https://verilex.org/",
+   "needles": [
+    "We never give legal advice"
+   ]
+  },
+  {
+   "id": "adobe",
+   "url": "https://blog.adobe.com/en/publish/2025/02/04/adobe-acrobat-ai-assistant-helps-quickly-confidently-manage-contracts-reviews-business-professionals-say",
+   "needles": [
+    "should not be used as a substitute for professional legal advice"
+   ]
+  },
+  {
+   "id": "ilh-terms",
+   "url": "https://indianalegalhelp.org/terms-of-service/",
+   "needles": [
+    "is legal information, not legal advice"
+   ]
+  },
+  {
+   "id": "ca-court-words",
+   "url": "https://appellate.courts.ca.gov/fa/node/4844",
+   "needles": [
+    "Explain legal words in plain language"
+   ]
+  },
+  {
+   "id": "ash",
+   "url": "https://arxiv.org/abs/2311.06534",
+   "needles": [
+    "the AI summaries help respondents understand the key features of a ruling"
+   ]
+  },
+  {
+   "id": "shostak",
+   "url": "https://digitalcommons.lindenwood.edu/ijedie/vol4/iss1/3",
+   "needles": [
+    "students using the AI summary were not able to correctly or fully answer the questions"
+   ]
+  },
+  {
+   "id": "ftc-in-nodef",
+   "url": "https://www.ftc.gov/sites/default/files/documents/advocacy_documents/ftc-and-department-justice-comment-indiana-state-bar-association-concerning-unauthorized-practice/uplindiana.pdf",
+   "needles": [
+    "The rule today makes no effort to define the practice of law itself."
+   ]
+  },
+  {
+   "id": "ftc-in-noharm",
+   "url": "https://www.ftc.gov/sites/default/files/documents/advocacy_documents/ftc-and-department-justice-comment-indiana-state-bar-association-concerning-unauthorized-practice/uplindiana.pdf",
+   "needles": [
+    "have not seen any factual evidence in Indiana or elsewhere demonstrating that consumers are actually hurt by the availability of lay services"
+   ]
+  },
+  {
+   "id": "ftc-in-trustee",
+   "url": "https://www.ftc.gov/sites/default/files/documents/advocacy_documents/ftc-and-department-justice-comment-indiana-state-bar-association-concerning-unauthorized-practice/uplindiana.pdf",
+   "needles": [
+    "the software may give consumers a definition of trustee"
+   ]
+  },
+  {
+   "id": "rpc55-varies",
+   "url": "https://rules.incourts.gov/Content/prof-conduct/rule5-5/current.htm",
+   "needles": [
+    "varies from one jurisdiction to another"
+   ]
+  },
+  {
+   "id": "rpc55-protects",
+   "url": "https://rules.incourts.gov/Content/prof-conduct/rule5-5/current.htm",
+   "needles": [
+    "limiting the practice of law to members of the bar protects the public"
+   ]
+  },
+  {
+   "id": "ticer",
+   "url": "https://archive.calbar.ca.gov/archive/calbar/2cbj/99nov/page1-1.htm",
+   "needles": [
+    "manifest themselves for years down the line"
+   ]
+  },
+  {
+   "id": "hro-licensing",
+   "url": "https://lrl.texas.gov/scanned/hroBillAnalyses/76-0/HB1507.PDF",
+   "needles": [
+    "Licensing requirements are the only way to ensure that legal advice comes from knowledgeable sources."
+   ]
+  },
+  {
+   "id": "vla-believable",
+   "url": "https://www.legalaid.vic.gov.au/using-artificial-intelligence-ai-your-legal-problem",
+   "needles": [
+    "make the wrong answer sound believable"
+   ]
+  },
+  {
+   "id": "vlrc-rights",
+   "url": "https://www.lawreform.vic.gov.au/?p=8218",
+   "needles": [
+    "would be unacceptable if it involved a change in the intended allocation of rights and duties"
+   ]
+  },
+  {
+   "id": "vlrc-precision",
+   "url": "https://www.lawreform.vic.gov.au/?p=8218",
+   "needles": [
+    "precision and clarity are not competing goals"
+   ]
+  },
+  {
+   "id": "gorsuch-complaints",
+   "url": "https://judicature.duke.edu/wp-content/uploads/sites/3/2019/09/judicature_100-3_gorsuch.pdf",
+   "needles": [
+    "most UPL complaints come from lawyers rather than clients and involve no specific claims of injury"
+   ]
+  },
+  {
+   "id": "gorsuch-broad",
+   "url": "https://judicature.duke.edu/wp-content/uploads/sites/3/2019/09/judicature_100-3_gorsuch.pdf",
+   "needles": [
+    "breathtakingly broad and opaque"
+   ]
+  },
+  {
+   "id": "lsc-92",
+   "url": "https://www.lsc.gov/press-release/low-income-americans-face-immense-justice-gap-according-new-legal-services-corporation-report",
+   "needles": [
+    "92%"
+   ]
+  },
+  {
+   "id": "ftc-nc-concede",
+   "url": "https://www.ftc.gov/system/files/documents/advocacy_documents/comment-federal-trade-commission-staff-antitrust-division-addressing-north-carolina-house-bill-436/160610commentncbill.pdf",
+   "needles": [
+    "may raise legitimate consumer protection issues"
+   ]
+  },
+  {
+   "id": "reynoso",
+   "url": "https://law.resource.org/pub/us/case/reporter/F3/477/477.F3d.1117.04-17190.html",
+   "needles": [
+    "we express no view as to whether software alone"
+   ]
+  },
+  {
+   "id": "texas-software",
+   "url": "https://codes.findlaw.com/tx/government-code/gov-t-sect-81-101/",
+   "needles": [
+    "computer software",
+    "not a substitute for the advice of an attorney"
+   ]
+  },
+  {
+   "id": "nc-software",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_84/GS_84-2.2.html",
+   "needles": [
+    "interactive software"
+   ]
+  },
+  {
+   "id": "smartlaw",
+   "url": "https://www.lto.de/recht/juristen/b/bgh-urteil-izr11320-vertragsgenerator-smartlaw-keine-unzulaessige-rechtsdienstleistung-rak-hamburg-rdg-legal-tech",
+   "needles": [
+    "nicht auf einen konkreten Einzelfall"
+   ]
+  },
+  {
+   "id": "parsons",
+   "url": "https://www.ftc.gov/sites/default/files/documents/advocacy_documents/ftc-and-department-justice-comment-american-bar-association-task-force-model-definition-practice-law/lettertoaba.pdf",
+   "needles": [
+    "was enjoined from selling its product in Texas because the district court concluded that the software constituted the unauthorized practice of law"
+   ]
+  },
+  {
+   "id": "upsolve-2cir",
+   "url": "https://ij.org/wp-content/uploads/2023/01/Upsolve-CA2-Decision.pdf",
+   "needles": [
+    "subject only to intermediate scrutiny"
+   ]
+  },
+  {
+   "id": "isba-upl",
+   "url": "https://www.inbar.org/page/unauthorizedpracticelaw",
+   "needles": [
+    "restrain or enjoin the unauthorized practice of law in Indiana"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+/* The question story. Adds to page.css, learn.css and scroll.css (the frame, the fading captions,
+   the panel). Each step has its own layer in the panel; build_ask.py writes the rule that shows
+   it. Everything inside a layer that is marked .rv appears in turn by opacity alone, so nothing
+   slides. With reduced motion on it is all there at once (scroll.css sets every duration to 0). */
+.qstory .asks{margin:0;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qstory .step h2{margin-top:4px}
+/* beside the count, what the part on screen teaches */
+.qstory .count{max-width:calc(100% - 44px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qstory .count-t{font-weight:600;letter-spacing:0;color:var(--ink)}
+.qstory .count-t:not(:empty)::before{content:"\00B7";margin:0 7px}
+/* the question is something she says, so it carries quotation marks */
+.qstory .step h2::before{content:"\201C"}.qstory .step h2::after{content:"\201D"}
+.qstory .layer{justify-content:center;gap:14px}
+.qstory .rv{opacity:0;transition:opacity .5s ease;transition-delay:calc(var(--i) * .4s + .35s)}
+.qstory .layer p,.qstory .layer blockquote,.qstory .layer ul,.qstory .layer ol{margin:0}
+
+/* an official quotation */
+.qa-quote{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(21px,2vw,28px);line-height:1.35;color:var(--ink);border-left:5px solid var(--gold);padding-left:16px}
+.qa-from{font-size:14px;line-height:20px;color:var(--muted)}
+.qa-plain{font-size:17px;line-height:26px;color:var(--ink);background:var(--gold-soft);border-radius:var(--r);padding:10px 14px}
+
+/* a short list */
+.qa-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.qa-list li{display:flex;align-items:center;gap:12px;font-size:19px;line-height:26px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--good);border-radius:var(--r);padding:10px 14px}
+/* a place and, under its name, one sentence on what it can do */
+.qa-list li.two{flex-direction:column;align-items:flex-start;gap:1px;padding:8px 14px}
+.qa-list li.two b{font-size:17px;line-height:24px;font-weight:700}
+.qa-list li.two span{font-size:14.5px;line-height:21px;font-weight:400;color:var(--ink)}
+/* the kind of thing a panel shows, named at its top */
+.qa-kind{align-self:flex-start}
+/* a definition said again in plain words */
+.qa-easy{font-size:15px;line-height:22px;color:var(--ink);background:var(--gold-soft);border-radius:var(--r);padding:6px 10px}
+
+/* the two ideas side by side */
+.qa-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qa-card{display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.qa-card.may{border-top:5px solid var(--good)}.qa-card.maynot{border-top:5px solid var(--stop)}
+.qa-card .qa-def{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:25px;color:var(--ink)}
+.qa-card .qa-test{font-size:16px;line-height:23px;font-weight:700;color:var(--ink)}
+
+/* one topic asked two ways */
+.qa-pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:stretch}
+.qa-pairs .v{justify-self:start}
+.qa-ask{font-size:17px;line-height:24px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 2px;padding:10px 12px}
+.qa-ask.maynot{border-left:5px solid var(--stop)}.qa-ask.may{border-left:5px solid var(--good)}
+
+/* one swap */
+.l-swapq{align-items:flex-start}
+.qa-was,.qa-now{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,36px);line-height:1.2;color:var(--ink)}
+.qa-arrow{font-size:28px;line-height:1;color:var(--muted)}
+.qa-now{background:var(--gold-soft);border-radius:6px;padding:2px 10px}
+.qa-q{font-size:19px;font-weight:700;color:var(--ink);margin-top:10px!important}
+.qa-ans{font-size:18px;line-height:27px;color:var(--ink);padding-left:14px}
+.qa-ans.good{border-left:5px solid var(--good)}.qa-ans.stop{border-left:5px solid var(--stop)}
+.qa-src{font-size:14px;line-height:21px;color:var(--ink-2)}
+
+/* the court's sentence with one term defined */
+.qa-term{background:var(--gold-soft);box-shadow:0 2px 0 var(--gold);border-radius:3px}
+.qa-defn{font-size:17px;line-height:25px;color:var(--ink);border-left:5px solid var(--gold);padding-left:14px}
+
+/* the start of the court's sentence, then the same words with a definition put into them */
+.l-fold{gap:10px!important}
+/* the court's words beside a simpler version, then what each swap changed */
+.l-simpler{gap:9px!important}
+.l-simpler .paper-h{margin:0}
+.qa-chgs{display:flex;flex-direction:column;gap:8px}
+.qa-chg{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-left:5px solid var(--line);padding-left:12px}
+.qa-chg p{font-size:15px;line-height:22px;color:var(--ink)}
+.l-simpler .qa-plain{font-size:15px;line-height:22px}
+
+/* numbered reasons, each a few words in bold and a sentence with its source */
+.qa-reasons{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:why}
+.qa-reasons li{counter-increment:why;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 10px;align-items:start}
+.qa-reasons li::before{content:counter(why);grid-row:1 / span 2;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;font-weight:800;display:grid;place-items:center}
+.qa-reasons b{font-size:18px;line-height:25px;color:var(--ink)}
+.qa-reasons span{font-size:15px;line-height:22px;color:var(--ink)}
+.l-reasons .qa-plain{font-size:15px;line-height:22px}
+.l-debate .qa-pt{font-size:15px;line-height:21px;font-weight:500}
+
+/* kinds of tool, from the most settled to the least */
+.qa-ladder{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.qa-ladder li{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.qa-ladder b{font-size:19px;line-height:26px;color:var(--ink)}
+.qa-ladder .qa-eg{font-size:15px;line-height:22px;color:var(--ink-2)}
+.qa-ladder .qa-note{font-size:14px;line-height:21px;color:var(--ink)}
+.qa-ladder li:nth-child(2){margin-left:14px}.qa-ladder li:nth-child(3){margin-left:28px}
+
+/* the two sides of an argument, then what studies found */
+.qa-sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.qa-side{display:flex;flex-direction:column;gap:8px}
+.qa-sh{font-size:13px;line-height:19px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qa-pt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;font-size:16px;line-height:23px;font-weight:600;color:var(--ink)}
+.qa-side.left .qa-pt{border-left:5px solid var(--stop)}.qa-side.right .qa-pt{border-left:5px solid var(--good)}
+.qa-evid{font-size:14px;line-height:21px;color:var(--ink)}
+
+/* who to ask for what */
+.qa-lists .qa-card{gap:8px}
+.qa-lists .v{white-space:normal;text-align:left}
+.qa-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.qa-items li{font-size:17px;line-height:24px;font-weight:600;color:var(--ink);padding-left:14px;border-left:4px solid var(--line)}
+.qa-sent{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.qa-new{background:var(--stop-bg);box-shadow:0 2px 0 var(--stop);border-radius:3px}
+
+/* her question to an AI tool, its answer, the stamp */
+.qa-mine{align-self:flex-end;max-width:82%;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 2px 16px;padding:14px 16px;font-size:18px;line-height:26px;color:var(--ink)}
+.qa-bubble{align-self:flex-start;max-width:88%;background:var(--ink);color:var(--bg);border-radius:16px 16px 16px 2px;padding:16px 18px;font-size:18px;line-height:27px}
+.qa-bubble em{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:19px}
+.qa-stamp{align-self:center;border:4px solid var(--stop);color:var(--stop);background:var(--card);font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:6px;transform:rotate(-8deg);margin:18px 0 12px}
+
+/* three things to remember */
+.qa-rem{list-style:none;padding:0;display:flex;flex-direction:column;gap:18px;counter-reset:r}
+.qa-rem li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(19px,2vw,26px);line-height:1.3;color:var(--ink)}
+.qa-rem li::before{content:counter(r);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:"Public Sans",system-ui,sans-serif;font-size:18px;font-weight:800;display:grid;place-items:center}
+
+@media (max-width:900px){
+  .qstory .layer{gap:8px}
+  .qa-quote{font-size:17px;padding-left:10px}.qa-from{font-size:12px;line-height:16px}.qa-plain{font-size:14px;line-height:20px;padding:6px 10px}
+  .qa-list{gap:5px}.qa-list li{font-size:15px;line-height:20px;padding:5px 10px}
+  .qa-list{gap:3px}.qa-list li.two{padding:3px 8px;gap:0}.qa-list li.two b{font-size:12.5px;line-height:16px}.qa-list li.two span{font-size:10.5px;line-height:13.5px}
+  .qa-easy{font-size:12px;line-height:16px;padding:3px 6px}.qa-kind{font-size:11px;line-height:16px}
+  .qa-two{gap:8px}.qa-card{padding:8px;gap:6px}.qa-card .qa-def{font-size:13.5px;line-height:19px}.qa-card .qa-test{font-size:13px;line-height:18px}
+  .qa-pairs{gap:5px 8px}.qa-ask{font-size:13px;line-height:17px;padding:6px 8px}
+  .qa-was,.qa-now{font-size:22px}.qa-arrow{font-size:20px}.qa-q{font-size:15px;margin-top:4px!important}.qa-ans{font-size:14px;line-height:20px}.qa-src{font-size:12px;line-height:17px}
+  .qa-defn{font-size:13px;line-height:18px}
+  .l-simpler{gap:4px!important}.l-simpler .paper-h{font-size:10px}.l-simpler .qa-sent{font-size:12.5px;line-height:1.35;padding:5px 8px}.qa-chgs{gap:3px}.qa-chg{gap:1px;padding-left:8px}.qa-chg p{font-size:11px;line-height:14.5px}.qa-chg .v{font-size:10.5px;line-height:15px;padding:0 6px}.l-simpler .qa-plain{font-size:11px;line-height:14.5px;padding:3px 6px}
+  .qa-ladder{gap:5px}.qa-ladder li{padding:5px 8px;gap:1px}.qa-ladder b{font-size:14px;line-height:19px}.qa-ladder .qa-eg,.qa-ladder .qa-note{font-size:11.5px;line-height:15.5px}.qa-ladder li:nth-child(2){margin-left:8px}.qa-ladder li:nth-child(3){margin-left:16px}
+  .qa-sides{gap:5px}.qa-side{gap:3px}.qa-sh{font-size:10px;line-height:13px}.qa-pt,.l-debate .qa-pt{font-size:10.5px;line-height:13.5px;padding:3px 5px}.qa-evid{font-size:10px;line-height:13px}
+  .qa-reasons{gap:4px}.qa-reasons li{grid-template-columns:20px minmax(0,1fr);gap:0 6px}.qa-reasons li::before{width:20px;height:20px;font-size:11px}.qa-reasons b{font-size:12.5px;line-height:17px}.qa-reasons span{font-size:11px;line-height:14.5px}.l-reasons .qa-plain{font-size:10.5px;line-height:14px;padding:3px 6px}
+  .qa-items{gap:5px}.qa-items li{font-size:13px;line-height:18px;padding-left:8px}.qa-lists .v{font-size:11px;line-height:15px}
+  .l-fold{gap:5px!important}.qa-sent{font-size:13px;line-height:1.4;padding:6px 8px}.l-fold .qa-q{font-size:13.5px;margin-top:0!important}.l-fold .qa-ans{font-size:12.5px;line-height:17px;padding-left:8px}.l-fold .qa-src{font-size:11px;line-height:15px}.l-fold .paper-h{font-size:10px;margin:0}
+  .l-sent{gap:6px!important}.l-sent .paper{font-size:12.5px;line-height:1.42;padding:8px 10px}.l-sent .qa-plain{font-size:13px;line-height:18px;padding:4px 8px}
+  .qa-stamp{margin:10px 0 6px}
+  .qa-mine,.qa-bubble{font-size:15px;line-height:22px;padding:10px 12px}.qa-stamp{font-size:15px}
+  .qa-rem{gap:10px}.qa-rem li{grid-template-columns:32px 1fr;font-size:16px}.qa-rem li::before{width:32px;height:32px;font-size:14px}
+}
+
+/* ---- who says what ----
+   Every step has a question (.say.q) and an answer (.say.a). In an ordinary caption they are
+   two blocks of one card. On a wide window talk.js adds .talking to the page and places them by
+   the people: then the question is a bubble beside Sarah (a speech bubble when she is talking to
+   someone, a thought bubble when she is alone), an answer from a person is a speech bubble over
+   that person, and an answer in the page's own voice is a caption box across the top. */
+.say .who{margin:0 0 4px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.say.a{margin-top:10px}
+html.talking .talk .step .step-in{position:static;transform:none;width:auto;max-width:none;background:none;border:0;box-shadow:none;padding:0;opacity:1;pointer-events:none}
+html.talking .talk .say{position:fixed;left:0;top:0;margin:0;box-sizing:border-box;opacity:0;pointer-events:none;transition:opacity .3s ease}
+html.talking .talk .step.on .say.q{opacity:1;pointer-events:auto;transition:opacity .6s ease .3s}
+html.talking .talk .step.on .say.a{opacity:1;pointer-events:auto;transition:opacity .6s ease 1.1s}
+html.talking .say.q,html.talking .say.a.speak{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,15,93,.16)}
+html.talking .say.q h2{margin:0;font-size:clamp(21px,1.8vw,26px);line-height:1.2}
+html.talking .say.q .asks{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.talking .say.a p{margin:0;font-size:17px;line-height:25px;color:var(--ink)}
+html.talking .say.a .who{color:var(--muted)}
+/* a speech tail is a square turned on its corner, showing two of its sides */
+html.talking .say.q.speak::after{content:"";position:absolute;right:-12px;top:var(--tail,50%);width:20px;height:20px;margin-top:-10px;background:var(--card);border:2px solid var(--ink);border-left:0;border-bottom:0;transform:rotate(45deg)}
+html.talking .say.a.speak::after{content:"";position:absolute;left:var(--tail,50%);bottom:-12px;width:20px;height:20px;margin-left:-10px;background:var(--card);border:2px solid var(--ink);border-left:0;border-top:0;transform:rotate(45deg)}
+/* a thought trails off in two small circles toward her */
+html.talking .say.q.think{border-radius:30px}
+html.talking .say.q.think::before,html.talking .say.q.think::after{content:"";position:absolute;background:var(--card);border:2px solid var(--ink);border-radius:50%}
+html.talking .say.q.think::before{right:-24px;top:var(--tail,50%);width:15px;height:15px;margin-top:-4px}
+html.talking .say.q.think::after{right:-42px;top:var(--tail,50%);width:8px;height:8px;margin-top:6px}
+/* the page's own voice: a caption box, as in a picture book */
+html.talking .say.a.tell{background:var(--ink);border-radius:8px;padding:14px 20px;box-shadow:0 10px 30px rgba(0,15,93,.2)}
+html.talking .say.a.tell p{color:var(--bg);font-size:18px;line-height:27px}
+
+/* ---- the pinned version on smaller windows ----
+   Its panel has a fixed place, and several examples now hold more than they did. On a small laptop
+   the panel is taller and the fullest examples are set a little smaller. On a phone the panel takes
+   half the window, the room is a shorter band under it, and the note under each kind of tool is left
+   to the text version of the step. The storyboard version has no fixed panel and needs none of this. */
+@media (min-width:901px) and (max-width:1200px){
+  .qstory .panel{height:min(92vh,760px)}
+  .qstory .layer{padding:18px 16px 14px;gap:8px}
+  .qstory .l-simpler .qa-sent{font-size:15px;padding:8px 10px}
+  .qstory .qa-chg p{font-size:13.5px;line-height:19px}
+  .qstory .l-simpler .qa-plain{font-size:13px;line-height:19px;padding:6px 10px}
+  .qstory .qa-sides{gap:8px}.qstory .qa-side{gap:6px}
+  .qstory .l-debate .qa-pt{font-size:13px;line-height:18px;padding:6px 8px}
+  .qstory .qa-evid{font-size:12.5px;line-height:18px}
+}
+@media (max-width:900px){
+  .qstory .stage-col{height:70vh}
+  .qstory .panel{height:50vh}
+  .qstory .bg{height:calc(20vh - 12px)}
+  .js .qstory.fade .step-in{top:calc(70vh + 10px);max-height:calc(30vh - 18px)}
+  .qstory .qa-ladder .qa-note{display:none}
+}
