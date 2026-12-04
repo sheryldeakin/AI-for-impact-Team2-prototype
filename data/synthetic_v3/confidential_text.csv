@@ -785,10 +785,10 @@ d77b6ab4-f935-5fae-b122-89f0edabb94d,hhPeople.race,1,Black
 8c3ce0cf-7d93-553a-8615-afcdd7fc4e5a,npPeople.race,0,Asian
 a9b9004a-4a93-5be5-8e18-57d6615a249d,pdob,0,1997-11-23
 a9b9004a-4a93-5be5-8e18-57d6615a249d,prace,0,Latina
-a9b9004a-4a93-5be5-8e18-57d6615a249d,phome,0,"1731 Townline Rd, Apt B, Royal Center, IN 46967"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,phome,0,"9188 Townline Rd, Apt B, Royal Center, IN 46967"
 a9b9004a-4a93-5be5-8e18-57d6615a249d,privEmail,0,valeria.marisol99@example.com
 a9b9004a-4a93-5be5-8e18-57d6615a249d,pcell,0,574-555-5305
-a9b9004a-4a93-5be5-8e18-57d6615a249d,raddr,0,"1731 Townline Rd, Apt A, Royal Center, IN 46967"
+a9b9004a-4a93-5be5-8e18-57d6615a249d,raddr,0,"9188 Townline Rd, Apt A, Royal Center, IN 46967"
 a9b9004a-4a93-5be5-8e18-57d6615a249d,rplaces,0,Vive en el otro lado del duplex. Trabaja en la granja de pollos
 ff23bb35-b092-5170-8be9-b06d90ace1bc,pdob,0,1984-01-11
 ff23bb35-b092-5170-8be9-b06d90ace1bc,prace,0,Asian (Karen)
@@ -807,9 +807,9 @@ ff23bb35-b092-5170-8be9-b06d90ace1bc,hhPeople.age,1,9
 ff23bb35-b092-5170-8be9-b06d90ace1bc,hhPeople.race,1,Asian
 4677cdd2-2ffe-51d7-8334-80a5146380c7,pdob,0,1990-11-12
 4677cdd2-2ffe-51d7-8334-80a5146380c7,prace,0,White
-4677cdd2-2ffe-51d7-8334-80a5146380c7,phome,0,"2176 Union St, Martinsville, IN 46101"
+4677cdd2-2ffe-51d7-8334-80a5146380c7,phome,0,"5014 Union St, Martinsville, IN 46101"
 4677cdd2-2ffe-51d7-8334-80a5146380c7,privEmail,0,heather.pemberton@example.com
-4677cdd2-2ffe-51d7-8334-80a5146380c7,pcell,0,765-555-9677
+4677cdd2-2ffe-51d7-8334-80a5146380c7,pcell,0,765-555-7170
 4677cdd2-2ffe-51d7-8334-80a5146380c7,preach,0,Weekday evenings
 4677cdd2-2ffe-51d7-8334-80a5146380c7,rdob,0,1989-02-24
 4677cdd2-2ffe-51d7-8334-80a5146380c7,rrace,0,White
@@ -822,18 +822,18 @@ ff23bb35-b092-5170-8be9-b06d90ace1bc,hhPeople.race,1,Asian
 4677cdd2-2ffe-51d7-8334-80a5146380c7,rplaces,0,Works at a car wash on National Rd
 17526aab-b0ff-5920-8b1e-fd163e6e2202,pdob,0,1999-12-22
 17526aab-b0ff-5920-8b1e-fd163e6e2202,prace,0,White
-17526aab-b0ff-5920-8b1e-fd163e6e2202,phome,0,"6247 Newton St, Greenfield, IN 46146"
-17526aab-b0ff-5920-8b1e-fd163e6e2202,pcell,0,317-555-6485
+17526aab-b0ff-5920-8b1e-fd163e6e2202,phome,0,"1910 Newton St, Greenfield, IN 46146"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,pcell,0,317-555-3141
 17526aab-b0ff-5920-8b1e-fd163e6e2202,privEmail,0,sarah.schneider04@example.com
 17526aab-b0ff-5920-8b1e-fd163e6e2202,rdob,0,1968-09-12
 17526aab-b0ff-5920-8b1e-fd163e6e2202,rrace,0,White
-17526aab-b0ff-5920-8b1e-fd163e6e2202,raddr,0,"6247 Newton St, Greenfield, IN 46146"
+17526aab-b0ff-5920-8b1e-fd163e6e2202,raddr,0,"1910 Newton St, Greenfield, IN 46146"
 17526aab-b0ff-5920-8b1e-fd163e6e2202,rhair,0,Gray
 17526aab-b0ff-5920-8b1e-fd163e6e2202,reyes,0,Blue
 17526aab-b0ff-5920-8b1e-fd163e6e2202,rheight,0,"6'1"""
 17526aab-b0ff-5920-8b1e-fd163e6e2202,rweight,0,240
-17526aab-b0ff-5920-8b1e-fd163e6e2202,rcell,0,317-555-0982
-17526aab-b0ff-5920-8b1e-fd163e6e2202,rworkPh,0,317-555-4075
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rcell,0,317-555-4235
+17526aab-b0ff-5920-8b1e-fd163e6e2202,rworkPh,0,317-555-6485
 17526aab-b0ff-5920-8b1e-fd163e6e2202,rplaces,0,"Works at a furniture plant in Greenfield, days"
 3976a6d1-0a73-58ac-8992-7ffafc632116,pdob,0,1971-09-19
 3976a6d1-0a73-58ac-8992-7ffafc632116,prace,0,White
@@ -868,21 +868,21 @@ c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rcell,0,219-555-9180
 c9b713ed-fbf5-5c74-b4f9-519d6a0e309d,rplaces,0,Works construction around Merrillville and Louisville
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,pdob,0,1981-10-17
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,prace,0,White
-9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,phome,0,"7398 Kingsbury Dr, Portage, IN 46337"
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,phome,0,"2726 Kingsbury Dr, Portage, IN 46337"
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,privEmail,0,lwcastellano.private@example.com
-9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,pcell,0,219-555-6855
-9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,pwork,0,219-555-9161
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,pcell,0,219-555-6817
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,pwork,0,219-555-6855
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,preach,0,"Weekdays 9-3, email preferred"
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rdob,0,1981-06-01
-9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rssn,0,962-64-3029
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rssn,0,991-63-6420
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rrace,0,White
-9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,raddr,0,"7398 Kingsbury Dr, Portage, IN 46337"
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,raddr,0,"2726 Kingsbury Dr, Portage, IN 46337"
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rhair,0,Brown
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,reyes,0,Blue
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rheight,0,"6'2"""
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rweight,0,205
-9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rcell,0,219-555-3607
-9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rworkPh,0,219-555-7513
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rcell,0,219-555-3098
+9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rworkPh,0,219-555-3607
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,remail,0,gcastellano@example.com
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,rplaces,0,Office in downtown Indianapolis (Mon-Thu); Saturday mornings at a gun range in Noblesville
 9d877a0c-d3b3-5c10-bba8-c510c6b41ed9,hhPeople.dob,0,2013-02-12
@@ -933,8 +933,8 @@ e15223e2-51af-5f4d-a97a-5aa09df40527,privEmail,0,emily.donovan46@example.com
 9bc9962b-4062-5577-b7ca-19196f12f4da,pdob,0,1984-05-19
 9bc9962b-4062-5577-b7ca-19196f12f4da,prace,0,Hispana
 9bc9962b-4062-5577-b7ca-19196f12f4da,privEmail,0,lramos.v@example.com
-9bc9962b-4062-5577-b7ca-19196f12f4da,pcell,0,765-555-3372
-9bc9962b-4062-5577-b7ca-19196f12f4da,pwork,0,765-555-7746
+9bc9962b-4062-5577-b7ca-19196f12f4da,pcell,0,765-555-2190
+9bc9962b-4062-5577-b7ca-19196f12f4da,pwork,0,765-555-1790
 9bc9962b-4062-5577-b7ca-19196f12f4da,preach,0,"Mensaje de texto, cualquier hora"
 9bc9962b-4062-5577-b7ca-19196f12f4da,rdob,0,1979-08-06
 9bc9962b-4062-5577-b7ca-19196f12f4da,rrace,0,Hispano
@@ -943,7 +943,7 @@ e15223e2-51af-5f4d-a97a-5aa09df40527,privEmail,0,emily.donovan46@example.com
 9bc9962b-4062-5577-b7ca-19196f12f4da,reyes,0,Cafes
 9bc9962b-4062-5577-b7ca-19196f12f4da,rheight,0,"5'10"""
 9bc9962b-4062-5577-b7ca-19196f12f4da,rweight,0,200
-9bc9962b-4062-5577-b7ca-19196f12f4da,rcell,0,765-555-6979
+9bc9962b-4062-5577-b7ca-19196f12f4da,rcell,0,765-555-6839
 9bc9962b-4062-5577-b7ca-19196f12f4da,rplaces,0,"Trabaja en la planta de alimentos en el sur de Richmond, turno de día"
 9bc9962b-4062-5577-b7ca-19196f12f4da,hhPeople.dob,0,2014-03-25
 9bc9962b-4062-5577-b7ca-19196f12f4da,hhPeople.age,0,12
@@ -955,13 +955,13 @@ e15223e2-51af-5f4d-a97a-5aa09df40527,privEmail,0,emily.donovan46@example.com
 0f08abcf-3b50-5ef1-8c24-515dec33f624,prace,0,Asian (Indian)
 0f08abcf-3b50-5ef1-8c24-515dec33f624,phome,0,"425 N 9th St, Apt 4, New Albany, IN 47101"
 0f08abcf-3b50-5ef1-8c24-515dec33f624,privEmail,0,sunita.r.2001@example.com
-0f08abcf-3b50-5ef1-8c24-515dec33f624,pcell,0,812-555-5835
+0f08abcf-3b50-5ef1-8c24-515dec33f624,pcell,0,812-555-3329
 0f08abcf-3b50-5ef1-8c24-515dec33f624,preach,0,Afternoons
 0f08abcf-3b50-5ef1-8c24-515dec33f624,rrace,0,White
 0f08abcf-3b50-5ef1-8c24-515dec33f624,rhair,0,Red
 0f08abcf-3b50-5ef1-8c24-515dec33f624,reyes,0,Blue
 0f08abcf-3b50-5ef1-8c24-515dec33f624,rheight,0,"6'0"""
-0f08abcf-3b50-5ef1-8c24-515dec33f624,rcell,0,812-555-0643
+0f08abcf-3b50-5ef1-8c24-515dec33f624,rcell,0,812-555-8807
 0f08abcf-3b50-5ef1-8c24-515dec33f624,rplaces,0,"Line cook at the restaurant where I serve, on Main St in New Albany. Lives in Georgetown"
 72f14c29-3234-5b26-b4eb-b8f87fd35211,pdob,0,1949-01-30
 72f14c29-3234-5b26-b4eb-b8f87fd35211,prace,0,White
@@ -984,8 +984,8 @@ e15223e2-51af-5f4d-a97a-5aa09df40527,privEmail,0,emily.donovan46@example.com
 72f14c29-3234-5b26-b4eb-b8f87fd35211,agencies.place,1,LaPorte County
 458f194e-61d8-5e78-9255-24ecd7d11b66,pdob,0,1958-01-13
 458f194e-61d8-5e78-9255-24ecd7d11b66,prace,0,Mexicana
-458f194e-61d8-5e78-9255-24ecd7d11b66,phome,0,"1584 Wright St, Kendallville, IN 46747"
-458f194e-61d8-5e78-9255-24ecd7d11b66,phomePh,0,260-555-4267
+458f194e-61d8-5e78-9255-24ecd7d11b66,phome,0,"7972 Wright St, Kendallville, IN 46747"
+458f194e-61d8-5e78-9255-24ecd7d11b66,phomePh,0,260-555-6846
 458f194e-61d8-5e78-9255-24ecd7d11b66,preach,0,En la mañana
 458f194e-61d8-5e78-9255-24ecd7d11b66,rhair,0,negro
 458f194e-61d8-5e78-9255-24ecd7d11b66,rscars,0,cicatriz en la ceja
@@ -1109,10 +1109,10 @@ c883ad17-3747-51e7-aa93-eea45613912b,rplaces,0,Auto repair shops along Coldwater
 c883ad17-3747-51e7-aa93-eea45613912b,agencies.place,0,Jeffersonville
 a38bf693-e874-5718-8c9a-0ef51e4f1319,pdob,0,1998-01-13
 a38bf693-e874-5718-8c9a-0ef51e4f1319,prace,0,Middle Eastern
-a38bf693-e874-5718-8c9a-0ef51e4f1319,phome,0,"1830 E 10th St, Hyun 6, Decatur, IN 46708"
+a38bf693-e874-5718-8c9a-0ef51e4f1319,phome,0,"1830 E 10th St, Apt 6, Decatur, IN 46708"
 a38bf693-e874-5718-8c9a-0ef51e4f1319,privEmail,0,amira.saleh.98@example.com
-a38bf693-e874-5718-8c9a-0ef51e4f1319,pcell,0,260-555-6744
-a38bf693-e874-5718-8c9a-0ef51e4f1319,pwork,0,260-555-7157
+a38bf693-e874-5718-8c9a-0ef51e4f1319,pcell,0,260-555-2344
+a38bf693-e874-5718-8c9a-0ef51e4f1319,pwork,0,260-555-0297
 a38bf693-e874-5718-8c9a-0ef51e4f1319,preach,0,Email any time
 a38bf693-e874-5718-8c9a-0ef51e4f1319,rdob,0,1993-06-02
 a38bf693-e874-5718-8c9a-0ef51e4f1319,rrace,0,White
@@ -1121,7 +1121,7 @@ a38bf693-e874-5718-8c9a-0ef51e4f1319,rhair,0,Light brown
 a38bf693-e874-5718-8c9a-0ef51e4f1319,reyes,0,Hazel
 a38bf693-e874-5718-8c9a-0ef51e4f1319,rheight,0,"5'9"""
 a38bf693-e874-5718-8c9a-0ef51e4f1319,rweight,0,150
-a38bf693-e874-5718-8c9a-0ef51e4f1319,rcell,0,260-555-0425
+a38bf693-e874-5718-8c9a-0ef51e4f1319,rcell,0,260-555-6744
 a38bf693-e874-5718-8c9a-0ef51e4f1319,remail,0,ivollmer@example.com
 a38bf693-e874-5718-8c9a-0ef51e4f1319,rplaces,0,Coffee shop on Kirkwood Ave most afternoons; sometimes the IU library
 a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,prace,0,Hispanic/Latina
@@ -1144,7 +1144,7 @@ a9ad84b2-5ceb-5af3-9866-7a4d0d639b61,agencies.place,1,Vigo County
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,pdob,0,1978-06-30
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,prace,0,White
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,phome,0,"725 N State St, Indianapolis, IN 46240"
-cf57f8c0-87f0-5e7e-9208-6d91108e1eef,pcell,0,317-555-6236
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,pcell,0,317-555-7921
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,preach,0,Evenings
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rdob,0,1982-11-08
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rrace,0,White
@@ -1152,7 +1152,7 @@ cf57f8c0-87f0-5e7e-9208-6d91108e1eef,raddr,0,"1918 Morristown Pike, Indianapolis
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rhair,0,Blonde
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,reyes,0,Green
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rheight,0,"5'5"""
-cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rcell,0,317-555-0665
+cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rcell,0,317-555-6236
 cf57f8c0-87f0-5e7e-9208-6d91108e1eef,rplaces,0,"Dental office in Indianapolis, weekdays"
 34bf7d2d-068b-5ab0-8624-98ffbaa5507e,pdob,0,2006-08-16
 34bf7d2d-068b-5ab0-8624-98ffbaa5507e,prace,0,White
@@ -1408,11 +1408,11 @@ f56abf45-cf58-5284-8ad4-3e94137adfd6,agencies.place,1,Noble County
 020e544e-1d50-54fd-8d62-10dc18a8527a,pdob,0,1988-08-21
 020e544e-1d50-54fd-8d62-10dc18a8527a,prace,0,Guatemalteca
 020e544e-1d50-54fd-8d62-10dc18a8527a,phome,0,"2231 S Belmont Ave, Greenfield, IN 46121"
-020e544e-1d50-54fd-8d62-10dc18a8527a,pcell,0,317-555-2050
+020e544e-1d50-54fd-8d62-10dc18a8527a,pcell,0,317-555-6432
 020e544e-1d50-54fd-8d62-10dc18a8527a,preach,0,Fines de semana
 020e544e-1d50-54fd-8d62-10dc18a8527a,rrace,0,White
 020e544e-1d50-54fd-8d62-10dc18a8527a,rhair,0,gris
-020e544e-1d50-54fd-8d62-10dc18a8527a,rcell,0,317-555-8855
+020e544e-1d50-54fd-8d62-10dc18a8527a,rcell,0,317-555-8703
 020e544e-1d50-54fd-8d62-10dc18a8527a,raddr,0,"no se, el vive en Plainfield creo"
 020e544e-1d50-54fd-8d62-10dc18a8527a,rplaces,0,"Es el landlord, tiene varias casas en la calle Belmont"
 020e544e-1d50-54fd-8d62-10dc18a8527a,hhPeople.dob,0,2015-11-28
@@ -1578,9 +1578,9 @@ ef243230-3fcb-57a6-9d66-379fcfcc54ee,agencies.place,1,Kosciusko County
 710e911f-3b9a-55d7-be5a-09856e8507f3,hhPeople.race,1,Asian
 4b2eef85-b94a-5580-89a8-4df887003527,pdob,0,1987-12-03
 4b2eef85-b94a-5580-89a8-4df887003527,prace,0,White
-4b2eef85-b94a-5580-89a8-4df887003527,phome,0,"7621 Union St, Greenfield, IN 46101"
+4b2eef85-b94a-5580-89a8-4df887003527,phome,0,"8628 Union St, Greenfield, IN 46101"
 4b2eef85-b94a-5580-89a8-4df887003527,privEmail,0,sarah.donovan@example.com
-4b2eef85-b94a-5580-89a8-4df887003527,pcell,0,317-555-1225
+4b2eef85-b94a-5580-89a8-4df887003527,pcell,0,317-555-0239
 4b2eef85-b94a-5580-89a8-4df887003527,preach,0,Weekday evenings
 4b2eef85-b94a-5580-89a8-4df887003527,rdob,0,1993-03-17
 4b2eef85-b94a-5580-89a8-4df887003527,rrace,0,White
@@ -1593,18 +1593,18 @@ ef243230-3fcb-57a6-9d66-379fcfcc54ee,agencies.place,1,Kosciusko County
 4b2eef85-b94a-5580-89a8-4df887003527,rplaces,0,Works at a car wash on National Rd
 35a1f70c-850d-5a70-a400-a0010fe9844f,pdob,0,1998-02-15
 35a1f70c-850d-5a70-a400-a0010fe9844f,prace,0,White
-35a1f70c-850d-5a70-a400-a0010fe9844f,phome,0,"7780 Newton St, Marion, IN 46946"
-35a1f70c-850d-5a70-a400-a0010fe9844f,pcell,0,765-555-9369
+35a1f70c-850d-5a70-a400-a0010fe9844f,phome,0,"6449 Newton St, Marion, IN 46946"
+35a1f70c-850d-5a70-a400-a0010fe9844f,pcell,0,765-555-0746
 35a1f70c-850d-5a70-a400-a0010fe9844f,privEmail,0,allison.zielinski04@example.com
 35a1f70c-850d-5a70-a400-a0010fe9844f,rdob,0,1976-11-06
 35a1f70c-850d-5a70-a400-a0010fe9844f,rrace,0,White
-35a1f70c-850d-5a70-a400-a0010fe9844f,raddr,0,"7780 Newton St, Marion, IN 46946"
+35a1f70c-850d-5a70-a400-a0010fe9844f,raddr,0,"6449 Newton St, Marion, IN 46946"
 35a1f70c-850d-5a70-a400-a0010fe9844f,rhair,0,Gray
 35a1f70c-850d-5a70-a400-a0010fe9844f,reyes,0,Blue
 35a1f70c-850d-5a70-a400-a0010fe9844f,rheight,0,"6'1"""
 35a1f70c-850d-5a70-a400-a0010fe9844f,rweight,0,240
-35a1f70c-850d-5a70-a400-a0010fe9844f,rcell,0,765-555-8872
-35a1f70c-850d-5a70-a400-a0010fe9844f,rworkPh,0,765-555-2364
+35a1f70c-850d-5a70-a400-a0010fe9844f,rcell,0,765-555-4539
+35a1f70c-850d-5a70-a400-a0010fe9844f,rworkPh,0,765-555-9369
 35a1f70c-850d-5a70-a400-a0010fe9844f,rplaces,0,"Works at a furniture plant in Marion, days"
 486697ff-036c-5176-96cf-4571e292b540,pdob,0,1973-08-22
 486697ff-036c-5176-96cf-4571e292b540,prace,0,White
@@ -1639,7 +1639,7 @@ ef243230-3fcb-57a6-9d66-379fcfcc54ee,agencies.place,1,Kosciusko County
 99ea9572-c89a-5eb4-a551-85796bfd2c43,rplaces,0,Works construction around Merrillville and Louisville
 93139557-4d25-59c9-aab1-7f367889c194,pdob,0,1981-10-28
 93139557-4d25-59c9-aab1-7f367889c194,prace,0,White
-93139557-4d25-59c9-aab1-7f367889c194,phome,0,"1456 Kingsbury Dr, Mishawaka, IN 46637"
+93139557-4d25-59c9-aab1-7f367889c194,phome,0,"7546 Kingsbury Dr, Mishawaka, IN 46637"
 93139557-4d25-59c9-aab1-7f367889c194,privEmail,0,lwcastellano.private@example.com
 93139557-4d25-59c9-aab1-7f367889c194,pcell,0,574-555-1497
 93139557-4d25-59c9-aab1-7f367889c194,pwork,0,574-555-3292
@@ -1647,7 +1647,7 @@ ef243230-3fcb-57a6-9d66-379fcfcc54ee,agencies.place,1,Kosciusko County
 93139557-4d25-59c9-aab1-7f367889c194,rdob,0,1978-06-12
 93139557-4d25-59c9-aab1-7f367889c194,rssn,0,996-51-8101
 93139557-4d25-59c9-aab1-7f367889c194,rrace,0,White
-93139557-4d25-59c9-aab1-7f367889c194,raddr,0,"1456 Kingsbury Dr, Mishawaka, IN 46637"
+93139557-4d25-59c9-aab1-7f367889c194,raddr,0,"7546 Kingsbury Dr, Mishawaka, IN 46637"
 93139557-4d25-59c9-aab1-7f367889c194,rhair,0,Brown
 93139557-4d25-59c9-aab1-7f367889c194,reyes,0,Blue
 93139557-4d25-59c9-aab1-7f367889c194,rheight,0,"6'2"""
@@ -1704,8 +1704,8 @@ d132aadf-5571-5a1c-94cc-2d81099a34ff,rplaces,0,"Works at the tire plant in Frank
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,pdob,0,1985-05-22
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,prace,0,Hispana
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,privEmail,0,lramos.v@example.com
-293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,pcell,0,219-555-7115
-293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,pwork,0,219-555-0300
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,pcell,0,219-555-2215
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,pwork,0,219-555-7115
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,preach,0,"Mensaje de texto, cualquier hora"
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rdob,0,1980-08-09
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rrace,0,Hispano
@@ -1714,7 +1714,7 @@ d132aadf-5571-5a1c-94cc-2d81099a34ff,rplaces,0,"Works at the tire plant in Frank
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,reyes,0,Cafes
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rheight,0,"5'10"""
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rweight,0,200
-293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rcell,0,219-555-8198
+293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rcell,0,219-555-0300
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,rplaces,0,"Trabaja en la planta de alimentos en el sur de Merrillville, turno de día"
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,hhPeople.dob,0,2014-03-28
 293e4c1e-b99f-59cc-8e03-fc3bb19aaf75,hhPeople.age,0,12
