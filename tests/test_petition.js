@@ -51,7 +51,8 @@ var CASES = [
   ["no respondent name", mod(function (a) { a.rfirst = ""; a.rlast = ""; }), "rname", "block"],
   ["no date of birth or Social Security number", mod(function (a) { a.rdob = ""; a.rssn = ""; }), "rssn", "narrow"],
   ["no respondent address", mod(function (a) { a.raddrStreet = ""; }), "raddr", "narrow"],
-  ["domestic violence, no qualifying relationship", mod(function (a) { a.rel = ["none"]; }), "rel"],
+  /* Raised on the kind-of-order question since 7 December 2026 (it comes after the relationship question now). */
+  ["domestic violence, no qualifying relationship", mod(function (a) { a.rel = ["none"]; }), "reason"],
   ["a conviction with no cause number", mod(function (a) { a.rel = ["spouse", "conviction"]; a.convDate = "2020"; }), "conv"],
   ["other cases said to exist, none listed", mod(function (a) { a.hasCases = "yes"; a.caseRecords = [{}]; }), "caseRecords"],
   ["same school, no school corporation", mod(function (a) { a.school = "yes"; a.schoolName = "Lincoln"; }), "schoolInfo"],
@@ -400,10 +401,18 @@ body.split("\n").forEach(function (line) {
   keys.forEach(function (k) { var o = k === "inc" ? pos("inc") : OWNER[k] !== undefined ? OWNER[k] : pos(k); if (o > pos(tgt[1]) && later.indexOf(tgt[1] + "<-" + k) < 0) later.push(tgt[1] + "<-" + k); });
 });
 check(seenAdds >= 35, "the requirement check read " + seenAdds + " add() statements from reqs()");
-/* One requirement reads a later answer, on purpose and known: the one on Relationship that says domestic or family violence needs a qualifying
-   relationship reads the kind of order chosen, which now comes after Relationship. At that step it does not fire (no kind chosen yet); on the review it does.
-   If this list changes, a requirement now reads an answer the filer has not given yet, and that is a decision, not an accident. */
-eq(later, ["rel<-reason"], "the only requirement that reads an answer from a later step");
+/* No requirement reads a later answer. Until 7 December 2026 one did: the one saying domestic or family violence needs a qualifying
+   relationship sat on Relationship and read the kind of order, which the reorder put after it, so it could only show on the review.
+   It now sits on the kind-of-order question, where both answers it reads have been given.
+   If this list is ever not empty, a requirement reads an answer the filer has not given yet. */
+eq(later, [], "no requirement reads an answer from a later step");
+/* The "you can stop and take a break" notice is on the first question that asks what happened, and nowhere else. */
+(function () {
+  var part = P.PHASES.filter(function (p) { return p.name === "What happened"; })[0];
+  var first = P.STEPS.filter(function (s) { return part.sections.indexOf(s.section) >= 0; })[0];
+  eq(P.STEPS.filter(function (s) { return s.care; }).map(function (s) { return s.id; }), [first.id], "the take-a-break notice is on the first question of What happened, and only there");
+  check(/take a break/.test(first.care || ""), "the notice still says a person can stop and take a break");
+})();
 P.STEPS.forEach(function (s) { /* the text of a requirement that points back must point at a step that is still before it */
   if (s.id === "reason") check(pos("facts") === pos("reason") - 1, "the previous question the kind-of-order messages point at (facts) is the step just before reason");
 });

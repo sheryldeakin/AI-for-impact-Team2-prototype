@@ -301,7 +301,8 @@ window.PETITION3 = (function () {
     { id: 'schoolInfo', section: 5, show: a => a.school === 'yes', title: 'Which school?', help: 'So the school can be notified.', helpQuote: 'cases', icon: 'caseList',
       field: { type: 'group', items: [{ id: 'schoolName', label: 'School' }, { id: 'schoolCorp', label: 'School corporation' }] } },
 
-    { id: 'facts', section: 6, title: 'Which of these has the respondent done?', help: 'Choose everything that applies. The next question asks which kind of order this is.', icon: 'happened',
+    /* The notice sits on the first question that asks what happened (it was on `acts` until the reorder of 4 December 2026). */
+    { id: 'facts', section: 6, care: 'The next questions ask about what happened to you. You can stop and take a break at any point. Your answers stay on this page while it is open.', title: 'Which of these has the respondent done?', help: 'Choose everything that applies. The next question asks which kind of order this is.', icon: 'happened',
       field: { type: 'multi', options: [
         { v: 'hurt', l: 'Hurt me, tried to hurt me, or threatened to' }, { v: 'fear', l: 'Made me afraid they would hurt me' }, { v: 'sexual', l: 'Forced me into sexual activity' },
         { v: 'repeat', l: 'Followed, contacted, or posted about me more than once when I did not want it' }, { v: 'animal', l: 'Hurt or killed an animal to frighten me' }, { v: 'other', l: 'Something else' }] } },
@@ -310,7 +311,7 @@ window.PETITION3 = (function () {
         { v: 'dv', l: 'Domestic or family violence', note: 'The respondent has to be a family or household member. The Relationship questions check this.' },
         { v: 'stalking', l: 'Stalking' }, { v: 'sex', l: 'A sex offense' }, { v: 'harassment', l: 'Repeated acts of harassment', cost: 'harassAlone' }] } },
 
-    { id: 'acts', section: 7, care: 'The next questions ask about what happened to you. You can stop and take a break at any point. Your answers stay on this page while it is open.', title: 'Which of these acts are you describing in this petition?', help: 'Some choices change what the court can grant today. That is shown next to the choice.', icon: 'acts',
+    { id: 'acts', section: 7, title: 'Which of these acts are you describing in this petition?', help: 'Some choices change what the court can grant today. That is shown next to the choice.', icon: 'acts',
       /* Every option has an Explain button (prepare.js OPTION_HELP) and, once ticked, "What this choice means" boxes
          (means): court text only, quoted word for word with its page. Each box: t = title, q = quotations in order
          (l names the term a quotation defines), list = quotations shown as a list. The harassment hearing box (cost)
@@ -433,7 +434,9 @@ window.PETITION3 = (function () {
     if (!t('raddrStreet')) add('raddr', { level: 'narrow', text: 'Without their current address they may not be served.', quote: 'service' });
     const rel = (a.rel || []).filter(v => v !== 'none' && v !== 'conviction');
     if (!(a.rel || []).length) add('rel', { text: 'No answer is chosen. If none of these is true, choose “None of these”.', quote: 'specific' });
-    else if (reason === 'dv' && rel.length === 0) add('rel', { text: 'Domestic or family violence requires the respondent to be a family or household member. None of the relationships you chose qualify.', quote: 'dvDef' });
+    /* Shown on the kind-of-order question, which now comes after the relationship question: it is the answer
+       there that this depends on, so that is where the person can see it and act on it. */
+    else if (reason === 'dv' && rel.length === 0) add('reason', { text: 'Domestic or family violence requires the respondent to be a family or household member. None of the relationships you chose qualify.', quote: 'dvDef' });
     if (hasA('rel', 'conviction') && !(t('convCause') && t('convDate'))) add('conv', { text: 'The cause number and date of conviction are not both given.', quote: 'convInfo' });
     if (a.hasCases === 'yes' && filledRecs('caseRecords').length === 0) add('caseRecords', { text: 'The petition asks for information about every case involving them, you, or a child you share.', quote: 'cases' });
     if (a.school === 'yes' && !(t('schoolName') && t('schoolCorp'))) add('schoolInfo', { text: 'The school and its school corporation are not both given.', quote: 'cases' });
