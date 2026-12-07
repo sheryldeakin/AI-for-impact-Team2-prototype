@@ -160,7 +160,9 @@ with sync_playwright() as p:
             scan(pg, theme, "Prepare: Take a break")
         else:
             found[(theme, "no-pause-page")] = ("the Take a break page could not be reached", 1, "", "Prepare", "the scan never reached the incidents step", None)
-        # The home page, the sign-in page and the signed-in bar, as a visitor sees them
+        # The home page, the sign-in page and the signed-in bar, as a visitor sees them.
+        # Outside test mode the site would save a usability run marked "person" to the real database: block that call.
+        pg.route("**/rpc/record_usability_run*", lambda route: route.abort())
         pg.goto(PAGE_PLAIN)
         pg.wait_for_timeout(300)
         pg.add_script_tag(path=AXE)

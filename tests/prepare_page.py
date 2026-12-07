@@ -312,6 +312,10 @@ with sync_playwright() as p:
     # The demo controls show only when the address asks for them
     check(pg.locator(".proto").is_visible(), "the demo controls show with ?controls=1", "the demo controls are missing with ?controls=1")
     plain = b.new_page(viewport={"width": 1400, "height": 1000})
+    # This page is opened as a visitor sees it, outside test mode, so the site would save a usability run marked
+    # "person" to the real database when the test logs out. That one call is blocked here and counted.
+    blocked_runs = []
+    plain.route("**/rpc/record_usability_run*", lambda route: (blocked_runs.append(1), route.abort()))
     plain.goto(PAGE_PLAIN)
     plain.wait_for_timeout(300)
     check(not plain.locator(".proto").is_visible(), "the plain page shows no demo controls", "the plain page still shows the demo controls")
@@ -578,5 +582,6 @@ with sync_playwright() as p:
         fault("page errors: " + " | ".join(sorted(set(errors))[:3]))
     b.close()
 
+print("      usability runs the visitor's page tried to save, all blocked: %d" % len(blocked_runs))
 print("%d fault(s)" % len(faults))
 sys.exit(1 if faults else 0)
