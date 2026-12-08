@@ -217,6 +217,14 @@ async function saveUsabilityRun(completed) {
     drawLog();
     window.scrollTo(0, 0);
     sizeGuide();
+    pageTitle();
+  }
+  /* The browser tab, the history list and a screen reader name each page by its heading, with the site's name after it. The first page keeps the site's name alone. */
+  var SITE_TITLE = document.title;
+  function pageTitle() {
+    var hs = document.querySelectorAll("h1"), t = "", i;
+    for (i = 0; i < hs.length && !t; i++) if (hs[i].offsetParent !== null) t = hs[i].textContent.trim();
+    document.title = t && !document.documentElement.classList.contains("pg-home") ? t + " | " + SITE_TITLE : SITE_TITLE;
   }
   VIEWS.forEach(function (v) { document.getElementById("tab-" + v).addEventListener("click", function () { show(v); }); });
 
@@ -606,6 +614,7 @@ document.addEventListener("visibilitychange", function () {
     if (name === "start") fillStartHave();
     metrics.pause();
     window.scrollTo(0, 0);
+    pageTitle();
   }
   /* The list on the Before you start page is the petition's own "have" step, drawn from the same data: the needed item first, then the rest. */
   function fillStartHave() {
@@ -630,6 +639,7 @@ document.addEventListener("visibilitychange", function () {
     var h = document.querySelector("#" + set + "-" + n + " h1");
     document.getElementById(set + "-crumb").textContent = h.textContent;
     h.setAttribute("tabindex", "-1"); h.focus();
+    pageTitle();
   }
   function showBackground(n) { showDoc("bg", n); }
   function go(where) {

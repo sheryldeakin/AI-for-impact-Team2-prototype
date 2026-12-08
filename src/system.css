@@ -146,7 +146,7 @@ html:not([data-words="exact"]) .tw-pane[data-twpane="exact"],html[data-words="ex
 .at-home .front{display:block;padding:0}
 main.front{padding:0}
 .crumb{margin:0;padding:20px 48px 0;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;line-height:22px;color:var(--muted)}
-.crumb button{font:inherit;color:var(--ink-2);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.crumb button{font:inherit;color:var(--ink-2);background:none;border:0;padding:1px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-weight:600}
 /* Before you start: a single reading column, for safety information and what it helps to have, ahead of any sign-in. */
 /* "Before you start" uses the heading row and the cards of "How this site works" (.info-top, .roles, .role). */
 .roles.start-cards{padding-bottom:96px;align-items:start}
@@ -282,6 +282,8 @@ main.front{padding:0}
 .bg-page{display:flex;flex-direction:column;gap:28px}
 .bg-page>.eyebrow{margin:0 0 -14px}
 .bg-intro>p,.bg-page>p{margin:0;font-size:19px;line-height:30px;color:var(--ink-2);max-width:none}
+/* The line above a reading page's heading is the same small gold line as on every other page: the rule above is more specific than .eyebrow and once drew it at 19px in slate. */
+.bg-page>p.eyebrow{font-size:13px;line-height:18px;color:var(--gold-ink)}
 .bg-intro{display:flex;flex-direction:column;gap:16px}
 .bg-sec{margin:0;padding:28px 0 0;border-top:1px solid var(--line);border-radius:0;background:none;display:block}
 .bg-intro+.bg-sec{border-top:2px solid var(--ink)}
@@ -575,6 +577,11 @@ fieldset.rec legend,fieldset.rf legend{font-size:15px;font-weight:800;color:var(
 .tier-h b{font-size:17px}
 
 @media (max-width:640px){
+  /* On a phone the wording switch goes on its own line under the tabs: beside them it sat past the right edge, reachable only by scrolling the row sideways. */
+  .navrow{flex-wrap:wrap;row-gap:0}
+  .navrow .words{margin:0 0 8px}
+  .navrow .words-why{margin:0 0 8px}
+  .bar-links{gap:0 14px}
   .parts.prep-top{padding:16px 14px;margin-top:18px}
   .ph-n{font-size:0;margin-top:4px}
   .ph-num{font-size:13px}
@@ -662,7 +669,7 @@ fieldset.rec legend,fieldset.rf legend{font-size:15px;font-weight:800;color:var(
 .foot{margin-top:32px;font-size:15px;line-height:24px}
 
 /* ---- Clerk review ---- */
-#view-clerk>.sub.lead,#view-dash>.sub.lead{font-size:15px;line-height:24px;max-width:70ch;margin-top:6px}
+#view-clerk>.sub.lead,#view-dash .dz-headrow .sub.lead{font-size:15px;line-height:24px;max-width:70ch;margin-top:6px}
 .card.strip{padding:20px 24px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:16px 32px;align-items:center}
 .strip>div{display:flex;flex-direction:column;gap:2px}
 .strip-n{font-size:19px;line-height:26px;font-variant-numeric:tabular-nums}
