@@ -420,6 +420,19 @@ with sync_playwright() as p:
     check(shown("#start") and not shown("#home") and not shown("#signin") and plain.locator("#start h1").inner_text() == "Before you start" and not plain.locator("#si-user").is_visible() and not plain.locator("#si-pass").is_visible(),
           "Start opens the page titled Before you start, with no sign-in boxes on it", "Start did not open Before you start without sign-in boxes")
     check(plain.locator("#start .crumb").inner_text().replace("\n", "") == "Home›Before you start", "Before you start has its breadcrumb", "Before you start has no breadcrumb: %r" % plain.locator("#start .crumb").inner_text())
+    # Laid out like the other public pages (7 December 2026: on a wide screen it sat at the far left while the
+    # header and every other page were centered). Measured at 1600 wide, then the width is put back.
+    plain.set_viewport_size({"width": 1600, "height": 1000})
+    plain.wait_for_timeout(150)
+    lay = plain.evaluate("""() => { const L = s => Math.round(document.querySelector(s).getBoundingClientRect().left);
+      const c = Array.from(document.querySelectorAll('#start .card')).map(e => e.getBoundingClientRect());
+      const foot = Array.from(document.querySelectorAll('footer, .sf')).filter(e => e.getBoundingClientRect().height > 0)[0];
+      return { h1: L('#start h1'), brand: L('.bar .brand'), crumb: L('#start .crumb button'), cards: c.length, sameRow: c.length === 2 && Math.abs(c[0].top - c[1].top) < 2 && c[1].left > c[0].right,
+               firstCard: c.length ? Math.round(c[0].left) : -1, gap: foot ? Math.round(foot.getBoundingClientRect().top - Math.max.apply(null, c.map(x => x.bottom))) : -1 }; }""")
+    check(lay["h1"] == lay["brand"] == lay["crumb"] == lay["firstCard"] and lay["h1"] > 100, "on a wide screen Before you start lines up with the header (%dpx from the left)" % lay["h1"], "Before you start is out of line on a wide screen: %s" % lay)
+    check(lay["cards"] == 2 and lay["sameRow"] and lay["gap"] >= 48, "its two cards sit side by side with room above the footer (%dpx)" % lay["gap"], "Before you start's cards are wrong: %s" % lay)
+    plain.set_viewport_size({"width": 1400, "height": 1000})
+    plain.wait_for_timeout(150)
     lines = plain.locator("#start .start-list:not(.start-have) li").all_inner_texts()
     check(lines == ["Someone who can use your phone, computer or email may be able to see what you do on this site.", "If you can, use a device and an email account the other person cannot open.", "This site keeps your answers only in this browser tab. They are gone when you close it."],
           "the page shows the three safety lines", "the safety lines are %s" % lines)
