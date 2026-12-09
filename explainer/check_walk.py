@@ -33,7 +33,7 @@ STATE = """() => { const vw = document.documentElement.clientWidth, vh = window.
   for (const e of document.querySelectorAll('body *')) { const r = e.getBoundingClientRect();
     if (r.width > 0 && (r.right > vw + 1 || r.left < -1) && !e.closest('.skip') && !e.closest('.sr')) wide.push(e.tagName.toLowerCase() + '.' + e.className); }
   const nav = document.querySelector('.steps').getBoundingClientRect();
-  return { shown: on.length, title: on.length ? on[0].querySelector('h2').textContent.slice(0, 40) : '', kind: on.length ? on[0].getAttribute('data-kind') : '',
+  return { shown: on.length, title: on.length ? on[0].querySelector('h1, h2').textContent.slice(0, 40) : '', kind: on.length ? on[0].getAttribute('data-kind') : '',
     lit: (document.querySelector('.meter li.on') || { getAttribute: () => '' }).getAttribute('data-kind') || '',
     wide: wide.slice(0, 4), scroll: document.documentElement.scrollWidth > vw + 1, navIn: nav.bottom <= vh + 1 && nav.top >= 0,
     where: document.querySelector('[data-where]').textContent, focus: document.activeElement && document.activeElement.tagName }; }"""
@@ -42,7 +42,7 @@ CONTRAST = """() => {
   const rgb = s => { const m = s.match(/[\\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
   const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
   const out = [];
-  for (const e of document.querySelectorAll('a, button, .v, .tag, h2, h3, p, dd, dt, li, li > span, small, b')) {
+  for (const e of document.querySelectorAll('a, button, .v, .tag, h1, h2, h3, p, dd, dt, li, li > span, small, b')) {
     const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
     if (r.width < 2 || r.height < 2 || cs.visibility === 'hidden' || e.disabled || e.closest('[hidden], [aria-hidden="true"]')) continue;
     if (!Array.from(e.childNodes).some(n => n.nodeType === 3 && n.textContent.trim())) continue;

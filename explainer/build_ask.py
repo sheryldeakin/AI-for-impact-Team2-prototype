@@ -342,6 +342,7 @@ def main():
     if left:
         sys.exit("build refused: unfilled marks " + ", ".join(left))
     page = page.replace("<!--live-rooms-->", '<script type="module">\n%s\n</script>' % code)
+    page = ex.frame(page)
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(page)
     print("wrote %s, %d bytes: %d questions, %d rooms, %d quotations, words per answer %s (limit %d)" % (os.path.basename(OUT), len(page), len(A["steps"]), len(rooms), len(used), counts, A["limit"]))

@@ -2,9 +2,11 @@
    large type, one column, and the same five pieces in the same order on every part. */
 .lesson .narrow{max-width:760px}
 .lesson .screen{padding:56px 0 64px}
-.lesson .screen h2{font-size:clamp(30px,4vw,44px);margin-bottom:22px}
-.lesson .screen h2 .cover{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.015em}
+.lesson .screen h1,.lesson .screen h2{font-size:clamp(30px,4vw,44px);margin-bottom:22px}
+.lesson .screen h1 .cover,.lesson .screen h2 .cover{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.015em}
 .lesson .screen p{font-size:18px;line-height:29px;color:var(--ink-2);margin:0 0 16px}
+/* The small line above a part's heading is the site's own: the rule above is more specific than .eyebrow and drew it at 18px in slate. */
+.lesson .screen p.eyebrow{font-size:13px;line-height:18px;color:var(--gold-ink);margin:0 0 8px}
 .will{border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin:8px 0 22px}
 .will h3{margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
 .will ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:18px;line-height:28px;color:var(--ink)}

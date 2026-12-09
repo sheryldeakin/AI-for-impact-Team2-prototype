@@ -28,10 +28,14 @@ q,.q{quotes:none;background:var(--gold-soft);padding:1px 4px;border-radius:3px;c
 /* masthead and the four kinds, which stay at the top */
 .bar{background:#000F5D;color:#fff;border-bottom:4px solid #FEB903}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
-.bar b{font-size:17px}.bar span{font-size:14px;color:#c9cfee}
+.bar .bar-note{font-size:14px;line-height:20px;color:#c9cfee;text-align:right}
 /* The site's name in the masthead goes back to the site's first page, as it does on the site itself. */
-.bar a.home{color:#fff;text-decoration:none;border-radius:4px;padding:3px 0}
-.bar a.home:hover{text-decoration:underline;text-underline-offset:4px}
+.bar a.home{display:flex;align-items:center;gap:16px;color:#fff;text-decoration:none;border-radius:6px}
+.bar-mark{flex:none;display:block;width:auto;height:52px}
+.bar .names{display:flex;flex-direction:column}
+.bar .t1{font-size:19px;line-height:24px;font-weight:700}
+.bar .t2{font-size:14px;line-height:20px;font-weight:500;color:#FEB903}
+.bar a.home:hover .t1{text-decoration:underline;text-underline-offset:4px}
 .bar a.home:focus-visible{outline:3px solid #FEB903;outline-offset:4px}
 .line{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .line ol{list-style:none;margin:0 auto;padding:10px 32px;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -99,7 +103,7 @@ h2{margin:0 0 10px;font-size:34px;line-height:42px;font-weight:800;letter-spacin
 .court button[aria-pressed="true"]{background:var(--gold-soft)}
 .court .undef{border-bottom:2px dotted var(--muted)}
 .court mark{background:var(--gold-soft);color:inherit;padding:1px 2px;border-radius:3px}
-.court mark sup{font-family:"Public Sans",system-ui,sans-serif;font-size:11px;font-weight:800;margin-left:2px}
+.court mark sup{font-family:"Public Sans",system-ui,sans-serif;font-size:12px;font-weight:800;margin-left:2px}
 .def{margin:14px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:16px;line-height:25px}
 .def .from{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .demo .after{margin:14px 0 0;font-size:16px;line-height:25px;color:var(--ink-2)}
@@ -155,7 +159,20 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .stand p{max-width:72ch;color:var(--ink-2)}
 .sources{columns:2;column-gap:40px;font-size:14px;line-height:21px;padding-left:18px;color:var(--ink-2)}
 .sources li{break-inside:avoid;margin-bottom:6px}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+/* The footer is the site's: the safety lines, Quick exit, and this page's own note under them. */
+.site-foot{background:#000F5D;color:#c9cfee;border-top:4px solid #FEB903;font-size:15px;line-height:24px}
+.sf-l{padding:44px 0 36px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.sf-l p{margin:0}
+footer.site-foot p,footer.site-foot .demo-note{color:#c9cfee;margin:0}
+footer.site-foot p.sf-line{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:28px;line-height:36px;color:#fff}
+.site-foot .sf-911 b{color:#fff}
+.sf-exit{font:inherit;background:#FEB903;color:#000F5D;font-weight:800;font-size:15px;line-height:22px;padding:10px 18px;border:0;border-radius:6px;cursor:pointer}
+.sf-exit:hover{background:#ffc933}
+.sf-exit:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sf-exit-note{font-size:12.5px;line-height:18px;max-width:34ch}
+.sf-bot{padding:18px 0 22px;border-top:1px solid #2b3a8a;display:flex;gap:8px 24px;align-items:baseline;flex-wrap:wrap;font-size:13px;line-height:20px}
+.sf-bot b{color:#fff}
+.demo-note{color:#c9cfee;max-width:90ch}
 
 @media (max-width:980px){
   .kinds{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}
@@ -200,3 +217,4 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
 .go.alt{background:var(--card);color:var(--ink);border-color:var(--ink);margin-left:10px}
 .go.alt:hover{background:var(--gold-soft)}
 @media (max-width:640px){.go.alt{margin-left:0;margin-top:10px}}
+@media (max-width:640px){.bar .wrap{flex-wrap:wrap;gap:8px 16px}.bar .bar-note{text-align:left;font-size:13px}.bar-mark{height:44px}.bar .t1{font-size:17px;line-height:22px}.sf-l{padding:32px 0 28px}.sf-line{font-size:24px;line-height:31px}}

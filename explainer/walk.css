@@ -5,9 +5,9 @@
 .screen{padding:48px 0 56px;border-top:1px solid var(--line)}
 .js .screen{display:none;border-top:0}
 .js .screen.on{display:block}
-.screen h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:0 0 18px}
-.screen h2:focus{outline:none}
-.screen h2 .big{font-size:clamp(46px,7vw,84px);line-height:1.02;letter-spacing:-.015em}
+.screen h1,.screen h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:0 0 18px}
+.screen h1:focus,.screen h2:focus{outline:none}
+.screen h1 .big,.screen h2 .big{font-size:clamp(46px,7vw,84px);line-height:1.02;letter-spacing:-.015em}
 .screen .lead{font-size:20px;line-height:31px;color:var(--ink-2);margin:0 0 22px;max-width:62ch}
 .screen.start .sarah{margin:28px 0 20px}
 

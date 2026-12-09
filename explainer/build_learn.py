@@ -46,7 +46,7 @@ def main():
         return sum(len(re.sub(r"\[\[[^\]]+\]\]", " ", t).split()) for t in texts)
 
     def screen(eyebrow, h, body, cls=""):
-        screens.append('<section class="screen%s" data-kind="" aria-labelledby="h%d"><div class="wrap narrow"><p class="eyebrow">%s</p><h2 id="h%d" tabindex="-1">%s</h2>%s</div></section>'
+        screens.append('<section class="screen%s" data-kind="" aria-labelledby="h%d"><div class="wrap narrow"><p class="eyebrow">%s</p><h1 id="h%d" tabindex="-1">%s</h1>%s</div></section>'
                        % ((" " + cls) if cls else "", len(screens), esc(eyebrow), len(screens), h, body))
 
     def qlist(s, quiz=False):
@@ -175,6 +175,7 @@ __SCREENS__
     left = sorted(set(re.findall(r"__[A-Z]{3,}__|\[\[[^\]]*\]\]|\{[A-Z]+\}|@@\w+@@", page)))
     if left:
         sys.exit("build refused: unfilled marks " + ", ".join(left))
+    page = ex.frame(page)
     with io.open(out, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(page)
     print("wrote %s, %d bytes: %d parts, words of our own per part %s (limit %d), a thing to try on %d of %d"

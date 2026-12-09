@@ -141,6 +141,45 @@ def context():
                 kind_name=kind_name, line=line, kind_cards=kind_cards, terms_demo=terms_demo, rewrite_demo=rewrite_demo)
 
 
+SITE_NAME = "Protection order e-filing"
+MASTHEAD = ('<header class="bar"><div class="wrap"><a class="home" href="index.html" aria-label="Indiana Judicial Branch, Protection order e-filing: go to the first page">'
+            '<img class="bar-mark" src="__LOGOSRC__" alt="" width="147" height="208"><span class="names"><span class="t1">Indiana Judicial Branch</span><span class="t2">Protection order e-filing</span></span></a>'
+            '<span class="bar-note">A class demonstration. Not a court service.</span></div></header>')
+FOOT = ('<footer class="site-foot"><div class="wrap"><div class="sf-l"><p class="sf-line serif">You deserve to feel safe. You do not have to do this alone.</p>'
+        '<p class="sf-911">If you are in danger now, <b>call 911</b>.</p><button type="button" class="sf-exit" id="quick-exit">Quick exit</button>'
+        '<p class="sf-exit-note">Quick exit opens a weather page in place of this one. It does not clear your browsing history.</p></div>'
+        '<div class="sf-bot"><b>Indiana Judicial Branch · Protection order e-filing</b><span class="demo-note">__NOTE__</span></div></div></footer>'
+        '<script>document.getElementById("quick-exit").addEventListener("click", function () { window.location.replace("https://weather.com/"); });</script>')
+DANGER = " If you are in danger now, call 911."
+
+
+def frame(page):
+    """Give a story or lesson page the site's own frame: its masthead (logo and name, which go to the
+    first page), its footer (the safety lines and Quick exit, worded as on the site) and the site's name
+    after the page's name in the browser tab. The page's own footer note is kept under the safety lines.
+    Every builder here calls this just before writing, so the four pages cannot drift apart."""
+    import base64
+    logo = "data:image/png;base64," + base64.b64encode(open(os.path.join(ROOT, "src", "logo.png"), "rb").read()).decode("ascii")
+    a, b = page.find('<header class="bar">'), page.find("</header>")
+    if a < 0 or b < a or page.count('<header class="bar">') != 1:
+        sys.exit("build refused: the page's masthead was not found once")
+    page = page[:a] + MASTHEAD.replace("__LOGOSRC__", logo) + page[b + len("</header>"):]
+    a, b = page.find("<footer>"), page.find("</footer>")
+    if a < 0 or b < a or page.count("<footer>") != 1:
+        sys.exit("build refused: the page's footer was not found once")
+    note = re.sub(r"<[^>]+>", "", page[a:b]).strip()
+    if not note.endswith(DANGER.strip()):
+        sys.exit("build refused: the footer note no longer ends with the 911 line the site's footer replaces")
+    note = note[:-len(DANGER.strip())].strip()
+    page = page[:a] + FOOT.replace("__NOTE__", note) + page[b + len("</footer>"):]
+    a, b = page.find("<title>"), page.find("</title>")
+    if a < 0 or b < a:
+        sys.exit("build refused: the page has no title")
+    if SITE_NAME not in page[a:b]:
+        page = page[:b] + " | " + SITE_NAME + page[b:]
+    return page
+
+
 def main():
     c = context()
     story, helpd, debate, claims, found, fill, used = c["story"], c["helpd"], c["debate"], c["claims"], c["found"], c["fill"], c["used"]
@@ -352,6 +391,7 @@ __AI__
     left = sorted(set(re.findall(r"__[A-Z]{3,}__|\[\[[^\]]*\]\]|\{[A-Z]+\}|@@\d+@@", page)))
     if left:
         sys.exit("build refused: unfilled marks " + ", ".join(left))
+    page = frame(page)
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(page)
     print("wrote %s, %d bytes: %d questions, %d kinds of help, %d quotations matched on %s"

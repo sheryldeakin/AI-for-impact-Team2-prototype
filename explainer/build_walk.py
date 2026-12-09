@@ -181,6 +181,7 @@ __SCREENS__
     left = sorted(set(re.findall(r"__[A-Z]{3,}__|\[\[[^\]]*\]\]|\{[A-Z]+\}|@@\w+@@", page)))
     if left:
         sys.exit("build refused: unfilled marks " + ", ".join(left))
+    page = ex.frame(page)
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(page)
     print("wrote %s, %d bytes: %d screens, %d moments, %d things to try" % (os.path.basename(OUT), len(page), len(screens), total, page.count("data-pick>") + page.count("data-q>") + page.count("data-terms") + page.count("data-rewrite")))

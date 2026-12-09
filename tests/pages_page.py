@@ -187,7 +187,12 @@ def main():
     (ok if len(fonts) == 1 else fault)("every page past the first sets its heading in one face and weight: %s" % fonts)
     for name in ("who-can-tell-you-what", "legal-help-storyboard", "legal-help-lesson", "ai-tools-lesson"):
         html = open(os.path.join(DEPLOY, name + ".html"), encoding="utf-8").read()
-        (ok if '<a class="home" href="index.html"' in html else fault)("%s.html: the site's name in its masthead links back to the site" % name)
+        need = {"the logo and name in its masthead link back to the site": '<a class="home" href="index.html"' in html and 'class="bar-mark"' in html,
+                "the site's footer with Quick exit": 'class="site-foot"' in html and 'id="quick-exit"' in html and "weather.com" in html,
+                "the site's name in the tab": (" | " + SITE + "</title>") in html,
+                "a main heading": "<h1" in html}
+        missing = [k for k, there in need.items() if not there]
+        (fault if missing else ok)("%s.html has the site's frame%s" % (name, (": missing " + "; ".join(missing)) if missing else " (masthead, footer with Quick exit, tab name, main heading)"))
 
     # links
     known =["home", "start", "info", "gd", "rs", "st", "bg", "about"]

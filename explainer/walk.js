@@ -31,7 +31,7 @@
     paint();
     if (!quiet) {
       window.scrollTo(0, 0);
-      var h = screens[at].querySelector("h2"); if (h) h.focus({ preventScroll: true });
+      var h = screens[at].querySelector("h1, h2"); if (h) h.focus({ preventScroll: true });
       try { history.replaceState(null, "", "#step-" + (at + 1)); } catch (e) { /* a file opened from disk may refuse */ }
     }
   }

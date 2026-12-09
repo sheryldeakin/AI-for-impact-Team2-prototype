@@ -39,7 +39,7 @@ def check(ok, good, bad):
 SHAPE = """() => Array.from(document.querySelectorAll('.screen.part')).map(s => {
   const kids = Array.from(s.querySelector('.wrap').children).map(e => e.classList[0] || e.tagName.toLowerCase());
   const pos = k => kids.indexOf(k);
-  return { h: s.querySelector('h2').textContent, first: kids[2], last: kids[kids.length - 1],
+  return { h: s.querySelector('h1, h2').textContent, first: kids[2], last: kids[kids.length - 1],
     order: (pos('eg') < 0 || pos('eg') > pos('idea')) && (pos('try') < 0 || pos('try') > Math.max(pos('idea'), pos('eg'))),
     idea: s.querySelector('.idea').textContent.split(/\\s+/).length, remember: s.querySelector('.remember').textContent.length }; })"""
 
