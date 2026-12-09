@@ -294,7 +294,7 @@ def main():
 </head>
 <body class="scrolly fade qstory talk">
 <a class="skip" href="#main">Skip to the questions</a>
-<header class="bar"><div class="wrap"><b>Protection order e-filing</b><span>A class demonstration. Not a court service.</span></div></header>
+<header class="bar"><div class="wrap"><a class="home" href="index.html" aria-label="Protection order e-filing: go to the first page"><b>Protection order e-filing</b></a><span>A class demonstration. Not a court service.</span></div></header>
 <main id="main">
 <div class="hero"><div class="wrap">
   <p class="eyebrow">__EYEBROW__</p>

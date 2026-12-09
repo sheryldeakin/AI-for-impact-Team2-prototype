@@ -225,7 +225,20 @@ async function saveUsabilityRun(completed) {
     var hs = document.querySelectorAll("h1"), t = "", i;
     for (i = 0; i < hs.length && !t; i++) if (hs[i].offsetParent !== null) t = hs[i].textContent.trim();
     document.title = t && !document.documentElement.classList.contains("pg-home") ? t + " | " + SITE_TITLE : SITE_TITLE;
+    setMenu(false);
   }
+  /* The phone's Menu button: it opens and closes the masthead's links. Going to a page closes it, and so does Escape. On wider screens the button is not shown and the links always are. */
+  function setMenu(on) {
+    document.querySelector(".bar").classList.toggle("open", on);
+    document.getElementById("bar-menu").setAttribute("aria-expanded", String(on));
+  }
+  document.getElementById("bar-menu").addEventListener("click", function () { setMenu(this.getAttribute("aria-expanded") !== "true"); });
+  document.addEventListener("keydown", function (e) {
+    var m = document.getElementById("bar-menu"), panel = document.getElementById("a11y-panel");
+    if (e.key !== "Escape" || m.getAttribute("aria-expanded") !== "true") return;
+    if (panel && panel.getBoundingClientRect().height > 0) return;
+    setMenu(false); m.focus();
+  });
   VIEWS.forEach(function (v) { document.getElementById("tab-" + v).addEventListener("click", function () { show(v); }); });
 
   /* ---- counts for the dashboard (metrics.js). Which part the filer is on, and presses of the help,

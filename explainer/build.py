@@ -279,7 +279,7 @@ def main():
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="bar"><div class="wrap"><b>Protection order e-filing</b><span>A class demonstration. Not a court service.</span></div></header>
+<header class="bar"><div class="wrap"><a class="home" href="index.html" aria-label="Protection order e-filing: go to the first page"><b>Protection order e-filing</b></a><span>A class demonstration. Not a court service.</span></div></header>
 <nav class="line" aria-label="The four kinds of help"><ol>__LINE__<li class="ends" aria-hidden="true"><span>About the law in general</span><span>About you</span></li></ol></nav>
 <main id="main">
 <div class="hero"><div class="wrap">

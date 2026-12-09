@@ -45,7 +45,8 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
     <img class="bar-mark" src="__LOGO__" alt="" width="147" height="208">
     <span><span class="t1">Indiana Judicial Branch</span><span class="t2">Protection order e-filing</span></span>
   </button>
-  <nav class="bar-links" aria-label="Site">
+  <button type="button" class="bar-menu" id="bar-menu" aria-expanded="false" aria-controls="bar-links">Menu</button>
+  <nav class="bar-links" id="bar-links" aria-label="Site">
     <button type="button" class="bl bl-home" data-page="home">Home</button>
     <button type="button" class="bl bl-info" data-page="info">How this site works</button>
     <button type="button" class="bl bl-gd" data-page="gd">Court forms and the interactive guide</button>
@@ -243,7 +244,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
   <section id="signin" class="signin" aria-labelledby="si-t" hidden>
     <div class="si-title">
       <span class="goldbar" aria-hidden="true"></span>
-      <h1 id="si-t" class="serif">Sign in</h1>
+      <h1 id="si-t">Sign in</h1>
       <p class="lead" id="si-sub"></p>
     </div>
     <div class="si-grid">

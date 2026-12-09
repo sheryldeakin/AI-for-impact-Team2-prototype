@@ -29,6 +29,10 @@ q,.q{quotes:none;background:var(--gold-soft);padding:1px 4px;border-radius:3px;c
 .bar{background:#000F5D;color:#fff;border-bottom:4px solid #FEB903}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
 .bar b{font-size:17px}.bar span{font-size:14px;color:#c9cfee}
+/* The site's name in the masthead goes back to the site's first page, as it does on the site itself. */
+.bar a.home{color:#fff;text-decoration:none;border-radius:4px;padding:3px 0}
+.bar a.home:hover{text-decoration:underline;text-underline-offset:4px}
+.bar a.home:focus-visible{outline:3px solid #FEB903;outline-offset:4px}
 .line{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .line ol{list-style:none;margin:0 auto;padding:10px 32px;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .line a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;height:100%;font-weight:700;font-size:15px;line-height:20px}

@@ -45,7 +45,11 @@ MEASURE = """() => {
     eyebrows: eb.filter(e => h1[0] && e.parentNode === h1[0].parentNode).map(e => getComputedStyle(e).fontSize + ' ' + getComputedStyle(e).color),
     crumbs: all('.crumb button').map(e => Math.round(e.getBoundingClientRect().height)),
     wordsR: words ? Math.round(words.getBoundingClientRect().right) : -1, title: document.title,
-    lead: all('.view .sub.lead').map(e => getComputedStyle(e).fontSize)[0] || '' };
+    lead: all('.view .sub.lead').map(e => getComputedStyle(e).fontSize)[0] || '',
+    h1Font: h1[0] ? getComputedStyle(h1[0]).fontFamily.split(',')[0].replace(/"/g, '') + ' ' + getComputedStyle(h1[0]).fontWeight : '',
+    barH: Math.round(document.querySelector('.bar').getBoundingClientRect().height), menu: vis(document.getElementById('bar-menu')), barLinks: all('.bar-links .bl').length,
+    small: Array.from(document.querySelectorAll('main *, .bar *, .navrow *')).filter(e => vis(e) && Array.from(e.childNodes).some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12 && parseFloat(getComputedStyle(e).fontSize) > 0).map(e => e.tagName.toLowerCase() + '.' + e.className + ' ' + getComputedStyle(e).fontSize).slice(0, 3),
+    low: all('main .help, main .link, .crumb button').filter(e => e.getBoundingClientRect().height < 24).map(e => e.textContent.trim().slice(0, 30) + ' ' + Math.round(e.getBoundingClientRect().height) + 'px').slice(0, 3) };
 }"""
 
 LINKS = """() => {
@@ -102,6 +106,14 @@ def main():
                         bad.append("%d wide: no way back above the heading" % w)
                     elif min(m["crumbs"]) < 24:
                         bad.append("%d wide: a way-back link is %dpx tall" % (w, min(m["crumbs"])))
+                if m["small"]:
+                    bad.append("%d wide: text under 12px: %s" % (w, m["small"]))
+                if m["low"]:
+                    bad.append("%d wide: links under 24px tall: %s" % (w, m["low"]))
+                if w == 390 and (not m["menu"] or m["barLinks"] or m["barH"] > 100):
+                    bad.append("on a phone the masthead is %dpx tall with %d links showing (Menu button shown: %s)" % (m["barH"], m["barLinks"], m["menu"]))
+                if w >= 768 and (m["menu"] or not m["barLinks"]):
+                    bad.append("%d wide: the Menu button shows or the masthead links do not" % w)
                 if kind == "app" and w == 390 and m["wordsR"] > m["W"]:
                     bad.append("on a phone the wording switch ends at %d, past the %d screen" % (m["wordsR"], m["W"]))
             pg.set_viewport_size({"width": 1280, "height": 900})
@@ -136,6 +148,21 @@ def main():
             pg.wait_for_timeout(150)
             snap("petition part %d" % (i + 1), "app")
         pg.click("#tab-track"); pg.wait_for_timeout(200); snap("Track your filing", "app")
+        # the phone's Menu button opens the links, Escape closes them, and choosing a page closes them too
+        pg.set_viewport_size({"width": 390, "height": 844}); pg.wait_for_timeout(120)
+        pg.click("#bar-menu"); pg.wait_for_timeout(100)
+        opened = pg.evaluate("() => [document.getElementById('bar-menu').getAttribute('aria-expanded'), Array.from(document.querySelectorAll('.bar-links .bl, #logout, #a11y-open')).filter(e => e.getBoundingClientRect().height > 0).length]")
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(100)
+        closed = pg.evaluate("() => [document.getElementById('bar-menu').getAttribute('aria-expanded'), Array.from(document.querySelectorAll('.bar-links .bl')).filter(e => e.getBoundingClientRect().height > 0).length, document.activeElement.id]")
+        pg.click("#bar-menu"); pg.wait_for_timeout(100)
+        pg.click(".bar-links .bl-rs"); pg.wait_for_timeout(150)
+        went = pg.evaluate("() => [document.title, document.getElementById('bar-menu').getAttribute('aria-expanded')]")
+        if opened[0] == "true" and opened[1] >= 6 and closed == ["false", 0, "bar-menu"] and went[0].startswith("Resources") and went[1] == "false":
+            ok("on a phone Menu opens the links, Log out and Accessibility; Escape closes it; choosing a page goes there and closes it")
+        else:
+            fault("the phone's Menu button: opened %s, after Escape %s, after choosing Resources %s" % (opened, closed, went))
+        pg.set_viewport_size({"width": 1280, "height": 900})
+        pg.evaluate("() => document.querySelector('.bl-sign').click()"); pg.wait_for_timeout(150)
         click("#logout")
         click('[data-enter="clerk"], [data-signin="clerk"]')
         pg.click("#si-go"); pg.wait_for_timeout(400)
@@ -156,8 +183,14 @@ def main():
     a, b = seen[("Clerk review", 1280)]["lead"], seen[("Dashboard", 1280)]["lead"]
     (ok if a == b else fault)("the opening line of Clerk review and of the Dashboard are %s and %s" % (a, b))
 
+    fonts = sorted(set(m["h1Font"] for (key, w), m in seen.items() if key != "first page"))
+    (ok if len(fonts) == 1 else fault)("every page past the first sets its heading in one face and weight: %s" % fonts)
+    for name in ("who-can-tell-you-what", "legal-help-storyboard", "legal-help-lesson", "ai-tools-lesson"):
+        html = open(os.path.join(DEPLOY, name + ".html"), encoding="utf-8").read()
+        (ok if '<a class="home" href="index.html"' in html else fault)("%s.html: the site's name in its masthead links back to the site" % name)
+
     # links
-    known = ["home", "start", "info", "gd", "rs", "st", "bg", "about"]
+    known =["home", "start", "info", "gd", "rs", "st", "bg", "about"]
     bad = sorted(set(x for x in links["page"] if x not in known))
     (fault if bad else ok)("in-site links: %d, to pages that %s" % (len(links["page"]), ("do not exist: %s" % bad) if bad else "all exist"))
     for name in ("doc", "bg", "sec"):

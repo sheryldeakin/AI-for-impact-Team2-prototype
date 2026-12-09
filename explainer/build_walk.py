@@ -147,7 +147,7 @@ def main():
 </head>
 <body class="walk">
 <a class="skip" href="#main">Skip to the page</a>
-<header class="bar"><div class="wrap"><b>Protection order e-filing</b><span>A class demonstration. Not a court service.</span></div></header>
+<header class="bar"><div class="wrap"><a class="home" href="index.html" aria-label="Protection order e-filing: go to the first page"><b>Protection order e-filing</b></a><span>A class demonstration. Not a court service.</span></div></header>
 <div class="line meter" role="group" aria-label="The four kinds of help. The one this step is about is highlighted."><ol>__METER__<li class="ends" aria-hidden="true"><span>About the law in general</span><span>About you</span></li></ol></div>
 <main id="main">
 __SCREENS__

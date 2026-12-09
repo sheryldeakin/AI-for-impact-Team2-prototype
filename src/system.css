@@ -41,7 +41,7 @@ a.btn:not(.ghost),a.btn:not(.ghost):hover,a.btn:not(.ghost):visited{color:#fff}
 
 /* "What is this?" and "Why?" are links with a small ? dot */
 .help{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--ink);border-radius:3px;padding:0;font:inherit;font-size:14px;font-weight:600;line-height:20px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap;flex:none}
-.help i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#000F5D;color:#FEB903;display:grid;place-items:center;font-size:11px;font-weight:800;text-decoration:none;flex:none}
+.help i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#000F5D;color:#FEB903;display:grid;place-items:center;font-size:12px;font-weight:800;text-decoration:none;flex:none}
 .help:hover{background:none;color:var(--navy-2)}
 
 /* ---- cards ---- */
@@ -199,7 +199,7 @@ main.front{padding:0}
 .fig-u{font-size:18px;font-weight:800;color:var(--ink)}
 .fig-t{font-size:15px;line-height:23px;color:var(--ink-2);max-width:28ch}
 .fig-t b{color:var(--ink)}
-.fig-src{font-size:12.5px;line-height:18px;color:var(--muted);font-weight:500}
+.fig-src{display:inline-block;padding:3px 0;font-size:12.5px;line-height:18px;color:var(--muted);font-weight:500}
 .helps{padding:120px 56px 136px;display:flex;flex-direction:column;align-items:center;gap:128px}
 .helps section{width:100%;max-width:960px;display:flex;flex-direction:column;gap:28px}
 .helps .talk{max-width:860px;gap:36px}
@@ -251,7 +251,7 @@ main.front{padding:0}
 /* sign in */
 .signin{max-width:none;margin:0}
 .si-title{padding:56px 48px 36px;display:flex;flex-direction:column;gap:10px}
-.si-title h1{margin:0;font-size:48px;line-height:56px;font-weight:600;letter-spacing:-.015em}
+.si-title h1{margin:0;font-size:44px;line-height:52px}
 .si-title .lead{margin:0;max-width:none}
 .si-grid{padding:0 48px 112px;display:grid;grid-template-columns:520px minmax(0,1fr);gap:56px;align-items:start}
 .signin .card.si-card{margin:0;border-top:4px solid var(--ink);box-shadow:0 12px 40px rgba(0,15,93,.14);padding:32px 34px;display:flex;flex-direction:column;gap:18px}
@@ -284,6 +284,12 @@ main.front{padding:0}
 .bg-intro>p,.bg-page>p{margin:0;font-size:19px;line-height:30px;color:var(--ink-2);max-width:none}
 /* The line above a reading page's heading is the same small gold line as on every other page: the rule above is more specific than .eyebrow and once drew it at 19px in slate. */
 .bg-page>p.eyebrow{font-size:13px;line-height:18px;color:var(--gold-ink)}
+.bar-menu{display:none}
+/* When the side menu sits above the page (narrow screens) it lists the pages only: the current page's section links doubled its height and pushed the heading off the first screen. */
+@media (max-width:900px){.bg-nav .bg-subs{display:none}}
+/* Things to press are at least 24px tall. */
+.help{min-height:24px}
+.link{padding:1px 0}
 .bg-intro{display:flex;flex-direction:column;gap:16px}
 .bg-sec{margin:0;padding:28px 0 0;border-top:1px solid var(--line);border-radius:0;background:none;display:block}
 .bg-intro+.bg-sec{border-top:2px solid var(--ink)}
@@ -417,7 +423,7 @@ html:not(.at-home) .sf-signin{display:none}
   .roles{padding:28px 16px 0}
   .info-low{padding:36px 16px 72px}
   .si-title{padding:36px 16px 24px}
-  .si-title h1{font-size:38px;line-height:44px}
+  .si-title h1{font-size:34px;line-height:40px}
   .si-grid{padding:0 16px 72px}
   .signin .card.si-card{padding:24px 20px}
   .bg-grid{padding:20px 16px 72px}
@@ -578,6 +584,13 @@ fieldset.rec legend,fieldset.rf legend{font-size:15px;font-weight:800;color:var(
 
 @media (max-width:640px){
   /* On a phone the wording switch goes on its own line under the tabs: beside them it sat past the right edge, reachable only by scrolling the row sideways. */
+  /* On a phone the masthead is the logo and a Menu button. The button opens the links, the Accessibility button and the sign-in line, which took most of the first screen when always shown. */
+  .bar-menu{display:inline-flex;align-items:center;flex:none;margin-left:auto;font:inherit;font-size:14px;line-height:20px;font-weight:700;color:#fff;background:transparent;border:1.5px solid #c9cfee;border-radius:var(--r);padding:8px 14px;min-height:40px;cursor:pointer}
+  .bar-menu:focus-visible{outline:3px solid #FEB903;outline-offset:3px}
+  .bar-menu[aria-expanded="true"]{background:rgba(255,255,255,.14)}
+  .bar:not(.open) .bar-links,.bar:not(.open) .acct,.bar:not(.open) .a11y-open{display:none}
+  /* The row of four page links under the masthead repeats the Menu's links and ran past the screen's edge; on a phone the Menu and the way-back line carry them. */
+  .at-home.pg-info .navrow,.at-home.pg-bg .navrow,.at-home.pg-gd .navrow,.at-home.pg-st .navrow,.at-home.pg-rs .navrow{display:none}
   .navrow{flex-wrap:wrap;row-gap:0}
   .navrow .words{margin:0 0 8px}
   .navrow .words-why{margin:0 0 8px}
@@ -713,7 +726,7 @@ table.set thead th{border-bottom:2px solid var(--ink);color:var(--ink-2)}
 .dz-switch button[aria-pressed="true"]{background:#000F5D;color:#fff;box-shadow:none}
 .dz-switch button:focus-visible{outline-offset:-3px}
 .dz-banner{margin:20px 0 0;padding:0;border:0;border-radius:0;background:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;line-height:22px;color:var(--ink-2)}
-.dz-tag{margin:0;font-size:11.5px;line-height:18px;font-weight:800;letter-spacing:.06em;border-radius:var(--r);padding:1px 8px;border:1.5px solid var(--ink-2)}
+.dz-tag{margin:0;font-size:12px;line-height:18px;font-weight:800;letter-spacing:.06em;border-radius:var(--r);padding:1px 8px;border:1.5px solid var(--ink-2)}
 .dz-tag.made{border-style:dashed}
 .dz-tabrow{display:flex;align-items:flex-end;gap:12px;margin-top:20px;border-bottom:1px solid var(--line)}
 .dz-tabs{display:flex;gap:4px;overflow-x:auto}
@@ -757,7 +770,7 @@ table.set thead th{border-bottom:2px solid var(--ink);color:var(--ink-2)}
 .dz-note .link{font-size:inherit}
 .dz-svg{display:block;width:100%;height:auto;overflow:visible}
 .dz-grid-l{stroke:var(--grid);stroke-width:1}
-.dz-ax{font-size:11.5px;fill:var(--muted)}
+.dz-ax{font-size:12px;fill:var(--muted)}
 .dz-b.a{fill:var(--dz-a)}.dz-b.b{fill:var(--dz-b)}.dz-b.c{fill:var(--dz-c)}
 .dz-line{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .dz-line.rate{stroke:var(--dz-rate)}
@@ -850,7 +863,7 @@ table.set thead th{border-bottom:2px solid var(--ink);color:var(--ink-2)}
   .tk-name{font-size:25px;line-height:31px}
   .seg .lab-t{display:none}
   .seg .lab{display:block}
-  .groups{font-size:11px}
+  .groups{font-size:12px}
   .rule,.up{grid-template-columns:1fr;gap:4px}
   .up{padding:14px 0}
   .rule{padding:12px 14px}
