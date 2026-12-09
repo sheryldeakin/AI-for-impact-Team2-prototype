@@ -801,7 +801,7 @@ html:not([data-words="exact"]) .tw-pane[data-twpane="exact"],html[data-words="ex
 .at-home .front{display:block;padding:0}
 main.front{padding:0}
 .crumb{margin:0;padding:20px 48px 0;display:flex;flex-wrap:wrap;gap:8px;font-size:calc((14px) * var(--ts,1));line-height:calc((22px) * var(--ts,1));color:var(--muted)}
-.crumb button{font:inherit;color:var(--ink-2);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.crumb button{font:inherit;color:var(--ink-2);background:none;border:0;padding:1px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-weight:600}
 /* Before you start: a single reading column, for safety information and what it helps to have, ahead of any sign-in. */
 /* "Before you start" uses the heading row and the cards of "How this site works" (.info-top, .roles, .role). */
 .roles.start-cards{padding-bottom:96px;align-items:start}
@@ -937,6 +937,8 @@ main.front{padding:0}
 .bg-page{display:flex;flex-direction:column;gap:28px}
 .bg-page>.eyebrow{margin:0 0 -14px}
 .bg-intro>p,.bg-page>p{margin:0;font-size:calc((19px) * var(--ts,1));line-height:calc((30px) * var(--ts,1));color:var(--ink-2);max-width:none}
+/* The line above a reading page's heading is the same small gold line as on every other page: the rule above is more specific than .eyebrow and once drew it at 19px in slate. */
+.bg-page>p.eyebrow{font-size:calc((13px) * var(--ts,1));line-height:calc((18px) * var(--ts,1));color:var(--gold-ink)}
 .bg-intro{display:flex;flex-direction:column;gap:16px}
 .bg-sec{margin:0;padding:28px 0 0;border-top:1px solid var(--line);border-radius:0;background:none;display:block}
 .bg-intro+.bg-sec{border-top:2px solid var(--ink)}
@@ -1230,6 +1232,11 @@ fieldset.rec legend,fieldset.rf legend{font-size:calc((15px) * var(--ts,1));font
 .tier-h b{font-size:calc((17px) * var(--ts,1))}
 
 @media (max-width:640px){
+  /* On a phone the wording switch goes on its own line under the tabs: beside them it sat past the right edge, reachable only by scrolling the row sideways. */
+  .navrow{flex-wrap:wrap;row-gap:0}
+  .navrow .words{margin:0 0 8px}
+  .navrow .words-why{margin:0 0 8px}
+  .bar-links{gap:0 14px}
   .parts.prep-top{padding:16px 14px;margin-top:18px}
   .ph-n{font-size:0;margin-top:4px}
   .ph-num{font-size:calc((13px) * var(--ts,1))}
@@ -1317,7 +1324,7 @@ fieldset.rec legend,fieldset.rf legend{font-size:calc((15px) * var(--ts,1));font
 .foot{margin-top:32px;font-size:calc((15px) * var(--ts,1));line-height:calc((24px) * var(--ts,1))}
 
 /* ---- Clerk review ---- */
-#view-clerk>.sub.lead,#view-dash>.sub.lead{font-size:calc((15px) * var(--ts,1));line-height:calc((24px) * var(--ts,1));max-width:70ch;margin-top:6px}
+#view-clerk>.sub.lead,#view-dash .dz-headrow .sub.lead{font-size:calc((15px) * var(--ts,1));line-height:calc((24px) * var(--ts,1));max-width:70ch;margin-top:6px}
 .card.strip{padding:20px 24px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:16px 32px;align-items:center}
 .strip>div{display:flex;flex-direction:column;gap:2px}
 .strip-n{font-size:calc((19px) * var(--ts,1));line-height:calc((26px) * var(--ts,1));font-variant-numeric:tabular-nums}
@@ -6167,6 +6174,14 @@ async function saveUsabilityRun(completed) {
     drawLog();
     window.scrollTo(0, 0);
     sizeGuide();
+    pageTitle();
+  }
+  /* The browser tab, the history list and a screen reader name each page by its heading, with the site's name after it. The first page keeps the site's name alone. */
+  var SITE_TITLE = document.title;
+  function pageTitle() {
+    var hs = document.querySelectorAll("h1"), t = "", i;
+    for (i = 0; i < hs.length && !t; i++) if (hs[i].offsetParent !== null) t = hs[i].textContent.trim();
+    document.title = t && !document.documentElement.classList.contains("pg-home") ? t + " | " + SITE_TITLE : SITE_TITLE;
   }
   VIEWS.forEach(function (v) { document.getElementById("tab-" + v).addEventListener("click", function () { show(v); }); });
 
@@ -6556,6 +6571,7 @@ document.addEventListener("visibilitychange", function () {
     if (name === "start") fillStartHave();
     metrics.pause();
     window.scrollTo(0, 0);
+    pageTitle();
   }
   /* The list on the Before you start page is the petition's own "have" step, drawn from the same data: the needed item first, then the rest. */
   function fillStartHave() {
@@ -6580,6 +6596,7 @@ document.addEventListener("visibilitychange", function () {
     var h = document.querySelector("#" + set + "-" + n + " h1");
     document.getElementById(set + "-crumb").textContent = h.textContent;
     h.setAttribute("tabindex", "-1"); h.focus();
+    pageTitle();
   }
   function showBackground(n) { showDoc("bg", n); }
   function go(where) {
