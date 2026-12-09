@@ -285,6 +285,29 @@ main.front{padding:0}
 /* The line above a reading page's heading is the same small gold line as on every other page: the rule above is more specific than .eyebrow and once drew it at 19px in slate. */
 .bg-page>p.eyebrow{font-size:13px;line-height:18px;color:var(--gold-ink)}
 .bar-menu{display:none}
+/* Below 1441px the Accessibility button is its icon alone, so the masthead stays on one line beside the links and Log out. The word stays as the button's name for a screen reader and as its tooltip. */
+@media (max-width:1440px){
+  .bar .a11y-open{position:relative;padding:0;width:40px;height:40px;justify-content:center}
+  .bar .a11y-open span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* Between 1280px and 1440px the links are a little tighter, so the links, "Signed in as" and Log out share one line. */
+@media (max-width:1440px){.bar{gap:12px}.bar .bar-links{gap:2px 12px}.bar .bl{font-size:13.5px}.bar .acct{gap:10px}.bar .bar-links+.acct{margin-left:0}}
+/* Under 1280px (tablets, phones and small laptop windows) the masthead is one line: the logo, the Accessibility icon and a Menu button. Menu opens the page links and the sign-in or Log out line, which stacked into two or three rows when always shown. */
+@media (max-width:1279px){
+  .bar-menu{display:inline-flex;align-items:center;flex:none;order:2;font:inherit;font-size:14px;line-height:20px;font-weight:700;color:#fff;background:transparent;border:1.5px solid #c9cfee;border-radius:var(--r);padding:8px 14px;min-height:40px;cursor:pointer}
+  .bar-menu:focus-visible{outline:3px solid #FEB903;outline-offset:3px}
+  .bar-menu[aria-expanded="true"]{background:rgba(255,255,255,.14)}
+  .bar:not(.open) .bar-links,.bar:not(.open) .acct{display:none}
+  .bar .brand{order:0;min-width:0}
+  .bar .a11y-open{order:1;margin-left:auto}
+  .bar .bar-links{order:3;flex-basis:100%;margin-left:0;justify-content:flex-start;gap:0 20px}
+  .bar .acct{order:4;margin-left:0}
+  .pg-home .bar{height:auto;min-height:76px}
+  .pg-home .bar.open{padding-top:12px;padding-bottom:12px}
+}
+/* On a tablet the tab row wraps instead of running past the right edge, where "How we simplify" was cut off. */
+@media (max-width:900px){.navrow{flex-wrap:wrap;row-gap:0}.navrow .words,.navrow .words-why{margin-bottom:8px}}
+@media (max-width:374px){:root header.bar .bar-mark{height:38px}:root header.bar .t1{font-size:14px;line-height:18px}:root header.bar .t2{font-size:12px;line-height:16px}}
 /* When the side menu sits above the page (narrow screens) it lists the pages only: the current page's section links doubled its height and pushed the heading off the first screen. */
 @media (max-width:900px){.bg-nav .bg-subs{display:none}}
 /* Things to press are at least 24px tall. */
@@ -584,11 +607,15 @@ fieldset.rec legend,fieldset.rf legend{font-size:15px;font-weight:800;color:var(
 
 @media (max-width:640px){
   /* On a phone the wording switch goes on its own line under the tabs: beside them it sat past the right edge, reachable only by scrolling the row sideways. */
-  /* On a phone the masthead is the logo and a Menu button. The button opens the links, the Accessibility button and the sign-in line, which took most of the first screen when always shown. */
-  .bar-menu{display:inline-flex;align-items:center;flex:none;margin-left:auto;font:inherit;font-size:14px;line-height:20px;font-weight:700;color:#fff;background:transparent;border:1.5px solid #c9cfee;border-radius:var(--r);padding:8px 14px;min-height:40px;cursor:pointer}
-  .bar-menu:focus-visible{outline:3px solid #FEB903;outline-offset:3px}
-  .bar-menu[aria-expanded="true"]{background:rgba(255,255,255,.14)}
-  .bar:not(.open) .bar-links,.bar:not(.open) .acct,.bar:not(.open) .a11y-open{display:none}
+  /* On a phone the logo and names are a little smaller, and the two buttons too, so the three fit on one line. */
+  .bar,.pg-home .bar{gap:10px}
+  .bar .brand{gap:10px}
+  .bar .a11y-open{width:36px;height:36px}
+  .bar .bar-menu{padding:7px 11px;min-height:36px}
+  .bar .bar-links{gap:0 14px}
+  .bar-mark,.pg-home .bar-mark{height:44px}
+  .bar .t1{font-size:16px;line-height:20px}
+  .bar .t2{font-size:13px;line-height:18px}
   /* The row of four page links under the masthead repeats the Menu's links and ran past the screen's edge; on a phone the Menu and the way-back line carry them. */
   .at-home.pg-info .navrow,.at-home.pg-bg .navrow,.at-home.pg-gd .navrow,.at-home.pg-st .navrow,.at-home.pg-rs .navrow{display:none}
   .navrow{flex-wrap:wrap;row-gap:0}

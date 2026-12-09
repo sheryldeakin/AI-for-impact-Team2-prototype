@@ -47,6 +47,7 @@ MEASURE = """() => {
     wordsR: words ? Math.round(words.getBoundingClientRect().right) : -1, title: document.title,
     lead: all('.view .sub.lead').map(e => getComputedStyle(e).fontSize)[0] || '',
     h1Font: h1[0] ? getComputedStyle(h1[0]).fontFamily.split(',')[0].replace(/"/g, '') + ' ' + getComputedStyle(h1[0]).fontWeight : '',
+    a11yIcon: (b => vis(b) && b.getBoundingClientRect().width <= 44 && b.textContent.trim() === 'Accessibility' && b.title === 'Accessibility')(document.getElementById('a11y-open')),
     barH: Math.round(document.querySelector('.bar').getBoundingClientRect().height), menu: vis(document.getElementById('bar-menu')), barLinks: all('.bar-links .bl').length,
     small: Array.from(document.querySelectorAll('main *, .bar *, .navrow *')).filter(e => vis(e) && Array.from(e.childNodes).some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12 && parseFloat(getComputedStyle(e).fontSize) > 0).map(e => e.tagName.toLowerCase() + '.' + e.className + ' ' + getComputedStyle(e).fontSize).slice(0, 3),
     low: all('main .help, main .link, .crumb button').filter(e => e.getBoundingClientRect().height < 24).map(e => e.textContent.trim().slice(0, 30) + ' ' + Math.round(e.getBoundingClientRect().height) + 'px').slice(0, 3) };
@@ -110,10 +111,14 @@ def main():
                     bad.append("%d wide: text under 12px: %s" % (w, m["small"]))
                 if m["low"]:
                     bad.append("%d wide: links under 24px tall: %s" % (w, m["low"]))
-                if w == 390 and (not m["menu"] or m["barLinks"] or m["barH"] > 100):
-                    bad.append("on a phone the masthead is %dpx tall with %d links showing (Menu button shown: %s)" % (m["barH"], m["barLinks"], m["menu"]))
-                if w >= 768 and (m["menu"] or not m["barLinks"]):
+                if m["barH"] > 100:
+                    bad.append("%d wide: the masthead wraps to %dpx tall" % (w, m["barH"]))
+                if w < 1280 and (not m["menu"] or m["barLinks"]):
+                    bad.append("%d wide: the masthead shows %d links (Menu button shown: %s)" % (w, m["barLinks"], m["menu"]))
+                if w >= 1280 and (m["menu"] or not m["barLinks"]):
                     bad.append("%d wide: the Menu button shows or the masthead links do not" % w)
+                if w <= 1440 and not m["a11yIcon"]:
+                    bad.append("%d wide: the Accessibility button is not its icon alone, or has lost its name" % w)
                 if kind == "app" and w == 390 and m["wordsR"] > m["W"]:
                     bad.append("on a phone the wording switch ends at %d, past the %d screen" % (m["wordsR"], m["W"]))
             pg.set_viewport_size({"width": 1280, "height": 900})
