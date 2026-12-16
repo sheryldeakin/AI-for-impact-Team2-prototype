@@ -2,7 +2,36 @@
 
 The kit takes the court's own documents for one process, checks every sentence quoted from them, checks the simpler wording written for each sentence, and writes data files that an interactive guide or another site can use. It also writes one page for the team to review and one list for court staff.
 
-This is the first cut. It runs on quotations and simpler wording that people have already written, and it fetches and saves the court's files itself. Finding the sources from the name of a process, choosing the sentences, drafting the simpler wording and writing guide questions are the next cuts. The design is in `docs/reuse-kit-spec.html`.
+Two cuts are built. The first runs on quotations and simpler wording that people have already written, and fetches and saves the court's files itself. The second finds every document the court publishes for a process from the name of the process. Choosing the sentences, drafting the simpler wording and writing guide questions are the next cut. The design is in `docs/reuse-kit-spec.html`.
+
+## Find the sources
+
+```
+python -I kit/find.py kit/packs/indiana-protection-order            read the court's site, then write sources.json
+python -I kit/find.py kit/packs/indiana-protection-order --offline  use the pages and form texts already saved in the pack
+```
+
+`pack.json` needs the process and the court's site: `"find": { "site": "https://www.in.gov", "under": "/courts/" }`.
+
+| Step | What happens |
+|---|---|
+| Court pages | The site's published list of pages is read. A page is kept when its address carries the words of the process ("Ask for an order for protection" gives "order" and "protect"). Their links are followed one step inside the court's site, and a linked page is kept when its heading carries the same words. |
+| Documents | Every PDF those pages link to is listed, with the form number and title from the court's own table. The same file under two addresses is listed once. |
+| Forms named in forms | Each PDF's text is searched for the numbers of other forms. A form that is named and is on no page is reported. |
+| What each is for | A rule proposes one of: the filer fills it in, the filer reads it, the court or an officer fills it in, the other party fills it in, court staff use it, a different filer, a later step, a different process, background. The first two are proposed for the pack. The rule reads the title only, so it is a proposal. |
+| Outside sites | Every site outside the court's that those pages link to is recorded with the court's own link text. None is read. |
+
+It writes `sources.json` (every document, what it is for, why, how it was found, and the notices), `out/resources.json` (the outside sites), `index/` (the court pages as served) and `found/` (the text of each PDF). The review page shows the list under part 1, with the notices first.
+
+To overrule a proposal, add a line to `pack.json` and run again:
+
+```json
+"sources_decisions": { "center-bb-po-form-coversheet": { "included": false, "by": "team", "reason": "..." } }
+```
+
+For the first pack, `sources.expected.json` is the same list sorted by a person who read each document. `tests/test_kit_find.py` compares the two. On 16 December 2026 the kit found all 30 PDFs on the court's forms page and 7 more, proposed the four this project used, and differed from the person on two: the cover sheet and PO-0107.
+
+What it does not do yet: a document it proposes is not added to the pack's `documents` by itself, the list cannot be changed from the review page, and it has been run on one process in one state.
 
 ## Run it
 

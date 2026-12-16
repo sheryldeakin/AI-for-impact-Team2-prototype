@@ -1,0 +1,474 @@
+{
+ "process": "Ask for an order for protection",
+ "resources": [
+  {
+   "name": "public.courts.in.gov/porefsp#/",
+   "url": "https://public.courts.in.gov/porefsp#/",
+   "kind": "the state's own site",
+   "linked_from": "https://www.in.gov/courts/help/efiling/protection-orders",
+   "read": false
+  },
+  {
+   "name": "E-filing a protection order on behalf of yourself, a minor child under your care, or your employee",
+   "url": "http://courts.in.gov/tutorials/efile-po-efsp",
+   "kind": "the state's own site",
+   "linked_from": "https://www.in.gov/courts/help/efiling/protection-orders",
+   "read": false
+  },
+  {
+   "name": "E-filing a Petition for a Child Protection Order by the Department of Child Services",
+   "url": "http://courts.in.gov/tutorials/efile-chpo-efsp",
+   "kind": "the state's own site",
+   "linked_from": "https://www.in.gov/courts/help/efiling/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Contact our helpdesk",
+   "url": "https://in.accessgov.com/courts/Forms/Page/jud-admin/efiling-help/0",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/help/efiling/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Search Protection Orders",
+   "url": "https://mycourts.in.gov/porp",
+   "kind": "the state's own site",
+   "linked_from": "https://www.in.gov/courts/oja/tech/protection-order",
+   "read": false
+  },
+  {
+   "name": "ESCAPE",
+   "url": "http://google.com",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Indiana Coalition Against Domestic Violence (ICADV) website",
+   "url": "http://www.icadvinc.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "ICADV website",
+   "url": "http://icadvinc.org/domestic-violence-programs/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "YWCA Northeast Indiana",
+   "url": "https://ywcanein.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Fort Wayne PD (Victims Assistance)",
+   "url": "http://www.fwpd.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Turning Point Domestic Violence Services",
+   "url": "http://www.turningpointdv.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Jennings County Council on Domestic Violence",
+   "url": "http://www.jccdv.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Hands of Hope- Radiant Health",
+   "url": "https://getradiant.org/hands-of-hope/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "A Better Way",
+   "url": "https://abetterwaymuncie.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Family Crisis Shelter",
+   "url": "https://www.domesticshelters.org/in/crawfordsville/47933/family-crisis-shelter-of-montgomery-county",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Beacon of Hope Crisis Center",
+   "url": "http://www.beaconofhopeindy.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Desert Rose Foundation",
+   "url": "http://www.desertrose.cc",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Carroll County Sheriff's Department",
+   "url": "http://www.cacoshrf.com/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Family Services Association of Howard County",
+   "url": "https://fsahc.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Center for Women and Families",
+   "url": "https://www.thecenteronline.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Family Support Services of West Central Indiana",
+   "url": "https://fsswci.net",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Council on Domestic Abuse",
+   "url": "http://www.codaterrehaute.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "YWCA of Greater Lafayette",
+   "url": "https://www.ywcalafayette.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Crisis Connection",
+   "url": "https://crisisconnectioninc.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "YWCA of Evansville",
+   "url": "https://www.ywcaevansville.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Safe Passage",
+   "url": "https://safepassageinc.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "New Directions",
+   "url": "http://www.greensburgchamber.com/list/member/new-directions-of-decatur-county-305",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Turning Point",
+   "url": "https://www.turningpointdv.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Center For Non-Violence",
+   "url": "http://centerfornv.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "A Better Way",
+   "url": "http://www.abetterwaymuncie.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Office of Victim Services Ball State University",
+   "url": "https://www.bsu.edu/about/administrativeoffices/health-promotion-and-advocacy/center-for-survivor-support",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "YWCA of North Central Indiana",
+   "url": "http://www.ywcancin.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Victim Assistance Services",
+   "url": "http://www.elkhartcountyprosecutor.com/resources/protective-orders",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "YWCA Genesis",
+   "url": "https://sites.google.com/genesisrichmond.org/genesisrichmond-org/home",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Center for Women & Families",
+   "url": "http://www.thecenteronline.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Safe Passage",
+   "url": "https://www.safepassageinc.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Beaman Home",
+   "url": "http://www.thebeamanhome.com/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Middle Way House",
+   "url": "https://middlewayhouse.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Prevail",
+   "url": "https://www.prevailinc.com/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Beacon of Hope",
+   "url": "http://www.beaconofhopeindy.org/index.html",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Alternatives Inc.",
+   "url": "https://www.alternativesdv.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Coburn Safe Place Haven",
+   "url": "http://coburnplace.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Julian Center",
+   "url": "http://www.juliancenter.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Sheltering Wings Center for Women",
+   "url": "http://www.shelteringwings.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "North Central Indiana Rural Crisis Center",
+   "url": "http://www.domesticshelters.org/in/rensselaer/47978/north-central-indiana-rural-crisis-center",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Hope's Voice",
+   "url": "https://www.domesticshelters.org/in/vincennes/47591/hope-s-voice",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Elijah Haven Crisis Intervention Center",
+   "url": "http://www.elijahhaven.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Gary Commission for Women",
+   "url": "https://www.gary.gov/gary-commission-for-women",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "The Caring Place",
+   "url": "https://www.thecaringplacenwi.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "St. Jude House",
+   "url": "http://www.stjudehouse.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Haven House",
+   "url": "https://www.havenhousedvs.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Stepping Stone Shelter For Women, Inc",
+   "url": "http://www.steppingstoneshelter.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Alternatives, Inc.",
+   "url": "http://www.alternativesdv.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Deaf School Police Department",
+   "url": "http://www.deafhoosiers.com/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Firefly Children and Family Alliance",
+   "url": "https://fireflyin.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Salvation Army Ruth Lilly Women and Children’s Shelter",
+   "url": "https://migration.salvationarmy.org/wccindiana?ref=dvpnindy.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Middle Way House",
+   "url": "http://www.middlewayhouse.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "POP at IU Maurer School of Law",
+   "url": "https://law.indiana.edu/academics/experiential-education/projects/pop/index.html",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "North Central Indiana Rural Crisis Center",
+   "url": "https://www.domesticshelters.org/in/rensselaer/47978/north-central-indiana-rural-crisis-center",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Albion Fellows Bacon Center",
+   "url": "http://www.albionfellowsbacon.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Safe Passage, Inc.",
+   "url": "http://www.safepassageinc.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Rush County Victims Assistance",
+   "url": "http://www.rcvaphoenix.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Family Justice Center of St. Joseph County",
+   "url": "http://www.fjcsjc.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Elijah Haven Crisis Intervention Center",
+   "url": "https://www.elijahhaven.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "YWCA Lafayette",
+   "url": "http://www.ywcalafayette.org",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Vigo County Crime Victim Assistance Program",
+   "url": "https://www.vigocountycrimevictimassistance.com/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  },
+  {
+   "name": "Center for Nonviolence",
+   "url": "http://www.centerfornv.org/",
+   "kind": "other help",
+   "linked_from": "https://www.in.gov/courts/selfservice/protection-orders",
+   "read": false
+  }
+ ]
+}

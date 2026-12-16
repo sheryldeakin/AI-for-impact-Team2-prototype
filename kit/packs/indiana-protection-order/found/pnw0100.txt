@@ -1,0 +1,19 @@
+# source: https://www.in.gov/dA/12e829bd7c/center-bb-po-form-pnw-0100.pdf?language_id=1
+# sha256: 099ce0dca7398cc8c8468ed0956c14ed25fd29439767a73c5f2ecc5c017f6786
+# bytes: 69120
+# pages: 1
+
+[page 1]
+ 
+ 
+ 
+ 
+PNW-0100 Approved 07-01-03 
+INSTRUCTIONS TO CLERK 
+1. After receiving the return of service information for a protection, no contact or workplace 
+violence restraining order, the Clerk shall transmit all return of service information to each 
+Sheriff and law enforcement agency required to get a copy of the confidential form and order.  
+2. If a person and/or employer are both protected by a protection, no contact or workplace 
+violence restraining order, and domiciled in different municipalities, the clerk shall send a copy 
+of the order to the law enforcement agency of the municipality in which the person resides and 
+the employer is located.  

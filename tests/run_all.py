@@ -43,6 +43,7 @@ steps += [
     ("wording switch: simpler language first, the court's exact language one press away, nothing redrawn", [sys.executable, "-I", os.path.join(HERE, "twoways_page.py")]),
     ("every page: one heading, in line with the masthead, no sideways scroll, named in the tab, every link has a target", [sys.executable, "-I", os.path.join(HERE, "pages_page.py")]),
     ("court text kit: the same figures as the site's own page, and each safeguard fails when broken", [sys.executable, "-I", os.path.join(HERE, "test_kit.py")]),
+    ("court text kit, finding sources: all 30 of the court's documents from the process name, and each safeguard fails when broken", [sys.executable, "-I", os.path.join(HERE, "test_kit_find.py")]),
     ("court text kit review page: decisions made in a browser are saved and read back", [sys.executable, "-I", os.path.join(HERE, "kit_page.py")]),
     ("accessibility: WCAG 2.1 A and AA scan of every step and tab, keyboard focus", [sys.executable, "-I", os.path.join(HERE, "a11y_page.py")]),
     ("accessibility settings: panel, each setting, storage, read aloud", [sys.executable, "-I", os.path.join(HERE, "settings_page.py")]),

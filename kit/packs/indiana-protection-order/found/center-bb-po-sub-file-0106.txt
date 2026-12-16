@@ -1,0 +1,394 @@
+# source: https://www.in.gov/dA/f80d963c1d/center-bb-po-sub-file-0106.pdf?language_id=1
+# sha256: 566d93e8ccfec33f29364c214ca59dbc49d7d63814d5034af6a0ad0dbec972d8
+# bytes: 3300287
+# pages: 16
+
+[page 1]
+        
+       
+     
+           
+                 
+      
+              
+            
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Summary: This cheatsheet will walk you through the Subsequent Filing process. 
+Please note: You must have an active account in the POR EFSP system before you can Subsequent File 
+into a PO or JQ case. 
+Step 1:On the bottom left of the start page click onUser Login. 
+Step 2:Enter your log in credentials and click the Log in button. 
+1 | P a g e 
+Revised date: July 21, 2020 
+
+[page 2]
+         
+  
+       
+     
+ 
+ 
+                      
+               
+ 
+ 
+                   
+                
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 3:On theRecent Cases tab, click theView button next to the desired Case. If you did not e-file the 
+case using the PO EFSP, search for the case using theFile into Case field. 
+Step 4:Click on theSubsequent Filing button. NOTE: You can opt out of E-Service notifications on a case 
+by clicking on the Remove me from future E-Service button. See Step 4b below for instructions. 
+2 | P a g e 
+Revised date: July 21, 2020 
+
+[page 3]
+         
+  
+       
+     
+ 
+ 
+                     
+               
+              
+ 
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 4b: After you file into a case you will be added as a Service Contact. To remove yourself as a 
+selectable Service Contact, click the Remove me from future E-Service button and then the Remove 
+button to confirm or the Cancel button if you still want to receive notifications. 
+3 | P a g e 
+Revised date: July 21, 2020 
+
+[page 4]
+         
+  
+       
+     
+ 
+ 
+                   
+ 
+ 
+ 
+                   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 5:Click the drop-down arrow in theParty field and select the party for whom you are subsequent 
+filing. 
+Step 5a:To Subsequent File on a Party not already listed on the case click theAdd party button. 
+4 | P a g e 
+Revised date: July 21, 2020 
+
+[page 5]
+         
+  
+       
+     
+ 
+ 
+                  
+    
+ 
+                   
+ 
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 5b:Select eitherPerson or Organization in the upper right and set one Party Type: Victim 
+Advocate, Intervenor, Interpreter, Non-Party 
+Step 5c:For adding a party as aPerson enter First Name, Last Name, and anyContact Info available. 
+5 | P a g e 
+Revised date: July 21, 2020 
+
+[page 6]
+         
+  
+       
+     
+ 
+ 
+                 
+ 
+                  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 5d:For adding a party as anOrganization enter Organization Name and any Contact Info available. 
+Step 5e:Once the Party is added it appears on theSubsequent Filing screen and can be removed. 
+6 | P a g e 
+Revised date: July 21, 2020 
+
+[page 7]
+         
+  
+       
+     
+ 
+ 
+                   
+ 
+ 
+                 
+  
+ 
+ 
+      
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 5f:To subsequent file on the new Party click theParty drop down and select the new Party. 
+Step 6:Select or deselect Service Contacts to receive notifications by clicking on the checkbox next to 
+their name. 
+Step 7:Click theUpload button. 
+7 | P a g e 
+Revised date: July 21, 2020 
+
+[page 8]
+         
+  
+       
+     
+ 
+ 
+                 
+        
+ 
+                
+         
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 8:On theUpload Documentpop-up window, click the drop-down arrow in the Filing Codes field 
+and select an option from the list displayed. 
+Step 9:On theUpload Documentpop-up window, click the drop-down arrow in theDocument Security 
+field and select an option from the list displayed. 
+8 | P a g e 
+Revised date: July 21, 2020 
+
+[page 9]
+         
+  
+       
+     
+ 
+ 
+                
+               
+ 
+ 
+                   
+           
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 10:On theUpload Documentpop-up window, in theDescription field enter a brief description 
+of the document being uploaded.Please note: The description must be 50 characters or less. 
+Step 11:Click on theChoose Filebutton and select the desired file to include with the Subsequent Filing. 
+Please note: Only PDF or Image Files are acceptable document formats. 
+9 | P a g e 
+Revised date: July 21, 2020 
+
+[page 10]
+         
+  
+       
+     
+ 
+ 
+                  
+  
+ 
+ 
+                  
+         
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 12:Once all therequired fields have been completed, click theOK button on theUpload Document 
+pop-up window. 
+Step 13:The file uploaded above should now display in theDocuments section and you will move the 
+document to theEnvelope by clicking the> button. 
+10 | P a g e 
+Revised date: July 21, 2020 
+
+[page 11]
+         
+  
+       
+     
+ 
+ 
+                    
+ 
+                   
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 14:The document should now be in theLead Envelopeand can be moved by clicking the< button. 
+Step 15:If you wish to add additional filings, click theAdd Filingbutton and followSteps 7-14above. 
+11 | P a g e 
+Revised date: July 21, 2020 
+
+[page 12]
+         
+  
+       
+     
+ 
+ 
+                    
+        
+ 
+ 
+                 
+ 
+ 
+                  
+                  
+        
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 16:If you would like to send this Subsequent Filing to an individual who is not in the Service 
+Contacts list, click on the Courtesy Contacts button. 
+Step 17:Enter the person’s email address to whom you would like to send the Subsequent Filing. 
+Step 18: Click the • Add button to include the entered email address. You can add additional Courtesy 
+Contacts by repeating Steps 16 and 17 for each additional email. You can remove a Courtesy Contact by 
+clicking on the• next to the email. 
+12 | P a g e 
+Revised date: July 21, 2020 
+
+[page 13]
+         
+  
+       
+     
+ 
+ 
+                   
+                 
+           
+ 
+ 
+                
+                
+ 
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 19: Once you have added all the Courtesy Contact emails, click the OK button.Please Note: If you 
+have multiple filings and want the Courtesy Contacts to receive notifications, you will need to add the 
+Courtesy Contacts toeach filing by following Steps 16 – 19. 
+Step 20: If you only want to send the attached documents to the selected Service Contacts 
+instead of filing with the court, click theEServe Only button; otherwise, continue to Step 21 
+below. 
+13 | P a g e 
+Revised date: July 21, 2020 
+
+[page 14]
+         
+  
+       
+     
+ 
+ 
+                 
+  
+ 
+                
+   
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 21:Once you have added all the desired documents to theEnvelope, click theSubmit Efile 
+Envelope button. 
+Step 22:The Subsequent Filing Checklistpop-up window should display. Click on the checkbox next to 
+each item listed. 
+14 | P a g e 
+Revised date: July 21, 2020 
+
+[page 15]
+         
+  
+       
+     
+ 
+ 
+ 
+                 
+        
+ 
+ 
+                
+                
+        
+ 
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 23:If you need to review the information provided on theSubsequent Filing, click theReview 
+Filing button; otherwise, click theSubmit Filing button. 
+Step 24: Once you submit the filing, theSubsequent Filing Checklist closes and theCase Information 
+screen displays. You should receive an email confirming your e-file submission.Please note: It may take 
+several moments for you to receive the email. 
+15 | P a g e 
+Revised date: July 21, 2020 
+
+[page 16]
+         
+  
+       
+     
+ 
+ 
+               
+                
+ 
+ 
+               
+        
+ 
+ 
+E-SERVICE AND SUBSEQUENT FILING INTO A PO/JQ CASE QUICK
+REFERENCE GUIDE 
+Step 25:Any subsequent filed documents should display in theDocuments list with the effective 
+date and time. There is also aCurrent Filing Queue depicting the status of the filing. 
+Step 26:Each of the Courtesy Contacts and selected Service Contacts should receive an E-Service 
+notification containing the document in the Filing Envelop. 
+16 | P a g e 
+Revised date: July 21, 2020 

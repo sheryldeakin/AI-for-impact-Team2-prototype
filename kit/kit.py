@@ -411,7 +411,9 @@ def run(pack_dir, offline=False, quiet=False):
     save(os.path.join(out, "guide.json"), {"entries": guide, "refuse": questions.get("refuse", [])})
     ctx = {"pack": pack, "docs": docs, "refused": refused, "entries": entries, "by": by, "figures": figures, "quotes": pages_of,
            "guide": guide, "bad_guide": bad_guide, "review": review, "plain_pack": plain_pack, "today": datetime.date.today().isoformat(), "offline": offline,
-           "lock": load(os.path.join(pack_dir, "sources.lock.json"), {})}
+           "lock": load(os.path.join(pack_dir, "sources.lock.json"), {}),
+           "found": load(os.path.join(pack_dir, "sources.json")),          # written by find.py, when it has been run
+           "resources": (load(os.path.join(out, "resources.json")) or {}).get("resources", [])}
     for name, fn in (("review.html", pages.review_page), ("held.html", pages.held_page), ("report.html", pages.report_page)):
         with io.open(os.path.join(out, name), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(fn(ctx))

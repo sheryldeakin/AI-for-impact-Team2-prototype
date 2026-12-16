@@ -124,6 +124,41 @@ def sources_table(ctx):
     return ("<div class=\"tw\"><table><thead><tr><th>Document</th><th>Address</th><th>This run</th><th>Saved copy</th><th>Quotations</th></tr></thead><tbody>%s</tbody></table></div>" % "".join(rows))
 
 
+def found_part(ctx):
+    """What find.py found from the name of the process: the notices first, then every document with what it is for."""
+    s = ctx.get("found")
+    if not s:
+        return ("<p class=\"sub\">The list of every document the court publishes for this process has not been made yet. "
+                "Run <code>python -I kit/find.py</code> on the pack.</p>")
+    docs = s["documents"]
+    inc = [r for r in docs if r["included"]]
+    out = ["<h3>Found from the name of the process</h3><p class=\"sub\">On %s the kit looked for pages whose address names the process (%s) among the %s pages %s lists, "
+           "followed their links one step inside the court's site, and read every PDF they link to. It found %d page(s) and %d document(s), and proposes %d for the filer. "
+           "A rule proposes what each document is for from its title. To change one, add a line to <code>sources_decisions</code> in pack.json and run again.</p>"
+           % (esc(s.get("found_on", "")), esc(" and ".join("\"%s\"" % w for w in s["words_looked_for"])), "{:,}".format(s["site_pages_listed"]) if s["site_pages_listed"] else "the",
+              esc(s["site"].split("//")[-1]), len(s["pages"]), len(docs), len(inc))]
+    if s["notices"]:
+        out.append("<div class=\"card\"><b>%d to look at first</b><ul>%s</ul></div>" % (len(s["notices"]), "".join("<li><b>%s.</b> %s</li>" % (esc(n["kind"].capitalize()), esc(n["text"])) for n in s["notices"])))
+    else:
+        out.append("<p>Nothing was reported: every form a document names is on the list, and every document was read and sorted.</p>")
+    rows = []
+    for r in sorted(docs, key=lambda r: (not r["included"], r["role"], r["name"])):
+        tag = "<span class=\"tag ok\">for the filer</span>" if r["included"] else "<span class=\"tag\">left out</span>"
+        why = r.get("decision_reason") or r["reason"]
+        by = "" if r["decided_by"] == "rule" else " <small>(decided by %s)</small>" % esc(r["decided_by"])
+        title = "" if r["title"] == r["name"] else "<br>" + esc(r["title"])
+        rows.append("<tr><td><a href=\"%s\" rel=\"noopener\"><b>%s</b></a>%s</td><td>%s</td><td>%s%s<br><small>%s</small></td><td><small>%s</small></td><td class=\"num\">%s</td></tr>"
+                    % (esc(r["url"]), esc(r["name"]), title, tag, esc(r["role"].capitalize()), by, esc(why),
+                       esc("; ".join(f.replace("https://www.", "") for f in r["found_by"])), r.get("pages", "")))
+    out.append("<details open><summary>All %d documents</summary><div class=\"tw\"><table><thead><tr><th>Document</th><th>Proposed</th><th>What it is for, and why</th><th>How it was found</th><th>Pages</th></tr></thead><tbody>%s</tbody></table></div></details>" % (len(docs), "".join(rows)))
+    out.append("<details><summary>The %d page(s) about the process</summary><ul>%s</ul></details>" % (len(s["pages"]), "".join("<li><a href=\"%s\" rel=\"noopener\">%s</a>: %s</li>" % (esc(p["url"]), esc(p["heading"] or p["url"]), esc(p["found_by"])) for p in s["pages"])))
+    res = ctx.get("resources") or []
+    if res:
+        out.append("<details><summary>The %d outside sites the court's pages link to</summary><p class=\"sub\">Each name is the court's own link text. The kit records these and does not read them. The same list is in <code>out/resources.json</code>.</p><ul>%s</ul></details>"
+                   % (len(res), "".join("<li><a href=\"%s\" rel=\"noopener\">%s</a> <small>%s</small></li>" % (esc(x["url"]), esc(x["name"]), esc(x["url"].split("//")[-1].split("/")[0])) for x in res)))
+    return "".join(out)
+
+
 # ---- review.html ---------------------------------------------------------------------------------------------
 
 REVIEW_JS = r"""
@@ -236,7 +271,7 @@ def review_page(ctx):
                 "Work down the page, write your name in the bar at the bottom, and press <b>Save decisions</b>. "
                 "Put the saved file in the pack folder and run the kit again.")]
     out.append(tiles(f))
-    out.append("<h2>1. Sources <small>%d document(s)</small></h2><p class=\"sub\">Each document the quotations come from, as read on this run. A changed document means the court replaced the file: quotations that no longer match are listed under part 5.</p>%s" % (len(pack["documents"]), sources_table(ctx)))
+    out.append("<h2>1. Sources <small>%d document(s)</small></h2><p class=\"sub\">Each document the quotations come from, as read on this run. A changed document means the court replaced the file: quotations that no longer match are listed under part 5.</p>%s%s" % (len(pack["documents"]), sources_table(ctx), found_part(ctx)))
     out.append("<h2>2. Needs a decision <small>%d</small></h2><p class=\"sub\">A reader marked each of these: a different meaning, a definition set by law, or a line the court's guide draws. Approve it with a reason, edit it, or keep the court's words.</p>%s"
                % (len(differ), "".join(card(ctx, e, "decide", "reason") for e in differ) or "<p>None.</p>"))
     out.append("<h2>3. Held for court staff <small>%d</small></h2><p class=\"sub\">These show the court's words until someone at the court approves a simpler version. The same list is in <a href=\"held.html\">held.html</a>, to send to them. Record their answer here, with their name in the reason.</p><details><summary>Open the %d held sentences</summary>%s</details>"

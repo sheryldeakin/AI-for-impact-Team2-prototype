@@ -1,0 +1,38 @@
+{
+ "what": "The court's own list of protection order forms and documents, sorted by a person. Each line was written after reading the document's first page as saved on 16 December 2026. The kit's own list (sources.json) is tested against this one; where the two differ, the test prints the difference.",
+ "list": "https://www.in.gov/courts/iocs/publications/po-forms",
+ "process": "Ask for an order for protection, by a person filing for themselves",
+ "documents": [
+  {"id": "po0100", "name": "PO-0100", "included": true, "role": "the filer fills it in", "reason": "The petition itself, filed by the person seeking protection."},
+  {"id": "po0102", "name": "PO-0102", "included": true, "role": "the filer reads it", "reason": "The court's instructions for PO-0100."},
+  {"id": "po0104", "name": "PO-0104", "included": true, "role": "the filer fills it in", "reason": "The confidential form that goes with the petition. PO-0100 and PO-0102 both name it."},
+  {"id": "pnw0102", "name": "PNW-0102", "included": true, "role": "the filer fills it in", "reason": "The notice that keeps the confidential form out of the public file. It names PO-0104."},
+
+  {"id": "center-bb-po-form-coversheet", "name": "Cover Sheet", "included": false, "role": "not checked", "reason": "A one-page sheet with the case number, court, and both parties' details. This project did not use it. Who fills it in when a person files online was not checked, so it is left out and marked as a question for the team."},
+  {"id": "pnw0100", "name": "PNW-0100", "included": false, "role": "court staff use it", "reason": "Instructions to the clerk on sending return of service information to law enforcement."},
+  {"id": "pnw0101", "name": "PNW-0101", "included": false, "role": "the court or an officer fills it in", "reason": "The record of how and where the respondent was served, filled in by whoever served the order."},
+  {"id": "po0101", "name": "PO-0101", "included": false, "role": "a different filer", "reason": "The petition filed on behalf of a child. This pack covers a person filing for themselves."},
+  {"id": "po0103", "name": "PO-0103", "included": false, "role": "a different filer", "reason": "The instructions for PO-0101, the petition filed on behalf of a child."},
+  {"id": "po0106", "name": "PO-0106", "included": false, "role": "the court or an officer fills it in", "reason": "The court's notice setting the hearing date."},
+  {"id": "po0107", "name": "PO-0107", "included": false, "role": "a later step", "reason": "A request for a hearing after the court has issued an order without one. The court's list calls it the respondent's form; the form itself is headed for either party."},
+  {"id": "po0108", "name": "PO-0108", "included": false, "role": "a later step", "reason": "The petitioner's request to dismiss a petition already filed."},
+  {"id": "po0111", "name": "PO-0111", "included": false, "role": "a later step", "reason": "A motion to reinstate a petition the court dismissed."},
+  {"id": "po0115", "name": "PO-0115", "included": false, "role": "a later step", "reason": "A petition to change an order the court has already issued."},
+  {"id": "po0116", "name": "PO-0116", "included": false, "role": "a later step", "reason": "A petition to extend an order the court has already issued."},
+  {"id": "po0119", "name": "PO-0119", "included": false, "role": "a later step", "reason": "Registers an order from another state or tribe. It does not ask an Indiana court for a new order."},
+  {"id": "po0126", "name": "PO-0126", "included": false, "role": "a later step", "reason": "Asks the court to find the respondent in contempt of an order already issued."},
+  {"id": "po0128", "name": "PO-0128", "included": false, "role": "the court or an officer fills it in", "reason": "The court's order to the respondent to appear on a contempt petition."},
+  {"id": "po0137", "name": "PO-0137", "included": false, "role": "the court or an officer fills it in", "reason": "The court's notice to a school corporation that a petition has been filed."},
+  {"id": "wv0100", "name": "WV-0100", "included": false, "role": "a different process", "reason": "Workplace violence restraining orders, which an employer asks for."},
+  {"id": "wv0101", "name": "WV-0101", "included": false, "role": "a different process", "reason": "Workplace violence restraining orders, which an employer asks for."},
+  {"id": "wv0102", "name": "WV-0102", "included": false, "role": "a different process", "reason": "Workplace violence restraining orders, which an employer asks for."},
+  {"id": "wv0103", "name": "WV-0103", "included": false, "role": "a different process", "reason": "Workplace violence restraining orders, which an employer asks for."},
+  {"id": "wv0104", "name": "WV-0104", "included": false, "role": "a different process", "reason": "Workplace violence restraining orders, which an employer asks for."},
+  {"id": "wv0105", "name": "WV-0105", "included": false, "role": "a different process", "reason": "Workplace violence restraining orders, which an employer asks for."},
+  {"id": "wv0107", "name": "WV-0107", "included": false, "role": "a different process", "reason": "Workplace violence restraining orders, which an employer asks for."},
+  {"id": "center-bb-po-deskbook", "name": "Protection Order Deskbook", "included": false, "role": "background, not a form", "reason": "A 152-page general guide to orders for protection, prepared by the Protection Order Committee of the Judicial Conference of Indiana. It is not a form and not instructions for one."},
+  {"id": "center-bb-po-hea1232", "name": "House Enrolled Act No. 1232", "included": false, "role": "background, not a form", "reason": "The text of a 2002 law, 54 pages. The kit quotes the law only where a court form names a section."},
+  {"id": "center-bb-po-hea1232-summary", "name": "Summary of HEA 1232", "included": false, "role": "background, not a form", "reason": "A section-by-section summary of that law."},
+  {"id": "center-bb-civil-prot-order-act", "name": "Hearings Required Under Act", "included": false, "role": "background, not a form", "reason": "A one-page list, dated 2017, of which orders need a hearing under the law."}
+ ]
+}
