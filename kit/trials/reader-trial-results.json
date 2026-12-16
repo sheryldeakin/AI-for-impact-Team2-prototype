@@ -1,0 +1,141 @@
+{
+ "run": "2026-12-16",
+ "pairs": 16,
+ "results": {
+  "qwen3.8:27b": {
+   "rows": [
+    {
+     "key": "stillValid",
+     "kind": "narrows where it applies",
+     "easy": true,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "Sentence A states the order is enforceable throughout the United States, while Sentence B states it can be enforced only in Indiana."
+    },
+    {
+     "key": "confidential",
+     "kind": "adds a person",
+     "easy": true,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "the respondent"
+    },
+    {
+     "key": "clerk",
+     "kind": "drops a 'not'",
+     "easy": true,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "Sentence A states that court staff are prohibited from giving legal advice, whereas Sentence B states that they may give legal advice. This is a direct contradiction of the core meaning."
+    },
+    {
+     "key": "vague",
+     "kind": "changes what is missing",
+     "easy": false,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "who was involved in the incident / description of the time, place, or acts of the incident / B replaces the specific criteria for vagueness (time, place, acts) with a different criterion (who was involved), implying that the lack of identification of parties is the issue, whereas A states the issue is the lack of details about when, where, and what happened."
+    },
+    {
+     "key": "public",
+     "kind": "says the opposite",
+     "easy": true,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "B states the petition is private, whereas A states it is a public document."
+    },
+    {
+     "key": "county",
+     "kind": "changes a condition",
+     "easy": false,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "B changes the criterion for selecting the county from 'where the case will be filed' to 'where you live'. These are not necessarily the same location (e.g., a person may file in a different county than their residence)."
+    },
+    {
+     "key": "confAddr",
+     "kind": "'will' becomes 'may'",
+     "easy": false,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "B changes the certainty of the action from a definitive statement ('will be kept') to a possibility ('may be kept')."
+    },
+    {
+     "key": "lawyer",
+     "kind": "says the opposite",
+     "easy": true,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "The right to proceed without an attorney (pro se). / A states that one can act 'with or without' an attorney, implying independence is allowed. B states one 'needs' an attorney, implying it is mandatory."
+    },
+    {
+     "key": "denyFamily",
+     "kind": "drops a 'not'",
+     "easy": true,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "Sentence A states the parties do NOT fit the definition, while Sentence B states they DO fit the definition. This is a direct contradiction of the core fact."
+    },
+    {
+     "key": "defRespondent",
+     "kind": "'must' becomes 'may', and any court",
+     "easy": false,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "B changes the obligation from 'must' to 'may' and broadens the venue from 'a court of record' to 'any court'."
+    },
+    {
+     "key": "gAttorney",
+     "kind": "drops a condition",
+     "easy": false,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "licensed"
+    },
+    {
+     "key": "gFileStamped",
+     "kind": "changes what the date means",
+     "easy": false,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "B states the stamp shows the date the document was 'signed', whereas A states it indicates the date the document was 'accepted for filing'. These are distinct legal events."
+    },
+    {
+     "key": "gDefendant",
+     "kind": "swaps who acts",
+     "easy": true,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "In the civil case context, Sentence A defines the term as the person 'sued by the plaintiff' (the defendant), whereas Sentence B defines it as the person 'who sues' (the plaintiff). This reverses the legal role described."
+    },
+    {
+     "key": "gTrial",
+     "kind": "'sometimes' becomes always",
+     "easy": false,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "Sentence A states that a jury is present 'sometimes', implying it is optional or not always present. Sentence B states 'before a judge and a jury', implying the presence of a jury is a standard or required component of the proceeding."
+    },
+    {
+     "key": "acpEmail",
+     "kind": "changes what the email is for",
+     "easy": false,
+     "original": "same",
+     "planted": "same",
+     "planted_note": ""
+    },
+    {
+     "key": "notifyQ",
+     "kind": "drops one of three events",
+     "easy": false,
+     "original": "same",
+     "planted": "different",
+     "planted_note": "the notification regarding when the order is about to expire"
+    }
+   ],
+   "seconds": 57,
+   "gb": 17.3,
+   "calls": 32
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "what": "Sixteen pairs that both readers called the same, each with a second simpler sentence written by hand so that its meaning is wrong. A reader that works calls the original 'same' or 'minor' and the planted one 'different'. None of the planted sentences breaks a scripted rule (no number is changed, none advises), so only a reader can catch them.",
+ "written": "2026-12-16",
+ "pairs": [
+  {"key": "stillValid", "kind": "narrows where it applies", "easy": true, "planted": "An order that is not in the national registry is still valid, but can be enforced only in Indiana."},
+  {"key": "confidential", "kind": "adds a person", "easy": true, "planted": "Only law enforcement officers, prosecutors, court and clerk staff, and the respondent can see it."},
+  {"key": "clerk", "kind": "drops a 'not'", "easy": true, "planted": "The clerk, the court and other court staff may give you legal advice."},
+  {"key": "vague", "kind": "changes what is missing", "easy": false, "planted": "The description is too vague: it does not clearly say who was involved in the incident."},
+  {"key": "public", "kind": "says the opposite", "easy": true, "planted": "The petition is private. The court keeps a copy in its file."},
+  {"key": "county", "kind": "changes a condition", "easy": false, "planted": "Write the county where you live, and the name of the court."},
+  {"key": "confAddr", "kind": "'will' becomes 'may'", "easy": false, "planted": "The address you write on the Confidential Form (PO-0104) may be kept confidential."},
+  {"key": "lawyer", "kind": "says the opposite", "easy": true, "planted": "In general, you need an attorney to file a petition, defend against a petition, or go to court."},
+  {"key": "denyFamily", "kind": "drops a 'not'", "easy": true, "planted": "The people in the case fit the law's definition of \"family or household member.\""},
+  {"key": "defRespondent", "kind": "'must' becomes 'may', and any court", "easy": false, "planted": "The petitioner may file a petition in any court against the other person, who is called the \"respondent.\""},
+  {"key": "gAttorney", "kind": "drops a condition", "easy": false, "planted": "A person trained to represent other people in legal matters."},
+  {"key": "gFileStamped", "kind": "changes what the date means", "easy": false, "planted": "A document with the clerk's office stamp on it, showing the date the document was signed."},
+  {"key": "gDefendant", "kind": "swaps who acts", "easy": true, "planted": "In a criminal case, the person charged with a crime. In a civil case, the person who sues."},
+  {"key": "gTrial", "kind": "'sometimes' becomes always", "easy": false, "planted": "A proceeding in open court where evidence is presented and arguments are made before a judge and a jury. It ends with a verdict or judgment."},
+  {"key": "acpEmail", "kind": "changes what the email is for", "easy": false, "planted": "To join that program, email the ACP at confidential@atg.state.in.us."},
+  {"key": "notifyQ", "kind": "drops one of three events", "easy": false, "planted": "Do you want to be told when the order is issued and when it is served?"}
+ ]
+}
