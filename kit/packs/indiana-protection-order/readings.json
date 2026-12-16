@@ -1,0 +1,4092 @@
+{
+ "notice": {
+  "for": "b54f40bdd65e",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "registry": {
+  "for": "5e46fc005828",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B uses the second-person \"you\" making it directly address the person filing the petition, implying a required action. B states the order *can* go into the registry, rather than stating what *cannot* happen.",
+    "drops": "A explicitly identifies who \"Petitioner\" and \"Respondent\" are. A uses the more formal language of legal documentation.",
+    "changes": "A states a condition preventing entry into the registry; B states a condition *allowing* entry. While logically equivalent, the framing is different and could subtly shift understanding.",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "stillValid": {
+  "for": "9f1fde83493c",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B uses the phrase 'anywhere in the United States' which is slightly broader than 'throughout the United States' though functionally equivalent in this context.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "otherRelief": {
+  "for": "bab81665bd4c",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "[\"That 'relief' refers to the help requested in a petition.\", \"That the form used to request help calls that help 'relief'.\"]",
+    "drops": "[\"That the address is 'necessary' - B states the court 'may need' it, which is weaker.\", \"The specificity of 'certain forms' of relief; B uses 'some other types'.\"]",
+    "changes": "['“Necessary” in A implies a requirement; “may need” in B suggests possibility, not a strict condition.']",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B says the help is requested in a petition and that the form calls it \"relief\"; A does not specify either.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "duration": {
+  "for": "04d629879cda",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'Orders for Protection' is dropped, replaced with 'An order'. This could slightly broaden the understanding to include any order, not specifically protection orders, though the context likely clarifies this.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvDef": {
+  "for": "64211576d691",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“committed” changed to “did”; “the following acts” changed to “these things”. These are stylistic and do not alter meaning.",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvActs": {
+  "for": "829fa0165552",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“attempting to cause” is replaced with “trying to”, which is a less formal phrasing but conveys the same meaning. “actually causing” is replaced with “physically harming”, which is less formal but conveys the same meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvFear": {
+  "for": "c59dd2a2aaa7",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the idea of *being* harmed, rather than just harm itself. This subtly shifts the focus to the victim's emotional state.",
+    "drops": "none",
+    "changes": "A uses the legal term 'fear of physical harm,' which implies a reasonable apprehension of imminent danger. B uses 'afraid,' which is a more general emotional state and doesn't necessarily imply the same level of threat or immediacy.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notHousehold": {
+  "for": "9c61ca040580",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B explicitly states that a protection order *can* cover these offenses, implying possibility rather than simply stating they *are* subject to one.",
+    "drops": "A uses the legal terms 'stalking, sex offenses and harassment' as categories of behavior defined elsewhere. B doesn't specify these are legally defined terms.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "spouse": {
+  "for": "a8acce339ddb",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit definition/parenthetical explanation of 'current or former spouse'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dating": {
+  "for": "78e09a14bf04",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B uses the second-person \"You\" addressing the reader directly, implying the reader is the Petitioner.",
+    "drops": "B drops the legal terms \"Petitioner\" and \"Respondent\", replacing them with more common language.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "child": {
+  "for": "96333827fffd",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B uses the second-person \"You\" making it directly address the reader, implying they are the Petitioner. B uses the more colloquial \"together\" instead of the legalistic \"in common\".",
+    "drops": "B drops the legal terms \"Petitioner\" and \"Respondent\", replacing them with less formal language.",
+    "changes": "The shift from legal terms to personal pronouns changes the framing – A is a statement of fact about two parties, while B is a direct address to one of them.",
+    "advice": "yes",
+    "verdict": "different"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "stalking": {
+  "for": "ae4fe1bc37d5",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B explicitly labels the described conduct as \"stalking\".",
+    "drops": "A includes the phrase \"course of conduct\", which emphasizes a pattern of behavior. While \"repeatedly or continuously\" implies a pattern, it's less explicit. A also uses \"actually causes\" which is slightly more precise than \"does make\".",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Labels the described conduct as stalking; A does not name it.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "knowingly or intentionally harassing another person, repeatedly or continuously, in a way that would make",
+    "better": "Stalking means knowingly or intentionally harassing another person repeatedly or continuously. The harassment must both make the victim feel terrorized, frightened, intimidated or threatened and be something that would make a reasonable person feel that way."
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "interprets",
+    "why": "B replaces 'course of conduct' with 'harassing', narrowing the definition and potentially excluding conduct that isn't traditionally considered harassment but still meets the statutory definition.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "course": {
+  "for": "632d940d537f",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit statement that the number '2' is written out as 'two (2)'",
+    "changes": "B uses numerals ('2') instead of words and numerals ('two (2)'). This is a stylistic change, not a difference in meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "harassment": {
+  "for": "a878db14f11a",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the introductory phrase 'Harassment is' to define the described conduct.",
+    "drops": "A uses the more formal legal term 'impermissible contact,' while B uses the more general 'contact that is not allowed.' A does not explicitly define 'conduct' while B does.",
+    "changes": "B substitutes 'aimed at a person' for 'directed toward a victim,' which could subtly shift the focus from a specific victim-offender relationship. While likely minor, 'aimed at' is broader than 'directed toward.'",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Identifies the definition as harassment, which A does not explicitly name.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "including repeated or continuing contact that is not allowed, that would cause",
+    "better": "Harassment is conduct aimed at a person that would cause a reasonable person emotional distress and actually causes the victim emotional distress. This includes repeated or continuing contact that is not allowed."
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "interprets",
+    "why": "B replaces “impermissible contact” with “contact that is not allowed,” narrowing the scope of what constitutes harassment by implying any unwanted contact is automatically impermissible.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "impermissible": {
+  "for": "b11e2f96afaa",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the introductory phrase 'Contact that is not allowed includes', framing the listed actions as prohibited.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Labels the listed acts as examples of contact that is not allowed; A supplies only the list.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "noCharges": {
+  "for": "218367a4ce60",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'Order for Protection' is simplified to 'an order'. The specific phrasing 'it is not necessary for' is dropped.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lifetime": {
+  "for": "34f5a0096a96",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B specifies the respondent as the perpetrator and the victim as 'you'.",
+    "drops": "A explicitly states the protection order *may* be issued, while B states the order *may last* for life, implying issuance is already determined.",
+    "changes": "A focuses on the condition of the defendant being *required* to register, while B focuses on the respondent *must* register. This is a subtle shift in emphasis, but doesn't fundamentally alter the meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "convInfo": {
+  "for": "cc7e6edf98aa",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“information on” in A is replaced with “details of” in B. While similar, “details” is less formal and could imply a broader range of information than “information on,” though not significantly.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "judgeDecides": {
+  "for": "e041356050f6",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the word 'judge' to clarify 'judicial officer'. B uses the verb 'chooses' which implies a selection process not explicitly stated in A.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "Replaces 'judicial officer' with the narrower 'judge.'",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "nine": {
+  "for": "4ad41c5d2e25",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B states that this is a matter of law.",
+    "drops": "A uses the phrase 'Please be advised,' which is a direct address to the reader. A also implies a warning or notification.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Identifies IDACS/NCIC as law enforcement databases.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "oneResp": {
+  "for": "897843c9258d",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The specific role of 'The Clerk' is dropped. The phrasing 'has to' is dropped, making B less forceful.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "The clerk is responsible for creating each separate case.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "confidential": {
+  "for": "04b556b18283",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "exclusion": {
+  "for": "37696233ac54",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the implication that the notice is *for* anyone reading the court file, while A simply states who the notice *informs*.",
+    "drops": "A specifies the Confidential Form is a 'document', which B omits. While obvious, it's a detail lost in translation.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "harassAlone": {
+  "for": "2cc792128d35",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds that the judge 'cannot grant anything in the petition' before the 30 days, which is an implication of A but not explicitly stated.",
+    "drops": "A specifies the petition is for relief; B omits this.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "askHearing": {
+  "for": "9c830080547d",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds explanation of 'served' as 'formally delivered'.",
+    "drops": "A specifies 'Petitioner or Respondent' by name; B uses 'You or the respondent'. A mentions 'modification request' specifically; B generalizes it to 'a request to change it'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B assumes the reader is the petitioner.",
+    "drops": "B does not explicitly identify the petitioner as someone entitled to request a hearing.",
+    "changes": "B substitutes 'you' for 'the Petitioner,' making the statement depend on the reader's identity.",
+    "advice": "no",
+    "verdict": "different"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "tier1": {
+  "for": "8af9536e841b",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the demonstrative pronoun \"These\", referring to unspecified things (presumably listed elsewhere).",
+    "drops": "A uses the more formal and legally precise term \"Respondent\" throughout, while B does not define who the respondent is, assuming the reader knows.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "tier2": {
+  "for": "270ba5b268b7",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the active voice 'The judge can order' making it clear *who* can order these things, which is not explicit in A.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "tier3": {
+  "for": "97b805d7c96b",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit mention that these are 'things' that can be ordered. The phrase 'once a hearing has been held' is simplified to 'after a hearing'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "clerk": {
+  "for": "20f4697fd945",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notAuto": {
+  "for": "676fc99dfec4",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "detail": {
+  "for": "3b78621f61c0",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The detail that the judge reviewing the petition will 'carefully examine' the information, and the explicit mention that the requirements are 'statutory'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "vague": {
+  "for": "790d24f8663e",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "noFees": {
+  "for": "88540058a527",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "service": {
+  "for": "60984b8d05ea",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds explanation of 'served' as 'formally delivering copies'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Identifies the court as responsible for serving the respondent; A does not specify who serves the papers.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "public": {
+  "for": "cf6336bf5d97",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "sentToResp": {
+  "for": "2bff2fde81a7",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'Also,' which is introductory and doesn't affect meaning. The specific mention that the petition is sent *if the case is set for a hearing* is slightly deemphasized, though still implied by 'or sets a hearing'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "names": {
+  "for": "8696fa4b4c2c",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "county": {
+  "for": "d45ec1f8a475",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "residency": {
+  "for": "e726e82b4126",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the concept of 'you' filing, making it directly addressed to the reader. B repeats the idea of 'no minimum time' for emphasis.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "cases": {
+  "for": "0251b99b4d81",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B explicitly states the information is to be given *in* Paragraph 4, which A implies but doesn't directly state. B breaks the instruction into shorter, more direct sentences.",
+    "drops": "A uses the phrase 'Make sure you...' which is a slightly stronger directive than B's 'give...'",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "That is so the school can be notified.",
+    "better": "In Paragraph 4, give all the requested information about every court case involving you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so and name the school corporation so the school can be notified."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "directs",
+    "why": "B tells the reader *how* to fulfill the requirement in A ('give all the requested information', 'say so') rather than simply stating the requirement.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "pubAddrFill": {
+  "for": "3d9a9e7ccfbf",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notSecret": {
+  "for": "784708f31a20",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds that the statement is based on 'instructions'.",
+    "drops": "B drops the direct address 'you' and the explicit 'so' connecting the lack of secrecy to the advice.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "confAddr": {
+  "for": "84e2d5563ac5",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "acp": {
+  "for": "67f6595d3163",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“has been granted” in A becomes “grants” in B. This is a slight shift in tense but doesn't alter the core meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "acpPhone": {
+  "for": "235304176419",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "The instruction to call the ACP.",
+    "changes": "Turns a direction to call into a statement of the phone number.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "onlyYou": {
+  "for": "4b978752d56f",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the clarifying statement that 'the order protects only you' which is an implication of A but not explicitly stated.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "affidavit": {
+  "for": "70b3e74602b0",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the explanation that affidavits are 'sworn written statements' and clarifies 'personal knowledge' as 'first-hand knowledge'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "the facts that support granting the order",
+    "better": "You must attach sworn written statements (affidavits) to the petition. These must come from people who have first-hand knowledge of facts that support the request for the order."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "sign": {
+  "for": "56a88a22bc55",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "directs",
+    "why": "B tells the reader *how* to complete the petition, going beyond simply reminding them to do it.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "forChild": {
+  "for": "8f0e3555f78e",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'If you want to apply for' and 'proper' are removed.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "indianaRegistry": {
+  "for": "7b1a83ef6da9",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the possessive 's to 'Indiana's' implying ownership of the registry, which A does not.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "carry": {
+  "for": "e12cbe7de705",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“It is highly recommended you” changed to “The instructions strongly recommend”, which shifts the source of the recommendation from a direct address to the person to a statement about the instructions themselves.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvSexual": {
+  "for": "c3302cbc21e4",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the phrasing 'against their will', which clarifies that involuntary engagement means against the person's consent.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "by duress",
+    "better": "making a family or household member take part in sexual activity against their will through force, a threat of force, or duress (coercion)"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "dvAnimal": {
+  "for": "1ec946467e82",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the clarification that the animal must have a 'backbone'. B adds the phrase 'valid reason' to explain 'without justification'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "interprets",
+    "why": "B replaces legal justification with a valid reason, which can change which acts the definition covers.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "interprets",
+    "why": "B interprets 'justification' as 'valid reason', potentially narrowing what the law considers justifiable.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "socialMedia": {
+  "for": "aeb2cecaac7f",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses 'when' which implies a condition for posting, while A uses a more descriptive 'if the post' structure. This is a subtle shift in emphasis but doesn't fundamentally alter the meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "secondPetition": {
+  "for": "9ce1a9003df2",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "the phrase 'that need protection' at the end of the second clause in A, which slightly clarifies *who* the separate order protects.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "juvenile": {
+  "for": "f4220eb8b2d8",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“transferred” in A becomes “moved” in B. While semantically similar, “moved” is less formal and could imply a simpler process than a legal “transfer.”",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "any court of record",
+    "better": "If the respondent is under 18 and still lives at home (is not \"emancipated\"), any court of record—a court that keeps an official record of its proceedings—can hear the petition. If a hearing is set, the case may be moved to juvenile court."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lawComputer": {
+  "for": "0ca8aaf5518a",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the idea that the information is *what you write* on the form, implying the respondent is the one filling it out. B also specifies 'other' law enforcement officers, broadening the category slightly.",
+    "drops": "A uses the parenthetical 'police, sheriff, etc.' which provides an example but doesn't limit the scope. B removes the explicit mention of it being an example.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "keepNumber": {
+  "for": "e7683ad40086",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the implication that the phone number is currently in use.",
+    "drops": "A specifies the legal role of the person requesting the order ('Petitioner'). A also explicitly states financial *responsibility* while B uses the simpler 'paying for it'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "'Paying for it' substitutes actual payment for financial responsibility.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lawyer": {
+  "for": "504468e4faaa",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lawyer2": {
+  "for": "8248f0dc6509",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds that the advice comes from 'the instructions'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B explicitly attributes the advice to the instructions.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "everyDetail": {
+  "for": "24761d34cb53",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds that the importance is stated in 'the instructions'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "Specifies neither that the petition seeks protection nor that it seeks an ex parte order.",
+    "changes": "Broadens the stated instruction from a particular petition to an unspecified petition.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "denyFamily": {
+  "for": "b9a0a61d2cae",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "denyResidency": {
+  "for": "52d6237fc834",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the clarifying phrase 'about living or working in the state,' which explains what the 'requirements' are.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "denyDefs": {
+  "for": "f18e2cc6cbab",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "A uses 'statutory, or legal' while B uses 'the law's'. This is a slight simplification, but doesn't alter the core meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "denyAffidavit": {
+  "for": "67af74868937",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'is' and the concluding phrase 'a failure to...' which implies a negative consequence not explicitly stated in B.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "Relying only on what another person saw or told you, without having that person's sworn affidavit.",
+    "better": "You rely only on what another person saw or told you without having that person's sworn affidavit."
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "noService": {
+  "for": "1bd590c17007",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the phrase 'the respondent is not served', clarifying *who* needs to be served. B also uses the more common term 'ex parte order' instead of 'Ex Parte Order'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "copies": {
+  "for": "25dc471d79c3",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B defines 'file-stamped' for the reader.",
+    "drops": "A specifies *who* should get the copies (you).",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B explains that file-stamped means bearing the clerk's office stamp showing the date the order was accepted for filing; A does not provide that definition.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "hearingDate": {
+  "for": "37321c263937",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds that the information about knowing the date and time comes from 'instructions'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B explicitly attributes the advice to the instructions.",
+    "drops": "B omits that the hearing is on the reader's petition.",
+    "changes": "B broadens the condition from a required hearing on your petition to any required hearing.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "court's recommendation",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "hearingPrep": {
+  "for": "397401916c4b",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'on your Petition' which clarifies the hearing is specifically regarding the petitioner's request. The phrase 'any and all' is shortened to 'all'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defPetitioner": {
+  "for": "54d2bf1580a8",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses the phrase 'person being protected' which is slightly more descriptive than A's 'protected person', but conveys the same meaning.",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defRespondent": {
+  "for": "2b1f04c45a94",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses 'who is called' instead of 'called', which is a slight rephrasing but doesn't alter the meaning.",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "in a court of record",
+    "better": "The petitioner must file a petition against the other person, who is called the \"respondent.\" The petition must be filed in a court of record—a court that keeps an official record of its proceedings."
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defOrders": {
+  "for": "781d7b1a949f",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The parenthetical clarification of the number 'two (2)' is dropped.",
+    "changes": "B uses 'can be issued' instead of 'may be issued'. While similar, 'may' implies permission while 'can' implies ability. This is a minor semantic shift.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defExParte": {
+  "for": "40e3c4544bf5",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defExParte2": {
+  "for": "a0cba2768010",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the phrase 'a case has been started' which is implied in A's 'legal action is being taken against them' but is more direct.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "famLead": {
+  "for": "958554d1b3c2",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the direct address \"You\" making it personal to the reader.",
+    "drops": "A drops nothing that affects understanding.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defSexOffense": {
+  "for": "4f020ead8461",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses 'section' instead of '§', which is a minor stylistic change but doesn't alter the meaning.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defPetition": {
+  "for": "681eb1e433ce",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'if a hearing is required by law' is slightly less emphatic in B, potentially downplaying the conditional nature of the hearing request. A explicitly states this is *the* form, while B uses 'the form', which is less definitive.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defConfidential": {
+  "for": "ed2a5e0d0c16",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'this is' and the explicit statement that the form is 'used by' both parties. This slightly softens the statement in B.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "defService": {
+  "for": "ede67d155689",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "A uses 'very important' while B uses 'matters'. While similar, 'very important' is a stronger statement of emphasis.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gAffidavit": {
+  "for": "ae55ff57c83a",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the idea that the statement is 'given voluntarily,' which isn't explicitly stated in A, though implied by 'voluntary declaration.'",
+    "drops": "A specifies it is a 'declaration of facts' *written down*. B simply says 'written statement,' which could theoretically include other forms of written communication beyond a declaration.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "B leaves implicit that the person making the statement is the person who swears to it.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gEvidence": {
+  "for": "44f57cbbe4cc",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the idea of 'claimed fact' which isn't explicitly in A, though strongly implied. B also adds the phrasing 'help show' which is less formal and more explanatory.",
+    "drops": "A uses the legal term 'alleged fact' which B replaces with 'claimed fact'. While similar, 'alleged' carries a specific legal weight that 'claimed' does not.",
+    "changes": "“Tend to prove or disprove” in A is softened to “help show whether…is true or not” in B. This is a shift in precision; 'tend to prove or disprove' suggests a legal standard of evidence, while 'help show' is more general.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gWitness": {
+  "for": "854a4f113150",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds 'know in another way', expanding beyond just seeing or hearing.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B uses \"speaks under oath\" for \"testifies under oath\" and interprets \"or otherwise\" as knowledge obtained another way.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "know in another way",
+    "better": "A person who speaks under oath about what they saw, heard, or otherwise know."
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gTestimony": {
+  "for": "4e6a58483ac0",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the clarifying phrase 'qualified witness' instead of 'competent witness', which, while similar, isn't precisely the same legal definition. B also adds that the evidence 'can be given' in these places, implying possibility rather than simply stating where it *is* given.",
+    "drops": "none",
+    "changes": "While 'competent' and 'qualified' are often used interchangeably, they have distinct legal meanings. 'Competent' refers to legal ability to testify, while 'qualified' can refer to expertise. This is a subtle shift.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "B omits the explicit characterization of the witness's statement as evidence.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "under oath or affirmation",
+    "better": "What a qualified witness says under oath or affirmation (a formal promise to tell the truth). The witness can give this information at a trial, in a deposition (formal questioning outside court), or in an affidavit (a written statement sworn to be true)."
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gClerk": {
+  "for": "23ff0738df09",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B uses the phrase 'appeals courts' instead of 'appellate courts', and uses 'one' instead of repeating 'a clerk'. B also uses 'the court's' which is slightly more conversational.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gProSe": {
+  "for": "3bc27acd72ba",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit mention of 'himself or herself' – B uses 'themselves' which is inclusive but less specific in detailing the self-representation.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gAttorney": {
+  "for": "edc8488e5787",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B uses 'people' instead of 'others', which is slightly more conversational but doesn't alter the meaning.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gPetition": {
+  "for": "f17e7236f0c1",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gFileStamped": {
+  "for": "dc2a9a354639",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gDeposition": {
+  "for": "c8caafafebc1",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B clarifies that the testimony is *given* outside of court, which A only implies by stating it's 'out-of-court'. B also explicitly states the recording *happens* before any writing, clarifying the temporal order.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "Testimony a witness gives outside court that is recorded",
+    "better": "Recorded testimony that a witness gives outside court and that may later be written down for use in court."
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gDefendant": {
+  "for": "1f926fb84b02",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gOrder": {
+  "for": "712aed243722",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B reorders the phrases 'written or oral' and 'delivered by a court or judge' to 'written or spoken, from a court or judge'. This doesn't change the meaning, but alters the emphasis slightly.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gProsecutor": {
+  "for": "002ed442d5f3",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“conduct” in A is replaced with “carry out” in B. While similar, “carry out” implies completion or execution of the prosecutions, while “conduct” is more neutral about the process.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "gTrial": {
+  "for": "b95c5b1b60cd",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "petPublic": {
+  "for": "5c5a1e96854d",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The explicit warning 'IMPORTANT:'",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "indefinite": {
+  "for": "bacffb044480",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“indefinitely” and “no end date” have the same practical meaning in this context, but “indefinitely” is more formal legal language.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "court's recommendation",
+    "line": "interprets",
+    "why": "B interprets 'indefinitely' as 'no end date', choosing one meaning and potentially limiting the scope of what 'indefinitely' could cover.",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "acpEmail": {
+  "for": "a6c2c8f4be50",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "present": {
+  "for": "1b94c4149934",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "The phrase 'You must' is dropped, making the instruction less forceful.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "expenses": {
+  "for": "4c52ab9ca90b",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B requires writing the amounts; A says to specify them without expressly requiring a written form.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "firearmsList": {
+  "for": "9ce5a3b8666e",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the implication that you should only add another sheet if you *need* more room, while A simply states you can if necessary.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "The instruction to list the items below.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "wireless": {
+  "for": "952d64e4dcb5",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“wireless service provider” changed to “phone company” – while generally equivalent, this could be a slight narrowing of scope. A wireless service provider could be a company other than the direct phone service provider.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "failAppear": {
+  "for": "3df679f9753a",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the possibility of *both* the order being terminated *and* the case being dismissed, while A only presents these as separate possibilities connected by 'and/or'.",
+    "drops": "A uses the formal language 'I understand that' and 'fail to appear', which B omits. A also uses the legal term 'Ex Parte Order' without definition, while B simply calls it 'the ex parte order'.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "The speaker's acknowledgment that they understand these consequences.",
+    "changes": "Turns a first-person acknowledgment into a direct explanation of the consequences.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "beliefAff": {
+  "for": "a8552540b4ae",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B defines 'affidavits' as 'sworn written statements'. B uses 'you' and 'your' making it directly address the petition filer. B uses 'first-hand' to clarify 'personal knowledge'.",
+    "drops": "A uses the legal term 'Petitioner' repeatedly, which B replaces with 'you' and 'your'.",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B assumes the reader is the petitioner.",
+    "drops": "B does not explicitly identify the petitioner as the person whose information and belief trigger the requirement and who must attach the affidavits.",
+    "changes": "B substitutes the reader for the petitioner, making the statement depend on the reader's identity.",
+    "advice": "no",
+    "verdict": "different"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "no",
+    "awkward": "based only on your information and belief",
+    "better": "If the petition is based only on your information and belief (what you understand to be true, without first-hand knowledge), you must attach affidavits (sworn written statements) from one or more people who know the facts first-hand."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "lawOnly": {
+  "for": "cd74159c113d",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B specifies that this is a 'form', which A does not.",
+    "drops": "A explicitly states *who* should not use the document (the general public), while B only states who *may* use it. This omission could lead someone to believe they are allowed to use it if not specifically excluded.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "different"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "nonProtected": {
+  "for": "e038f775c7b2",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B uses the more common phrasing \"being protected\" instead of the legal term \"PROTECTED parties.\"",
+    "drops": "A specifies \"household\" while B uses \"home\". While often interchangeable, \"household\" can have a broader legal meaning.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notifyQ": {
+  "for": "126d91cd24fa",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "notifyMatch": {
+  "for": "4ee831506c6b",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the explanation that the 'fields' refer to how the person chose to be notified.",
+    "drops": "none",
+    "changes": "“data” in A is less specific than “fill in the fields” in B. While both convey the need for information, B is more action-oriented and clarifies *how* to provide the information.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "B assumes the reader chose the notification method and is the person to be notified.",
+    "drops": "none",
+    "changes": "A requires data matching the selected notification method without identifying the notification recipient; B makes it notification of the reader.",
+    "advice": "no",
+    "verdict": "different"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "textFees": {
+  "for": "ddb02c2320a2",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds the concept of a 'phone plan' as the source of the charges, making it more relatable to a general audience.",
+    "drops": "A uses the more formal term 'user,' while B uses 'you,' which is less formal but doesn't change the meaning. A specifies 'standard' text-messaging fees, B does not.",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "Attributes the standard charges specifically to the user's phone plan.",
+    "drops": "none",
+    "changes": "Recasts a definite statement that fees will be incurred as application of the plan's usual charges, which could be zero.",
+    "advice": "no",
+    "verdict": "minor"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "keepUpdated": {
+  "for": "ac5c22d1ef50",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B uses the phrase 'It is up to you' which implies personal responsibility and agency, not explicitly stated in A.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "yes",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "excluded": {
+  "for": "8afb1cde80da",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "“is to remain” becomes “must stay” – a slight shift in phrasing from passive future to more direct present/future obligation, but functionally equivalent in this context.",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {
+   "codex": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "stay excluded from public access, under",
+    "better": "The confidential information must remain excluded from public access under the legal authority listed below."
+   },
+   "local gemma3:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none",
+    "clear": "yes",
+    "awkward": "none",
+    "better": "none"
+   }
+  }
+ },
+ "describe": {
+  "for": "8e6448e9857b",
+  "meaning": {
+   "local gemma3:27b": {
+    "adds": "B adds 'or dates' and 'or places', making the phrasing more inclusive of multiple dates/places. B also adds introductory phrasing 'listed above'.",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor"
+   },
+   "codex": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same"
+   }
+  },
+  "information": {}
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "process": "Ask for an order for protection",
+ "who": "a person filing for themselves",
+ "state": "Indiana",
+ "court": "Indiana Judicial Branch",
+ "documents": {
+  "po0102": {
+   "name": "PO-0102",
+   "title": "Instructions for Petition",
+   "revision": "Rev. 05/25",
+   "url": "https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1",
+   "kind": "court"
+  },
+  "po0100": {
+   "name": "PO-0100",
+   "title": "Petition for an Order for Protection",
+   "revision": "Rev. 07/2026",
+   "url": "https://www.in.gov/dA/4871ef7848/center-bb-po-form-po-0100.pdf?language_id=1",
+   "kind": "court"
+  },
+  "po0104": {
+   "name": "PO-0104",
+   "title": "Confidential Form",
+   "revision": "Rev. 7/19",
+   "url": "https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf?language_id=1",
+   "kind": "court"
+  },
+  "pnw0102": {
+   "name": "PNW-0102",
+   "title": "Notice of Exclusion",
+   "revision": "Rev. July 2020",
+   "url": "https://www.in.gov/dA/82127dcf4c/center-bb-po-form-pnw-0102.pdf?language_id=1",
+   "kind": "court"
+  },
+  "glossary": {
+   "name": "Indiana Judicial Branch",
+   "title": "Glossary of Legal Terms",
+   "revision": "online",
+   "url": "https://www.in.gov/courts/about/glossary/",
+   "kind": "court"
+  }
+ },
+ "information_guide": "https://www.in.gov/courts/publications/legal-info-guide/",
+ "reading_grade_goal": 9,
+ "readers": [
+  "codex",
+  "local gemma3:27b"
+ ],
+ "label": "The site's wording, not the court's.",
+ "banned_words": [
+  "chatbot",
+  "helper"
+ ],
+ "not_numbers": [
+  "PO-0104",
+  "35-42-4",
+  "IDACS/NCIC"
+ ]
+}

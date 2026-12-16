@@ -1,0 +1,800 @@
+[
+ {
+  "key": "notice",
+  "document": "po0102",
+  "page": 1,
+  "text": "In order to file a case, you must have the Respondent's correct name."
+ },
+ {
+  "key": "registry",
+  "document": "po0102",
+  "page": 1,
+  "text": "Unless the Petitioner provides the Respondent's date of birth or social security number, the protection order cannot be entered into the national Protection Order Registry."
+ },
+ {
+  "key": "stillValid",
+  "document": "po0102",
+  "page": 1,
+  "text": "Even if your protection order cannot be entered into the national Protection Order Registry, it will be valid and enforceable throughout the United States."
+ },
+ {
+  "key": "otherRelief",
+  "document": "po0102",
+  "page": 1,
+  "text": "The Respondent's current address may also be necessary for the Court to grant certain forms of other relief."
+ },
+ {
+  "key": "duration",
+  "document": "po0102",
+  "page": 1,
+  "text": "Orders for Protection normally last 2 years, unless the Judge decides on a different duration."
+ },
+ {
+  "key": "dvDef",
+  "document": "po0102",
+  "page": 2,
+  "text": "\"Domestic or family violence\" means a family or household member committed one or more of the following acts:"
+ },
+ {
+  "key": "dvActs",
+  "document": "po0102",
+  "page": 2,
+  "text": "attempting to cause, threatening to cause, or actually causing physical harm to another family or household member;"
+ },
+ {
+  "key": "dvFear",
+  "document": "po0102",
+  "page": 2,
+  "text": "placing a family or household member in fear of physical harm;"
+ },
+ {
+  "key": "notHousehold",
+  "document": "po0102",
+  "page": 2,
+  "text": "Stalking, sex offenses and harassment are subject to a Protection Order whether or not committed by a household member."
+ },
+ {
+  "key": "spouse",
+  "document": "po0102",
+  "page": 2,
+  "text": "The Petitioner and Respondent are now married to each other or used to be married to each other (\"current or former spouse\");"
+ },
+ {
+  "key": "dating",
+  "document": "po0102",
+  "page": 2,
+  "text": "The Petitioner and Respondent are now dating each other or used to date each other;"
+ },
+ {
+  "key": "child",
+  "document": "po0102",
+  "page": 2,
+  "text": "The Petitioner and the Respondent have a child in common;"
+ },
+ {
+  "key": "stalking",
+  "document": "po0102",
+  "page": 3,
+  "text": "A knowing or intentional course of conduct involving repeated or continuing harassment of another person that would cause a reasonable person to feel terrorized, frightened, intimidated, or threatened and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened."
+ },
+ {
+  "key": "course",
+  "document": "po0102",
+  "page": 3,
+  "text": "The term \"course of conduct\" means two (2) or more incidents."
+ },
+ {
+  "key": "harassment",
+  "document": "po0102",
+  "page": 3,
+  "text": "Conduct directed toward a victim that includes but is not limited to repeated or continuing impermissible contact that would cause a reasonable person to suffer emotional distress and that actually causes the victim to suffer emotional distress."
+ },
+ {
+  "key": "impermissible",
+  "document": "po0102",
+  "page": 3,
+  "text": "(1) Following or pursuing the victim; (2) Communicating with the victim in person, in writing, by telephone, by telegraph, or through electronic means;"
+ },
+ {
+  "key": "noCharges",
+  "document": "po0102",
+  "page": 4,
+  "text": "In order for a person to ask for an Order for Protection because they were a victim of stalking or a sex offense, it is not necessary for criminal charges to actually be filed."
+ },
+ {
+  "key": "lifetime",
+  "document": "po0102",
+  "page": 4,
+  "text": "If you were the victim of a criminal sex offense where the defendant was convicted and required to register as a sexual or violent offender for life, the protection order may be issued for life."
+ },
+ {
+  "key": "convInfo",
+  "document": "po0102",
+  "page": 4,
+  "text": "You will need to provide the Court with the information on the case and conviction."
+ },
+ {
+  "key": "judgeDecides",
+  "document": "po0102",
+  "page": 4,
+  "text": "The judicial officer will decide who will be protected from the names listed on the Petition in Paragraph 9 and the names listed on the Confidential Form."
+ },
+ {
+  "key": "nine",
+  "document": "po0102",
+  "page": 4,
+  "text": "Please be advised that IDACS/NCIC will only allow 9 protected household members per order."
+ },
+ {
+  "key": "oneResp",
+  "document": "po0102",
+  "page": 4,
+  "text": "The Clerk has to create a new and different court case for each Respondent--there can be only one Respondent per case."
+ },
+ {
+  "key": "confidential",
+  "document": "po0102",
+  "page": 5,
+  "text": "The only people who will have access to it are law enforcement officers, prosecutors, and court and clerk staff."
+ },
+ {
+  "key": "exclusion",
+  "document": "po0102",
+  "page": 5,
+  "text": "This Notice informs anyone reviewing the Court file that the Confidential Form, a document excluded from public access under Indiana law, has been filed with the Court."
+ },
+ {
+  "key": "harassAlone",
+  "document": "po0102",
+  "page": 5,
+  "text": "Petitions based on harassment alone require notice to Respondent and a hearing within thirty (30) days before ANY relief may be granted."
+ },
+ {
+  "key": "askHearing",
+  "document": "po0102",
+  "page": 5,
+  "text": "Remember, the Petitioner or Respondent can ask for a hearing, at any time after service of the Ex Parte Order or modification request."
+ },
+ {
+  "key": "tier1",
+  "document": "po0102",
+  "page": 5,
+  "text": "Things that don't require a hearing unless the Respondent asks for one:"
+ },
+ {
+  "key": "tier2",
+  "document": "po0102",
+  "page": 6,
+  "text": "Things that can be ordered by the Judge right away, but that require a hearing to be held within 30 days:"
+ },
+ {
+  "key": "tier3",
+  "document": "po0102",
+  "page": 6,
+  "text": "Things that can only be ordered by the Judge once a hearing has been held:"
+ },
+ {
+  "key": "clerk",
+  "document": "po0102",
+  "page": 7,
+  "text": "The Clerk, the Court, and other court staff are prohibited from giving you legal advice."
+ },
+ {
+  "key": "notAuto",
+  "document": "po0102",
+  "page": 7,
+  "text": "Court orders are not issued just because a person asks for one."
+ },
+ {
+  "key": "detail",
+  "document": "po0102",
+  "page": 7,
+  "text": "The Judge who reviews the Petition will carefully examine the information in the Petition to determine if the situation meets the statutory, or legal, requirements for an ex parte order."
+ },
+ {
+  "key": "vague",
+  "document": "po0102",
+  "page": 7,
+  "text": "The allegations are vague. They lack a clear and understandable description of the time, place, or acts of the incident."
+ },
+ {
+  "key": "noFees",
+  "document": "po0102",
+  "page": 8,
+  "text": "There are no fees associated with this kind of case."
+ },
+ {
+  "key": "service",
+  "document": "po0102",
+  "page": 8,
+  "text": "A correct, current address is helpful so that the Respondent can be served with copies of the court's orders and other papers. If the Respondent is not served with those copies, they may not be held responsible for violating the order."
+ },
+ {
+  "key": "public",
+  "document": "po0102",
+  "page": 8,
+  "text": "The Petition is a public document. A copy of the Petition will be kept in the Court's file."
+ },
+ {
+  "key": "sentToResp",
+  "document": "po0102",
+  "page": 8,
+  "text": "Also, if an Ex Parte Order for Protection is granted or if the case is set for a hearing, a copy of the Petition will be sent to the Respondent."
+ },
+ {
+  "key": "names",
+  "document": "po0102",
+  "page": 8,
+  "text": "Fill in your name and the Respondent's full name."
+ },
+ {
+  "key": "county",
+  "document": "po0102",
+  "page": 8,
+  "text": "Fill in the name of the county where the case will be filed and the court name."
+ },
+ {
+  "key": "residency",
+  "document": "po0102",
+  "page": 8,
+  "text": "there is no minimum residency requirement for filing a Petition."
+ },
+ {
+  "key": "cases",
+  "document": "po0102",
+  "page": 8,
+  "text": "Make sure you list all the requested information about every court case in Paragraph 4 involving the Respondent, any child you may have with the Respondent, or yourself and note if you are in school with the Respondent, along with the school corporation so the school can be notified."
+ },
+ {
+  "key": "pubAddrFill",
+  "document": "po0102",
+  "page": 9,
+  "text": "If you are not represented by an attorney, fill in your public mailing address in Paragraph 6 of the Petition."
+ },
+ {
+  "key": "notSecret",
+  "document": "po0102",
+  "page": 9,
+  "text": "This address will NOT be kept secret, so you should use a mailing address that you feel comfortable having public."
+ },
+ {
+  "key": "confAddr",
+  "document": "po0102",
+  "page": 9,
+  "text": "The address you place on the Confidential Form, PO-0104 will be kept confidential."
+ },
+ {
+  "key": "acp",
+  "document": "po0102",
+  "page": 9,
+  "text": "If the order has been granted by the court, you may be eligible to obtain a confidential address through the Attorney General's Address Confidentiality Program (ACP)."
+ },
+ {
+  "key": "acpPhone",
+  "document": "po0102",
+  "page": 9,
+  "text": "Call the ACP at: (317) 232-4747"
+ },
+ {
+  "key": "onlyYou",
+  "document": "po0102",
+  "page": 9,
+  "text": "If you do not list the names of other family or household members you want protected in Paragraph 9 (and also list those people on the Confidential Form), you will be the only person protected by the Order for Protection."
+ },
+ {
+  "key": "affidavit",
+  "document": "po0102",
+  "page": 9,
+  "text": "you must attach to the Petition affidavits by the people who do have personal knowledge of the facts that support the granting of an Order for Protection."
+ },
+ {
+  "key": "sign",
+  "document": "po0102",
+  "page": 9,
+  "text": "Remember to sign and date the Petition."
+ },
+ {
+  "key": "forChild",
+  "document": "po0102",
+  "page": 1,
+  "text": "If you want to apply for an Order for Protection on behalf of a child, please ask the Clerk of the Court for the proper Instruction booklet and Petition."
+ },
+ {
+  "key": "indianaRegistry",
+  "document": "po0102",
+  "page": 1,
+  "text": "Even without this information, the protection order will still be included in the Indiana Protection Order Registry."
+ },
+ {
+  "key": "carry",
+  "document": "po0102",
+  "page": 1,
+  "text": "It is highly recommended you carry your Order For Protection with you at all times, especially if you are traveling outside the State of Indiana."
+ },
+ {
+  "key": "dvSexual",
+  "document": "po0102",
+  "page": 2,
+  "text": "causing a family or household member to involuntarily engage in sexual activity by force, threat of force, or duress"
+ },
+ {
+  "key": "dvAnimal",
+  "document": "po0102",
+  "page": 2,
+  "text": "beating, torturing, mutilating, or killing a vertebrate animal without justification with an intent to threaten, intimidate, coerce, harass or terrorize a family or household member."
+ },
+ {
+  "key": "socialMedia",
+  "document": "po0102",
+  "page": 3,
+  "text": "(3) Posting on social media, if the post: (A) is directed to the victim; or (B) refers to the victim, directly or indirectly."
+ },
+ {
+  "key": "secondPetition",
+  "document": "po0102",
+  "page": 4,
+  "text": "If you have more than 9 household members who need protection, a second petition must be filed, and a separate order must grant protection for the additional household members that need protection."
+ },
+ {
+  "key": "juvenile",
+  "document": "po0102",
+  "page": 4,
+  "text": "If the Respondent is under 18 and still lives at home (is not \"emancipated\"), any court of record can hear the Petition. If a hearing is set, the case may be transferred to juvenile court."
+ },
+ {
+  "key": "lawComputer",
+  "document": "po0102",
+  "page": 5,
+  "text": "The information on this form is entered into a computer that law enforcement officers (police, sheriff, etc.) can access."
+ },
+ {
+  "key": "keepNumber",
+  "document": "po0102",
+  "page": 6,
+  "text": "Allow Petitioner or a child to continue to use a telephone number for which Petitioner will be financially responsible."
+ },
+ {
+  "key": "lawyer",
+  "document": "po0102",
+  "page": 7,
+  "text": "In general, you have the right to file a Petition and to defend against one and go to court with or without an attorney."
+ },
+ {
+  "key": "lawyer2",
+  "document": "po0102",
+  "page": 7,
+  "text": "Because your situation may involve unique problems, you may want to consult with an attorney."
+ },
+ {
+  "key": "everyDetail",
+  "document": "po0102",
+  "page": 7,
+  "text": "It is important to pay attention to every detail in filling out your Petition for an Ex Parte Order for Protection."
+ },
+ {
+  "key": "denyFamily",
+  "document": "po0102",
+  "page": 7,
+  "text": "The parties do not fit the statutory, or legal, definition of \"family or household member.\""
+ },
+ {
+  "key": "denyResidency",
+  "document": "po0102",
+  "page": 7,
+  "text": "The parties do not meet Indiana residency or employment requirements."
+ },
+ {
+  "key": "denyDefs",
+  "document": "po0102",
+  "page": 7,
+  "text": "The factual allegations do not meet the statutory, or legal, definitions of \"domestic or family violence,\" \"stalking,\" or of a \"sex offense.\""
+ },
+ {
+  "key": "denyAffidavit",
+  "document": "po0102",
+  "page": 8,
+  "text": "If you are relying solely on what another person saw or told you, a failure to have a sworn affidavit from that other person."
+ },
+ {
+  "key": "noService",
+  "document": "po0102",
+  "page": 8,
+  "text": "Without service, there will not be a court hearing (if one has been set) and your Ex Parte Order will expire unless the Judge extends it."
+ },
+ {
+  "key": "copies",
+  "document": "po0102",
+  "page": 9,
+  "text": "If you get an Ex Parte Order for Protection, make sure you get several copies from the clerk that are file-stamped and that have the judge's signature on them."
+ },
+ {
+  "key": "hearingDate",
+  "document": "po0102",
+  "page": 9,
+  "text": "If the court must hold a hearing on your Petition, make sure you know the correct date and time of the hearing before you leave the Clerk's office."
+ },
+ {
+  "key": "hearingPrep",
+  "document": "po0102",
+  "page": 9,
+  "text": "If the court holds a hearing on your Petition, go to the court hearing with any and all evidence you might have. If there are any witnesses to the Respondent's conduct, they must also be at the hearing."
+ },
+ {
+  "key": "defPetitioner",
+  "document": "po0102",
+  "page": 1,
+  "text": "The protected person is called the \"Petitioner.\""
+ },
+ {
+  "key": "defRespondent",
+  "document": "po0102",
+  "page": 1,
+  "text": "The Petitioner must file a Petition in a court of record, against the other person, called the \"Respondent.\""
+ },
+ {
+  "key": "defOrders",
+  "document": "po0102",
+  "page": 1,
+  "text": "These court orders are called \"Orders for Protection\". There are two (2) kinds of Orders for Protection--an Ex Parte Order for Protection, which may be issued without a hearing, and an Order for Protection Issued After a Hearing."
+ },
+ {
+  "key": "defExParte",
+  "document": "po0102",
+  "page": 7,
+  "text": "The term ex parte means one-sided."
+ },
+ {
+  "key": "defExParte2",
+  "document": "po0102",
+  "page": 7,
+  "text": "An ex parte order is contrary to this principle. It is issued after the judge has only heard one side of the case, and before the opposing side even has notice that legal action is being taken against them."
+ },
+ {
+  "key": "famLead",
+  "document": "po0102",
+  "page": 2,
+  "text": "The Petitioner and Respondent are \"family or household members\" if:"
+ },
+ {
+  "key": "defSexOffense",
+  "document": "po0102",
+  "page": 3,
+  "text": "A \"sex offense\" means one of the following crimes under Indiana law (Indiana Code § 35-42-4):"
+ },
+ {
+  "key": "defPetition",
+  "document": "po0102",
+  "page": 5,
+  "text": "this is the form used by the Petitioner to ask the Judge to issue an Order for Protection and also to ask for a hearing, if a hearing is required by law."
+ },
+ {
+  "key": "defConfidential",
+  "document": "po0102",
+  "page": 5,
+  "text": "this is the form used by the Petitioner and the Clerk of the court to record important information about the people involved in the case."
+ },
+ {
+  "key": "defService",
+  "document": "po0102",
+  "page": 8,
+  "text": "Service is very important. It tells the Respondent about the order and about the hearing (if one has been set)."
+ },
+ {
+  "key": "gAffidavit",
+  "document": "glossary",
+  "page": null,
+  "text": "A voluntary declaration of facts written down and sworn to by the declarant under oath."
+ },
+ {
+  "key": "gEvidence",
+  "document": "glossary",
+  "page": null,
+  "text": "Testimony, documents, and tangible objects that tend to prove or disprove the existence of an alleged fact."
+ },
+ {
+  "key": "gWitness",
+  "document": "glossary",
+  "page": null,
+  "text": "One who testifies under oath to what he/she saw, heard, or otherwise."
+ },
+ {
+  "key": "gTestimony",
+  "document": "glossary",
+  "page": null,
+  "text": "Evidence that a competent witness under oath or affirmation gives at a trial or deposition, or by affidavit."
+ },
+ {
+  "key": "gClerk",
+  "document": "glossary",
+  "page": null,
+  "text": "Court official who keeps court records and, official files. Each county has a clerk and the appellate courts have a clerk."
+ },
+ {
+  "key": "gProSe",
+  "document": "glossary",
+  "page": null,
+  "text": "A Latin term to describe a person, not represented by an attorney, who is representing himself or herself in a case."
+ },
+ {
+  "key": "gAttorney",
+  "document": "glossary",
+  "page": null,
+  "text": "A person who has been trained and licensed to represent others in legal matters."
+ },
+ {
+  "key": "gPetition",
+  "document": "glossary",
+  "page": null,
+  "text": "A formal written request made to a court."
+ },
+ {
+  "key": "gFileStamped",
+  "document": "glossary",
+  "page": null,
+  "text": "A document that has the official stamp of a clerk's office indicating the date on which a document was accepted for filing."
+ },
+ {
+  "key": "gDeposition",
+  "document": "glossary",
+  "page": null,
+  "text": "A witness's recorded out-of-court testimony that may later be reduced to writing for later use in court."
+ },
+ {
+  "key": "gAppellate",
+  "document": "glossary",
+  "page": null,
+  "text": "A court that hears appeals from a lower court."
+ },
+ {
+  "key": "gDefendant",
+  "document": "glossary",
+  "page": null,
+  "text": "In a criminal case, the person who is charged with a crime; in a civil case, the person sued by the plaintiff."
+ },
+ {
+  "key": "gOrder",
+  "document": "glossary",
+  "page": null,
+  "text": "A written or oral command or direction delivered by a court or judge that resolves a matter and/or directs the parties to do something."
+ },
+ {
+  "key": "gProsecutor",
+  "document": "glossary",
+  "page": null,
+  "text": "The public official elected in each county to conduct criminal prosecutions on behalf of the state or people."
+ },
+ {
+  "key": "gRight",
+  "document": "glossary",
+  "page": null,
+  "text": "A power, privilege, or immunity secured to a person by law."
+ },
+ {
+  "key": "gTrial",
+  "document": "glossary",
+  "page": null,
+  "text": "Proceedings in open court where evidence is presented and arguments are made before a judge and sometimes a jury, concluding with a verdict or judgment."
+ },
+ {
+  "key": "petPublic",
+  "document": "po0100",
+  "page": 1,
+  "text": "IMPORTANT: This is a public document and a copy of it will be placed in the Court's file. A copy may also be sent to the Respondent."
+ },
+ {
+  "key": "indefinite",
+  "document": "po0100",
+  "page": 2,
+  "text": "For this reason, any order of protection entered in this case should be effective indefinitely."
+ },
+ {
+  "key": "acpEmail",
+  "document": "po0100",
+  "page": 3,
+  "text": "Email the ACP at: confidential@atg.state.in.us to get information on how to participate in that program."
+ },
+ {
+  "key": "present",
+  "document": "po0100",
+  "page": 3,
+  "text": "List the names of all of the people who were present during the incident. You must include your own name if you were present:"
+ },
+ {
+  "key": "expenses",
+  "document": "po0100",
+  "page": 6,
+  "text": "specify the amount for each expense and bring documentation of the expense with you to Court for the Hearing"
+ },
+ {
+  "key": "firearmsList",
+  "document": "po0100",
+  "page": 7,
+  "text": "list each item below and attach an additional sheet of paper if necessary"
+ },
+ {
+  "key": "wireless",
+  "document": "po0100",
+  "page": 7,
+  "text": "A wireless service provider's normal requirements for setting up a new cellular telephone account still apply."
+ },
+ {
+  "key": "failAppear",
+  "document": "po0100",
+  "page": 8,
+  "text": "I understand that if a Hearing is set, and if I fail to appear for the Hearing, the Court may terminate the Ex Parte Order and/or dismiss the case."
+ },
+ {
+  "key": "beliefAff",
+  "document": "po0100",
+  "page": 8,
+  "text": "If this Petition is made solely on the basis of Petitioner's information and belief, Petitioner must attach affidavits by one or more persons who have personal knowledge of the facts stated."
+ },
+ {
+  "key": "lawOnly",
+  "document": "po0104",
+  "page": 1,
+  "text": "For use by Court, Clerk, Prosecuting Attorney, and Law Enforcement Personnel ONLY"
+ },
+ {
+  "key": "nonProtected",
+  "document": "po0104",
+  "page": 1,
+  "text": "List the name(s), age, race, and sex of any person(s) residing at the household of the protected person who are NOT PROTECTED parties."
+ },
+ {
+  "key": "notifyQ",
+  "document": "po0104",
+  "page": 2,
+  "text": "Do you wish to receive notifications when the order is issued, served, and about to expire?"
+ },
+ {
+  "key": "notifyMatch",
+  "document": "po0104",
+  "page": 2,
+  "text": "You must provide data in the proper fields above to match the Method of notification chosen."
+ },
+ {
+  "key": "textFees",
+  "document": "po0104",
+  "page": 2,
+  "text": "The user will incur standard text-messaging fees for any messages received."
+ },
+ {
+  "key": "keepUpdated",
+  "document": "po0104",
+  "page": 2,
+  "text": "The user is responsible to notify the Clerk's office of any changes to their contact information which may include their cell phone number and email address."
+ },
+ {
+  "key": "excluded",
+  "document": "pnw0102",
+  "page": 1,
+  "text": "the confidential information is to remain excluded from public access in accordance with the authority listed below"
+ },
+ {
+  "key": "specific",
+  "document": "po0102",
+  "page": 8,
+  "text": "Read each item carefully and fill in the necessary information. Be specific."
+ },
+ {
+  "key": "describe",
+  "document": "po0100",
+  "page": 3,
+  "text": "Describe what happened in each of the above incidents including the date(s), place(s) and witnesses to each incident"
+ },
+ {
+  "key": "dvOneOrMore",
+  "document": "po0102",
+  "page": 2,
+  "text": "a family or household member committed one or more of the following acts"
+ },
+ {
+  "key": "exParteNoHearing",
+  "document": "po0102",
+  "page": 1,
+  "text": "an Ex Parte Order for Protection, which may be issued without a hearing"
+ },
+ {
+  "key": "harassRepeat",
+  "document": "po0102",
+  "page": 3,
+  "text": "repeated or continuing impermissible contact"
+ },
+ {
+  "key": "sx1",
+  "document": "po0102",
+  "page": 3,
+  "text": "Rape"
+ },
+ {
+  "key": "sx2",
+  "document": "po0102",
+  "page": 3,
+  "text": "Criminal deviate conduct (repealed)"
+ },
+ {
+  "key": "sx3",
+  "document": "po0102",
+  "page": 3,
+  "text": "Child molesting"
+ },
+ {
+  "key": "sx4",
+  "document": "po0102",
+  "page": 3,
+  "text": "Child exploitation--Possession of child pornography"
+ },
+ {
+  "key": "sx5",
+  "document": "po0102",
+  "page": 3,
+  "text": "Vicarious sexual gratification--Performing sexual conduct in the presence of a minor"
+ },
+ {
+  "key": "sx6",
+  "document": "po0102",
+  "page": 3,
+  "text": "Child solicitation"
+ },
+ {
+  "key": "sx7",
+  "document": "po0102",
+  "page": 3,
+  "text": "Child seduction"
+ },
+ {
+  "key": "sx8",
+  "document": "po0102",
+  "page": 4,
+  "text": "Sexual battery"
+ },
+ {
+  "key": "sx9",
+  "document": "po0102",
+  "page": 4,
+  "text": "Sexual misconduct with a minor"
+ },
+ {
+  "key": "sx10",
+  "document": "po0102",
+  "page": 4,
+  "text": "Unlawful employment near children by a sexual predator"
+ },
+ {
+  "key": "sx11",
+  "document": "po0102",
+  "page": 4,
+  "text": "Sex offender residency offense"
+ },
+ {
+  "key": "sx12",
+  "document": "po0102",
+  "page": 4,
+  "text": "Sex offender Internet offense"
+ },
+ {
+  "key": "sx13",
+  "document": "po0102",
+  "page": 4,
+  "text": "Inappropriate communication with child"
+ },
+ {
+  "key": "sx14",
+  "document": "po0102",
+  "page": 4,
+  "text": "Serious sex offender entering school property"
+ },
+ {
+  "key": "dvSexualFull",
+  "document": "po0102",
+  "page": 2,
+  "text": "causing a family or household member to involuntarily engage in sexual activity by force, threat of force, or duress--in other words, forcing someone to engage in a sexual act against the person's will"
+ },
+ {
+  "key": "impermLead",
+  "document": "po0102",
+  "page": 3,
+  "text": "\"Impermissible contact\" includes (but is not limited to):"
+ }
+]

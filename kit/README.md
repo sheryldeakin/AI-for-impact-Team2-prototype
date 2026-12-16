@@ -1,0 +1,99 @@
+# Court text kit
+
+The kit takes the court's own documents for one process, checks every sentence quoted from them, checks the simpler wording written for each sentence, and writes data files that an interactive guide or another site can use. It also writes one page for the team to review and one list for court staff.
+
+This is the first cut. It runs on quotations and simpler wording that people have already written, and it fetches and saves the court's files itself. Finding the sources from the name of a process, choosing the sentences, drafting the simpler wording and writing guide questions are the next cuts. The design is in `docs/reuse-kit-spec.html`.
+
+## Run it
+
+```
+python -I kit/kit.py kit/packs/indiana-protection-order            fetch the court's files again, then check everything
+python -I kit/kit.py kit/packs/indiana-protection-order --offline  use the files already saved in the pack
+```
+
+It needs Python 3.10 or later and the `pypdf` package. It exits with 1 when a source is refused or a quotation is not in its document. The report is written either way.
+
+## What a run does
+
+| Step | What happens |
+|---|---|
+| Fetch and save | Each document in `pack.json` is read from its address, after the site's robots file is checked. The file is kept as served in `originals/`, its text page by page in `text/`, and its address, date and fingerprint in `sources.lock.json`. A scanned PDF, a sign-in page or an almost empty page is refused. A file whose fingerprint changed since the last run is reported, and the earlier file is moved to `originals/previous/`. |
+| Match | Every quotation must be in its document word for word. Spacing, curly quotation marks, long dashes typed as two hyphens, and joined letters do not count as differences. The page the sentence is on is found. |
+| Check | Every simpler sentence is tested against the wording rules, scored for reading grade, and paired with the saved readings by models that did not write it. A reading counts only for the exact two sentences it was made for. |
+| Sort | Each sentence is `shown`, `court_words_only`, `held` (for court staff), `unread` (no current reading) or `dropped` (not in the court's document). A decision recorded in the pack comes first, then a person's review, then the rule. |
+
+## What it writes, in the pack's `out/` folder
+
+| File | What it is |
+|---|---|
+| `quotations.json` | Each court sentence, its document, its page, and whether it was found word for word |
+| `plain.json` | Each simpler sentence, its status and reason, its reading grades, what each reader said, and `reviewed` |
+| `guide.json` | Each question an interactive guide may answer: the question, a fixed lead-in, and the keys of the court's sentences it shows. Also the questions a guide must decline |
+| `review.html` | The team's one review page |
+| `held.html` | The sentences waiting for court staff, to print or send |
+| `report.html` | The counts, the sources, and every sentence a reader marked |
+
+**The rule for any site that reads these files:** show a simpler sentence only when its `status` is `shown` and `reviewed` is filled in. Until then, show the court's exact words. Always keep the court's sentence one press away, and label the simpler one with the pack's `label`.
+
+## The review
+
+Open `out/review.html`. Work down the page, write your name in the bar at the bottom, and press **Save decisions**. The browser saves a file named `review.json`. Put it in the pack folder and run the kit again.
+
+- A sentence a reader marked can be approved only with a written reason.
+- An edit made on the review page is used on the next run and is checked like any other wording. It is not shown until it has been read again.
+- A decision is kept across runs. It stops counting when the court's sentence or the simpler one changes.
+
+## A pack
+
+```
+kit/packs/<name>/
+  pack.json           the process, the documents and their addresses, the settings
+  quotations.json     key, document, page, text
+  plain.json          the simpler sentences, and the decisions already made (held, court_words_only, kept)
+  readings.json       what each reader said, and the fingerprint of the pair it read
+  questions.json      the guide's questions, and the ones it declines
+  review.json         what a person decided on the review page (written by the browser)
+  sources.lock.json   address, date and fingerprint of each saved file (written by the kit)
+  originals/  text/   the court's files and their text (written by the kit)
+  out/                what the run writes
+```
+
+`pack.json` for the first pack:
+
+```json
+{
+ "process": "Ask for an order for protection",
+ "state": "Indiana",
+ "documents": {
+  "po0102": { "name": "PO-0102", "title": "Instructions for Petition", "url": "https://www.in.gov/dA/94811f5351/center-bb-po-form-po-0102.pdf?language_id=1", "kind": "court" }
+ },
+ "label": "The site's wording, not the court's.",
+ "banned_words": ["chatbot", "helper"],
+ "not_numbers": ["PO-0104", "35-42-4", "IDACS/NCIC"]
+}
+```
+
+`not_numbers` lists text that looks like a number and is not one, such as a form's name, so the rule "every number stays" does not trip on it.
+
+## The wording rules the kit checks
+
+1. Every number, dollar amount, phone number and email address in the court's sentence is in the simpler one, and none is added.
+2. It does not advise ("you should", "we recommend", "it is best", "make sure"), unless the sentence says the instructions say so.
+3. No sentence in it runs past 40 words.
+4. It is not a copy of the court's sentence, and not much longer than it.
+5. It uses none of the pack's banned words and no long dash.
+
+Whether the meaning is the same is not something a rule can check. That is what the two readers and the review page are for.
+
+## The first pack
+
+`kit/packs/indiana-protection-order/` is this project's own material. `python -I kit/make_first_pack.py` rewrites it from the site's files, and `tests/test_kit.py` fails when the pack and the site disagree. Run on that pack, the kit gives the same figures as the site's page "How the simpler language is written and checked", which the site's build computes by a different route.
+
+To read a pair that has no current reading, run `python tools/plain_verify.py --codex --local` and `python tools/plain_second.py --codex --local`, then `python -I kit/make_first_pack.py`. Reading from inside the kit comes with the next cut.
+
+## Limits
+
+- **It is not a legal review.** A reading by a model is a second opinion. Whether a restatement is permitted is for the court to decide.
+- **It does not sign in anywhere.** A form behind a login is saved into `originals/` by hand.
+- **It does not read scanned forms.**
+- **The check against the court's guide on legal information is Indiana's.** A pack for another state supplies that state's.

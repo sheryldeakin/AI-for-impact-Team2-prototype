@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Court text kit: design spec</title>
+<style>
+:root{--ink:#000F5D;--ink-2:#3d4870;--muted:#5c6685;--line:#dfe3ef;--soft:#f7f8fb;--gold:#FEB903;--gold-ink:#855207;--gold-soft:#fff4d6;--staff:#5b3fa0;--staff-bg:#f3efff;--good:#0b6b0b;--good-bg:#e7f3e7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/26px "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+main{max-width:1080px;margin:0 auto;padding:40px 24px 96px}
+.eyebrow{margin:0 0 6px;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+h1{margin:0;font-size:40px;line-height:48px;font-weight:800;letter-spacing:-.015em}
+.lead{margin:12px 0 0;font-size:19px;line-height:30px;color:var(--ink-2);max-width:70ch}
+h2{margin:56px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink);font-size:26px;line-height:32px;font-weight:800}
+h3{margin:28px 0 8px;font-size:18px;line-height:26px;font-weight:800}
+p{margin:0 0 12px;max-width:78ch}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:78ch}
+li{margin-bottom:6px}
+code{font:14px/22px ui-monospace,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{margin:0 0 16px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:6px;overflow-x:auto;font:13.5px/21px ui-monospace,Consolas,monospace;color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:15px;line-height:23px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink)}
+.tw{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;line-height:18px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tag.s{background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.tag.p{background:var(--gold-soft);color:var(--gold-ink)}
+.tag.c{background:var(--staff-bg);color:var(--staff)}
+.tag.new{background:var(--good-bg);color:var(--good)}
+.box{border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:0 0 16px;background:#fff}
+.box.ask{background:var(--gold-soft);border-color:#f1d98a}
+.box h3{margin-top:0}
+.fig{margin:16px 0 8px;border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;background:#fff}
+.fig svg{display:block;min-width:900px;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink-2);margin:0 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}h1{font-size:32px;line-height:38px}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Design spec, draft for review, 11 December 2026</p>
+<h1>Court text kit</h1>
+<p class="lead">Give it the name of a court process. It finds the court's forms and pages for that process, saves them, checks every sentence quoted from them, writes a simpler version of each sentence under fixed rules, checks that version, and hands back data files an interactive guide or another site can use. It runs by itself from the name to a finished draft, and people review once, at the end. It packages what this project did by hand for the Indiana protection order forms.</p>
+
+<h2>Who it is for and what it decides</h2>
+<ul>
+  <li><b>A team building help for people without a lawyer</b> runs it on a form they have not covered yet.</li>
+  <li><b>Court staff</b> get one list of the sentences that need their approval before a simpler version is shown.</li>
+  <li><b>This spec fixes four things</b> before any code is written: what goes in, what comes out, the rules for the simpler wording, and what sends a sentence to court staff. Other sites will read the output files, so their fields should not change later.</li>
+</ul>
+
+<h2>The process</h2>
+<p>A team names a court process. The kit finds the sources, saves them, and runs every step through to a finished draft without stopping for anyone. It then stops once, with one page for the team to review and one list for court staff. Nothing a script wrote is marked final until that review is recorded.</p>
+<div class="key">
+  <span><span class="tag s">Script</span> exists today</span>
+  <span><span class="tag new">Script, new</span> not built yet</span>
+  <span><span class="tag p">Team review</span> one page, at the end</span>
+  <span><span class="tag c">Court staff</span> approve the held list</span>
+</div>
+<div class="fig">
+<svg viewBox="0 0 1100 500" role="img" aria-labelledby="fig-t fig-d">
+<title id="fig-t">The kit: eight automatic steps, then two reviews</title>
+<desc id="fig-d">Eight steps run by script: find the sources for a named process, fetch and save them, choose the sentences, match each to the saved text, draft the simpler wording, check and redraft, sort each sentence, and write the guide entries. The result is a draft. The team reviews it on one page, court staff review the held list, and the output becomes final.</desc>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#000F5D"/></marker></defs>
+<g font-family="Public Sans,system-ui,sans-serif" fill="#000F5D">
+  <text x="10" y="18" font-size="13" font-weight="800" letter-spacing="1" fill="#5c6685">RUNS BY ITSELF, FROM THE NAME OF A PROCESS</text>
+  <g stroke="#000F5D" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+    <path d="M250 80h22"/><path d="M522 80h22"/><path d="M794 80h22"/>
+    <path d="M950 130v24H130v22"/>
+    <path d="M250 230h22"/><path d="M522 230h22"/><path d="M794 230h22"/>
+    <path d="M950 280v44H130v42"/>
+    <path d="M250 420h22"/><path d="M522 420h22"/><path d="M794 420h22"/>
+  </g>
+  <g>
+    <rect x="10" y="30" width="240" height="100" rx="6" fill="#e7f3e7" stroke="#0b6b0b"/>
+    <text x="26" y="58" font-size="13" font-weight="700" fill="#0b6b0b">0 · SCRIPT, NEW</text>
+    <text x="26" y="82" font-size="16" font-weight="800">Find the sources</text>
+    <text x="26" y="104" font-size="13.5" fill="#3d4870">Every form and page for the</text>
+    <text x="26" y="121" font-size="13.5" fill="#3d4870">process, and how each was found</text>
+
+    <rect x="282" y="30" width="240" height="100" rx="6" fill="#e7f3e7" stroke="#0b6b0b"/>
+    <text x="298" y="58" font-size="13" font-weight="700" fill="#0b6b0b">1 · SCRIPT, NEW</text>
+    <text x="298" y="82" font-size="16" font-weight="800">Fetch and save each one</text>
+    <text x="298" y="104" font-size="13.5" fill="#3d4870">The original file, its text by</text>
+    <text x="298" y="121" font-size="13.5" fill="#3d4870">page, address, date, fingerprint</text>
+
+    <rect x="554" y="30" width="240" height="100" rx="6" fill="#e7f3e7" stroke="#0b6b0b"/>
+    <text x="570" y="58" font-size="13" font-weight="700" fill="#0b6b0b">2 · SCRIPT, NEW</text>
+    <text x="570" y="82" font-size="16" font-weight="800">Choose the sentences</text>
+    <text x="570" y="104" font-size="13.5" fill="#3d4870">Instructions, definitions</text>
+    <text x="570" y="121" font-size="13.5" fill="#3d4870">and warnings, copied exactly</text>
+
+    <rect x="826" y="30" width="250" height="100" rx="6" fill="#f7f8fb" stroke="#000F5D"/>
+    <text x="842" y="58" font-size="13" font-weight="700" fill="#5c6685">3 · SCRIPT</text>
+    <text x="842" y="82" font-size="16" font-weight="800">Match each to the text</text>
+    <text x="842" y="104" font-size="13.5" fill="#3d4870">Word for word. A sentence</text>
+    <text x="842" y="121" font-size="13.5" fill="#3d4870">that does not match is dropped</text>
+
+    <rect x="10" y="180" width="240" height="100" rx="6" fill="#e7f3e7" stroke="#0b6b0b"/>
+    <text x="26" y="208" font-size="13" font-weight="700" fill="#0b6b0b">4 · SCRIPT, NEW</text>
+    <text x="26" y="232" font-size="16" font-weight="800">Draft the simpler wording</text>
+    <text x="26" y="254" font-size="13.5" fill="#3d4870">One draft per sentence,</text>
+    <text x="26" y="271" font-size="13.5" fill="#3d4870">under the nine rules below</text>
+
+    <rect x="282" y="180" width="240" height="100" rx="6" fill="#f7f8fb" stroke="#000F5D"/>
+    <text x="298" y="208" font-size="13" font-weight="700" fill="#5c6685">5 · SCRIPT</text>
+    <text x="298" y="232" font-size="16" font-weight="800">Check, and draft again</text>
+    <text x="298" y="254" font-size="13.5" fill="#3d4870">Rules, two outside readers,</text>
+    <text x="298" y="271" font-size="13.5" fill="#3d4870">reading grade. Up to 3 tries</text>
+
+    <rect x="554" y="180" width="240" height="100" rx="6" fill="#f7f8fb" stroke="#000F5D"/>
+    <text x="570" y="208" font-size="13" font-weight="700" fill="#5c6685">6 · SCRIPT</text>
+    <text x="570" y="232" font-size="16" font-weight="800">Sort each sentence</text>
+    <text x="570" y="254" font-size="13.5" fill="#3d4870">Shown, court's words only,</text>
+    <text x="570" y="271" font-size="13.5" fill="#3d4870">or held for court staff</text>
+
+    <rect x="826" y="180" width="250" height="100" rx="6" fill="#e7f3e7" stroke="#0b6b0b"/>
+    <text x="842" y="208" font-size="13" font-weight="700" fill="#0b6b0b">7 · SCRIPT, NEW</text>
+    <text x="842" y="232" font-size="16" font-weight="800">Write the guide entries</text>
+    <text x="842" y="254" font-size="13.5" fill="#3d4870">A question, a lead-in, and</text>
+    <text x="842" y="271" font-size="13.5" fill="#3d4870">the quotations it shows</text>
+  </g>
+  <text x="10" y="352" font-size="13" font-weight="800" letter-spacing="1" fill="#5c6685">PEOPLE REVIEW, ONCE, AT THE END</text>
+  <g>
+    <rect x="10" y="370" width="240" height="100" rx="6" fill="#fff" stroke="#000F5D" stroke-dasharray="6 4"/>
+    <text x="26" y="398" font-size="13" font-weight="700" fill="#5c6685">DRAFT</text>
+    <text x="26" y="422" font-size="16" font-weight="800">Everything, unreviewed</text>
+    <text x="26" y="444" font-size="13.5" fill="#3d4870">Safe to load: a site shows the</text>
+    <text x="26" y="461" font-size="13.5" fill="#3d4870">court's words until review</text>
+
+    <rect x="282" y="370" width="240" height="100" rx="6" fill="#fff4d6" stroke="#855207"/>
+    <text x="298" y="398" font-size="13" font-weight="700" fill="#855207">8 · TEAM REVIEW, NEW</text>
+    <text x="298" y="422" font-size="16" font-weight="800">One review page</text>
+    <text x="298" y="444" font-size="13.5" fill="#3d4870">Sources first, then what needs</text>
+    <text x="298" y="461" font-size="13.5" fill="#3d4870">a decision, then the rest</text>
+
+    <rect x="554" y="370" width="240" height="100" rx="6" fill="#f3efff" stroke="#5b3fa0"/>
+    <text x="570" y="398" font-size="13" font-weight="700" fill="#5b3fa0">9 · COURT STAFF</text>
+    <text x="570" y="422" font-size="16" font-weight="800">The held list</text>
+    <text x="570" y="444" font-size="13.5" fill="#3d4870">Approve, change, or keep</text>
+    <text x="570" y="461" font-size="13.5" fill="#3d4870">the court's words</text>
+
+    <rect x="826" y="370" width="250" height="100" rx="6" fill="#000F5D"/>
+    <text x="842" y="398" font-size="13" font-weight="700" fill="#FEB903">FINAL</text>
+    <text x="842" y="422" font-size="16" font-weight="800" fill="#fff">Reviewed output</text>
+    <text x="842" y="444" font-size="13.5" fill="#dfe3f7">The same files, each entry</text>
+    <text x="842" y="461" font-size="13.5" fill="#dfe3f7">marked with who approved it</text>
+  </g>
+</g>
+</svg>
+</div>
+<p>Steps 3, 5 and 6 exist today as scripts in this repository. On this project steps 0 and 1 were done by hand, one source at a time, and steps 2, 4 and 7 by hand or in a chat.</p>
+
+<h3>Why a run without a person in the middle is safe</h3>
+<ul>
+  <li><b>A quotation is the court's own sentence.</b> Step 3 drops any chosen sentence that is not in the saved text word for word, so a script cannot invent what the court says.</li>
+  <li><b>A simpler sentence is not shown until a person approves it.</b> Every entry starts as unreviewed, and the rule for any site is to show the court's exact words for an unreviewed entry.</li>
+  <li><b>A draft that fails is redrafted, then given up on.</b> When a rule is broken or a reader marks a draft, step 5 sends the reader's note back and asks for a new draft, up to three times. After that the sentence stays in the court's words.</li>
+  <li><b>A guide entry holds no words of the kit's own beyond a question and a lead-in.</b> The answer is the court's sentences.</li>
+  <li><b>A source the team removes at review takes its sentences with it.</b> Every quotation, simpler sentence and guide entry names the source it came from.</li>
+</ul>
+
+<h2>What goes in: the name of a process</h2>
+<p>The team gives the kit a process and a place. Everything else is found.</p>
+<div class="two">
+<div>
+<h3>pack.json, as the team writes it</h3>
+<pre>{
+  "process": "Ask for an order for protection",
+  "who": "a person filing for themselves",
+  "state": "Indiana",
+  "sites": [
+    { "site": "in.gov/courts",        "kind": "court" },
+    { "site": "rules.incourts.gov",   "kind": "court" },
+    { "site": "public.courts.in.gov", "kind": "court" },
+    { "site": "courts-ingov.zendesk.com", "kind": "court" },
+    { "site": "iga.in.gov",           "kind": "law" },
+    { "site": "indianalegalhelp.org", "kind": "legal aid" }
+  ],
+  "reading_grade_goal": 9,
+  "readers": ["codex", "local gemma3:27b"]
+}</pre>
+<p><code>sites</code> may be left out. The kit then proposes the court's site for the state and the legal aid sites it links to, and the team confirms them at review.</p>
+</div>
+<div>
+<h3>What the kit adds to the pack</h3>
+<pre>protection-order/
+  pack.json
+  sources.json        (step 0: every source found)
+  originals/          (step 1: each PDF or page as served)
+  text/               (step 1: its text, page by page)
+  quotations.json     (step 2)
+  plain.json          (step 4)
+  questions.json      (step 7)
+  review.json         (the review page)</pre>
+<p>A team can also drop a PDF into <code>originals/</code> by hand, for a form that sits behind a login. The kit never signs in anywhere.</p>
+</div>
+</div>
+
+<h2>Step 0: finding every source</h2>
+<p>This is the step with the most room for a silent miss, so it is built to show its work. On this project four forms were used. The court's own list for protection orders, read on 11 December 2026, holds 30 PDFs: a cover sheet, three PNW forms, 15 PO forms, seven WV forms, the deskbook, the Civil Protection Order Act, and one House act with its summary. Nobody had written down why 26 were left out.</p>
+<ol>
+  <li><b>Start from the court's own index.</b> The kit reads the court site's published list of pages (its sitemap) and its forms pages, and keeps the ones about the process. For Indiana that finds the self-service page "Getting a Protection Order", the forms list, and the e-filing help pages.</li>
+  <li><b>Follow what the forms say.</b> Each saved form is searched for the numbers of other forms. PO-0100 names PO-0104, so PO-0104 must be in the list or the run reports it missing.</li>
+  <li><b>Cross-check against a second list.</b> Forms named on the court's self-service page, in the e-filing guide and on legal aid pages are compared with the court's forms list. A form on one list and not the other is reported.</li>
+  <li><b>Sort every form found.</b> Each is marked as one the filer fills in, one the filer reads, one the court or another party fills in, or one for a different process. The first two kinds go on. The others are kept in the list with the reason.</li>
+  <li><b>Follow the court's own links outward, one step.</b> Every outside site a court page about the process links to is recorded as a resource: the court page that links to it, the name the court gives it, and its address. The kit does not need to be told these sites in advance. On 13 December 2026 the Self-Service Legal Center's home page linked to indianalegalhelp.org and indiana.freelegalanswers.org, and its protection order page linked to 46 outside sites, most of them local shelters and victim programs.</li>
+  <li><b>Read a linked site only as far as it allows, and only about the process.</b> The kit reads that site's robots file first. Where reading is allowed, it reads the page the court linked to and that site's pages about the same process, to find forms and steps the court's index did not connect. It does not wander the rest of the site, and it never follows a second site's links to a third.</li>
+  <li><b>Obey every site's robots file, wait between requests, and read public pages only.</b></li>
+  <li><b>Record how each source was found.</b> Every row in <code>sources.json</code> says which page linked to it or which form named it.</li>
+</ol>
+<pre>{ "id": "po0104", "name": "PO-0104", "title": "Confidential Form",
+  "url": "https://www.in.gov/dA/30ec1517cb/center-bb-po-form-po-0104.pdf",
+  "kind": "court", "role": "the filer fills it in", "included": true,
+  "found_by": ["the court's forms list", "named in PO-0100"] }
+
+{ "id": "wv0100", "name": "WV-0100", "kind": "court",
+  "role": "a different process (workplace violence)", "included": false,
+  "found_by": ["the court's forms list"] }</pre>
+
+<h3>Three kinds of site, used differently</h3>
+<div class="tw">
+<table>
+<thead><tr><th>Kind</th><th>What the kit does with it</th></tr></thead>
+<tbody>
+<tr><td><b>Court</b></td><td>Every page about the process is saved, quoted, and given a simpler version. Court sites and the law are the only sources a quotation may come from</td></tr>
+<tr><td><b>Law</b></td><td>The sections of the state code that the court's forms name are saved and quoted. Definitions set by law are never reworded (rule 9)</td></tr>
+<tr><td><b>Legal aid and other help</b></td><td>Read to cross-check the list of forms and to collect the questions people ask. Linked from the guide as a place to go. Not quoted, not reworded, and not passed to a model, unless the site's owner agrees</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>The Indiana sites, as found on 11 December 2026</h3>
+<p>These are the sites the Indiana courts' own protection order pages link to, with what each one's robots file allows. Step 0 builds this table for any state and puts it at the top of the review page.</p>
+<div class="tw">
+<table>
+<thead><tr><th>Site</th><th>What is on it</th><th>Kind</th><th>What the kit may do</th></tr></thead>
+<tbody>
+<tr><td>in.gov/courts</td><td>The Indiana Judicial Branch's main site: the Self-Service Legal Center, the forms lists, e-filing help, the glossary, publications such as "Legal Information vs. Legal Advice", the court directory</td><td>Court</td><td>Read everything public. No limits in its robots file, and it publishes a list of its pages</td></tr>
+<tr><td>rules.incourts.gov</td><td>The court rules, including Trial Rule 88 on e-filing review</td><td>Court</td><td>Read. It has no robots file</td></tr>
+<tr><td>public.courts.in.gov</td><td>The protection order filing portal and MyCase</td><td>Court</td><td>Read the portal's public pages and option lists. Its robots file closes the case pages, and the kit never signs in or opens a case</td></tr>
+<tr><td>courts-ingov.zendesk.com</td><td>The courts' help center, linked from the e-filing help pages</td><td>Court</td><td>Not checked yet. Its robots file is read before the first run</td></tr>
+<tr><td>mycourts.in.gov</td><td>The protection order registry search</td><td>Court</td><td>Link only. Its robots file closes the whole site</td></tr>
+<tr><td>iga.in.gov</td><td>The Indiana Code, from the General Assembly</td><td>Law</td><td>Read the sections the forms name. Its robots file closes its search and its PDF folder</td></tr>
+<tr><td>indianalegalhelp.org</td><td>Plain-language help from the Indiana Bar Foundation. Linked from the Self-Service Legal Center's home page</td><td>Legal aid</td><td>Read its protection order pages to find forms and steps, and link to them. Its text is not quoted, reworded or passed to a model until the Foundation agrees</td></tr>
+<tr><td>indiana.freelegalanswers.org</td><td>Free answers from volunteer lawyers. Linked from the same page</td><td>Legal aid</td><td>Link only. Its robots file was not readable; checked again before the first run</td></tr>
+<tr><td>46 sites linked from the court's protection order page</td><td>Local shelters and victim programs, the state coalition, law school clinics, police and prosecutor victim offices</td><td>Other help</td><td>Recorded with the name and county the court gives each one, and linked. Not read further</td></tr>
+</tbody>
+</table>
+</div>
+<p>The legal aid row is stricter than it could be, on purpose. Indiana Legal Help's robots file, read on 11 December 2026, allows search, says "ai-train=no" and "use=reference", and turns away the named crawlers of AI companies. A kit that drafts with a model should not take that site's text without asking the Indiana Bar Foundation, which runs it.</p>
+
+<h2>Step 1: fetching and saving</h2>
+<ul>
+  <li><b>The original is kept.</b> Each PDF or page is saved exactly as the site served it, beside its text.</li>
+  <li><b>Text keeps its page.</b> A PDF is read page by page, so every sentence carries its page number. A web page has its menus and footers removed.</li>
+  <li><b>Every text file has a header:</b> the address, the date, and a fingerprint of the original file.</li>
+  <li><b>Bad input stops that source, with a plain message:</b> a scanned PDF with no text in it, a page that came back empty, a login page, a file that is not what its address says.</li>
+  <li><b>A changed form is noticed.</b> On a later run a different fingerprint means the court changed the file. Every quotation that no longer matches is listed and goes back to the review page.</li>
+</ul>
+
+<h2>What comes out</h2>
+<p>The three data files are keyed the same way, so a site can join them. The example rows are real ones from this project.</p>
+
+<h3>quotations.json: what the court says, and proof it says it</h3>
+<pre>{ "key": "notice",
+  "text": "In order to file a case, you must have the Respondent's correct name.",
+  "document": "po0102", "page": 1,
+  "matched": true }</pre>
+
+<h3>plain.json: the simpler wording and how it was checked</h3>
+<pre>{ "key": "notice",
+  "plain": "To file a case, you need the respondent's correct name.",
+  "status": "shown",
+  "label": "The site's wording, not the court's.",
+  "grade_court": 5.8, "grade_plain": 4.8,
+  "readings": {
+    "codex":            { "adds": "none", "drops": "none", "changes": "none", "advice": "no", "verdict": "same" },
+    "local gemma3:27b": { "adds": "none", "drops": "none", "changes": "none", "advice": "no", "verdict": "same" } },
+  "checked_for": "b54f40bdd65e" }</pre>
+<p><code>status</code> is one of <code>shown</code>, <code>court_words_only</code> or <code>held</code>. <code>checked_for</code> is a fingerprint of the two sentences: if either changes, the readings no longer count and the kit asks for new ones.</p>
+
+<h3>guide.json: what an interactive guide may answer</h3>
+<pre>{ "question": "What counts as stalking?",
+  "lead": "Indiana Code 35-45-10-1, as quoted in the instructions:",
+  "quotations": ["stalking", "course"],
+  "belongs_to": "what happened" }
+
+"refuse": ["Which type should I pick?", "Will the judge grant my petition?", "Is one incident enough?"]</pre>
+<p>An entry never holds an answer in the team's own words. It holds a fixed lead-in and the keys of the court's sentences it shows. The <code>refuse</code> list is the set of questions a guide must decline, because answering them would be advice.</p>
+
+<h3>Every entry says whether a person has approved it</h3>
+<pre>"reviewed": null                                     straight from a run: a site shows the court's words
+"reviewed": { "by": "team", "on": "2026-12-14" }     approved on the review page
+"reviewed": { "by": "court staff", "on": "..." }     a held sentence the court approved</pre>
+<p>The rule for any site that reads these files: show a simpler sentence only when its status is <code>shown</code> and <code>reviewed</code> is filled in. A guide entry follows the same rule.</p>
+
+<h3>resources.json: the places the court itself sends people</h3>
+<pre>{ "name": "Indiana Coalition Against Domestic Violence (ICADV)",
+  "url": "https://icadvinc.org/",
+  "kind": "other help",
+  "linked_from": "in.gov/courts/selfservice/protection-orders",
+  "read": false }</pre>
+<p>The name is the court's own link text, so a guide can show it as the court gives it. <code>read</code> says whether the kit read the site or only recorded the link. Nothing in this file is the kit's own description of a resource.</p>
+
+<h3>review.html, held.html and report.html</h3>
+<ul>
+  <li><b>review.html</b> is the team's one review page, described under "The review at the end".</li>
+  <li><b>held.html</b> is for court staff: each held sentence, the court's wording beside the proposed simpler wording, what each reader said, and a place to mark approve, change or keep the court's words.</li>
+  <li><b>report.html</b> is for anyone who asks how it was checked: the counts, the reading grades, and every sentence a reader marked.</li>
+</ul>
+
+<h2>The rules for the simpler wording</h2>
+<p>These are the rules this project settled on over five rounds. Rules 1 to 6 are checked by a script on every run. Rules 7 to 9 are checked by the two readers during the run and by a person at the review.</p>
+<ol>
+  <li><b>It restates one court sentence and nothing else.</b> Every simpler sentence names the quotation it restates.</li>
+  <li><b>Every number stays.</b> Each number, dollar amount, phone number and email address in the court's sentence is in the simpler one, and none is added.</li>
+  <li><b>It does not advise.</b> "You should", "we recommend", "it is best" and "make sure" stop the run, unless the sentence says the instructions say so.</li>
+  <li><b>No sentence runs past 40 words.</b></li>
+  <li><b>It is not a copy of the court's sentence, and not much longer than it.</b></li>
+  <li><b>It uses none of the project's banned words.</b></li>
+  <li><b>It adds no fact, drops no condition, and changes no meaning.</b></li>
+  <li><b>It does not interpret the law, apply it to the reader's facts, or tell the reader what to do or what words to use.</b> These are the three lines the court's own guide draws.</li>
+  <li><b>A definition set by law is not reworded.</b> In an early draft "knowing or intentional" became "on purpose", and a reader marked it as a change in meaning.</li>
+</ol>
+<p>Two rules for any site that shows the result: the court's exact sentence is always one press away, and the simpler one carries the label "The site's wording, not the court's."</p>
+
+<h2>What sends a sentence where</h2>
+<div class="tw">
+<table>
+<thead><tr><th>What the checks find</th><th>Status</th><th>What a reader of the site sees</th></tr></thead>
+<tbody>
+<tr><td>A rule from 1 to 6 is broken, or a reader marks the draft</td><td>Drafted again, up to three times</td><td>Nothing yet</td></tr>
+<tr><td>Still failing a rule from 1 to 6 after three drafts</td><td><code>court_words_only</code></td><td>The court's words only. The report lists it</td></tr>
+<tr><td>A reader says the sentence is a definition set by law</td><td><code>held</code></td><td>The court's words only, until court staff approve</td></tr>
+<tr><td>A reader says it interprets, applies or directs</td><td><code>held</code></td><td>The court's words only. The team rewrites and checks again</td></tr>
+<tr><td>A reader's verdict is "different"</td><td><code>held</code>, unless a person records a reason</td><td>The court's words only. With a recorded reason, the simpler wording, and the reason is printed in the report</td></tr>
+<tr><td>The court's sentence is already plain, or is the name of an offense</td><td><code>court_words_only</code></td><td>The court's words only</td></tr>
+<tr><td>A reader's verdict is "minor"</td><td><code>shown</code></td><td>The simpler wording. The pair is listed in the report</td></tr>
+<tr><td>Both readers say "same"</td><td><code>shown</code></td><td>The simpler wording</td></tr>
+</tbody>
+</table>
+</div>
+<p>On this project that rule gives 133 quotations: 95 shown, 21 held, 17 in the court's words only. Four sentences a reader marked "different" are shown with a recorded reason: three say "you" where the court says "the Petitioner", and one adds the words "this form".</p>
+
+<h2>The review at the end</h2>
+<p>The run ends by writing <code>review.html</code>. It is one page, ordered so the items that need a decision come first. Each decision is saved to <code>review.json</code> in the pack, so the next run keeps it. A decision is dropped only when the court's sentence or the simpler one has changed since.</p>
+<div class="tw">
+<table>
+<thead><tr><th>Part of the page</th><th>Who</th><th>What they do</th><th>On this project it would hold</th></tr></thead>
+<tbody>
+<tr><td><b>1. Sources and forms</b></td><td><span class="tag p">Team</span></td><td>Confirm the sites, and for each form found: keep it, leave it out, or add one the kit missed. Anything the kit reported (a form named and not found, a form on one list only) is at the top</td><td>30 PDFs on the court's list, 4 used</td></tr>
+<tr><td><b>2. Needs a decision</b></td><td><span class="tag p">Team</span></td><td>For each sentence a reader marked "different": approve with a reason, edit, or keep the court's words</td><td>4 sentences</td></tr>
+<tr><td><b>3. Held for court staff</b></td><td><span class="tag c">Court staff</span></td><td>Approve, change, or keep the court's words. This part is also written as its own page, <code>held.html</code>, to send to them</td><td>21 definitions set by law</td></tr>
+<tr><td><b>4. To read and approve</b></td><td><span class="tag p">Team</span></td><td>Read the pairs side by side, fix any by hand, then approve the rest with one button. Pairs where a reader noted a small difference come first, with the note</td><td>91 sentences: 68 with a small difference noted, 23 that both readers called the same</td></tr>
+<tr><td><b>5. Sentences chosen and left out</b></td><td><span class="tag p">Team</span></td><td>Remove a chosen sentence that does not matter, or add one the script passed over</td><td>133 chosen</td></tr>
+<tr><td><b>6. Guide questions</b></td><td><span class="tag p">Team</span></td><td>Reword a question the way people ask it, add ones people type, confirm the list of questions the guide declines</td><td>71 questions</td></tr>
+</tbody>
+</table>
+</div>
+<p>An edit made on the review page goes back through step 5 on the next run: a person's wording is checked by the same rules and the same two readers as a script's.</p>
+
+<h2>What the kit does not do</h2>
+<ul>
+  <li><b>It is not a legal review.</b> A reading by a model is a second opinion. No lawyer has approved the output.</li>
+  <li><b>It does not rewrite while someone reads.</b> Every sentence is written and checked ahead of time, so court staff can review the whole list.</li>
+  <li><b>It does not carry Indiana's rules to another state.</b> The check in rule 8 quotes the court's own guide, which each pack supplies.</li>
+  <li><b>It does not sign in anywhere or read scanned forms.</b> A form behind a login is saved by hand into the pack. A scanned PDF with no text in it is refused, because reading it by image adds errors to the court's words.</li>
+  <li><b>It does not promise the list of forms is complete.</b> It reports how each form was found and every gap it can see. The team confirms the list at review.</li>
+  <li><b>It does not build a site.</b> It produces data files and two pages. This project's site is one example of what reads them.</li>
+</ul>
+
+<h2>How it gets built</h2>
+<div class="tw">
+<table>
+<thead><tr><th>Cut</th><th>What is built</th><th>How we know it works</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>The pack format; one command (<code>python kit.py &lt;pack&gt;</code>); fetching and saving from a list of addresses (step 1); steps 3, 5 and 6 on sentences and wording this project already has; the output files with the <code>reviewed</code> field; the review page and its saved decisions; a short page on running it</td><td>Given the addresses of this project's four forms and glossary, it fetches them again and reproduces today's figures exactly: 133 quotations, 95 shown, 21 held, 17 in the court's words only, and the same reading grades. A quotation that no longer matches means the court changed a form, and is reported</td><td>About two days</td></tr>
+<tr><td><b>2</b></td><td>Finding the sources from the name of a process (step 0): the court's index, form numbers named inside forms, the cross-check against a second list, the sorting of each form, the limits on where it reads</td><td>Given only "Ask for an order for protection, Indiana", it finds all 30 PDFs on the court's list, includes the four this project used, and gives a reason for each of the other 26. Any form it includes that this project did not is a finding to look at</td><td>About two days</td></tr>
+<tr><td><b>3</b></td><td>The three steps that make the rest automatic: choosing the sentences (step 2), drafting with up to three tries (step 4), writing the guide entries (step 7)</td><td>Run on a process this project has not touched, from its name to the review page with nobody stepping in. The review page then counts how many sources, sentences and questions a person changed</td><td>About two days</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>That is about six days of work, and the handoff is on 18 December. Cut 1 alone gives another team the checked material, the checks and the review page. Cuts 2 and 3 are what make it run from a bare name.</p>
+
+<h2>Five choices for you</h2>
+<div class="box ask">
+<h3>1. How the kit uses Indiana Legal Help and sites like it</h3>
+<p><b>Recommended: read them to cross-check the list of forms and link to them, and ask the Indiana Bar Foundation before doing more.</b> Their robots file turns away AI crawlers and says "use=reference". Asking is also a way in: they are the people most likely to want this for other processes. The other option is to leave legal aid sites out until someone agrees, which loses the cross-check.</p>
+</div>
+<div class="box ask">
+<h3>2. How much the team must read before approving</h3>
+<p><b>Recommended: decide each "different" sentence, read the pairs a reader noted, and approve the rest with one button.</b> On this project that is 4 decisions and 68 pairs to read, with 23 approved in one press. The stricter option is to open every pair before the button works. The looser one, approving all 91 unread, I would not offer: a reading by a model is a second opinion, and the team's name goes on the result.</p>
+</div>
+<div class="box ask">
+<h3>3. Where the kit lives</h3>
+<p><b>Recommended: a <code>kit/</code> folder in this repository</b>, with this project's material as its first pack. The site keeps building from the same files, so the kit cannot drift from what is live. The other option is a repository of its own, which is cleaner to hand to another team and can wait until someone asks for it.</p>
+</div>
+<div class="box ask">
+<h3>4. Which model drafts the simpler wording in cut 3</h3>
+<p><b>Recommended: a model that runs on the team's own computer</b>, so no court text leaves it and the run costs nothing. The drafts on this project came from a stronger hosted model; the checks are the same either way, and the count of sentences a person had to change will show whether the local one is good enough.</p>
+</div>
+<div class="box ask">
+<h3>5. Whether a kept "different" verdict needs a recorded reason</h3>
+<p><b>Recommended: yes.</b> It is stricter than what this project did (the four reasons are written on the explanation page, not stored with the sentences), and it means the report can print each reason beside its sentence.</p>
+</div>
+</main>
+</body>
+</html>

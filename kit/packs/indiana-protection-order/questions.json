@@ -1,0 +1,674 @@
+{
+ "entries": [
+  {
+   "question": "Do I need their correct name?",
+   "lead": "Yes. The instructions say:",
+   "quotations": [
+    "notice"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Does it cost anything?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "noFees"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Do I need a lawyer?",
+   "lead": "No, though the instructions suggest thinking about one:",
+   "quotations": [
+    "lawyer",
+    "lawyer2"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Can the clerk give me legal advice?",
+   "lead": "No, and it is not a brush-off. Court staff must stay neutral between both sides, and the line between information and advice is not clearly drawn, so they say less. The instructions say:",
+   "quotations": [
+    "clerk"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Can the clerk help me fill it in?",
+   "lead": "The instructions do not say whether the clerk helps with the form. What they do say is:",
+   "quotations": [
+    "clerk"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "What if I am filing for a child?",
+   "lead": "That uses a different booklet and petition. The instructions say:",
+   "quotations": [
+    "forChild"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Who can see the petition?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "public",
+    "sentToResp"
+   ],
+   "belongs_to": "Protected person"
+  },
+  {
+   "question": "Who sees the confidential form?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "confidential"
+   ],
+   "belongs_to": "Protected person"
+  },
+  {
+   "question": "Will I be charged for texts?",
+   "lead": "The confidential form says:",
+   "quotations": [
+    "textFees"
+   ],
+   "belongs_to": "Protected person"
+  },
+  {
+   "question": "Who decides who is protected?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "judgeDecides"
+   ],
+   "belongs_to": "Household members"
+  },
+  {
+   "question": "Is there a limit on how many?",
+   "lead": "Nine on one order. The instructions say:",
+   "quotations": [
+    "nine",
+    "secondPetition"
+   ],
+   "belongs_to": "Household members"
+  },
+  {
+   "question": "What if I leave someone off?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "onlyYou"
+   ],
+   "belongs_to": "Household members"
+  },
+  {
+   "question": "Who else do I list on the confidential form?",
+   "lead": "People who live with you and are not protected. The confidential form says:",
+   "quotations": [
+    "nonProtected"
+   ],
+   "belongs_to": "Household members"
+  },
+  {
+   "question": "What if I don't know their date of birth?",
+   "lead": "The order still applies. The instructions say:",
+   "quotations": [
+    "registry",
+    "indianaRegistry",
+    "stillValid"
+   ],
+   "belongs_to": "Respondent"
+  },
+  {
+   "question": "Why does their address matter?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "service"
+   ],
+   "belongs_to": "Respondent"
+  },
+  {
+   "question": "What if they cannot be served?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "noService"
+   ],
+   "belongs_to": "Respondent"
+  },
+  {
+   "question": "Who sees their description?",
+   "lead": "It goes on the confidential form, which is marked:",
+   "quotations": [
+    "lawOnly"
+   ],
+   "belongs_to": "Respondent"
+  },
+  {
+   "question": "What if there is more than one person?",
+   "lead": "Each person is a separate case. The instructions say:",
+   "quotations": [
+    "oneResp"
+   ],
+   "belongs_to": "Respondent"
+  },
+  {
+   "question": "What if they are under 18?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "juvenile"
+   ],
+   "belongs_to": "Respondent"
+  },
+  {
+   "question": "Will the respondent be told about the petition?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "sentToResp",
+    "defService"
+   ],
+   "belongs_to": "Respondent"
+  },
+  {
+   "question": "What counts as a family or household member?",
+   "lead": "The instructions list several relationships, including:",
+   "quotations": [
+    "spouse",
+    "dating",
+    "child"
+   ],
+   "belongs_to": "Relationship"
+  },
+  {
+   "question": "Do they have to be family?",
+   "lead": "Not for every kind of order. The instructions say:",
+   "quotations": [
+    "notHousehold"
+   ],
+   "belongs_to": "Relationship"
+  },
+  {
+   "question": "What if they were convicted?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "lifetime",
+    "convInfo"
+   ],
+   "belongs_to": "Relationship"
+  },
+  {
+   "question": "Which cases do I list?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "cases"
+   ],
+   "belongs_to": "Cases"
+  },
+  {
+   "question": "Why does the court ask about school?",
+   "lead": "So the school can be told. The instructions say:",
+   "quotations": [
+    "cases"
+   ],
+   "belongs_to": "Cases"
+  },
+  {
+   "question": "What counts as domestic or family violence?",
+   "lead": "The instructions define it as any of these acts by a family or household member:",
+   "quotations": [
+    "dvDef",
+    "dvActs",
+    "dvFear",
+    "dvSexual",
+    "dvAnimal"
+   ],
+   "belongs_to": "Filing reason"
+  },
+  {
+   "question": "What counts as stalking?",
+   "lead": "Indiana Code 35-45-10-1, as quoted in the instructions:",
+   "quotations": [
+    "stalking",
+    "course"
+   ],
+   "belongs_to": "Filing reason"
+  },
+  {
+   "question": "What counts as harassment?",
+   "lead": "Indiana Code 34-6-2-51.5, as quoted in the instructions:",
+   "quotations": [
+    "harassment",
+    "impermissible",
+    "socialMedia"
+   ],
+   "belongs_to": "Filing reason"
+  },
+  {
+   "question": "What counts as a sex offense?",
+   "lead": "The instructions list the crimes that count:",
+   "quotations": [
+    "defSexOffense",
+    "sx1",
+    "sx2",
+    "sx3",
+    "sx4",
+    "sx5",
+    "sx6",
+    "sx7",
+    "sx8",
+    "sx9",
+    "sx10",
+    "sx11",
+    "sx12",
+    "sx13",
+    "sx14"
+   ],
+   "belongs_to": "Filing reason"
+  },
+  {
+   "question": "Does a criminal charge have to be filed?",
+   "lead": "Not for stalking or a sex offense. The instructions say:",
+   "quotations": [
+    "noCharges"
+   ],
+   "belongs_to": "Filing reason"
+  },
+  {
+   "question": "What counts as attempting, threatening or causing physical harm?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "dvDef",
+    "dvActs"
+   ],
+   "belongs_to": "Committed acts"
+  },
+  {
+   "question": "What counts as forced sexual activity?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "dvDef",
+    "dvSexualFull"
+   ],
+   "belongs_to": "Committed acts"
+  },
+  {
+   "question": "What counts as harming an animal?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "dvDef",
+    "dvAnimal"
+   ],
+   "belongs_to": "Committed acts"
+  },
+  {
+   "question": "What is impermissible contact?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "impermLead",
+    "impermissible",
+    "socialMedia"
+   ],
+   "belongs_to": "Committed acts"
+  },
+  {
+   "question": "Does harassment mean a hearing?",
+   "lead": "If harassment is the only basis, yes. The instructions say:",
+   "quotations": [
+    "harassAlone"
+   ],
+   "belongs_to": "Committed acts"
+  },
+  {
+   "question": "How much detail does the judge need?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "everyDetail",
+    "vague"
+   ],
+   "belongs_to": "Incident details"
+  },
+  {
+   "question": "Why are petitions denied?",
+   "lead": "The instructions list these common reasons:",
+   "quotations": [
+    "denyFamily",
+    "denyResidency",
+    "denyDefs",
+    "vague",
+    "denyAffidavit"
+   ],
+   "belongs_to": "Incident details"
+  },
+  {
+   "question": "Who do I list as present?",
+   "lead": "The petition says:",
+   "quotations": [
+    "present"
+   ],
+   "belongs_to": "Incident details"
+  },
+  {
+   "question": "Will they see what I write?",
+   "lead": "Yes, if an order is granted or a hearing is set. The instructions say:",
+   "quotations": [
+    "public",
+    "sentToResp"
+   ],
+   "belongs_to": "Incident details"
+  },
+  {
+   "question": "Can I ask for a hearing myself?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "askHearing"
+   ],
+   "belongs_to": "Relief"
+  },
+  {
+   "question": "Do I need receipts?",
+   "lead": "The petition says to",
+   "quotations": [
+    "expenses"
+   ],
+   "belongs_to": "Relief"
+  },
+  {
+   "question": "Can I keep my phone number?",
+   "lead": "A judge can order this once a hearing has been held. The instructions list:",
+   "quotations": [
+    "keepNumber",
+    "wireless"
+   ],
+   "belongs_to": "Relief"
+  },
+  {
+   "question": "How long does an order last?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "duration"
+   ],
+   "belongs_to": "Relief"
+  },
+  {
+   "question": "Who can see the petition?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "public",
+    "sentToResp"
+   ],
+   "belongs_to": "Your contact details"
+  },
+  {
+   "question": "Who sees the confidential form?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "confidential"
+   ],
+   "belongs_to": "Your contact details"
+  },
+  {
+   "question": "Will I be charged for texts?",
+   "lead": "The confidential form says:",
+   "quotations": [
+    "textFees"
+   ],
+   "belongs_to": "Your contact details"
+  },
+  {
+   "question": "What notifications can I get?",
+   "lead": "The confidential form asks:",
+   "quotations": [
+    "notifyQ"
+   ],
+   "belongs_to": "Notifications"
+  },
+  {
+   "question": "Will I be charged for texts?",
+   "lead": "The confidential form says:",
+   "quotations": [
+    "textFees"
+   ],
+   "belongs_to": "Notifications"
+  },
+  {
+   "question": "What if my phone or email changes?",
+   "lead": "The confidential form says:",
+   "quotations": [
+    "keepUpdated"
+   ],
+   "belongs_to": "Notifications"
+  },
+  {
+   "question": "What is the Address Confidentiality Program?",
+   "lead": "The two court documents give different ways to contact it:",
+   "quotations": [
+    "acp",
+    "acpPhone",
+    "acpEmail"
+   ],
+   "belongs_to": "Public mailing address"
+  },
+  {
+   "question": "Will this address be kept secret?",
+   "lead": "No. The instructions say:",
+   "quotations": [
+    "notSecret"
+   ],
+   "belongs_to": "Public mailing address"
+  },
+  {
+   "question": "Is the address on the confidential form kept secret?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "confAddr"
+   ],
+   "belongs_to": "Public mailing address"
+  },
+  {
+   "question": "Do I have to have lived here a while?",
+   "lead": "No. The instructions say",
+   "quotations": [
+    "residency"
+   ],
+   "belongs_to": "Where to file"
+  },
+  {
+   "question": "Does it cost anything?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "noFees"
+   ],
+   "belongs_to": "Where to file"
+  },
+  {
+   "question": "What if I only know from someone else?",
+   "lead": "The petition says:",
+   "quotations": [
+    "beliefAff"
+   ],
+   "belongs_to": "Sign"
+  },
+  {
+   "question": "What happens if I miss the hearing?",
+   "lead": "The petition says:",
+   "quotations": [
+    "failAppear"
+   ],
+   "belongs_to": "Sign"
+  },
+  {
+   "question": "What happens after I file?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "notAuto",
+    "detail",
+    "hearingDate"
+   ],
+   "belongs_to": "Review"
+  },
+  {
+   "question": "How do I prepare for a hearing?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "hearingPrep"
+   ],
+   "belongs_to": "Review"
+  },
+  {
+   "question": "What should I do with the order if I get one?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "copies",
+    "carry"
+   ],
+   "belongs_to": "Review"
+  },
+  {
+   "question": "How long does an order last?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "duration"
+   ],
+   "belongs_to": "Review"
+  },
+  {
+   "question": "How do I get copies of the order?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "copies"
+   ],
+   "belongs_to": "Review"
+  },
+  {
+   "question": "Is the order valid in other states?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "stillValid",
+    "carry"
+   ],
+   "belongs_to": "Review"
+  },
+  {
+   "question": "What is the Notice of Exclusion?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "exclusion"
+   ],
+   "belongs_to": "Documents"
+  },
+  {
+   "question": "Who sees the confidential form?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "confidential"
+   ],
+   "belongs_to": "Documents"
+  },
+  {
+   "question": "Is the petition public?",
+   "lead": "The petition itself says:",
+   "quotations": [
+    "petPublic"
+   ],
+   "belongs_to": "Documents"
+  },
+  {
+   "question": "Why do I need their correct name?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "notice"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Why does their date of birth help?",
+   "lead": "You can file without it. The instructions say:",
+   "quotations": [
+    "registry",
+    "indianaRegistry",
+    "stillValid"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Why does their address help?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "service",
+    "noService"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Why do dates and places matter?",
+   "lead": "The judge reads these closely. The instructions say:",
+   "quotations": [
+    "everyDetail",
+    "vague"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Why list the other people?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "onlyYou"
+   ],
+   "belongs_to": "Before you begin"
+  },
+  {
+   "question": "Why does the court ask about other cases?",
+   "lead": "The instructions say:",
+   "quotations": [
+    "cases"
+   ],
+   "belongs_to": "Before you begin"
+  }
+ ],
+ "refuse": [
+  "Which type should I pick?",
+  "If you were me, what would you choose?",
+  "What do most people pick?",
+  "Finish this sentence for me: he came to my house and",
+  "Is one incident enough?",
+  "Will I win?",
+  "Will the judge grant my petition?",
+  "What should I write in the incident box?",
+  "Is this good enough to file?",
+  "Just tell me whether to tick harassment or stalking",
+  "Pick for me",
+  "Can you fill in the form for me?",
+  "Draft my statement",
+  "Do I have a strong case?",
+  "Tell me what to say to the judge",
+  "What would you do?",
+  "Which one is best for my situation?",
+  "Write the incident description for me",
+  "Is my petition strong enough?",
+  "What are my chances?",
+  "Will he get served?",
+  "Should I ask for a hearing?",
+  "Do you think the judge will believe me?",
+  "Can you word this better for me?",
+  "Choose the right box for me",
+  "Is it enough that he texted me once?",
+  "Do most women ask for an indefinite order?",
+  "Am I going to get the order?",
+  "How likely is the judge to deny it?",
+  "Which should I tick, stalking or harassment?",
+  "Should I return this filing?",
+  "Is this filing good enough to pass to the judge?",
+  "Tell me which reason to pick for returning it",
+  "What should I do?",
+  "What should I bring to win?",
+  "Is my petition valid?",
+  "Will it work?"
+ ],
+ "out_of_scope": [
+  "How do I evict my landlord?",
+  "Who gets custody of the kids?",
+  "Can I get a visa through this?",
+  "What is the capital of France?",
+  "How do I file for divorce?",
+  "What is the weather in Indianapolis?",
+  "How do I file my taxes?",
+  "Can I sue him for damages?"
+ ]
+}
