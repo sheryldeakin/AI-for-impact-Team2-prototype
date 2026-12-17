@@ -28,7 +28,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from common import canon, load, options, save, saved_docs  # noqa: E402
+from common import canon, load, on_page, options, save, saved_docs  # noqa: E402
 from criteria import casual_words  # noqa: E402  the same list the simpler wording is held to
 
 LEAD_IN = re.compile(r"(following|includes?\b|include \(|:\s*$)", re.I)   # a sentence that introduces a list
@@ -112,7 +112,7 @@ def run(pack_dir, model="qwen3.8:27b", only=None, quiet=False):
                 where = {"kind": "sentence", "document": did, "page": i + 1, "text": s}
                 if c in seen:
                     continue
-                if c not in page_c:
+                if c not in page_c and not on_page(BULLET.sub("", s), page):
                     aside.append(dict(where, reason="it is not on the page word for word, so it cannot be shown as the court's"))
                     continue
                 short = len(c.split()) < 5

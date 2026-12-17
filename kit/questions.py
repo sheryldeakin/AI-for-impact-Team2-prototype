@@ -24,7 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from common import canon, load, options, save, saved_docs  # noqa: E402
+from common import canon, load, on_page, options, save, saved_docs  # noqa: E402
 
 
 def step_match(quotes, docs):
@@ -34,7 +34,7 @@ def step_match(quotes, docs):
     for q in quotes:
         d = q["document"]
         text = canon(q["text"])
-        q["matched"] = d in docs and text in whole[d]
+        q["matched"] = d in docs and (text in whole[d] or on_page(q["text"], "\n".join(docs[d]["pages"])))
         q["found_page"] = None
         if q["matched"] and docs[d]["kind"] == "pdf":
             pp = each[d]

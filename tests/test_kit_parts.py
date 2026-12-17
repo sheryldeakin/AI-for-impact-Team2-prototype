@@ -148,6 +148,15 @@ def main():
     check(not r["entries"] and "casual or judging word (bad)" in why.get("What kinds of bad behavior can I get an order for?", ""),
           "the question \"What kinds of bad behavior can I get an order for?\" is not offered, and is listed with the reason", "set aside: %s" % why)
 
+    # a web address the PDF breaks across two lines after a hyphen: the court's page and the sentence as the model gave it
+    page = ("General\u2019s Address Confidentiality Program (ACP).  Call the ACP at: \n(317) 232-4747 or visit: https://www.in.gov/attorneygeneral/about-the-\n"
+            "office/appeals/victim-services/address-confidentiality-program/ to get \ninformation on how to participate in that program.  \n")
+    said = ("Call the ACP at: (317) 232-4747 or visit: https://www.in.gov/attorneygeneral/about-the-office/appeals/victim-services/address-confidentiality-program/ "
+            "to get information on how to participate in that program.")
+    check(common.on_page(said, page), "a sentence whose web address the PDF breaks after a hyphen is found on the page")
+    check(not common.on_page(said.replace("232-4747", "232-4748"), page) and not common.on_page("Call the ACP today.", page),
+          "closing up a line break does not let a changed sentence through")
+
     print("\n%d fault(s)" % len(faults))
     sys.exit(1 if faults else 0)
 

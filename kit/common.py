@@ -119,6 +119,13 @@ def canon(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+def on_page(sentence, page):
+    """Is the sentence on the page word for word? A PDF breaks a long web address or a hyphenated word across two
+    lines after the hyphen, so the page is also read with those breaks closed up ("about-the-" + "office")."""
+    c = canon(sentence)
+    return c in canon(page) or c in canon(re.sub(r"-[ \t]*\r?\n[ \t]*", "-", page))
+
+
 def syllables(word):
     w = re.sub(r"[^a-z]", "", word.lower())
     if not w:
