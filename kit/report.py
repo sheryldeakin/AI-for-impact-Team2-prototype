@@ -64,7 +64,7 @@ def page(pack_dir):
     out = [pages.head("Court text kit: what it is, how to use it, and what its tests showed", "Report, 17 December 2026",
                       "Court text kit",
                       "A set of scripts that takes a court process by name, gathers the court's own documents for it, proves every quoted sentence is the court's, and checks a simpler version of each sentence before people review it. "
-                      "This report says what the kit is, how to run it, and what happened when it was tested on Indiana's protection order forms. Every number here was written by a test script.").replace("</style>", CSS + "</style>")]
+                      "This report says what the kit is, how to run it, and what happened when it was tested on Indiana's protection order forms. Every number here comes from a test script.").replace("</style>", CSS + "</style>")]
     out.append("<div class=\"note\"><b>Read this first.</b> No lawyer and no court staff have reviewed the kit or its output. Parts 1 and 2 reword nothing. Part 3 rewords, and its checks point a person at sentences worth a second look; they do not approve anything.</div>")
 
     # ---- what it is
@@ -72,7 +72,7 @@ def page(pack_dir):
     out.append("<div class=\"tw\"><table><thead><tr><th>Part</th><th>What it does</th><th>What you get</th><th>Uses a model?</th></tr></thead><tbody>"
                "<tr><td><b>1. Sources</b></td><td>Reads the court site's own list of pages, keeps the ones about the process, lists every PDF they link to, says what each is for, and saves the documents the pack uses.</td><td>The list of documents with a reason for each, the saved files and their text, the outside sites the court links to.</td><td>No</td></tr>"
                "<tr><td><b>2. Questions and answers</b></td><td>Checks that every quoted sentence is in the court's document word for word. Pairs each with the question it answers. A model can propose sentences and questions; any sentence not on the page is set aside.</td><td>Quotations with proof, guide questions answered by the court's own sentences, the questions a guide must decline.</td><td>Only for proposing</td></tr>"
-               "<tr><td><b>3. Simpler wording</b></td><td>Checks each simpler sentence against written criteria, has models that did not write it read it against the court's sentence, and sorts it: shown, held for court staff, or the court's words only.</td><td>Each simpler sentence with what every check and reader said, and one page for people to review.</td><td>For reading and drafting</td></tr>"
+               "<tr><td><b>3. Simpler wording</b></td><td>Checks each simpler sentence against written criteria. Models that did not write the sentence then read it against the court's sentence. Each sentence is sorted into one of three groups: shown, held for court staff, or the court's words only.</td><td>Each simpler sentence with what every check and reader said, and one page for people to review.</td><td>For reading and drafting</td></tr>"
                "</tbody></table></div>")
 
     # ---- how to use it
@@ -134,17 +134,17 @@ def page(pack_dir):
     if pr:
         a = pr["against_the_persons_list"]
         nw = sum(1 for s in pr["set_aside"] if "word for word" in s["reason"])
-        rows.append(row("Does the proposing step find what a person would choose?", "%d of %d found" % (a["also_proposed"], a["chosen_by_a_person"]),
+        rows.append(row("Do the model's proposed sentences include the ones a person would choose?", "%d of %d found" % (a["also_proposed"], a["chosen_by_a_person"]),
                         "A person had chosen %d sentences from the four court forms. A model on this computer (%s) read each page and proposed %d sentences. It also proposed %d the person did not choose, which a person still has to judge."
                         % (a["chosen_by_a_person"], esc(pr["model"]), len(pr["quotations"]), len(a["proposed_and_not_chosen"])), "good" if a["also_proposed"] == a["chosen_by_a_person"] else "warn"))
         rows.append(row("Can the model slip in a sentence the court did not write?", "%d caught and set aside" % nw,
                         "Every sentence the model gives is checked against the page. %d were not on the page word for word, and were set aside with the reason. In all, %d sentences and questions were set aside, each listed with why."
                         % (nw, len(pr["set_aside"])), "good"))
     r = ev.get("propose")
-    rows.append(row("Does the proposing step choose the same sentences twice?", "%d%% the same" % round(100 * r["overlap"]),
+    rows.append(row("Does the model propose the same sentences twice?", "%d%% the same" % round(100 * r["overlap"]),
                     "The step was run a second time on the same pages. First run %d sentences, second run %d; %d in both, %d only in the first, %d only in the second. The second run found %d of the %d a person chose. Of the questions, %d of %d were worded identically."
                     % (r["first_run"], r["second_run"], r["in_both"], r["only_first"], r["only_second"], r["hand_found_second"], r["hand_chosen"], r["questions_identical"], r["questions_second"]),
-                    "good" if r["overlap"] >= 0.9 else "warn") if r else not_run("Does the proposing step choose the same sentences twice?"))
+                    "good" if r["overlap"] >= 0.9 else "warn") if r else not_run("Does the model propose the same sentences twice?"))
     out.append("<h3>Part 2: questions and answers</h3>" + th % "".join(rows))
 
     # part 3
@@ -152,18 +152,18 @@ def page(pack_dir):
     r = ev.get("planted")
     if r:
         rows.append(row("Does a reader catch a sentence whose meaning is wrong?", "%d of %d caught" % (r["caught_by_either"], r["pairs"]),
-                        "16 approved sentences were each given a second version with the meaning changed by hand: \"will\" to \"may\", a dropped condition, a different person. The reader (%s) caught %d by its verdict and %d by marking a legal element; %d of the %d plain ones and %d of the %d subtle ones were caught one way or the other. Missed: %s."
+                        "16 approved sentences were each given a second version with the meaning changed by hand: \"will\" to \"may\", a dropped condition, a different person. The reader (%s) caught %d by its verdict and %d by marking a legal element. It caught %d of the %d obvious changes and %d of the %d subtle ones one way or the other. Missed: %s."
                         % (esc(r["model"]), r["caught_by_verdict"], r["caught_by_elements"], r["easy_caught"], r["easy"], r["subtle_caught"], r["subtle"], ", ".join(r["missed"]) or "none"),
                         "good" if r["caught_by_either"] >= r["pairs"] - 1 else "warn"))
         rows.append(row("Does it raise an alarm on a sentence that is fine?", "%d of %d marked" % (r["false_alarm_elements"], r["pairs"]),
-                        "The same reader read the 16 approved originals. It called %d of them different, and marked a legal element on %d. A mark on an approved sentence is either a false alarm or something the earlier review passed over; a person has to look."
+                        "The same reader read the 16 approved originals. It called %d of them different, and marked a legal element on %d. A mark on an approved sentence is either a false alarm or something the earlier review missed; a person has to look."
                         % (r["false_alarm_verdict"], r["false_alarm_elements"]), "good" if r["false_alarm_elements"] <= 3 else "warn"))
     else:
         rows.append(not_run("Does a reader catch a sentence whose meaning is wrong?"))
     r2 = ev.get("planted_second")
     if r2:
         rows.append(row("Does a second, different reader catch them too?", "%d of %d caught" % (r2["caught_by_either"], r2["pairs"]),
-                        "The same 16 planted pairs, read by %s. It caught %d by its verdict and %d by marking a legal element, and marked a legal element on %d of the 16 approved originals. Missed: %s."
+                        "The same 16 pairs with the meaning changed were read by %s. It caught %d by its verdict and %d by marking a legal element, and marked a legal element on %d of the 16 approved originals. Missed: %s."
                         % (esc(r2["model"]), r2["caught_by_verdict"], r2["caught_by_elements"], r2["false_alarm_elements"], ", ".join(r2["missed"]) or "none"), "good" if r2["caught_by_either"] >= r2["pairs"] - 1 else "warn"))
     r = ev.get("reader")
     rows.append(row("Does a reader give the same answer twice?", "%d of %d the same" % (r["same_elements"], r["sentences"]),
@@ -171,7 +171,7 @@ def page(pack_dir):
                     % (esc(r["model"]), r["sentences"], r["same_verdict"], r["same_elements"], r["same_marked_or_not"]), "good" if r["same_elements"] >= r["sentences"] - 2 else "warn") if r else not_run("Does a reader give the same answer twice?"))
     r = ev.get("wording")
     rows.append(row("Does the way a reader is asked change its answer?", "%d of %d with the sentence, %d of %d without" % (r["marked_with"], r["tries"], r["marked_without"], r["tries"]),
-                    "One sentence was added to the reader's question: %s. The reader was then given a pair where the simpler sentence drops the clerk (\"%s\" restated as \"%s\"). It marked the problem %d times of %d without the added sentence and %d of %d with it. The kit's question does not contain that sentence."
+                    "One sentence was added to the instructions given to the reader: %s The reader was then given a pair where the simpler sentence drops the clerk (\"%s\" restated as \"%s\"). It marked the problem %d times of %d without the added sentence and %d of %d with it. The kit's instructions do not contain that sentence."
                     % (esc(r["sentence"]), esc(r["court"][:70]), esc(r["plain"][:60]), r["marked_without"], r["tries"], r["marked_with"], r["tries"]), "warn") if r else not_run("Does the way a reader is asked change its answer?"))
     readings = load(pack_dir, "readings.json") or {}
     plain = [e for e in (load(pack_dir, "out", "plain.json") or []) if e["status"] == "shown"]
@@ -189,7 +189,7 @@ def page(pack_dir):
     lg = load(pack_dir, "out", "legal.json")
     if lg:
         s = legal.summary(lg["rows"])
-        rows.append(row("How many live sentences does any reader mark?", "%d of %d" % (len(lg["rows"]) - s["clean"], len(lg["rows"])),
+        rows.append(row("How many shown sentences does any reader mark?", "%d of %d" % (len(lg["rows"]) - s["clean"], len(lg["rows"])),
                         "Across all readers, %d sentences have a legal element marked and %d have a line of Indiana's guide marked; %d have nothing marked. Many marks are harmless (\"the Petitioner\" said as \"you\"); some are real (\"judicial officer\" said as \"judge\"). Each is for a person to judge."
                         % (s["element_flagged"], s["line_crossed"], s["clean"]), "warn"))
     cr = load(pack_dir, "out", "criteria.json")
@@ -223,7 +223,7 @@ def page(pack_dir):
             trs.append("<tr><td><b>%s</b><br><small>%s%s</small></td><td class=\"num\">%.1f</td><td class=\"num\">%d</td><td class=\"num\">%d</td><td class=\"num\">%d</td><td class=\"num\">%d</td><td class=\"num\">%s</td><td class=\"num\"><b>%s</b></td></tr>"
                        % (esc(label.get(r["drafter"], r["drafter"])), esc(r["model"]), (". With " + esc(", ".join(r["with"]))) if r.get("with") else "", r["average_grade"], r["near_target"], r["under_4_5"], r["over_limit"], r["meets_scripted"], el, blind))
         out.append("<h3>Which model can write the simpler wording?</h3><p class=\"sub\">Three drafters were given the same %d sentences, the same written criteria and the same information: the court's sentence, the checked sentence to edit, what it still misses, and the words to keep. "
-                   "Each had up to three tries. The sentences averaged grade %.1f before. The last column is the one that matters most: a judge from another company (%s) read every draft beside the court's sentence with no drafter named and the order shuffled, and said whether a reader would understand something different.</p>"
+                   "Each had up to three tries. The sentences averaged grade %.1f before. The last column matters most. In it, a judge from another company (%s) read every draft beside the court's sentence, with no drafter named and the order shuffled, and said whether a reader would understand something different.</p>"
                    % (n, order[0]["average_grade_before"], esc(dc.get("judge") or "not run")))
         out.append("<div class=\"tw\"><table><thead><tr><th>Drafter</th><th>Average grade (target %s)</th><th>Near the target (4.5 to 7.5)</th><th>Too simple (under 4.5)</th><th>Over the limit (%s)</th><th>Meet every scripted check</th><th>A legal element marked by the reader</th><th>Meaning changed, by the blind judge</th></tr></thead><tbody>%s</tbody></table></div>"
                    % (dc["goal"], dc["limit"], "".join(trs)))
@@ -240,17 +240,17 @@ def page(pack_dir):
                        "<td>The judge found the meaning changed in %d of %d drafts%s. %d of %d landed near the reading target. It needs a graphics card with about 18 GB of memory.</td>"
                        "<td><code>python -I kit/draft.py kit/packs/%s</code></td></tr>"
                        "<tr><td><b>Claude, hosted</b><br><small>%s, the model used here</small></td><td>Better drafts matter more than cost. The court's sentences are sent to Anthropic; court forms are public.</td>"
-                       "<td>The judge found the meaning changed in %d of %d drafts. %d of %d landed near the reading target, and none was over the limit. Better, not safe: every draft still needs a person.</td>"
+                       "<td>The judge found the meaning changed in %d of %d drafts. %d of %d landed near the reading target, and none was over the limit. The drafts are better, but every draft still needs a person to review it.</td>"
                        "<td><code>pip install anthropic</code>, sign in with <code>ant auth login</code>, then<br><code>python -I kit/draft.py kit/packs/%s --model=%s</code></td></tr></tbody></table></div>"
                        % (esc(q["model"]), q["blind_changed"], q["blind_judged"], (", and in %d of %d with the improved prompting" % (q2["blind_changed"], q2["blind_judged"])) if q2 else "", q["near_target"], q["sentences"], esc(name),
                           esc(c["model"]), c["blind_changed"], c["blind_judged"], c["near_target"], c["sentences"], esc(name), esc(c["model"])))
             out.append("<p class=\"sub\">The Claude drafts in this comparison were written through Claude Code, by a fresh session that had not seen this project, with the same instructions and up to three tries. "
-                       "The command in the table runs the same loop through Anthropic's Python package. It was tested with a stand-in for that package; no live call was made from the kit, because this project had no API account.</p>")
+                       "The command in the table runs the same loop through Anthropic's Python package. It was tested with a stand-in for that package. The kit has not made a live call, because this project had no API account.</p>")
         el = [max(r.get("elements_by", {}).values() or [0]) for r in order]
         if el and min(el) > 0.6 * n:
             out.append("<p class=\"sub\"><b>The legal-element reader does not tell these drafters apart.</b> It marked most drafts from every one of them (between %d and %d of %d by its stricter reader), including drafts the judge called the same. It is useful for pointing a person at a sentence, not for ranking drafters or approving a draft.</p>" % (min(el), max(el), n))
-        out.append("<p class=\"sub\">How to read it: the last column is the comparison. \"Meet every scripted check\" counts reading grade and sentence length too, so a drafter that keeps a longer sentence to protect its meaning scores lower there on purpose. "
-                   "One judge's reading is a second opinion, the same as any reader here; it is not a ruling. No draft from any of the three is in use.</p>")
+        out.append("<p class=\"sub\">How to read it: the last column is the comparison. \"Meet every scripted check\" also counts reading grade and sentence length, so a drafter that keeps a longer sentence to protect its meaning scores lower there on purpose. "
+                   "One judge's reading is a second opinion, the same as any reader here, not a ruling. No draft from any of the three is in use.</p>")
 
     # ---- what it shows and does not
     out.append("<h2>What these results show, and what they do not</h2>")
