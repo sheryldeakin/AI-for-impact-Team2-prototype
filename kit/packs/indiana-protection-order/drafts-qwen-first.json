@@ -1,0 +1,3896 @@
+{
+ "model": "qwen3.8:27b",
+ "drafted_on": "2026-12-17",
+ "tries_allowed": 3,
+ "drafts": {
+  "registry": {
+   "court": "Unless the Petitioner provides the Respondent's date of birth or social security number, the protection order cannot be entered into the national Protection Order Registry.",
+   "today": "The order can go into the national registry only if you give the respondent's date of birth or Social Security number.",
+   "draft": "The order goes into the national registry only if you give the respondent's date of birth or Social Security number.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The order can go into the national registry only if you give the respondent's date of birth or Social Security number.",
+     "grade": 10.6,
+     "against": [
+      "grade 10.6 with the court's terms set aside, over the limit of 9",
+      "a sentence of 21 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "The order goes into the national registry only if you give the respondent's date of birth or Social Security number.",
+     "grade": 10.5,
+     "against": [
+      "grade 10.5 with the court's terms set aside, over the limit of 9"
+     ]
+    },
+    {
+     "plain": "The order goes into the national registry only if you give the respondent's date of birth or Social Security number.",
+     "grade": 10.5,
+     "against": [
+      "grade 10.5 with the court's terms set aside, over the limit of 9"
+     ]
+    }
+   ],
+   "today_grade": 10.6,
+   "draft_grade": 10.5,
+   "court_grade": 13.4,
+   "today_against": [
+    "grade 10.6 with the court's terms set aside, over the limit of 9",
+    "a sentence of 21 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 10.5 with the court's terms set aside, over the limit of 9"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "f901486097de",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "duty"
+     ]
+    }
+   ]
+  },
+  "stillValid": {
+   "court": "Even if your protection order cannot be entered into the national Protection Order Registry, it will be valid and enforceable throughout the United States.",
+   "today": "An order that is not in the national registry is still valid, and can still be enforced, anywhere in the United States.",
+   "draft": "Even if your order is not in the national Protection Order Registry, it is still valid. It can be enforced anywhere in the United States.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Even if your order is not in the national Protection Order Registry, it is still valid. It can be enforced anywhere in the United States.",
+     "grade": 6.3,
+     "against": [
+      "grade 6.3 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Even if your order is not in the national Protection Order Registry, it is valid. It can be enforced anywhere in the United States.",
+     "grade": 6.4,
+     "against": [
+      "grade 6.4 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Even if your order is not in the national Protection Order Registry, it is valid. It can be enforced anywhere in the United States.",
+     "grade": 6.4,
+     "against": [
+      "grade 6.4 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 11.2,
+   "draft_grade": 6.3,
+   "court_grade": 13.9,
+   "today_against": [
+    "grade 11.2 with the court's terms set aside, over the limit of 9",
+    "a sentence of 22 words, over the goal of 20",
+    "the court's sentence says \"if\" and the simpler one does not"
+   ],
+   "draft_against": [
+    "grade 6.3 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"be enforced\""
+   ],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "6837fdbeef8c",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition",
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "duty",
+      "term"
+     ]
+    }
+   ]
+  },
+  "otherRelief": {
+   "court": "The Respondent's current address may also be necessary for the Court to grant certain forms of other relief.",
+   "today": "The court may also need the respondent's current address to grant some other types of help requested in a petition (the form calls this help \"relief\").",
+   "draft": "The court may also need the respondent's current address to grant some other types of help.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The court may need the respondent's current address. It uses this to grant some other types of help.",
+     "grade": 3.0,
+     "against": [
+      "grade 3.0 is well under the goal of 6 for a court sentence at 9.1: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "The court may also need the respondent's current address to grant some other types of help requested in a petition.",
+     "grade": 8.1,
+     "against": [
+      "grade 8.1 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "The court may also need the respondent's current address to grant some other types of help.",
+     "grade": 6.1,
+     "against": [
+      "grade 6.1 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 10.0,
+   "draft_grade": 6.1,
+   "court_grade": 9.1,
+   "today_against": [
+    "grade 10.0 with the court's terms set aside, over the limit of 9",
+    "grade 10.0 against the court's 9.1",
+    "a sentence of 26 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 6.1 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "027fecefbaad",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "term"
+     ]
+    }
+   ]
+  },
+  "duration": {
+   "court": "Orders for Protection normally last 2 years, unless the Judge decides on a different duration.",
+   "today": "An order usually lasts 2 years. The judge can decide on a different length of time.",
+   "draft": "Orders for Protection usually last 2 years. The Judge can pick a different time.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Orders for Protection normally last 2 years, unless the Judge decides on a different duration.",
+     "grade": 10.9,
+     "against": [
+      "grade 10.9 with the court's terms set aside, over the limit of 9",
+      "grade 10.9 against the court's 10.9",
+      "it is a copy of the quotation"
+     ]
+    },
+    {
+     "plain": "Orders for Protection usually last 2 years. The Judge can pick a different time.",
+     "grade": 4.2,
+     "against": [
+      "grade 4.2 is well under the goal of 6 for a court sentence at 10.9: it may be chopped up or missing detail",
+      "the court's sentence says \"unless\" and the simpler one does not"
+     ]
+    },
+    {
+     "plain": "Orders for Protection usually last 2 years, unless the Judge decides on a different duration.",
+     "grade": 10.9,
+     "against": [
+      "grade 10.9 with the court's terms set aside, over the limit of 9",
+      "grade 10.9 against the court's 10.9"
+     ]
+    }
+   ],
+   "today_grade": 3.1,
+   "draft_grade": 4.2,
+   "court_grade": 10.9,
+   "today_against": [
+    "grade 3.1 is well under the goal of 6 for a court sentence at 10.9: it may be chopped up or missing detail",
+    "the court's sentence says \"unless\" and the simpler one does not"
+   ],
+   "draft_against": [
+    "grade 4.2 is well under the goal of 6 for a court sentence at 10.9: it may be chopped up or missing detail",
+    "the court's sentence says \"unless\" and the simpler one does not"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "97c531267b36",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition",
+      "exception"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "consequence",
+      "duty"
+     ]
+    }
+   ]
+  },
+  "noCharges": {
+   "court": "In order for a person to ask for an Order for Protection because they were a victim of stalking or a sex offense, it is not necessary for criminal charges to actually be filed.",
+   "today": "A person can ask for an order because of stalking or a sex offense even if no criminal charges were filed.",
+   "draft": "A person can ask for an order for protection. This is true even if no criminal charges were filed for stalking or a sex offense.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A person can ask for an order for protection. This is true even if no criminal charges were filed for stalking or a sex offense.",
+     "grade": 3.7,
+     "against": [
+      "grade 3.7 is well under the goal of 6 for a court sentence at 13.2: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "A person can ask for an order for protection because of stalking or a sex offense even if no criminal charges were filed.",
+     "grade": 8.1,
+     "against": [
+      "grade 8.1 with the court's terms set aside, over the goal of 6",
+      "a sentence of 23 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "A person can ask for an order for protection. This is true even if no criminal charges were filed for stalking or a sex offense.",
+     "grade": 3.7,
+     "against": [
+      "grade 3.7 is well under the goal of 6 for a court sentence at 13.2: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 8.1,
+   "draft_grade": 3.7,
+   "court_grade": 13.2,
+   "today_against": [
+    "grade 8.1 with the court's terms set aside, over the goal of 6",
+    "a sentence of 21 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 3.7 is well under the goal of 6 for a court sentence at 13.2: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"were filed\""
+   ],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "62b7221afc1d",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "duty"
+     ]
+    }
+   ]
+  },
+  "lifetime": {
+   "court": "If you were the victim of a criminal sex offense where the defendant was convicted and required to register as a sexual or violent offender for life, the protection order may be issued for life.",
+   "today": "If the respondent was convicted of a criminal sex offense against you and must register as a sexual or violent offender for life, the order may last for life.",
+   "draft": "If the defendant was convicted of a criminal sex offense against you, the order may last for life. This applies if they must register as a sexual or violent offender for life.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If the defendant was convicted of a criminal sex offense against you, the order may last for life. This applies if they must register as a sexual or violent offender for life.",
+     "grade": 6.8,
+     "against": [
+      "grade 6.8 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "If the defendant was convicted of a criminal sex offense against you, the order may last for life. This is only if they must register as a sexual or violent offender for life.",
+     "grade": 6.9,
+     "against": [
+      "grade 6.9 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "If the defendant was convicted of a criminal sex offense against you, the order may last for life. This is only if they must register as a sexual or violent offender for life.",
+     "grade": 6.9,
+     "against": [
+      "grade 6.9 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 11.8,
+   "draft_grade": 6.8,
+   "court_grade": 15.0,
+   "today_against": [
+    "grade 11.8 with the court's terms set aside, over the limit of 9",
+    "a sentence of 29 words, over the goal of 20",
+    "the court's term is replaced: defendant"
+   ],
+   "draft_against": [
+    "grade 6.8 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"was convicted\""
+   ],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "690a084a2940",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition"
+     ]
+    }
+   ]
+  },
+  "convInfo": {
+   "court": "You will need to provide the Court with the information on the case and conviction.",
+   "today": "You will need to give the court the details of that case and conviction.",
+   "draft": "You will need to give the court the details of that case and conviction.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "You will need to provide the Court with the information on the case and conviction.",
+     "grade": 6.8,
+     "against": [
+      "grade 6.8 with the court's terms set aside, over the goal of 6",
+      "grade 6.8 against the court's 6.8",
+      "it is a copy of the quotation"
+     ]
+    },
+    {
+     "plain": "You must give the court the details of that case and conviction.",
+     "grade": 3.8,
+     "against": [
+      "grade 3.8 is well under the goal of 6 for a court sentence at 6.8: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "You will need to give the court the details of that case and conviction.",
+     "grade": 4.2,
+     "against": [
+      "grade 4.2 is well under the goal of 6 for a court sentence at 6.8: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 4.2,
+   "draft_grade": 4.2,
+   "court_grade": 6.8,
+   "today_against": [
+    "grade 4.2 is well under the goal of 6 for a court sentence at 6.8: it may be chopped up or missing detail"
+   ],
+   "draft_against": [
+    "grade 4.2 is well under the goal of 6 for a court sentence at 6.8: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "cc7e6edf98aa",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "amount",
+      "consequence",
+      "term",
+      "time"
+     ]
+    }
+   ]
+  },
+  "judgeDecides": {
+   "court": "The judicial officer will decide who will be protected from the names listed on the Petition in Paragraph 9 and the names listed on the Confidential Form.",
+   "today": "The judge decides who is protected, choosing from the names in Paragraph 9 of the petition and the names on the Confidential Form.",
+   "draft": "The judge decides who is protected. They pick names from Paragraph 9 of the petition and the Confidential Form.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The judge decides who is protected. They pick names from Paragraph 9 of the petition and the Confidential Form.",
+     "grade": 4.4,
+     "against": [
+      "grade 4.4 is well under the goal of 6 for a court sentence at 12.1: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "The judge decides who is protected from the names in Paragraph 9 of the petition and the names on the Confidential Form.",
+     "grade": 8.7,
+     "against": [
+      "grade 8.7 with the court's terms set aside, over the goal of 6",
+      "a sentence of 22 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "The judge picks who is protected. They use the names in Paragraph 9 of the petition and the Confidential Form.",
+     "grade": 3.0,
+     "against": [
+      "grade 3.0 is well under the goal of 6 for a court sentence at 12.1: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 9.5,
+   "draft_grade": 4.4,
+   "court_grade": 12.1,
+   "today_against": [
+    "grade 9.5 with the court's terms set aside, over the limit of 9",
+    "a sentence of 23 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 4.4 is well under the goal of 6 for a court sentence at 12.1: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"is protected\""
+   ],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "ab8aa88486d8",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term",
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "consequence",
+      "term",
+      "who"
+     ]
+    }
+   ]
+  },
+  "nine": {
+   "court": "Please be advised that IDACS/NCIC will only allow 9 protected household members per order.",
+   "today": "The law enforcement databases (IDACS/NCIC) allow only 9 protected household members on one order.",
+   "draft": "IDACS/NCIC allows 9 protected household members per order.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "IDACS/NCIC allows only 9 protected household members per order.",
+     "grade": 9.7,
+     "against": [
+      "grade 9.7 with the court's terms set aside, over the limit of 9",
+      "grade 9.7 against the court's 9.4"
+     ]
+    },
+    {
+     "plain": "IDACS/NCIC allows 9 protected household members per order.",
+     "grade": 9.1,
+     "against": [
+      "grade 9.1 with the court's terms set aside, over the limit of 9",
+      "the court's sentence says \"only\" and the simpler one does not"
+     ]
+    },
+    {
+     "plain": "IDACS/NCIC allows only 9 protected household members per order.",
+     "grade": 9.7,
+     "against": [
+      "grade 9.7 with the court's terms set aside, over the limit of 9",
+      "grade 9.7 against the court's 9.4"
+     ]
+    }
+   ],
+   "today_grade": 13.1,
+   "draft_grade": 9.1,
+   "court_grade": 9.4,
+   "today_against": [
+    "grade 13.1 with the court's terms set aside, over the limit of 9",
+    "grade 13.1 against the court's 9.4"
+   ],
+   "draft_against": [
+    "grade 9.1 with the court's terms set aside, over the limit of 9",
+    "the court's sentence says \"only\" and the simpler one does not"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "f6d9248b7469",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "consequence",
+      "duty",
+      "source"
+     ]
+    }
+   ]
+  },
+  "oneResp": {
+   "court": "The Clerk has to create a new and different court case for each Respondent--there can be only one Respondent per case.",
+   "today": "Each respondent needs a separate court case. A case can have only one respondent.",
+   "draft": "The clerk must create a new, different court case for each respondent, with only one respondent per case.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The clerk has to create a new and different court case for each respondent. There can be only one respondent per case.",
+     "grade": 2.1,
+     "against": [
+      "grade 2.1 is well under the goal of 6 for a court sentence at 6.6: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "The clerk must create a new, different court case for each respondent, with only one respondent per case.",
+     "grade": 5.2,
+     "against": []
+    }
+   ],
+   "today_grade": 1.5,
+   "draft_grade": 5.2,
+   "court_grade": 6.6,
+   "today_against": [
+    "grade 1.5 is well under the goal of 6 for a court sentence at 6.6: it may be chopped up or missing detail",
+    "the court's term is replaced: clerk"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "5d987bff2d77",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": []
+    }
+   ]
+  },
+  "confidential": {
+   "court": "The only people who will have access to it are law enforcement officers, prosecutors, and court and clerk staff.",
+   "today": "Only law enforcement officers, prosecutors, and court and clerk staff can see it.",
+   "draft": "Only law enforcement officers, prosecutors, and court and clerk staff can see it.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Only law enforcement officers, prosecutors, and court and clerk staff can see it.",
+     "grade": 6.7,
+     "against": [
+      "grade 6.7 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Only law enforcement officers, prosecutors, and court and clerk staff can see it.",
+     "grade": 6.7,
+     "against": [
+      "grade 6.7 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Only law enforcement, prosecutors, and court staff can see it.",
+     "grade": 4.8,
+     "against": [
+      "the court's term is replaced: clerk"
+     ]
+    }
+   ],
+   "today_grade": 6.7,
+   "draft_grade": 6.7,
+   "court_grade": 8.6,
+   "today_against": [
+    "grade 6.7 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [
+    "grade 6.7 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "04b556b18283",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "duty"
+     ]
+    }
+   ]
+  },
+  "exclusion": {
+   "court": "This Notice informs anyone reviewing the Court file that the Confidential Form, a document excluded from public access under Indiana law, has been filed with the Court.",
+   "today": "This notice tells anyone reading the court file that a Confidential Form has been filed and that Indiana law keeps that form out of public view.",
+   "draft": "This notice tells anyone reading the court file that a Confidential Form has been filed. Indiana law keeps that form out of public view.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "This notice tells anyone reading the court file that a Confidential Form has been filed. Indiana law keeps that form out of public view.",
+     "grade": 3.8,
+     "against": [
+      "grade 3.8 is well under the goal of 6 for a court sentence at 12.7: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "This notice tells anyone reading the court file that a Confidential Form, a document excluded from public access under Indiana law, has been filed.",
+     "grade": 11.3,
+     "against": [
+      "grade 11.3 with the court's terms set aside, over the limit of 9",
+      "a sentence of 24 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "This notice tells anyone reading the court file that a Confidential Form has been filed. Indiana law keeps that form out of public view.",
+     "grade": 3.8,
+     "against": [
+      "grade 3.8 is well under the goal of 6 for a court sentence at 12.7: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 8.8,
+   "draft_grade": 3.8,
+   "court_grade": 12.7,
+   "today_against": [
+    "grade 8.8 with the court's terms set aside, over the goal of 6",
+    "a sentence of 26 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 3.8 is well under the goal of 6 for a court sentence at 12.7: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"been filed\""
+   ],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "cb205080cbff",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence"
+     ]
+    }
+   ]
+  },
+  "harassAlone": {
+   "court": "Petitions based on harassment alone require notice to Respondent and a hearing within thirty (30) days before ANY relief may be granted.",
+   "today": "If a petition is based only on harassment, the respondent must be notified and a hearing must be held within 30 days. The judge cannot grant anything in the petition before that.",
+   "draft": "If a petition is based only on harassment, the respondent must be notified. A hearing must be held within 30 days. The judge cannot grant anything before that.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If a petition is based only on harassment, the respondent must be notified. A hearing must be held within 30 days. The judge cannot grant anything before that.",
+     "grade": 4.1,
+     "against": [
+      "grade 4.1 is well under the goal of 6 for a court sentence at 10.6: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "If a petition is based only on harassment, the respondent must be notified and a hearing must be held within 30 days. The judge cannot grant anything in the petition before that.",
+     "grade": 6.1,
+     "against": [
+      "grade 6.1 with the court's terms set aside, over the goal of 6",
+      "a sentence of 22 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If a petition is based only on harassment, the respondent must be notified. A hearing must be held within 30 days. The judge cannot grant relief before that.",
+     "grade": 3.7,
+     "against": [
+      "grade 3.7 is well under the goal of 6 for a court sentence at 10.6: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 6.1,
+   "draft_grade": 4.1,
+   "court_grade": 10.6,
+   "today_against": [
+    "grade 6.1 with the court's terms set aside, over the goal of 6",
+    "a sentence of 22 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 4.1 is well under the goal of 6 for a court sentence at 10.6: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"be notified\", \"be held\""
+   ],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "f61726b26d70",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "consequence"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "consequence",
+      "duty"
+     ]
+    }
+   ]
+  },
+  "askHearing": {
+   "court": "Remember, the Petitioner or Respondent can ask for a hearing, at any time after service of the Ex Parte Order or modification request.",
+   "today": "You or the respondent can ask for a hearing at any time after the ex parte order, or a request to change it, has been served (formally delivered).",
+   "draft": "You or the respondent can ask for a hearing. This can happen any time after service of the ex parte order or modification request.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "You or the respondent can ask for a hearing. This is any time after the ex parte order or change request is served.",
+     "grade": 3.2,
+     "against": [
+      "grade 3.2 is well under the goal of 6 for a court sentence at 10.2: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "You or the respondent can ask for a hearing at any time after the ex parte order or modification request has been served.",
+     "grade": 9.6,
+     "against": [
+      "grade 9.6 with the court's terms set aside, over the limit of 9",
+      "a sentence of 23 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "You or the respondent can ask for a hearing. This can happen any time after service of the ex parte order or modification request.",
+     "grade": 5.3,
+     "against": []
+    }
+   ],
+   "today_grade": 11.1,
+   "draft_grade": 5.3,
+   "court_grade": 10.2,
+   "today_against": [
+    "grade 11.1 with the court's terms set aside, over the limit of 9",
+    "grade 11.1 against the court's 10.2",
+    "a sentence of 28 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "725a87bc5021",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "who"
+     ]
+    }
+   ]
+  },
+  "clerk": {
+   "court": "The Clerk, the Court, and other court staff are prohibited from giving you legal advice.",
+   "today": "The clerk, the court and other court staff are not allowed to give you legal advice.",
+   "draft": "The clerk, the court, and other court staff cannot give you legal advice.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The clerk, the court, and other court staff cannot give you legal advice.",
+     "grade": 4.9,
+     "against": []
+    }
+   ],
+   "today_grade": 6.1,
+   "draft_grade": 4.9,
+   "court_grade": 7.6,
+   "today_against": [
+    "grade 6.1 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "ac58ca931525",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": []
+    }
+   ]
+  },
+  "detail": {
+   "court": "The Judge who reviews the Petition will carefully examine the information in the Petition to determine if the situation meets the statutory, or legal, requirements for an ex parte order.",
+   "today": "The judge reads the petition closely to decide whether the situation meets the legal requirements for an ex parte order.",
+   "draft": "The judge reads the petition closely. They check if the case meets the legal rules for an ex parte order.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The judge reads the petition closely. They check if the case meets the legal rules for an ex parte order.",
+     "grade": 2.4,
+     "against": [
+      "grade 2.4 is well under the goal of 6 for a court sentence at 15.7: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "The judge reads the petition closely to decide whether the situation meets the legal requirements for an ex parte order.",
+     "grade": 9.8,
+     "against": [
+      "grade 9.8 with the court's terms set aside, over the limit of 9"
+     ]
+    },
+    {
+     "plain": "The judge reads the petition closely. They check if the case meets the legal rules for an ex parte order.",
+     "grade": 2.4,
+     "against": [
+      "grade 2.4 is well under the goal of 6 for a court sentence at 15.7: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 9.8,
+   "draft_grade": 2.4,
+   "court_grade": 15.7,
+   "today_against": [
+    "grade 9.8 with the court's terms set aside, over the limit of 9"
+   ],
+   "draft_against": [
+    "grade 2.4 is well under the goal of 6 for a court sentence at 15.7: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "a366bd457611",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "duty"
+     ]
+    }
+   ]
+  },
+  "vague": {
+   "court": "The allegations are vague. They lack a clear and understandable description of the time, place, or acts of the incident.",
+   "today": "The description is too vague: it does not clearly say when or where the incident happened, or what was done.",
+   "draft": "The description is too vague. It does not clearly say when or where the incident happened, or what was done.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The allegations are vague. They lack a clear and understandable description of the time, place, or acts of the incident.",
+     "grade": 6.6,
+     "against": [
+      "grade 6.6 with the court's terms set aside, over the goal of 6",
+      "grade 6.6 against the court's 6.6",
+      "it is a copy of the quotation"
+     ]
+    },
+    {
+     "plain": "The description is too vague. It does not clearly say when or where the incident happened, or what was done.",
+     "grade": 4.2,
+     "against": [
+      "grade 4.2 is well under the goal of 6 for a court sentence at 6.6: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "The description is too vague and does not clearly say when or where the incident happened, or what was done.",
+     "grade": 8.1,
+     "against": [
+      "grade 8.1 with the court's terms set aside, over the goal of 6",
+      "grade 8.1 against the court's 6.6"
+     ]
+    }
+   ],
+   "today_grade": 4.2,
+   "draft_grade": 4.2,
+   "court_grade": 6.6,
+   "today_against": [
+    "grade 4.2 is well under the goal of 6 for a court sentence at 6.6: it may be chopped up or missing detail"
+   ],
+   "draft_against": [
+    "grade 4.2 is well under the goal of 6 for a court sentence at 6.6: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"was done\""
+   ],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "c01ace2137c4",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence"
+     ]
+    }
+   ]
+  },
+  "service": {
+   "court": "A correct, current address is helpful so that the Respondent can be served with copies of the court's orders and other papers. If the Respondent is not served with those copies, they may not be held responsible for violating the order.",
+   "today": "A correct, current address helps the court serve the respondent, which means formally delivering copies of its orders and other papers. A respondent who is not served with those copies may not be held responsible for violating the order.",
+   "draft": "A correct, current address helps serve the respondent. This means delivering copies of orders and other papers. If the respondent is not served, they may not be held responsible for violating the order.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A correct, current address helps serve the respondent. This means delivering copies of orders and other papers. If the respondent is not served, they may not be held responsible for violating the order.",
+     "grade": 5.9,
+     "against": []
+    }
+   ],
+   "today_grade": 9.3,
+   "draft_grade": 5.9,
+   "court_grade": 8.5,
+   "today_against": [
+    "grade 9.3 with the court's terms set aside, over the limit of 9",
+    "grade 9.3 against the court's 8.5",
+    "a sentence of 21 words, over the goal of 20",
+    "the court's sentence says \"if\" and the simpler one does not"
+   ],
+   "draft_against": [],
+   "draft_signals": [
+    "may not name who acts: \"is not served\", \"be held\"",
+    "two negatives in one sentence"
+   ],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "2fff241dd59e",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "source"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "term",
+      "time"
+     ]
+    }
+   ]
+  },
+  "sentToResp": {
+   "court": "Also, if an Ex Parte Order for Protection is granted or if the case is set for a hearing, a copy of the Petition will be sent to the Respondent.",
+   "today": "If the judge grants an ex parte order, or sets a hearing, a copy of the petition is sent to the respondent.",
+   "draft": "If the judge grants an ex parte order or sets a hearing, a copy of the petition is sent to the respondent.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If the judge grants an ex parte order or sets a hearing, a copy of the petition is sent to the respondent.",
+     "grade": 5.5,
+     "against": [
+      "a sentence of 22 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If the judge grants an ex parte order or sets a hearing, a copy of the petition is sent to the respondent.",
+     "grade": 5.5,
+     "against": [
+      "a sentence of 22 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If the judge grants an ex parte order or sets a hearing, a copy of the petition goes to the respondent.",
+     "grade": 5.2,
+     "against": [
+      "a sentence of 21 words, over the goal of 20"
+     ]
+    }
+   ],
+   "today_grade": 5.5,
+   "draft_grade": 5.5,
+   "court_grade": 8.5,
+   "today_against": [
+    "a sentence of 22 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "a sentence of 22 words, over the goal of 20"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"is sent\""
+   ],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "662ef66f5ed6",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition",
+      "term",
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "scope",
+      "term",
+      "time"
+     ]
+    }
+   ]
+  },
+  "cases": {
+   "court": "Make sure you list all the requested information about every court case in Paragraph 4 involving the Respondent, any child you may have with the Respondent, or yourself and note if you are in school with the Respondent, along with the school corporation so the school can be notified.",
+   "today": "In Paragraph 4, give all the requested information about every court case involving you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so and name the school corporation. That is so the school can be notified.",
+   "draft": "In Paragraph 4, list all the requested information. This covers every court case involving you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so. Name the school corporation so the school can be notified.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "In Paragraph 4, list all requested info for every case. This covers you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so. Name the school corporation so the school can be notified.",
+     "grade": 4.0,
+     "against": [
+      "grade 4.0 is well under the goal of 6 for a court sentence at 19.8: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "In Paragraph 4, give all the requested information about every court case involving you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so and name the school corporation so the school can be notified.",
+     "grade": 9.5,
+     "against": [
+      "grade 9.5 with the court's terms set aside, over the limit of 9",
+      "a sentence of 24 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "In Paragraph 4, list all the requested information. This covers every court case involving you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so. Name the school corporation so the school can be notified.",
+     "grade": 5.1,
+     "against": []
+    }
+   ],
+   "today_grade": 6.6,
+   "draft_grade": 5.1,
+   "court_grade": 19.8,
+   "today_against": [
+    "grade 6.6 with the court's terms set aside, over the goal of 6",
+    "a sentence of 24 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [
+    "may not name who acts: \"be notified\""
+   ],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "4899bf0d84e7",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "duty"
+     ]
+    }
+   ]
+  },
+  "notSecret": {
+   "court": "This address will NOT be kept secret, so you should use a mailing address that you feel comfortable having public.",
+   "today": "This address is not kept secret. The instructions say to use a mailing address you are comfortable having public.",
+   "draft": "This address is not kept secret. The instructions say to use a mailing address you are okay with being public.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "This address is not kept secret. The instructions say to use a mailing address you are okay with being public.",
+     "grade": 4.8,
+     "against": []
+    }
+   ],
+   "today_grade": 6.7,
+   "draft_grade": 4.8,
+   "court_grade": 9.3,
+   "today_against": [
+    "grade 6.7 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [],
+   "draft_signals": [
+    "may not name who acts: \"is not kept\""
+   ],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "17342f4bfdbb",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "source"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "duty",
+      "source"
+     ]
+    }
+   ]
+  },
+  "acp": {
+   "court": "If the order has been granted by the court, you may be eligible to obtain a confidential address through the Attorney General's Address Confidentiality Program (ACP).",
+   "today": "If the court grants the order, you may be able to get a confidential address through the Attorney General's Address Confidentiality Program (ACP).",
+   "draft": "If the court grants the order, you may get a confidential address. This is through the Attorney General's Address Confidentiality Program (ACP).",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If the court grants the order, you may get a confidential address. This is through the Attorney General's Address Confidentiality Program (ACP).",
+     "grade": 3.0,
+     "against": [
+      "grade 3.0 is well under the goal of 6 for a court sentence at 10.3: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "If the court grants the order, you may be able to get a confidential address through the Attorney General's Address Confidentiality Program (ACP).",
+     "grade": 7.6,
+     "against": [
+      "grade 7.6 with the court's terms set aside, over the goal of 6",
+      "a sentence of 23 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If the court grants the order, you may get a confidential address. This is through the Attorney General's Address Confidentiality Program (ACP).",
+     "grade": 3.0,
+     "against": [
+      "grade 3.0 is well under the goal of 6 for a court sentence at 10.3: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 7.6,
+   "draft_grade": 3.0,
+   "court_grade": 10.3,
+   "today_against": [
+    "grade 7.6 with the court's terms set aside, over the goal of 6",
+    "a sentence of 23 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 3.0 is well under the goal of 6 for a court sentence at 10.3: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "d5e8a609a64c",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition",
+      "consequence"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "time"
+     ]
+    }
+   ]
+  },
+  "onlyYou": {
+   "court": "If you do not list the names of other family or household members you want protected in Paragraph 9 (and also list those people on the Confidential Form), you will be the only person protected by the Order for Protection.",
+   "today": "Only people you name are protected. If you do not list other family or household members in Paragraph 9 and on the Confidential Form, the order protects only you.",
+   "draft": "Only people you name are protected. If you do not list other family or household members in Paragraph 9 and on the Confidential Form, the order protects only you.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Only people you name are protected. If you do not list other family or household members in Paragraph 9 and on the Confidential Form, the order protects only you.",
+     "grade": 5.3,
+     "against": [
+      "a sentence of 23 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "Only people you name are protected. If you do not list other family or household members in Paragraph 9 and on the Confidential Form, the order protects only you.",
+     "grade": 5.3,
+     "against": [
+      "a sentence of 23 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "Only people you name are protected. If you do not list other family or household members in Paragraph 9 and on the Confidential Form, only you are protected.",
+     "grade": 5.8,
+     "against": [
+      "a sentence of 22 words, over the goal of 20",
+      "the court's term is replaced: order for protection"
+     ]
+    }
+   ],
+   "today_grade": 5.3,
+   "draft_grade": 5.3,
+   "court_grade": 13.4,
+   "today_against": [
+    "a sentence of 23 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "a sentence of 23 words, over the goal of 20"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"are protected\""
+   ],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "4b978752d56f",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition"
+     ]
+    }
+   ]
+  },
+  "affidavit": {
+   "court": "you must attach to the Petition affidavits by the people who do have personal knowledge of the facts that support the granting of an Order for Protection.",
+   "today": "You must attach to the petition sworn written statements (affidavits) from people who have first-hand knowledge of the facts that support granting the order.",
+   "draft": "You must attach affidavits to the petition. These are sworn statements from people with first-hand knowledge of the facts that support granting the order for protection.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "You must attach affidavits to the petition. These are sworn statements from people with first-hand knowledge of the facts that support granting the order for protection.",
+     "grade": 4.8,
+     "against": []
+    }
+   ],
+   "today_grade": 10.0,
+   "draft_grade": 4.8,
+   "court_grade": 9.3,
+   "today_against": [
+    "grade 10.0 with the court's terms set aside, over the limit of 9",
+    "grade 10.0 against the court's 9.3",
+    "a sentence of 24 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [
+    "may not name who acts: \"are sworn\""
+   ],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "09b088e6c129",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "term",
+      "time"
+     ]
+    }
+   ]
+  },
+  "forChild": {
+   "court": "If you want to apply for an Order for Protection on behalf of a child, please ask the Clerk of the Court for the proper Instruction booklet and Petition.",
+   "today": "To ask for an order on behalf of a child, ask the clerk of the court for the right instruction booklet and petition.",
+   "draft": "If you want to apply for an order for protection for a child, ask the clerk for the right Instruction booklet and Petition.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If you want to apply for an order for protection on behalf of a child, ask the clerk of the court for the proper Instruction booklet and Petition.",
+     "grade": 9.1,
+     "against": [
+      "grade 9.1 with the court's terms set aside, over the limit of 9",
+      "a sentence of 28 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If you want to apply for an order for protection on behalf of a child, ask the clerk for the proper Instruction booklet and Petition.",
+     "grade": 8.3,
+     "against": [
+      "grade 8.3 with the court's terms set aside, over the goal of 6",
+      "a sentence of 25 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If you want to apply for an order for protection for a child, ask the clerk for the right Instruction booklet and Petition.",
+     "grade": 6.6,
+     "against": [
+      "grade 6.6 with the court's terms set aside, over the goal of 6",
+      "a sentence of 23 words, over the goal of 20"
+     ]
+    }
+   ],
+   "today_grade": 7.2,
+   "draft_grade": 6.6,
+   "court_grade": 9.4,
+   "today_against": [
+    "grade 7.2 with the court's terms set aside, over the goal of 6",
+    "a sentence of 23 words, over the goal of 20",
+    "the court's sentence says \"if\" and the simpler one does not"
+   ],
+   "draft_against": [
+    "grade 6.6 with the court's terms set aside, over the goal of 6",
+    "a sentence of 23 words, over the goal of 20"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "1d47e7601773",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition",
+      "scope",
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence"
+     ]
+    }
+   ]
+  },
+  "indianaRegistry": {
+   "court": "Even without this information, the protection order will still be included in the Indiana Protection Order Registry.",
+   "today": "Without this information, the order still goes into Indiana's own protection order registry.",
+   "draft": "Even without this info, the order stays in the Indiana Protection Order Registry.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Even without this info, the order stays in the Indiana Protection Order Registry.",
+     "grade": 3.7,
+     "against": [
+      "grade 3.7 is well under the goal of 6 for a court sentence at 9.1: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "Even without this information, the protection order will still be included in the Indiana Protection Order Registry.",
+     "grade": 9.1,
+     "against": [
+      "grade 9.1 with the court's terms set aside, over the limit of 9",
+      "grade 9.1 against the court's 9.1",
+      "it is a copy of the quotation"
+     ]
+    },
+    {
+     "plain": "Even without this information, the protection order still goes into the Indiana Protection Order Registry.",
+     "grade": 8.5,
+     "against": [
+      "grade 8.5 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 10.4,
+   "draft_grade": 3.7,
+   "court_grade": 9.1,
+   "today_against": [
+    "grade 10.4 with the court's terms set aside, over the limit of 9",
+    "grade 10.4 against the court's 9.1"
+   ],
+   "draft_against": [
+    "grade 3.7 is well under the goal of 6 for a court sentence at 9.1: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "7155f84eb144",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "duty",
+      "term"
+     ]
+    }
+   ]
+  },
+  "carry": {
+   "court": "It is highly recommended you carry your Order For Protection with you at all times, especially if you are traveling outside the State of Indiana.",
+   "today": "The instructions strongly recommend carrying your order with you at all times, especially when you travel outside Indiana.",
+   "draft": "The instructions say to carry your order for protection at all times. This is especially true when you travel outside Indiana.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The instructions say to carry your order for protection at all times. This is especially true when you travel outside Indiana.",
+     "grade": 5.5,
+     "against": []
+    }
+   ],
+   "today_grade": 11.1,
+   "draft_grade": 5.5,
+   "court_grade": 11.3,
+   "today_against": [
+    "grade 11.1 with the court's terms set aside, over the limit of 9"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "e492bf16cda4",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty",
+      "source"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "duty",
+      "scope",
+      "source"
+     ]
+    }
+   ]
+  },
+  "secondPetition": {
+   "court": "If you have more than 9 household members who need protection, a second petition must be filed, and a separate order must grant protection for the additional household members that need protection.",
+   "today": "If more than 9 household members need protection, a second petition must be filed, and a separate order must protect the additional members.",
+   "draft": "If more than 9 household members need protection, file a second petition. A separate order must protect the extra members.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If more than 9 household members need protection, file a second petition. A separate order must protect the additional members.",
+     "grade": 8.6,
+     "against": [
+      "grade 8.6 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "If more than 9 household members need protection, file a second petition. A separate order must protect the extra members.",
+     "grade": 7.4,
+     "against": [
+      "grade 7.4 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "If more than 9 household members need protection, file a second petition. A separate order must protect the extra members.",
+     "grade": 7.4,
+     "against": [
+      "grade 7.4 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 12.3,
+   "draft_grade": 7.4,
+   "court_grade": 15.5,
+   "today_against": [
+    "grade 12.3 with the court's terms set aside, over the limit of 9",
+    "a sentence of 23 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 7.4 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "c19566965549",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "exception",
+      "scope",
+      "term",
+      "time"
+     ]
+    }
+   ]
+  },
+  "juvenile": {
+   "court": "If the Respondent is under 18 and still lives at home (is not \"emancipated\"), any court of record can hear the Petition. If a hearing is set, the case may be transferred to juvenile court.",
+   "today": "If the respondent is under 18 and still lives at home (is not \"emancipated\"), any court of record can hear the petition. If a hearing is set, the case may be moved to juvenile court.",
+   "draft": "If the respondent is under 18 and lives at home (is not \"emancipated\"), any court of record can hear the petition. If a hearing is set, the case may move to juvenile court.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If the respondent is under 18 and lives at home (is not \"emancipated\"), any court of record can hear the petition. If a hearing is set, the case may move to juvenile court.",
+     "grade": 6.9,
+     "against": [
+      "grade 6.9 with the court's terms set aside, over the goal of 6",
+      "a sentence of 21 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If the respondent is under 18 and lives at home (is not \"emancipated\"), any court of record can hear the petition. If a hearing is set, the case may be transferred to juvenile court.",
+     "grade": 7.7,
+     "against": [
+      "grade 7.7 with the court's terms set aside, over the goal of 6",
+      "grade 7.7 against the court's 7.7",
+      "a sentence of 21 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If the respondent is under 18 and lives at home (is not \"emancipated\"), any court of record can hear the petition. If a hearing is set, the case may move to juvenile court.",
+     "grade": 6.9,
+     "against": [
+      "grade 6.9 with the court's terms set aside, over the goal of 6",
+      "a sentence of 21 words, over the goal of 20"
+     ]
+    }
+   ],
+   "today_grade": 7.4,
+   "draft_grade": 6.9,
+   "court_grade": 7.7,
+   "today_against": [
+    "grade 7.4 with the court's terms set aside, over the goal of 6",
+    "a sentence of 22 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 6.9 with the court's terms set aside, over the goal of 6",
+    "a sentence of 21 words, over the goal of 20"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"is set\"",
+    "in parentheses: (is not \"emancipated\")"
+   ],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "c934c6ca9e1d",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence"
+     ]
+    }
+   ]
+  },
+  "lawComputer": {
+   "court": "The information on this form is entered into a computer that law enforcement officers (police, sheriff, etc.) can access.",
+   "today": "What you write on this form goes into a computer system that police, sheriffs and other law enforcement officers can use.",
+   "draft": "What you write on this form goes into a computer. Police, sheriffs, and other law enforcement officers can use it.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "What you write on this form goes into a computer. Police, sheriffs, and other law enforcement officers can use it.",
+     "grade": 6.6,
+     "against": [
+      "grade 6.6 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "What you write on this form goes into a computer. Police, sheriffs, and other law enforcement officers can use it.",
+     "grade": 6.6,
+     "against": [
+      "grade 6.6 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "What you write on this form goes into a computer. Police, sheriffs, and other law enforcement officers can use it.",
+     "grade": 6.6,
+     "against": [
+      "grade 6.6 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 11.1,
+   "draft_grade": 6.6,
+   "court_grade": 13.6,
+   "today_against": [
+    "grade 11.1 with the court's terms set aside, over the limit of 9",
+    "a sentence of 21 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 6.6 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "3e9cee8ceaca",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence"
+     ]
+    }
+   ]
+  },
+  "keepNumber": {
+   "court": "Allow Petitioner or a child to continue to use a telephone number for which Petitioner will be financially responsible.",
+   "today": "Let you or a child keep using a phone number, with you paying for it.",
+   "draft": "Allow you or a child to continue using a phone number that you will pay for.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Allow you or a child to continue using a phone number that you will pay for.",
+     "grade": 5.4,
+     "against": []
+    }
+   ],
+   "today_grade": 3.6,
+   "draft_grade": 5.4,
+   "court_grade": 10.5,
+   "today_against": [
+    "grade 3.6 is well under the goal of 6 for a court sentence at 10.5: it may be chopped up or missing detail"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "fe2ae2d4c8e6",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term",
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "scope",
+      "term",
+      "time",
+      "who"
+     ]
+    }
+   ]
+  },
+  "lawyer": {
+   "court": "In general, you have the right to file a Petition and to defend against one and go to court with or without an attorney.",
+   "today": "In general, you have the right to file a petition, defend against a petition, and go to court with or without an attorney.",
+   "draft": "In general, you have the right to file a petition. You can also defend against one. You may go to court with or without an attorney.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "In general, you have the right to file a petition. You can also defend against one. You may go to court with or without an attorney.",
+     "grade": 2.8,
+     "against": [
+      "grade 2.8 is well under the goal of 6 for a court sentence at 8.5: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "In general, you have the right to file a petition, defend against one, and go to court with or without an attorney.",
+     "grade": 8.0,
+     "against": [
+      "grade 8.0 with the court's terms set aside, over the goal of 6",
+      "a sentence of 22 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "In general, you can file a petition. You can also defend against one. You may go to court with or without an attorney.",
+     "grade": 2.8,
+     "against": [
+      "grade 2.8 is well under the goal of 6 for a court sentence at 8.5: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 8.3,
+   "draft_grade": 2.8,
+   "court_grade": 8.5,
+   "today_against": [
+    "grade 8.3 with the court's terms set aside, over the goal of 6",
+    "a sentence of 23 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 2.8 is well under the goal of 6 for a court sentence at 8.5: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "b3bc92cde2d7",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "duty"
+     ]
+    }
+   ]
+  },
+  "lawyer2": {
+   "court": "Because your situation may involve unique problems, you may want to consult with an attorney.",
+   "today": "The instructions say your situation may involve unique problems, so you may want to talk with an attorney.",
+   "draft": "Your case may have unique problems. You may want to talk with an attorney.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Your case may have unique problems. You may want to talk with an attorney.",
+     "grade": 0.6,
+     "against": [
+      "grade 0.6 is well under the goal of 6 for a court sentence at 7.6: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "The instructions say your situation may involve unique problems, so you may want to talk with an attorney.",
+     "grade": 7.8,
+     "against": [
+      "grade 7.8 with the court's terms set aside, over the goal of 6",
+      "grade 7.8 against the court's 7.6"
+     ]
+    },
+    {
+     "plain": "Your case may have unique problems. You may want to talk with an attorney.",
+     "grade": 0.6,
+     "against": [
+      "grade 0.6 is well under the goal of 6 for a court sentence at 7.6: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 7.8,
+   "draft_grade": 0.6,
+   "court_grade": 7.6,
+   "today_against": [
+    "grade 7.8 with the court's terms set aside, over the goal of 6",
+    "grade 7.8 against the court's 7.6"
+   ],
+   "draft_against": [
+    "grade 0.6 is well under the goal of 6 for a court sentence at 7.6: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "e518c5364460",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "scope"
+     ]
+    }
+   ]
+  },
+  "everyDetail": {
+   "court": "It is important to pay attention to every detail in filling out your Petition for an Ex Parte Order for Protection.",
+   "today": "The instructions say it is important to pay attention to every detail when you fill out the petition.",
+   "draft": "The instructions say to watch every detail. Do this when you fill out your Petition for an Ex Parte Order for Protection.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The instructions say it is important to pay attention to every detail when you fill out your Petition for an Ex Parte Order for Protection.",
+     "grade": 9.6,
+     "against": [
+      "grade 9.6 with the court's terms set aside, over the limit of 9",
+      "grade 9.6 against the court's 8.5",
+      "a sentence of 25 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "The instructions say to watch every detail. Do this when you fill out your Petition for an Ex Parte Order for Protection.",
+     "grade": 3.0,
+     "against": [
+      "grade 3.0 is well under the goal of 6 for a court sentence at 8.5: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "The instructions say it is important to pay attention to every detail when you fill out your Petition for an Ex Parte Order for Protection.",
+     "grade": 9.6,
+     "against": [
+      "grade 9.6 with the court's terms set aside, over the limit of 9",
+      "grade 9.6 against the court's 8.5",
+      "a sentence of 25 words, over the goal of 20"
+     ]
+    }
+   ],
+   "today_grade": 9.1,
+   "draft_grade": 3.0,
+   "court_grade": 8.5,
+   "today_against": [
+    "grade 9.1 with the court's terms set aside, over the limit of 9",
+    "grade 9.1 against the court's 8.5",
+    "the court's term is replaced: ex parte, order for protection"
+   ],
+   "draft_against": [
+    "grade 3.0 is well under the goal of 6 for a court sentence at 8.5: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "a5cf0d21c845",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty",
+      "source"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "consequence",
+      "duty",
+      "source"
+     ]
+    }
+   ]
+  },
+  "denyResidency": {
+   "court": "The parties do not meet Indiana residency or employment requirements.",
+   "today": "The people in the case do not meet Indiana's requirements about living or working in the state.",
+   "draft": "The people in the case do not meet Indiana's rules for living or working there.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The people in the case do not meet Indiana's rules for living or working there.",
+     "grade": 6.0,
+     "against": []
+    }
+   ],
+   "today_grade": 8.4,
+   "draft_grade": 6.0,
+   "court_grade": 10.7,
+   "today_against": [
+    "grade 8.4 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "e9c04235f8db",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term",
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "term",
+      "who"
+     ]
+    }
+   ]
+  },
+  "denyAffidavit": {
+   "court": "If you are relying solely on what another person saw or told you, a failure to have a sworn affidavit from that other person.",
+   "today": "Relying only on what another person saw or told you, without having that person's sworn affidavit.",
+   "draft": "If you rely only on what another person saw or told you, you need that person's sworn affidavit.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If you rely only on what another person saw or told you, you need that person's sworn affidavit.",
+     "grade": 7.2,
+     "against": [
+      "grade 7.2 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "If you rely only on what another person saw or told you, you need that person's sworn affidavit.",
+     "grade": 7.2,
+     "against": [
+      "grade 7.2 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "If you rely only on what another person saw or told you, you need that person's sworn affidavit.",
+     "grade": 7.2,
+     "against": [
+      "grade 7.2 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 8.4,
+   "draft_grade": 7.2,
+   "court_grade": 10.0,
+   "today_against": [
+    "grade 8.4 with the court's terms set aside, over the goal of 6",
+    "the court's sentence says \"if\" and the simpler one does not"
+   ],
+   "draft_against": [
+    "grade 7.2 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "12d306cc0184",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "amount",
+      "consequence",
+      "duty",
+      "exception",
+      "time"
+     ]
+    }
+   ]
+  },
+  "noService": {
+   "court": "Without service, there will not be a court hearing (if one has been set) and your Ex Parte Order will expire unless the Judge extends it.",
+   "today": "If the respondent is not served, any hearing that was set will not happen, and your ex parte order will expire unless the judge extends it.",
+   "draft": "If the respondent is not served, any set hearing will not happen. Also, your ex parte order will expire unless the judge extends it.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If the respondent is not served, any set hearing will not happen. Your ex parte order will expire unless the judge extends it.",
+     "grade": 4.3,
+     "against": [
+      "grade 4.3 is well under the goal of 6 for a court sentence at 8.3: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "If the respondent is not served, any hearing that was set will not happen, and your ex parte order will expire unless the judge extends it.",
+     "grade": 9.3,
+     "against": [
+      "grade 9.3 with the court's terms set aside, over the limit of 9",
+      "grade 9.3 against the court's 8.3",
+      "a sentence of 26 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If the respondent is not served, any set hearing will not happen. Also, your ex parte order will expire unless the judge extends it.",
+     "grade": 4.8,
+     "against": []
+    }
+   ],
+   "today_grade": 9.3,
+   "draft_grade": 4.8,
+   "court_grade": 8.3,
+   "today_against": [
+    "grade 9.3 with the court's terms set aside, over the limit of 9",
+    "grade 9.3 against the court's 8.3",
+    "a sentence of 26 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [
+    "may not name who acts: \"is not served\"",
+    "two negatives in one sentence"
+   ],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "f83edf3335d0",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": []
+    }
+   ]
+  },
+  "copies": {
+   "court": "If you get an Ex Parte Order for Protection, make sure you get several copies from the clerk that are file-stamped and that have the judge's signature on them.",
+   "today": "If you get an ex parte order for protection, the instructions say to get several copies from the clerk. Each copy should be file-stamped (it has the clerk's office stamp showing the date it was accepted for filing) and have the judge's signature.",
+   "draft": "If you get an ex parte order for protection, the instructions say to get several copies from the clerk. Each copy should be file-stamped and have the judge's signature.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If you get an ex parte order for protection, the instructions say to get several copies from the clerk. Each copy should be file-stamped and have the judge's signature.",
+     "grade": 5.4,
+     "against": []
+    }
+   ],
+   "today_grade": 8.1,
+   "draft_grade": 5.4,
+   "court_grade": 9.1,
+   "today_against": [
+    "grade 8.1 with the court's terms set aside, over the goal of 6",
+    "a sentence of 24 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "6b1e1b752f1e",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty",
+      "source"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "source"
+     ]
+    }
+   ]
+  },
+  "hearingDate": {
+   "court": "If the court must hold a hearing on your Petition, make sure you know the correct date and time of the hearing before you leave the Clerk's office.",
+   "today": "If the court must hold a hearing, the instructions say to make sure you know the correct date and time before you leave the clerk's office.",
+   "draft": "If the court must hold a hearing on your Petition, you must know the date and time. Do this before you leave the Clerk's office.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If the court must hold a hearing on your Petition, make sure you know the date and time. Do this before you leave the clerk's office.",
+     "grade": 2.6,
+     "against": [
+      "grade 2.6 is well under the goal of 6 for a court sentence at 9.2: it may be chopped up or missing detail",
+      "it reads as advice: \"make sure\""
+     ]
+    },
+    {
+     "plain": "If the court must hold a hearing on your Petition, you must know the correct date and time before you leave the Clerk's office.",
+     "grade": 7.5,
+     "against": [
+      "grade 7.5 with the court's terms set aside, over the goal of 6",
+      "a sentence of 24 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If the court must hold a hearing on your Petition, you must know the date and time. Do this before you leave the Clerk's office.",
+     "grade": 2.5,
+     "against": [
+      "grade 2.5 is well under the goal of 6 for a court sentence at 9.2: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 9.1,
+   "draft_grade": 2.5,
+   "court_grade": 9.2,
+   "today_against": [
+    "grade 9.1 with the court's terms set aside, over the limit of 9",
+    "a sentence of 26 words, over the goal of 20",
+    "the court's term is replaced: petition"
+   ],
+   "draft_against": [
+    "grade 2.5 is well under the goal of 6 for a court sentence at 9.2: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "cb84f6940687",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence"
+     ]
+    }
+   ]
+  },
+  "hearingPrep": {
+   "court": "If the court holds a hearing on your Petition, go to the court hearing with any and all evidence you might have. If there are any witnesses to the Respondent's conduct, they must also be at the hearing.",
+   "today": "If there is a hearing, bring all the evidence you have. Anyone who witnessed what the respondent did must be at the hearing too.",
+   "draft": "If the court holds a hearing on your Petition, bring all the evidence you have. Anyone who witnessed what the respondent did must be at the hearing too.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If the court holds a hearing on your Petition, bring all the evidence you have. Anyone who witnessed what the respondent did must be at the hearing too.",
+     "grade": 3.8,
+     "against": []
+    }
+   ],
+   "today_grade": 3.3,
+   "draft_grade": 3.8,
+   "court_grade": 5.8,
+   "today_against": [
+    "the court's term is replaced: petition"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "82c903d309ac",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "time"
+     ]
+    }
+   ]
+  },
+  "defRespondent": {
+   "court": "The Petitioner must file a Petition in a court of record, against the other person, called the \"Respondent.\"",
+   "today": "The petitioner must file a petition in a court of record against the other person, who is called the \"respondent.\"",
+   "draft": "You must file a petition in a court of record against the other person, called the \"respondent.\"",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "You must file a petition in a court of record against the other person, called the \"respondent.\"",
+     "grade": 7.0,
+     "against": [
+      "grade 7.0 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "You must file a petition in a court of record. This is against the other person, called the \"respondent.\"",
+     "grade": 7.3,
+     "against": [
+      "grade 7.3 with the court's terms set aside, over the goal of 6",
+      "grade 7.3 against the court's 7.2"
+     ]
+    },
+    {
+     "plain": "The petitioner must file a petition in a court of record against the other person, called the \"respondent.\"",
+     "grade": 7.2,
+     "against": [
+      "grade 7.2 with the court's terms set aside, over the goal of 6",
+      "grade 7.2 against the court's 7.2",
+      "says \"the petitioner\" where it could say \"you\""
+     ]
+    }
+   ],
+   "today_grade": 7.6,
+   "draft_grade": 7.0,
+   "court_grade": 7.2,
+   "today_against": [
+    "grade 7.6 with the court's terms set aside, over the goal of 6",
+    "grade 7.6 against the court's 7.2",
+    "says \"the petitioner\" where it could say \"you\""
+   ],
+   "draft_against": [
+    "grade 7.0 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "afbd80b3665e",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "who"
+     ]
+    }
+   ]
+  },
+  "defOrders": {
+   "court": "These court orders are called \"Orders for Protection\". There are two (2) kinds of Orders for Protection--an Ex Parte Order for Protection, which may be issued without a hearing, and an Order for Protection Issued After a Hearing.",
+   "today": "These court orders are called \"Orders for Protection.\" There are 2 kinds: an ex parte order, which can be issued without a hearing, and an order issued after a hearing.",
+   "draft": "These court orders are called \"Orders for Protection.\" There are 2 kinds: an ex parte order, which can be issued without a hearing, and an order issued after a hearing.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "These court orders are called \"Orders for Protection.\" There are 2 kinds. One is an ex parte order. It can be issued without a hearing. The other is an order issued after a hearing.",
+     "grade": 3.0,
+     "against": [
+      "grade 3.0 is well under the goal of 6 for a court sentence at 6.9: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "These court orders are called \"Orders for Protection.\" There are 2 kinds: an ex parte order, which can be issued without a hearing, and an order issued after a hearing.",
+     "grade": 5.5,
+     "against": [
+      "a sentence of 30 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "These court orders are called \"Orders for Protection.\" There are 2 kinds. One is an ex parte order. It can be issued without a hearing. The other is an order issued after a hearing.",
+     "grade": 3.0,
+     "against": [
+      "grade 3.0 is well under the goal of 6 for a court sentence at 6.9: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 5.5,
+   "draft_grade": 5.5,
+   "court_grade": 6.9,
+   "today_against": [
+    "a sentence of 30 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "a sentence of 30 words, over the goal of 20"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"be issued\""
+   ],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "781d7b1a949f",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty",
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "amount",
+      "term"
+     ]
+    }
+   ]
+  },
+  "defExParte": {
+   "court": "The term ex parte means one-sided.",
+   "today": "\"Ex parte\" means one-sided.",
+   "draft": "Ex parte means one-sided.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Ex parte means one-sided.",
+     "grade": 6.6,
+     "against": [
+      "grade 6.6 with the court's terms set aside, over the goal of 6",
+      "grade 6.6 against the court's 4.4"
+     ]
+    },
+    {
+     "plain": "Ex parte means one-sided.",
+     "grade": 6.6,
+     "against": [
+      "grade 6.6 with the court's terms set aside, over the goal of 6",
+      "grade 6.6 against the court's 4.4"
+     ]
+    },
+    {
+     "plain": "Ex parte means one-sided.",
+     "grade": 6.6,
+     "against": [
+      "grade 6.6 with the court's terms set aside, over the goal of 6",
+      "grade 6.6 against the court's 4.4"
+     ]
+    }
+   ],
+   "today_grade": 6.6,
+   "draft_grade": 6.6,
+   "court_grade": 4.4,
+   "today_against": [
+    "grade 6.6 with the court's terms set aside, over the goal of 6",
+    "grade 6.6 against the court's 4.4"
+   ],
+   "draft_against": [
+    "grade 6.6 with the court's terms set aside, over the goal of 6",
+    "grade 6.6 against the court's 4.4"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "070ffb1e4519",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": []
+    }
+   ]
+  },
+  "defExParte2": {
+   "court": "An ex parte order is contrary to this principle. It is issued after the judge has only heard one side of the case, and before the opposing side even has notice that legal action is being taken against them.",
+   "today": "An ex parte order goes against this principle. The judge issues it after hearing only one side, before the other side has even been given notice that a case has been started against them.",
+   "draft": "An ex parte order goes against this principle. The judge issues it after hearing only one side. This happens before the other side gets notice that a case has started against them.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "An ex parte order goes against this principle. The judge issues it after hearing only one side. This happens before the other side gets notice that a case has started against them.",
+     "grade": 5.2,
+     "against": []
+    }
+   ],
+   "today_grade": 7.7,
+   "draft_grade": 5.2,
+   "court_grade": 8.6,
+   "today_against": [
+    "grade 7.7 with the court's terms set aside, over the goal of 6",
+    "a sentence of 26 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "f0f2cbce4372",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition"
+     ]
+    }
+   ]
+  },
+  "defPetition": {
+   "court": "this is the form used by the Petitioner to ask the Judge to issue an Order for Protection and also to ask for a hearing, if a hearing is required by law.",
+   "today": "The form the petitioner uses to ask the judge for an Order for Protection, and for a hearing when the law requires one.",
+   "draft": "This is the form you use to ask the judge for an Order for Protection. It also asks for a hearing if the law requires one.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "You use this form to ask the judge for an Order for Protection. It also asks for a hearing when the law requires one.",
+     "grade": 2.6,
+     "against": [
+      "grade 2.6 is well under the goal of 6 for a court sentence at 10.3: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "This is the form the petitioner uses to ask the judge for an Order for Protection and a hearing if the law requires one.",
+     "grade": 6.9,
+     "against": [
+      "grade 6.9 with the court's terms set aside, over the goal of 6",
+      "a sentence of 24 words, over the goal of 20",
+      "says \"the petitioner\" where it could say \"you\""
+     ]
+    },
+    {
+     "plain": "This is the form you use to ask the judge for an Order for Protection. It also asks for a hearing if the law requires one.",
+     "grade": 2.9,
+     "against": [
+      "grade 2.9 is well under the goal of 6 for a court sentence at 10.3: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 6.6,
+   "draft_grade": 2.9,
+   "court_grade": 10.3,
+   "today_against": [
+    "grade 6.6 with the court's terms set aside, over the goal of 6",
+    "a sentence of 23 words, over the goal of 20",
+    "says \"the petitioner\" where it could say \"you\""
+   ],
+   "draft_against": [
+    "grade 2.9 is well under the goal of 6 for a court sentence at 10.3: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "4c0b8b5a7ced",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "time"
+     ]
+    }
+   ]
+  },
+  "defConfidential": {
+   "court": "this is the form used by the Petitioner and the Clerk of the court to record important information about the people involved in the case.",
+   "today": "The form the petitioner and the clerk use to record important information about the people in the case.",
+   "draft": "You and the clerk use this form to record key facts about the people in the case.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "You and the clerk use this form to record key facts about the people in the case.",
+     "grade": 4.9,
+     "against": []
+    }
+   ],
+   "today_grade": 8.5,
+   "draft_grade": 4.9,
+   "court_grade": 11.2,
+   "today_against": [
+    "grade 8.5 with the court's terms set aside, over the goal of 6",
+    "says \"the petitioner\" where it could say \"you\""
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "a60319feebf1",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty",
+      "term",
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "duty",
+      "term",
+      "who"
+     ]
+    }
+   ]
+  },
+  "gAffidavit": {
+   "court": "A voluntary declaration of facts written down and sworn to by the declarant under oath.",
+   "today": "A written statement of facts, given voluntarily and sworn to be true.",
+   "draft": "A voluntary written statement of facts, sworn to be true.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A voluntary written statement of facts, sworn to be true.",
+     "grade": 7.2,
+     "against": [
+      "grade 7.2 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "A voluntary written statement of facts, sworn to be true.",
+     "grade": 7.2,
+     "against": [
+      "grade 7.2 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "A voluntary written statement of facts, sworn to be true.",
+     "grade": 7.2,
+     "against": [
+      "grade 7.2 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 8.8,
+   "draft_grade": 7.2,
+   "court_grade": 9.9,
+   "today_against": [
+    "grade 8.8 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [
+    "grade 7.2 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "03d5442564f6",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "term"
+     ]
+    }
+   ]
+  },
+  "gEvidence": {
+   "court": "Testimony, documents, and tangible objects that tend to prove or disprove the existence of an alleged fact.",
+   "today": "Testimony, documents, and physical objects that help show whether a claimed fact is true or not.",
+   "draft": "Testimony, documents, and physical objects that help show if a claimed fact is true.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Testimony, documents, and physical objects that help show if a claimed fact is true.",
+     "grade": 6.7,
+     "against": [
+      "grade 6.7 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Testimony, documents, and physical objects that help show if a claimed fact is real.",
+     "grade": 6.7,
+     "against": [
+      "grade 6.7 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Testimony, documents, and physical objects that help show if a claimed fact is real.",
+     "grade": 6.7,
+     "against": [
+      "grade 6.7 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 7.6,
+   "draft_grade": 6.7,
+   "court_grade": 9.8,
+   "today_against": [
+    "grade 7.6 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [
+    "grade 6.7 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "0100b7fcca31",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition",
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "consequence",
+      "term"
+     ]
+    }
+   ]
+  },
+  "gWitness": {
+   "court": "One who testifies under oath to what he/she saw, heard, or otherwise.",
+   "today": "A person who speaks under oath about what they saw, heard, or know in another way.",
+   "draft": "A person who speaks under oath about what they saw, heard, or know in other ways.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A person who speaks under oath about what they saw, heard, or know in other ways.",
+     "grade": 5.4,
+     "against": []
+    }
+   ],
+   "today_grade": 6.1,
+   "draft_grade": 5.4,
+   "court_grade": 5.8,
+   "today_against": [
+    "grade 6.1 with the court's terms set aside, over the goal of 6",
+    "grade 6.1 against the court's 5.8"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "7e6c2406fde0",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "term"
+     ]
+    }
+   ]
+  },
+  "gTestimony": {
+   "court": "Evidence that a competent witness under oath or affirmation gives at a trial or deposition, or by affidavit.",
+   "today": "What a qualified witness says under oath or affirmation. It can be given at a trial, in a deposition, or in an affidavit.",
+   "draft": "Evidence is what a competent witness says under oath or affirmation at a trial, deposition, or by affidavit.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Evidence that a competent witness gives under oath or affirmation at a trial, deposition, or by affidavit.",
+     "grade": 7.7,
+     "against": [
+      "grade 7.7 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Evidence is what a competent witness says under oath or affirmation. It is given at a trial, deposition, or by affidavit.",
+     "grade": 4.2,
+     "against": [
+      "grade 4.2 is well under the goal of 6 for a court sentence at 7.8: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "Evidence is what a competent witness says under oath or affirmation at a trial, deposition, or by affidavit.",
+     "grade": 7.2,
+     "against": [
+      "grade 7.2 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 4.3,
+   "draft_grade": 7.2,
+   "court_grade": 7.8,
+   "today_against": [
+    "grade 4.3 is well under the goal of 6 for a court sentence at 7.8: it may be chopped up or missing detail",
+    "the court's term is replaced: evidence"
+   ],
+   "draft_against": [
+    "grade 7.2 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "4a91cbde3976",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": []
+    }
+   ]
+  },
+  "gClerk": {
+   "court": "Court official who keeps court records and, official files. Each county has a clerk and the appellate courts have a clerk.",
+   "today": "The court official who keeps the court's records and files. Each county has one, and so do the appeals courts.",
+   "draft": "The court official who keeps the court's records and files. Each county has a clerk, and so do the appellate courts.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The court official who keeps the court's records and files. Each county has a clerk, and so do the appellate courts.",
+     "grade": 3.1,
+     "against": []
+    }
+   ],
+   "today_grade": 3.1,
+   "draft_grade": 3.1,
+   "court_grade": 4.2,
+   "today_against": [
+    "the court's term is replaced: clerk"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "3315543cc268",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": []
+    }
+   ]
+  },
+  "gProSe": {
+   "court": "A Latin term to describe a person, not represented by an attorney, who is representing himself or herself in a case.",
+   "today": "A Latin term for a person who has no attorney and represents themselves in a case.",
+   "draft": "A Latin term for a person with no attorney who acts for themselves in a case.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A Latin term for a person with no attorney who acts for themselves in a case.",
+     "grade": 5.4,
+     "against": []
+    }
+   ],
+   "today_grade": 6.9,
+   "draft_grade": 5.4,
+   "court_grade": 10.6,
+   "today_against": [
+    "grade 6.9 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "a6d0cdc7d3ea",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "term"
+     ]
+    }
+   ]
+  },
+  "gAttorney": {
+   "court": "A person who has been trained and licensed to represent others in legal matters.",
+   "today": "A person trained and licensed to represent other people in legal matters.",
+   "draft": "A person trained and licensed to help others in legal matters.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A person trained and licensed to help others in legal matters.",
+     "grade": 8.0,
+     "against": [
+      "grade 8.0 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "A person trained and licensed to represent others in legal matters.",
+     "grade": 10.2,
+     "against": [
+      "grade 10.2 with the court's terms set aside, over the limit of 9",
+      "grade 10.2 against the court's 9.3"
+     ]
+    },
+    {
+     "plain": "A person trained and licensed to help others in legal matters.",
+     "grade": 8.0,
+     "against": [
+      "grade 8.0 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 10.7,
+   "draft_grade": 8.0,
+   "court_grade": 9.3,
+   "today_against": [
+    "grade 10.7 with the court's terms set aside, over the limit of 9",
+    "grade 10.7 against the court's 9.3"
+   ],
+   "draft_against": [
+    "grade 8.0 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "4896f83703ae",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "term"
+     ]
+    }
+   ]
+  },
+  "gFileStamped": {
+   "court": "A document that has the official stamp of a clerk's office indicating the date on which a document was accepted for filing.",
+   "today": "A document with the clerk's office stamp on it, showing the date the document was accepted for filing.",
+   "draft": "A document with the clerk's office stamp. It shows the date the document was accepted for filing.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A document with the clerk's office stamp. It shows the date the document was accepted for filing.",
+     "grade": 5.1,
+     "against": []
+    }
+   ],
+   "today_grade": 9.1,
+   "draft_grade": 5.1,
+   "court_grade": 11.8,
+   "today_against": [
+    "grade 9.1 with the court's terms set aside, over the limit of 9"
+   ],
+   "draft_against": [],
+   "draft_signals": [
+    "may not name who acts: \"was accepted\""
+   ],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "a0494bba9e4e",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition",
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": []
+    }
+   ]
+  },
+  "gDeposition": {
+   "court": "A witness's recorded out-of-court testimony that may later be reduced to writing for later use in court.",
+   "today": "Testimony a witness gives outside court that is recorded, and may later be written down for use in court.",
+   "draft": "Testimony a witness gives outside court that is recorded and may later be written down for use in court.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Testimony a witness gives outside court. It is recorded. It may be written down for later use in court.",
+     "grade": 2.4,
+     "against": [
+      "grade 2.4 is well under the goal of 6 for a court sentence at 9.1: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "Testimony a witness gives outside court that is recorded and may later be written down for use in court.",
+     "grade": 7.3,
+     "against": [
+      "grade 7.3 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "A witness's recorded testimony given outside court. It may be written down for later use in court.",
+     "grade": 3.7,
+     "against": [
+      "grade 3.7 is well under the goal of 6 for a court sentence at 9.1: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 7.3,
+   "draft_grade": 7.3,
+   "court_grade": 9.1,
+   "today_against": [
+    "grade 7.3 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [
+    "grade 7.3 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"is recorded\", \"be written\""
+   ],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "b35fe860f240",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "term"
+     ]
+    }
+   ]
+  },
+  "gOrder": {
+   "court": "A written or oral command or direction delivered by a court or judge that resolves a matter and/or directs the parties to do something.",
+   "today": "A command or direction from a court or judge, written or spoken, that settles a matter, tells the parties to do something, or both.",
+   "draft": "A written or spoken command from a court or judge. It settles a matter or tells the parties to do something.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A written or spoken command from a court or judge. It settles a matter or tells the parties to do something.",
+     "grade": 4.8,
+     "against": []
+    }
+   ],
+   "today_grade": 10.5,
+   "draft_grade": 4.8,
+   "court_grade": 13.0,
+   "today_against": [
+    "grade 10.5 with the court's terms set aside, over the limit of 9",
+    "a sentence of 24 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "5935231c44b0",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": []
+    }
+   ]
+  },
+  "gProsecutor": {
+   "court": "The public official elected in each county to conduct criminal prosecutions on behalf of the state or people.",
+   "today": "The public official elected in each county to carry out criminal prosecutions on behalf of the state or the people.",
+   "draft": "The public official elected in each county to carry out criminal prosecutions for the state or people.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The public official elected in each county to carry out criminal prosecutions for the state or people.",
+     "grade": 9.8,
+     "against": [
+      "grade 9.8 with the court's terms set aside, over the limit of 9"
+     ]
+    },
+    {
+     "plain": "The public official elected in each county to carry out criminal prosecutions for the state or the people.",
+     "grade": 9.8,
+     "against": [
+      "grade 9.8 with the court's terms set aside, over the limit of 9"
+     ]
+    },
+    {
+     "plain": "The public official elected in each county to carry out criminal prosecutions for the state or people.",
+     "grade": 9.8,
+     "against": [
+      "grade 9.8 with the court's terms set aside, over the limit of 9"
+     ]
+    }
+   ],
+   "today_grade": 10.5,
+   "draft_grade": 9.8,
+   "court_grade": 10.4,
+   "today_against": [
+    "grade 10.5 with the court's terms set aside, over the limit of 9",
+    "grade 10.5 against the court's 10.4"
+   ],
+   "draft_against": [
+    "grade 9.8 with the court's terms set aside, over the limit of 9"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "18791a6222b2",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "duty",
+      "term"
+     ]
+    }
+   ]
+  },
+  "gTrial": {
+   "court": "Proceedings in open court where evidence is presented and arguments are made before a judge and sometimes a jury, concluding with a verdict or judgment.",
+   "today": "A proceeding in open court where evidence is presented and arguments are made before a judge, and sometimes a jury. It ends with a verdict or judgment.",
+   "draft": "A proceeding in open court where evidence is presented and arguments are made before a judge, and sometimes a jury. It ends with a verdict or judgment.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A proceeding in open court where evidence is presented and arguments are made before a judge, and sometimes a jury. It ends with a verdict or judgment.",
+     "grade": 6.3,
+     "against": [
+      "grade 6.3 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "A trial in open court. Evidence is shown and arguments are made to a judge, and sometimes a jury. It ends with a verdict or judgment.",
+     "grade": 2.3,
+     "against": [
+      "grade 2.3 is well under the goal of 6 for a court sentence at 12.1: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "A proceeding in open court where evidence is presented and arguments are made before a judge, and sometimes a jury. It ends with a verdict or judgment.",
+     "grade": 6.3,
+     "against": [
+      "grade 6.3 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 6.3,
+   "draft_grade": 6.3,
+   "court_grade": 12.1,
+   "today_against": [
+    "grade 6.3 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [
+    "grade 6.3 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"is presented\", \"are made\""
+   ],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "b95c5b1b60cd",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": []
+    }
+   ]
+  },
+  "acpEmail": {
+   "court": "Email the ACP at: confidential@atg.state.in.us to get information on how to participate in that program.",
+   "today": "To find out how to join that program, email the ACP at confidential@atg.state.in.us.",
+   "draft": "Email the ACP at confidential@atg.state.in.us to learn how to join that program.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Email the ACP at confidential@atg.state.in.us to learn how to join that program.",
+     "grade": 6.1,
+     "against": [
+      "grade 6.1 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Email the ACP at confidential@atg.state.in.us to learn how to join that program.",
+     "grade": 6.1,
+     "against": [
+      "grade 6.1 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Email the ACP at confidential@atg.state.in.us to get info on joining that program.",
+     "grade": 7.6,
+     "against": [
+      "grade 7.6 with the court's terms set aside, over the goal of 6",
+      "grade 7.6 against the court's 6.7"
+     ]
+    }
+   ],
+   "today_grade": 6.3,
+   "draft_grade": 6.1,
+   "court_grade": 6.7,
+   "today_against": [
+    "grade 6.3 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [
+    "grade 6.1 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "d93e907e4ad0",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "term"
+     ]
+    }
+   ]
+  },
+  "expenses": {
+   "court": "specify the amount for each expense and bring documentation of the expense with you to Court for the Hearing",
+   "today": "Write the amount of each expense, and bring documents showing each expense to court for the hearing.",
+   "draft": "Write the amount of each expense, and bring documents showing each expense to court for the hearing.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "List the cost of each expense. Bring proof of each expense to court for the hearing.",
+     "grade": 1.5,
+     "against": [
+      "grade 1.5 is well under the goal of 6 for a court sentence at 9.8: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "Write the amount of each expense, and bring documents showing each expense to court for the hearing.",
+     "grade": 7.7,
+     "against": [
+      "grade 7.7 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "List the cost of each expense. Bring proof of each expense to court for the hearing.",
+     "grade": 1.5,
+     "against": [
+      "grade 1.5 is well under the goal of 6 for a court sentence at 9.8: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 7.7,
+   "draft_grade": 7.7,
+   "court_grade": 9.8,
+   "today_against": [
+    "grade 7.7 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [
+    "grade 7.7 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "4c52ab9ca90b",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence"
+     ]
+    }
+   ]
+  },
+  "wireless": {
+   "court": "A wireless service provider's normal requirements for setting up a new cellular telephone account still apply.",
+   "today": "The phone company's usual requirements for opening a new cell phone account still apply.",
+   "draft": "The phone company's usual rules for opening a new cell phone account still apply.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "A wireless service provider's normal requirements for setting up a new cellular telephone account still apply.",
+     "grade": 13.5,
+     "against": [
+      "grade 13.5 with the court's terms set aside, over the limit of 9",
+      "grade 13.5 against the court's 13.5",
+      "it is a copy of the quotation"
+     ]
+    },
+    {
+     "plain": "The phone company's usual rules for opening a new cell phone account still apply.",
+     "grade": 8.4,
+     "against": [
+      "grade 8.4 with the court's terms set aside, over the goal of 6",
+      "the court's term is replaced: service"
+     ]
+    },
+    {
+     "plain": "A wireless service provider's usual rules for opening a new cell phone account still apply.",
+     "grade": 9.9,
+     "against": [
+      "grade 9.9 with the court's terms set aside, over the limit of 9"
+     ]
+    }
+   ],
+   "today_grade": 10.1,
+   "draft_grade": 8.4,
+   "court_grade": 13.5,
+   "today_against": [
+    "grade 10.1 with the court's terms set aside, over the limit of 9",
+    "the court's term is replaced: service"
+   ],
+   "draft_against": [
+    "grade 8.4 with the court's terms set aside, over the goal of 6",
+    "the court's term is replaced: service"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "f29c833c5abf",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term",
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "term",
+      "who"
+     ]
+    }
+   ]
+  },
+  "failAppear": {
+   "court": "I understand that if a Hearing is set, and if I fail to appear for the Hearing, the Court may terminate the Ex Parte Order and/or dismiss the case.",
+   "today": "If a hearing is set and you do not come to it, the court may end the ex parte order, dismiss the case, or both.",
+   "draft": "If a hearing is set and you do not come, the court may end the ex parte order. It may also dismiss the case.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If a hearing is set and you do not come, the court may end the ex parte order. It may also dismiss the case.",
+     "grade": 2.2,
+     "against": [
+      "grade 2.2 is well under the goal of 6 for a court sentence at 10.8: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "If a hearing is set and you do not come to it, the court may end the ex parte order, dismiss the case, or both.",
+     "grade": 6.6,
+     "against": [
+      "grade 6.6 with the court's terms set aside, over the goal of 6",
+      "a sentence of 25 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "If a hearing is set, you must come. If you do not, the court may end the ex parte order or dismiss the case.",
+     "grade": 1.7,
+     "against": [
+      "grade 1.7 is well under the goal of 6 for a court sentence at 10.8: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 6.6,
+   "draft_grade": 2.2,
+   "court_grade": 10.8,
+   "today_against": [
+    "grade 6.6 with the court's terms set aside, over the goal of 6",
+    "a sentence of 25 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 2.2 is well under the goal of 6 for a court sentence at 10.8: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"is set\""
+   ],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "23bf76f1acb8",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition",
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "exception",
+      "time"
+     ]
+    }
+   ]
+  },
+  "beliefAff": {
+   "court": "If this Petition is made solely on the basis of Petitioner's information and belief, Petitioner must attach affidavits by one or more persons who have personal knowledge of the facts stated.",
+   "today": "If the petition is based only on your information and belief, you must attach affidavits (sworn written statements) from one or more people who know the facts first-hand.",
+   "draft": "If the petition is based only on your information and belief, you must attach affidavits. These must come from one or more people who know the facts first-hand.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "If the petition is based only on your information and belief, you must attach affidavits. These must come from one or more people who know the facts first-hand.",
+     "grade": 5.5,
+     "against": []
+    }
+   ],
+   "today_grade": 12.2,
+   "draft_grade": 5.5,
+   "court_grade": 13.2,
+   "today_against": [
+    "grade 12.2 with the court's terms set aside, over the limit of 9",
+    "a sentence of 28 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "b8d966f00433",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition",
+      "term",
+      "who"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "term",
+      "time",
+      "who"
+     ]
+    }
+   ]
+  },
+  "lawOnly": {
+   "court": "For use by Court, Clerk, Prosecuting Attorney, and Law Enforcement Personnel ONLY",
+   "today": "Only the court, the clerk, the prosecuting attorney and law enforcement may use this form.",
+   "draft": "Only the court, clerk, prosecuting attorney, and law enforcement may use this.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Only the court, clerk, prosecuting attorney, and law enforcement may use this.",
+     "grade": 7.8,
+     "against": [
+      "grade 7.8 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Only the court, clerk, prosecuting attorney, and law enforcement can use this.",
+     "grade": 7.8,
+     "against": [
+      "grade 7.8 with the court's terms set aside, over the goal of 6"
+     ]
+    },
+    {
+     "plain": "Only the court, clerk, prosecuting attorney, and law enforcement may use this.",
+     "grade": 7.8,
+     "against": [
+      "grade 7.8 with the court's terms set aside, over the goal of 6"
+     ]
+    }
+   ],
+   "today_grade": 7.6,
+   "draft_grade": 7.8,
+   "court_grade": 9.7,
+   "today_against": [
+    "grade 7.6 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [
+    "grade 7.8 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": false,
+   "checked_for": "6a4d8dfcdfa4",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "duty"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "duty"
+     ]
+    }
+   ]
+  },
+  "nonProtected": {
+   "court": "List the name(s), age, race, and sex of any person(s) residing at the household of the protected person who are NOT PROTECTED parties.",
+   "today": "List the name, age, race and sex of each person who lives in the protected person's home and is not being protected.",
+   "draft": "List the name, age, race and sex of each person. They must live in the protected person's home and not be protected.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "List the name, age, race and sex of each person. They must live in the protected person's home and not be protected.",
+     "grade": 3.7,
+     "against": [
+      "grade 3.7 is well under the goal of 6 for a court sentence at 11.6: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "List the name, age, race and sex of each person who lives in the protected person's home and is not being protected.",
+     "grade": 8.5,
+     "against": [
+      "grade 8.5 with the court's terms set aside, over the goal of 6",
+      "a sentence of 22 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "List the name, age, race and sex of each person. They live in the protected person's home. They are not protected parties.",
+     "grade": 2.8,
+     "against": [
+      "grade 2.8 is well under the goal of 6 for a court sentence at 11.6: it may be chopped up or missing detail"
+     ]
+    }
+   ],
+   "today_grade": 8.5,
+   "draft_grade": 3.7,
+   "court_grade": 11.6,
+   "today_against": [
+    "grade 8.5 with the court's terms set aside, over the goal of 6",
+    "a sentence of 22 words, over the goal of 20"
+   ],
+   "draft_against": [
+    "grade 3.7 is well under the goal of 6 for a court sentence at 11.6: it may be chopped up or missing detail"
+   ],
+   "draft_signals": [
+    "may not name who acts: \"be protected\""
+   ],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "4dd2e45f5015",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition",
+      "consequence",
+      "duty"
+     ]
+    }
+   ]
+  },
+  "notifyQ": {
+   "court": "Do you wish to receive notifications when the order is issued, served, and about to expire?",
+   "today": "Do you want to be told when the order is issued, when it is served, and when it is about to expire?",
+   "draft": "Do you want to be told when the order is issued, served, or about to expire?",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Do you want to be told when the order is issued, served, or about to expire?",
+     "grade": 5.4,
+     "against": []
+    }
+   ],
+   "today_grade": 6.9,
+   "draft_grade": 5.4,
+   "court_grade": 9.1,
+   "today_against": [
+    "grade 6.9 with the court's terms set aside, over the goal of 6",
+    "a sentence of 22 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [
+    "may not name who acts: \"be told\", \"is issued\""
+   ],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "2c729c8a2fe0",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "duty",
+      "term"
+     ]
+    }
+   ]
+  },
+  "textFees": {
+   "court": "The user will incur standard text-messaging fees for any messages received.",
+   "today": "Your phone plan's usual charges for text messages apply to any message you get.",
+   "draft": "Your plan's usual text fees apply to any message you get.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Your plan's usual text fees apply to any message you get.",
+     "grade": 4.8,
+     "against": []
+    }
+   ],
+   "today_grade": 7.6,
+   "draft_grade": 4.8,
+   "court_grade": 12.3,
+   "today_against": [
+    "grade 7.6 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "8d0d494ef114",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "amount",
+      "term"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "term",
+      "who"
+     ]
+    }
+   ]
+  },
+  "keepUpdated": {
+   "court": "The user is responsible to notify the Clerk's office of any changes to their contact information which may include their cell phone number and email address.",
+   "today": "It is up to you to tell the clerk's office when your contact details change, such as your cell phone number or email address.",
+   "draft": "You must tell the clerk's office if your contact details change. This includes your cell phone number and email address.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "You must tell the clerk's office if your contact details change. This may include your cell phone number or email address.",
+     "grade": 4.2,
+     "against": [
+      "grade 4.2 is well under the goal of 6 for a court sentence at 14.1: it may be chopped up or missing detail"
+     ]
+    },
+    {
+     "plain": "You are responsible for telling the clerk's office about any changes to your contact information, such as your cell phone number or email address.",
+     "grade": 12.9,
+     "against": [
+      "grade 12.9 with the court's terms set aside, over the limit of 9",
+      "a sentence of 24 words, over the goal of 20"
+     ]
+    },
+    {
+     "plain": "You must tell the clerk's office if your contact details change. This includes your cell phone number and email address.",
+     "grade": 4.8,
+     "against": []
+    }
+   ],
+   "today_grade": 8.5,
+   "draft_grade": 4.8,
+   "court_grade": 14.1,
+   "today_against": [
+    "grade 8.5 with the court's terms set aside, over the goal of 6",
+    "a sentence of 24 words, over the goal of 20"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "5431757414e4",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": [
+      "condition"
+     ]
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "term",
+      "time",
+      "who"
+     ]
+    }
+   ]
+  },
+  "excluded": {
+   "court": "the confidential information is to remain excluded from public access in accordance with the authority listed below",
+   "today": "The confidential information must stay excluded from public access, under the legal authority listed below.",
+   "draft": "The confidential information must stay out of public view. This follows the authority listed below.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "The confidential information must stay hidden from the public. This follows the authority listed below.",
+     "grade": 10.1,
+     "against": [
+      "grade 10.1 with the court's terms set aside, over the limit of 9"
+     ]
+    },
+    {
+     "plain": "The confidential information must stay out of public view. This follows the authority listed below.",
+     "grade": 9.4,
+     "against": [
+      "grade 9.4 with the court's terms set aside, over the limit of 9"
+     ]
+    },
+    {
+     "plain": "The confidential information must stay hidden from the public. This follows the authority listed below.",
+     "grade": 10.1,
+     "against": [
+      "grade 10.1 with the court's terms set aside, over the limit of 9"
+     ]
+    }
+   ],
+   "today_grade": 15.4,
+   "draft_grade": 9.4,
+   "court_grade": 15.3,
+   "today_against": [
+    "grade 15.4 with the court's terms set aside, over the limit of 9",
+    "grade 15.4 against the court's 15.3"
+   ],
+   "draft_against": [
+    "grade 9.4 with the court's terms set aside, over the limit of 9"
+   ],
+   "draft_signals": [],
+   "meets": false,
+   "better_than_today": true,
+   "checked_for": "ad0b30e0d3e9",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "consequence",
+      "duty",
+      "term"
+     ]
+    }
+   ]
+  },
+  "describe": {
+   "court": "Describe what happened in each of the above incidents including the date(s), place(s) and witnesses to each incident",
+   "today": "Describe what happened in each incident listed above. Include the date or dates, the place or places, and the witnesses to each incident.",
+   "draft": "Describe what happened in each incident above. Include the date, place, and witnesses for each one.",
+   "model": "qwen3.8:27b",
+   "tries": [
+    {
+     "plain": "Describe what happened in each incident above. Include the date, place, and witnesses for each one.",
+     "grade": 4.5,
+     "against": []
+    }
+   ],
+   "today_grade": 6.9,
+   "draft_grade": 4.5,
+   "court_grade": 9.9,
+   "today_against": [
+    "grade 6.9 with the court's terms set aside, over the goal of 6"
+   ],
+   "draft_against": [],
+   "draft_signals": [],
+   "meets": true,
+   "better_than_today": true,
+   "checked_for": "2335277e6e4d",
+   "read_by": [],
+   "reviewed": null,
+   "elements_read": [
+    {
+     "model": "qwen3.8:27b",
+     "marked": []
+    },
+    {
+     "model": "gemma3:27b",
+     "marked": [
+      "condition"
+     ]
+    }
+   ]
+  }
+ }
+}

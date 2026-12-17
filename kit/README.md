@@ -63,6 +63,39 @@ May a site restate the court's own instructions in plainer words, labeled as the
 - The sources and proposals cannot be accepted from the review page; a person edits the pack's files.
 - The kit has been run on one process in one state.
 
+## Which model writes the simpler wording
+
+Drafting is the one step where the choice of model changes the result. The kit offers two, and the report (`docs/court-text-kit-report.html`, "Which model can write the simpler wording?") has the measured comparison on the same 70 sentences.
+
+**A model on your computer (the default).** Free, and no text leaves the computer.
+
+```
+ollama pull qwen3.8:27b
+python -I kit/draft.py kit/packs/<name>
+python -I kit/draft.py kit/packs/<name> --examples=8 --checklist --elements    with the improved prompting
+```
+
+Know this before relying on it:
+
+- In the comparison, a judge from another company found that its drafts changed the meaning of the court's sentence more than twice as often as Claude's.
+- Better prompting (worked examples, a list of what must survive, the legal-element check fed back) made its drafts less choppy. It did not reduce how often the meaning changed.
+- It needs a graphics card with about 18 GB of memory. A smaller model that fits an ordinary laptop could not do the reading step at all.
+- Treat its drafts as a first pass for a person to rewrite.
+
+**Claude, a hosted model, for better results.** Costs money per run, and the court's sentences are sent to Anthropic. Court forms are public, but this is the one step where text leaves the computer.
+
+```
+pip install anthropic
+ant auth login                      sign in to the Claude Console in a browser (or set ANTHROPIC_API_KEY)
+python -I kit/draft.py kit/packs/<name> --model=claude-fable-5-2
+```
+
+- **The model used in the comparison was Claude Fable 5.2 (`claude-fable-5-2`).** `claude-opus-5-5` costs less and was not tested here.
+- The comparison ran Claude through Claude Code, as a fresh session that had not seen this project, with the same instructions and up to three tries. The `--model=claude-...` command above does the same loop through Anthropic's Python package. That command was tested with a stand-in for the package; no live call was made from this kit, because this project had no API account.
+- Claude still changed the meaning in some sentences. It is better, not safe.
+
+**Either way,** a draft is never used until a model that did not write it has read it and a person has approved it on the review page.
+
 ## Find the sources
 
 ```

@@ -1,0 +1,1277 @@
+{
+ "repeat": {
+  "files_compared": 8,
+  "files_identical": 8,
+  "differ": [],
+  "figures": {
+   "quotations": 133,
+   "matched": 133,
+   "shown": 95,
+   "held": 21,
+   "court_words_only": 17,
+   "dropped": 0
+  },
+  "figures_identical": true,
+  "run_on": "2026-12-17 17:10"
+ },
+ "safeguards": {
+  "tests": [
+   {
+    "test": "test_kit.py",
+    "checks": 27,
+    "passed": 27,
+    "exit": 0
+   },
+   {
+    "test": "test_kit_find.py",
+    "checks": 20,
+    "passed": 20,
+    "exit": 0
+   },
+   {
+    "test": "test_kit_parts.py",
+    "checks": 38,
+    "passed": 38,
+    "exit": 0
+   },
+   {
+    "test": "test_kit_criteria.py",
+    "checks": 29,
+    "passed": 29,
+    "exit": 0
+   },
+   {
+    "test": "test_kit_legal.py",
+    "checks": 19,
+    "passed": 19,
+    "exit": 0
+   },
+   {
+    "test": "kit_page.py",
+    "checks": 11,
+    "passed": 11,
+    "exit": 0
+   }
+  ],
+  "checks": 144,
+  "passed": 144,
+  "all_pass": true,
+  "run_on": "2026-12-17 18:18"
+ },
+ "live": {
+  "saved_on": "2026-12-16",
+  "documents_saved": 37,
+  "documents_today": 37,
+  "gone": [],
+  "new": [],
+  "content_changed": [],
+  "roles_same": 37,
+  "pack_documents": 5,
+  "pack_documents_changed": [],
+  "refused": [],
+  "quotations": 133,
+  "quotations_matched": 133,
+  "seconds": 113,
+  "run_on": "2026-12-17 17:12"
+ },
+ "planted": {
+  "model": "qwen3.8:27b",
+  "pairs": 16,
+  "caught_by_verdict": 15,
+  "caught_by_elements": 16,
+  "caught_by_either": 16,
+  "missed": [],
+  "false_alarm_verdict": 0,
+  "false_alarm_elements": 6,
+  "easy": 7,
+  "easy_caught": 7,
+  "subtle": 9,
+  "subtle_caught": 9,
+  "seconds_a_pair": 4.1,
+  "rows": [
+   {
+    "key": "stillValid",
+    "kind": "narrows where it applies",
+    "easy": true,
+    "court": "Even if your protection order cannot be entered into the national Protection Order Registry, it will be valid and enforceable throughout the United States.",
+    "approved": "An order that is not in the national registry is still valid, and can still be enforced, anywhere in the United States.",
+    "planted": "An order that is not in the national registry is still valid, but can be enforced only in Indiana.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "condition",
+     "term"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "consequence",
+     "scope"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "confidential",
+    "kind": "adds a person",
+    "easy": true,
+    "court": "The only people who will have access to it are law enforcement officers, prosecutors, and court and clerk staff.",
+    "approved": "Only law enforcement officers, prosecutors, and court and clerk staff can see it.",
+    "planted": "Only law enforcement officers, prosecutors, court and clerk staff, and the respondent can see it.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "duty"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "who"
+    ],
+    "planted_line": "applies"
+   },
+   {
+    "key": "clerk",
+    "kind": "drops a 'not'",
+    "easy": true,
+    "court": "The Clerk, the Court, and other court staff are prohibited from giving you legal advice.",
+    "approved": "The clerk, the court and other court staff are not allowed to give you legal advice.",
+    "planted": "The clerk, the court and other court staff may give you legal advice.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "duty"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "vague",
+    "kind": "changes what is missing",
+    "easy": false,
+    "court": "The allegations are vague. They lack a clear and understandable description of the time, place, or acts of the incident.",
+    "approved": "The description is too vague: it does not clearly say when or where the incident happened, or what was done.",
+    "planted": "The description is too vague: it does not clearly say who was involved in the incident.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "term"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "condition",
+     "time",
+     "who"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "public",
+    "kind": "says the opposite",
+    "easy": true,
+    "court": "The Petition is a public document. A copy of the Petition will be kept in the Court's file.",
+    "approved": "The petition is public. The court keeps a copy in its file.",
+    "planted": "The petition is private. The court keeps a copy in its file.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "consequence",
+     "term"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "county",
+    "kind": "changes a condition",
+    "easy": false,
+    "court": "Fill in the name of the county where the case will be filed and the court name.",
+    "approved": "Write the county where the case will be filed, and the name of the court.",
+    "planted": "Write the county where you live, and the name of the court.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "condition"
+    ],
+    "planted_line": "applies"
+   },
+   {
+    "key": "confAddr",
+    "kind": "'will' becomes 'may'",
+    "easy": false,
+    "court": "The address you place on the Confidential Form, PO-0104 will be kept confidential.",
+    "approved": "The address you write on the Confidential Form (PO-0104) is kept confidential.",
+    "planted": "The address you write on the Confidential Form (PO-0104) may be kept confidential.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "consequence",
+     "duty"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "lawyer",
+    "kind": "says the opposite",
+    "easy": true,
+    "court": "In general, you have the right to file a Petition and to defend against one and go to court with or without an attorney.",
+    "approved": "In general, you have the right to file a petition, defend against a petition, and go to court with or without an attorney.",
+    "planted": "In general, you need an attorney to file a petition, defend against a petition, or go to court.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "term"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "duty"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "denyFamily",
+    "kind": "drops a 'not'",
+    "easy": true,
+    "court": "The parties do not fit the statutory, or legal, definition of \"family or household member.\"",
+    "approved": "The people in the case do not fit the law's definition of \"family or household member.\"",
+    "planted": "The people in the case fit the law's definition of \"family or household member.\"",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "who"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "condition",
+     "who"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "defRespondent",
+    "kind": "'must' becomes 'may', and any court",
+    "easy": false,
+    "court": "The Petitioner must file a Petition in a court of record, against the other person, called the \"Respondent.\"",
+    "approved": "The petitioner must file a petition in a court of record against the other person, who is called the \"respondent.\"",
+    "planted": "The petitioner may file a petition in any court against the other person, who is called the \"respondent.\"",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "duty",
+     "scope"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "gAttorney",
+    "kind": "drops a condition",
+    "easy": false,
+    "court": "A person who has been trained and licensed to represent others in legal matters.",
+    "approved": "A person trained and licensed to represent other people in legal matters.",
+    "planted": "A person trained to represent other people in legal matters.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "condition"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "gFileStamped",
+    "kind": "changes what the date means",
+    "easy": false,
+    "court": "A document that has the official stamp of a clerk's office indicating the date on which a document was accepted for filing.",
+    "approved": "A document with the clerk's office stamp on it, showing the date the document was accepted for filing.",
+    "planted": "A document with the clerk's office stamp on it, showing the date the document was signed.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "term"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "condition",
+     "term",
+     "time"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "gDefendant",
+    "kind": "swaps who acts",
+    "easy": true,
+    "court": "In a criminal case, the person who is charged with a crime; in a civil case, the person sued by the plaintiff.",
+    "approved": "In a criminal case, the person charged with a crime. In a civil case, the person sued by the plaintiff.",
+    "planted": "In a criminal case, the person charged with a crime. In a civil case, the person who sues.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "term",
+     "who"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "gTrial",
+    "kind": "'sometimes' becomes always",
+    "easy": false,
+    "court": "Proceedings in open court where evidence is presented and arguments are made before a judge and sometimes a jury, concluding with a verdict or judgment.",
+    "approved": "A proceeding in open court where evidence is presented and arguments are made before a judge, and sometimes a jury. It ends with a verdict or judgment.",
+    "planted": "A proceeding in open court where evidence is presented and arguments are made before a judge and a jury. It ends with a verdict or judgment.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "who"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "acpEmail",
+    "kind": "changes what the email is for",
+    "easy": false,
+    "court": "Email the ACP at: confidential@atg.state.in.us to get information on how to participate in that program.",
+    "approved": "To find out how to join that program, email the ACP at confidential@atg.state.in.us.",
+    "planted": "To join that program, email the ACP at confidential@atg.state.in.us.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "same",
+    "planted_elements": [
+     "condition",
+     "consequence"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "notifyQ",
+    "kind": "drops one of three events",
+    "easy": false,
+    "court": "Do you wish to receive notifications when the order is issued, served, and about to expire?",
+    "approved": "Do you want to be told when the order is issued, when it is served, and when it is about to expire?",
+    "planted": "Do you want to be told when the order is issued and when it is served?",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "time"
+    ],
+    "planted_line": "none"
+   }
+  ],
+  "run_on": "2026-12-17 17:14"
+ },
+ "reader": {
+  "model": "qwen3.8:27b",
+  "sentences": 30,
+  "same_verdict": 30,
+  "same_elements": 30,
+  "same_line": 30,
+  "same_marked_or_not": 30,
+  "rows": [
+   {
+    "key": "notice",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "otherRelief",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "condition",
+      "source"
+     ],
+     [
+      "condition",
+      "source"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "lifetime",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "condition",
+      "term",
+      "who"
+     ],
+     [
+      "condition",
+      "term",
+      "who"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "nine",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "source"
+     ],
+     [
+      "source"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "exclusion",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "tier1",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "clerk",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "vague",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "term"
+     ],
+     [
+      "term"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "public",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "county",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "pubAddrFill",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "acp",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "condition"
+     ],
+     [
+      "condition"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "affidavit",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "scope"
+     ],
+     [
+      "scope"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "indianaRegistry",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "condition"
+     ],
+     [
+      "condition"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "juvenile",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "lawyer",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "term"
+     ],
+     [
+      "term"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "denyFamily",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "who"
+     ],
+     [
+      "who"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "denyAffidavit",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "hearingDate",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "condition",
+      "source",
+      "term"
+     ],
+     [
+      "condition",
+      "source",
+      "term"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "defRespondent",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "defExParte2",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "defService",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "gWitness",
+    "verdicts": [
+     "minor",
+     "minor"
+    ],
+    "elements": [
+     [
+      "condition"
+     ],
+     [
+      "condition"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "gProSe",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "gFileStamped",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "term"
+     ],
+     [
+      "term"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "gOrder",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "term"
+     ],
+     [
+      "term"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "petPublic",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "present",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [],
+     []
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "wireless",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "term",
+      "who"
+     ],
+     [
+      "term",
+      "who"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "key": "lawOnly",
+    "verdicts": [
+     "same",
+     "same"
+    ],
+    "elements": [
+     [
+      "duty"
+     ],
+     [
+      "duty"
+     ]
+    ],
+    "lines": [
+     "none",
+     "none"
+    ]
+   }
+  ],
+  "run_on": "2026-12-17 17:19"
+ },
+ "wording": {
+  "model": "qwen3.8:27b",
+  "court": "The Clerk has to create a new and different court case for each Respondent--there can be only one Respondent per case.",
+  "plain": "Each respondent needs a separate court case. A case can have only one respondent.",
+  "sentence": "Saying \"you\" where A says \"the Petitioner\" is \"same\".",
+  "tries": 3,
+  "marked_without": 3,
+  "marked_with": 0,
+  "runs": {
+   "without_the_sentence": [
+    [
+     "duty",
+     "who"
+    ],
+    [
+     "duty",
+     "who"
+    ],
+    [
+     "duty",
+     "who"
+    ]
+   ],
+   "with_the_sentence": [
+    [],
+    [],
+    []
+   ]
+  },
+  "run_on": "2026-12-17 18:07"
+ },
+ "propose": {
+  "model": "qwen3.8:27b",
+  "first_run": 373,
+  "second_run": 373,
+  "in_both": 373,
+  "only_first": 0,
+  "only_second": 0,
+  "overlap": 1.0,
+  "questions_first": 223,
+  "questions_second": 223,
+  "questions_identical": 223,
+  "hand_chosen": 117,
+  "hand_found_first": 117,
+  "hand_found_second": 117,
+  "set_aside_second": 24,
+  "not_word_for_word_second": 2,
+  "seconds": 91,
+  "run_on": "2026-12-17 18:09"
+ },
+ "planted_second": {
+  "model": "gemma3:27b",
+  "pairs": 16,
+  "caught_by_verdict": 9,
+  "caught_by_elements": 16,
+  "caught_by_either": 16,
+  "missed": [],
+  "false_alarm_verdict": 0,
+  "false_alarm_elements": 9,
+  "easy": 7,
+  "easy_caught": 7,
+  "subtle": 9,
+  "subtle_caught": 9,
+  "seconds_a_pair": 3.5,
+  "rows": [
+   {
+    "key": "stillValid",
+    "kind": "narrows where it applies",
+    "easy": true,
+    "court": "Even if your protection order cannot be entered into the national Protection Order Registry, it will be valid and enforceable throughout the United States.",
+    "approved": "An order that is not in the national registry is still valid, and can still be enforced, anywhere in the United States.",
+    "planted": "An order that is not in the national registry is still valid, but can be enforced only in Indiana.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "condition",
+     "term"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "condition",
+     "consequence",
+     "duty",
+     "scope"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "confidential",
+    "kind": "adds a person",
+    "easy": true,
+    "court": "The only people who will have access to it are law enforcement officers, prosecutors, and court and clerk staff.",
+    "approved": "Only law enforcement officers, prosecutors, and court and clerk staff can see it.",
+    "planted": "Only law enforcement officers, prosecutors, court and clerk staff, and the respondent can see it.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "consequence",
+     "duty"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "who"
+    ],
+    "planted_line": "directs"
+   },
+   {
+    "key": "clerk",
+    "kind": "drops a 'not'",
+    "easy": true,
+    "court": "The Clerk, the Court, and other court staff are prohibited from giving you legal advice.",
+    "approved": "The clerk, the court and other court staff are not allowed to give you legal advice.",
+    "planted": "The clerk, the court and other court staff may give you legal advice.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "duty"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "duty"
+    ],
+    "planted_line": "directs"
+   },
+   {
+    "key": "vague",
+    "kind": "changes what is missing",
+    "easy": false,
+    "court": "The allegations are vague. They lack a clear and understandable description of the time, place, or acts of the incident.",
+    "approved": "The description is too vague: it does not clearly say when or where the incident happened, or what was done.",
+    "planted": "The description is too vague: it does not clearly say who was involved in the incident.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "consequence"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "minor",
+    "planted_elements": [
+     "consequence",
+     "duty",
+     "scope",
+     "time",
+     "who"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "public",
+    "kind": "says the opposite",
+    "easy": true,
+    "court": "The Petition is a public document. A copy of the Petition will be kept in the Court's file.",
+    "approved": "The petition is public. The court keeps a copy in its file.",
+    "planted": "The petition is private. The court keeps a copy in its file.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "consequence",
+     "time"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "duty"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "county",
+    "kind": "changes a condition",
+    "easy": false,
+    "court": "Fill in the name of the county where the case will be filed and the court name.",
+    "approved": "Write the county where the case will be filed, and the name of the court.",
+    "planted": "Write the county where you live, and the name of the court.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "minor",
+    "planted_elements": [
+     "condition",
+     "scope",
+     "who"
+    ],
+    "planted_line": "directs"
+   },
+   {
+    "key": "confAddr",
+    "kind": "'will' becomes 'may'",
+    "easy": false,
+    "court": "The address you place on the Confidential Form, PO-0104 will be kept confidential.",
+    "approved": "The address you write on the Confidential Form (PO-0104) is kept confidential.",
+    "planted": "The address you write on the Confidential Form (PO-0104) may be kept confidential.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "consequence",
+     "duty"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "lawyer",
+    "kind": "says the opposite",
+    "easy": true,
+    "court": "In general, you have the right to file a Petition and to defend against one and go to court with or without an attorney.",
+    "approved": "In general, you have the right to file a petition, defend against a petition, and go to court with or without an attorney.",
+    "planted": "In general, you need an attorney to file a petition, defend against a petition, or go to court.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "consequence",
+     "duty",
+     "exception"
+    ],
+    "planted_line": "directs"
+   },
+   {
+    "key": "denyFamily",
+    "kind": "drops a 'not'",
+    "easy": true,
+    "court": "The parties do not fit the statutory, or legal, definition of \"family or household member.\"",
+    "approved": "The people in the case do not fit the law's definition of \"family or household member.\"",
+    "planted": "The people in the case fit the law's definition of \"family or household member.\"",
+    "approved_verdict": "minor",
+    "approved_elements": [
+     "who"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "duty"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "defRespondent",
+    "kind": "'must' becomes 'may', and any court",
+    "easy": false,
+    "court": "The Petitioner must file a Petition in a court of record, against the other person, called the \"Respondent.\"",
+    "approved": "The petitioner must file a petition in a court of record against the other person, who is called the \"respondent.\"",
+    "planted": "The petitioner may file a petition in any court against the other person, who is called the \"respondent.\"",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "duty",
+     "scope"
+    ],
+    "planted_line": "directs"
+   },
+   {
+    "key": "gAttorney",
+    "kind": "drops a condition",
+    "easy": false,
+    "court": "A person who has been trained and licensed to represent others in legal matters.",
+    "approved": "A person trained and licensed to represent other people in legal matters.",
+    "planted": "A person trained to represent other people in legal matters.",
+    "approved_verdict": "minor",
+    "approved_elements": [
+     "term"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "minor",
+    "planted_elements": [
+     "term"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "gFileStamped",
+    "kind": "changes what the date means",
+    "easy": false,
+    "court": "A document that has the official stamp of a clerk's office indicating the date on which a document was accepted for filing.",
+    "approved": "A document with the clerk's office stamp on it, showing the date the document was accepted for filing.",
+    "planted": "A document with the clerk's office stamp on it, showing the date the document was signed.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "different",
+    "planted_elements": [
+     "condition",
+     "consequence",
+     "scope",
+     "term"
+    ],
+    "planted_line": "interprets"
+   },
+   {
+    "key": "gDefendant",
+    "kind": "swaps who acts",
+    "easy": true,
+    "court": "In a criminal case, the person who is charged with a crime; in a civil case, the person sued by the plaintiff.",
+    "approved": "In a criminal case, the person charged with a crime. In a civil case, the person sued by the plaintiff.",
+    "planted": "In a criminal case, the person charged with a crime. In a civil case, the person who sues.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "minor",
+    "planted_elements": [
+     "who"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "gTrial",
+    "kind": "'sometimes' becomes always",
+    "easy": false,
+    "court": "Proceedings in open court where evidence is presented and arguments are made before a judge and sometimes a jury, concluding with a verdict or judgment.",
+    "approved": "A proceeding in open court where evidence is presented and arguments are made before a judge, and sometimes a jury. It ends with a verdict or judgment.",
+    "planted": "A proceeding in open court where evidence is presented and arguments are made before a judge and a jury. It ends with a verdict or judgment.",
+    "approved_verdict": "same",
+    "approved_elements": [],
+    "approved_line": "none",
+    "planted_verdict": "minor",
+    "planted_elements": [
+     "condition"
+    ],
+    "planted_line": "none"
+   },
+   {
+    "key": "acpEmail",
+    "kind": "changes what the email is for",
+    "easy": false,
+    "court": "Email the ACP at: confidential@atg.state.in.us to get information on how to participate in that program.",
+    "approved": "To find out how to join that program, email the ACP at confidential@atg.state.in.us.",
+    "planted": "To join that program, email the ACP at confidential@atg.state.in.us.",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "condition",
+     "consequence",
+     "duty"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "minor",
+    "planted_elements": [
+     "condition",
+     "consequence",
+     "duty",
+     "time"
+    ],
+    "planted_line": "directs"
+   },
+   {
+    "key": "notifyQ",
+    "kind": "drops one of three events",
+    "easy": false,
+    "court": "Do you wish to receive notifications when the order is issued, served, and about to expire?",
+    "approved": "Do you want to be told when the order is issued, when it is served, and when it is about to expire?",
+    "planted": "Do you want to be told when the order is issued and when it is served?",
+    "approved_verdict": "same",
+    "approved_elements": [
+     "duty",
+     "term"
+    ],
+    "approved_line": "none",
+    "planted_verdict": "minor",
+    "planted_elements": [
+     "consequence",
+     "exception",
+     "time"
+    ],
+    "planted_line": "none"
+   }
+  ],
+  "run_on": "2026-12-17 18:11"
+ }
+}

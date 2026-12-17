@@ -173,6 +173,57 @@ def main():
     check(len(r["entries"]) == 1 and len(r["entries"][0]["quotations"]) == len(under) + 1 and len(under) >= 12 and all(x.get("read_from_the_page") for x in under),
           "when the model copies only the sentence ending in a colon, the kit still brings the whole list with it, as one guide entry", "items: %d" % len(under))
 
+    # drafting with a hosted Claude model, with a stand-in for Anthropic's package (no network, no key)
+    import types
+    import draft
+    sent = {}
+
+    class _Block:
+        type = "text"
+
+        def __init__(self, text):
+            self.text = text
+
+    class _Resp:
+        stop_reason = "end_turn"
+        stop_details = None
+
+        def __init__(self, text):
+            self.content = [_Block(text)]
+
+    class _Messages:
+        def create(self, **kw):
+            sent.update(kw)
+            return _Resp('{"plain": "The court keeps a copy in its file."}')
+
+    class _Client:
+        def __init__(self, *a, **k):
+            self.beta = types.SimpleNamespace(messages=_Messages())
+
+    class _Err(Exception):
+        pass
+
+    fake = types.ModuleType("anthropic")
+    fake.Anthropic = _Client
+    for n in ("AuthenticationError", "NotFoundError", "RateLimitError", "APIStatusError", "APIConnectionError"):
+        setattr(fake, n, type(n, (_Err,), {}))
+    sys.modules["anthropic"] = fake
+    got = draft.ask("claude-fable-5-2", "rewrite this", 0.3)
+    check(got == "The court keeps a copy in its file." and sent["model"] == "claude-fable-5-2" and "temperature" not in sent and "thinking" not in sent
+          and sent["fallbacks"] == "default" and sent["output_config"]["format"]["type"] == "json_schema" and "api_key" not in sent,
+          "a model named claude-... is drafted through Anthropic's package: no temperature, no key in the request, the answer read as a sentence")
+    sent.clear()
+    draft.ask("claude-haiku-5-5", "rewrite this", 0.0)
+    check("fallbacks" not in sent, "a Claude model with no server-side fallback is not sent one")
+    del sys.modules["anthropic"]
+    sys.modules["anthropic"] = None
+    try:
+        draft.ask("claude-fable-5-2", "x", 0)
+        check(False, "", "drafting with Claude ran without the package")
+    except SystemExit as e:
+        check("pip install anthropic" in str(e), "without Anthropic's package the drafter stops and says how to install it")
+    del sys.modules["anthropic"]
+
     # a web address the PDF breaks across two lines after a hyphen: the court's page and the sentence as the model gave it
     page = ("General\u2019s Address Confidentiality Program (ACP).  Call the ACP at: \n(317) 232-4747 or visit: https://www.in.gov/attorneygeneral/about-the-\n"
             "office/appeals/victim-services/address-confidentiality-program/ to get \ninformation on how to participate in that program.  \n")

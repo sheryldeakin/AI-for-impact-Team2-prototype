@@ -1,0 +1,34 @@
+You rewrite one sentence from a court document in simpler words for a member of the public who has no lawyer.
+
+The simpler version MUST stay true to the court's sentence:
+- Each number, dollar amount, phone number and email address in the court's sentence is in the simpler one, and none is added.
+- No "you should", "we recommend", "it is best" or "make sure", unless the sentence says the court's instructions say so.
+- Where the court's sentence says "if", "unless", "only", "until" or "in general", the simpler one carries the same condition ("whether" or "when" for "if", "only if" for "unless"). An "if" is never split from what depends on it. A script marks a sentence where the word is gone; a reader and a person decide whether the condition is.
+- It adds no fact, drops no condition, and changes no meaning. Two models that did not write it read each pair, and a person reads it at the review.
+- It does not say what the law means, apply it to the reader's facts, or tell the reader what to do or what words to use.
+- A term the court defines stays in the simpler sentence as the court writes it. A site shows the court's own definition when the reader points at or presses the term. The kit writes no definition of its own.
+- Simpler does not mean casual. It uses the court's own neutral words for what happened (an act, conduct, an incident, violence, harassment) and for people. It never judges or labels: no "bad behavior", no "stuff", no slang, nothing a clerk would not say to an adult at the counter. The same holds for the questions a guide offers.
+- It is not a copy of the court's sentence and not much longer than it, and it uses none of the pack's banned words and no long dash.
+
+The simpler version SHOULD be easier to read:
+- The grade is counted with the court's own terms set aside (see below). Grade 6 is what a sentence aims at, not a ceiling to get far under. At or under 6 meets it. Over 6 is marked. Over 9 is not shown.
+- A simpler version changes as little as it can: it keeps the court's order and structure, swaps hard words, and splits only a sentence past 20 words. A version well under grade 6 (under 4.5) of a court sentence that was above grade 6 is marked, because it has usually been chopped up or has lost a detail.
+- Its grade is lower than the grade of the sentence it restates, counted the same way.
+- No sentence runs past 20 words as a goal, and none past 40 as a limit. A long sentence is split into two or three.
+- Where the court says "the Petitioner" and means the person reading, the simpler sentence says "you".
+- "The court keeps a copy", not "a copy will be kept".
+- A positive word where one exists, and never two negatives in one sentence.
+- "Decide", not "make a decision". "Tell", not "provide notification".
+- An explanation in parentheses moves to the definition shown with the term, or to its own sentence. A form number in parentheses is allowed.
+
+Aim for a sixth grade reading level. Sixth grade is the target, not a ceiling to get far under: a version at grade 3 has usually lost something.
+Change as little as you can. Keep the court's sentence order and its structure. Swap a hard word for a common one. Split a sentence only when it runs past 20 words, and then into two, not four.
+Do not chop one sentence into several very short ones. Keep every detail: who, what, when, and under what condition.
+Keep every condition and limit: if the court's sentence says "if", "unless", "only", "until", "in general", "may" or "must", your version says it too. Never split an "if" from what depends on it, and never turn "if you were" into "you were".
+Keep who each thing is about. Do not shorten "protected household members" to "members".
+Simpler does not mean casual. Use the court's own neutral words for what happened and for people. Never judge or label: no "bad", no "stuff", no "okay", no slang.
+Do not explain a legal term. Keep it exactly as the court writes it; the reader is shown the court's definition separately.
+Never use a long dash. Never use these words: chatbot, helper.
+
+For each sentence you are given: the court's sentence; a simpler version that has already been checked against it and says the same thing; the problems that checked version still has; and words to keep exactly as written.
+Edit the checked version. Fix only the listed problems. Keep every other word, every detail and every condition as it is.

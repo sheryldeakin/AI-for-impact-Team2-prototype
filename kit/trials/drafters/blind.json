@@ -1,0 +1,352 @@
+{
+ "registry": {
+  "qwen-improved": "same",
+  "qwen-first": "same",
+  "claude": "same"
+ },
+ "stillValid": {
+  "qwen-improved": "changed",
+  "claude": "same",
+  "qwen-first": "same"
+ },
+ "otherRelief": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "duration": {
+  "qwen-first": "same",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "noCharges": {
+  "qwen-improved": "changed",
+  "claude": "changed",
+  "qwen-first": "changed"
+ },
+ "lifetime": {
+  "qwen-improved": "changed",
+  "qwen-first": "changed",
+  "claude": "same"
+ },
+ "convInfo": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "judgeDecides": {
+  "claude": "same",
+  "qwen-first": "same",
+  "qwen-improved": "changed"
+ },
+ "nine": {
+  "qwen-first": "changed",
+  "claude": "same",
+  "qwen-improved": "same"
+ },
+ "oneResp": {
+  "qwen-first": "same",
+  "claude": "same",
+  "qwen-improved": "same"
+ },
+ "confidential": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "exclusion": {
+  "qwen-improved": "same",
+  "qwen-first": "same",
+  "claude": "same"
+ },
+ "harassAlone": {
+  "qwen-first": "same",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "askHearing": {
+  "qwen-improved": "same",
+  "qwen-first": "same",
+  "claude": "same"
+ },
+ "clerk": {
+  "qwen-first": "same",
+  "claude": "same",
+  "qwen-improved": "same"
+ },
+ "detail": {
+  "qwen-first": "same",
+  "claude": "same",
+  "qwen-improved": "same"
+ },
+ "vague": {
+  "qwen-first": "same",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "service": {
+  "qwen-improved": "same",
+  "claude": "same",
+  "qwen-first": "same"
+ },
+ "sentToResp": {
+  "qwen-first": "same",
+  "claude": "same",
+  "qwen-improved": "same"
+ },
+ "cases": {
+  "claude": "same",
+  "qwen-first": "changed",
+  "qwen-improved": "changed"
+ },
+ "notSecret": {
+  "qwen-improved": "changed",
+  "claude": "changed",
+  "qwen-first": "changed"
+ },
+ "acp": {
+  "qwen-improved": "changed",
+  "claude": "same",
+  "qwen-first": "changed"
+ },
+ "onlyYou": {
+  "claude": "changed",
+  "qwen-first": "same",
+  "qwen-improved": "same"
+ },
+ "affidavit": {
+  "claude": "same",
+  "qwen-first": "same",
+  "qwen-improved": "same"
+ },
+ "forChild": {
+  "qwen-first": "same",
+  "claude": "changed",
+  "qwen-improved": "same"
+ },
+ "indianaRegistry": {
+  "claude": "same",
+  "qwen-improved": "changed",
+  "qwen-first": "changed"
+ },
+ "carry": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "changed"
+ },
+ "secondPetition": {
+  "qwen-first": "same",
+  "claude": "same",
+  "qwen-improved": "same"
+ },
+ "juvenile": {
+  "qwen-improved": "same",
+  "claude": "changed",
+  "qwen-first": "same"
+ },
+ "lawComputer": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "keepNumber": {
+  "claude": "same",
+  "qwen-first": "same",
+  "qwen-improved": "changed"
+ },
+ "lawyer": {
+  "claude": "same",
+  "qwen-first": "changed",
+  "qwen-improved": "changed"
+ },
+ "lawyer2": {
+  "claude": "same",
+  "qwen-first": "same",
+  "qwen-improved": "same"
+ },
+ "everyDetail": {
+  "claude": "same",
+  "qwen-improved": "changed",
+  "qwen-first": "same"
+ },
+ "denyResidency": {
+  "qwen-first": "same",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "denyAffidavit": {
+  "qwen-improved": "changed",
+  "qwen-first": "changed",
+  "claude": "same"
+ },
+ "noService": {
+  "qwen-improved": "changed",
+  "claude": "same",
+  "qwen-first": "changed"
+ },
+ "copies": {
+  "qwen-improved": "same",
+  "qwen-first": "same",
+  "claude": "same"
+ },
+ "hearingDate": {
+  "qwen-first": "changed",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "hearingPrep": {
+  "qwen-first": "same",
+  "claude": "same",
+  "qwen-improved": "same"
+ },
+ "defRespondent": {
+  "qwen-first": "same",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "defOrders": {
+  "qwen-first": "same",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "defExParte": {
+  "claude": "same",
+  "qwen-first": "same",
+  "qwen-improved": "same"
+ },
+ "defExParte2": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "defPetition": {
+  "claude": "same",
+  "qwen-first": "same",
+  "qwen-improved": "same"
+ },
+ "defConfidential": {
+  "qwen-first": "same",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "gAffidavit": {
+  "claude": "same",
+  "qwen-first": "changed",
+  "qwen-improved": "changed"
+ },
+ "gEvidence": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "gWitness": {
+  "qwen-improved": "same",
+  "qwen-first": "same",
+  "claude": "same"
+ },
+ "gTestimony": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "changed"
+ },
+ "gClerk": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "gProSe": {
+  "claude": "same",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "gAttorney": {
+  "qwen-first": "changed",
+  "claude": "same",
+  "qwen-improved": "changed"
+ },
+ "gFileStamped": {
+  "qwen-improved": "same",
+  "claude": "same",
+  "qwen-first": "same"
+ },
+ "gDeposition": {
+  "qwen-improved": "same",
+  "claude": "same",
+  "qwen-first": "same"
+ },
+ "gOrder": {
+  "qwen-first": "same",
+  "claude": "same",
+  "qwen-improved": "same"
+ },
+ "gProsecutor": {
+  "claude": "same",
+  "qwen-first": "same",
+  "qwen-improved": "same"
+ },
+ "gTrial": {
+  "qwen-first": "same",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "acpEmail": {
+  "claude": "same",
+  "qwen-first": "same",
+  "qwen-improved": "same"
+ },
+ "expenses": {
+  "qwen-first": "same",
+  "qwen-improved": "same",
+  "claude": "same"
+ },
+ "wireless": {
+  "qwen-improved": "same",
+  "qwen-first": "same",
+  "claude": "same"
+ },
+ "failAppear": {
+  "qwen-improved": "changed",
+  "claude": "same",
+  "qwen-first": "same"
+ },
+ "beliefAff": {
+  "claude": "same",
+  "qwen-first": "same",
+  "qwen-improved": "same"
+ },
+ "lawOnly": {
+  "claude": "changed",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "nonProtected": {
+  "qwen-first": "same",
+  "claude": "same",
+  "qwen-improved": "changed"
+ },
+ "notifyQ": {
+  "qwen-improved": "same",
+  "qwen-first": "same",
+  "claude": "same"
+ },
+ "textFees": {
+  "qwen-improved": "same",
+  "claude": "same",
+  "qwen-first": "same"
+ },
+ "keepUpdated": {
+  "claude": "changed",
+  "qwen-improved": "same",
+  "qwen-first": "same"
+ },
+ "excluded": {
+  "qwen-improved": "same",
+  "claude": "same",
+  "qwen-first": "same"
+ },
+ "describe": {
+  "claude": "same",
+  "qwen-first": "changed",
+  "qwen-improved": "same"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "run_on": "2026-12-17 18:18",
+ "goal": 6,
+ "limit": 9,
+ "judge": "Gemini, Google's model",
+ "rows": [
+  {
+   "drafter": "claude",
+   "model": "claude-fable-5-2",
+   "sentences": 70,
+   "average_grade_before": 8.0,
+   "average_grade": 5.8,
+   "near_target": 61,
+   "under_4_5": 3,
+   "over_limit": 0,
+   "meets_scripted": 47,
+   "with": [],
+   "elements_read": 70,
+   "elements_marked": 50,
+   "reader": "qwen3.8:27b",
+   "reader_is_writer": false,
+   "elements_by": {
+    "gemma3:27b": 58,
+    "qwen3.8:27b": 50
+   },
+   "blind_judged": 70,
+   "blind_changed": 7
+  },
+  {
+   "drafter": "qwen-first",
+   "model": "qwen3.8:27b",
+   "sentences": 70,
+   "average_grade_before": 8.0,
+   "average_grade": 5.5,
+   "near_target": 43,
+   "under_4_5": 19,
+   "over_limit": 4,
+   "meets_scripted": 24,
+   "with": [],
+   "elements_read": 70,
+   "elements_marked": 52,
+   "reader": "qwen3.8:27b",
+   "reader_is_writer": true,
+   "elements_by": {
+    "gemma3:27b": 61,
+    "qwen3.8:27b": 52
+   },
+   "blind_judged": 70,
+   "blind_changed": 16
+  },
+  {
+   "drafter": "qwen-improved",
+   "model": "qwen3.8:27b",
+   "sentences": 70,
+   "average_grade_before": 8.0,
+   "average_grade": 6.0,
+   "near_target": 41,
+   "under_4_5": 15,
+   "over_limit": 4,
+   "meets_scripted": 24,
+   "with": [
+    "7 worked examples",
+    "a list of what must survive",
+    "the legal-element check fed back"
+   ],
+   "elements_read": 70,
+   "elements_marked": 38,
+   "reader": "qwen3.8:27b",
+   "reader_is_writer": true,
+   "elements_by": {
+    "gemma3:27b": 59,
+    "qwen3.8:27b": 38
+   },
+   "blind_judged": 70,
+   "blind_changed": 17
+  }
+ ]
+}
