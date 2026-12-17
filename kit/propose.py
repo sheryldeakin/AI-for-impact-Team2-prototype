@@ -8,6 +8,10 @@ sentence the model changed or made up cannot get through. For each sentence that
 question a person would ask that the sentence answers. That question is the only wording here that is not the
 court's.
 
+Nothing is dropped out of sight. Every sentence or question the kit does not keep is listed with the reason:
+it was not on the page word for word, it was too short to stand alone, the question asked for advice, or the
+question used a casual or judging word.
+
 It writes proposed.json in the pack and out/proposed.html. It never changes quotations.json or questions.json:
 a person moves over what they want. When the pack already has quotations chosen by a person, it prints how many
 of those the model also found.
@@ -25,6 +29,10 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import canon, load, options, save, saved_docs  # noqa: E402
+from criteria import casual_words  # noqa: E402  the same list the simpler wording is held to
+
+LEAD_IN = re.compile(r"(following|includes?\b|include \(|:\s*$)", re.I)   # a sentence that introduces a list
+BULLET = re.compile(r"^\s*(?:[\u2022\u25cf\u25aa\u2023o\-\*]|\(?[0-9A-Za-z]{1,2}[.)])\s+")
 
 HOST = "http://127.0.0.1:11434"
 ADVICE_Q = re.compile(r"\b(should i|should we|which .* (pick|choose)|what would you|is it (worth|enough|better)|will (the|a) judge|will i (win|get)|do i have a (good|strong) case|can i win|best way)\b", re.I)
@@ -46,12 +54,18 @@ def ask(model, prompt, predict=1800):
         raise SystemExit("STOPPED: %s did not answer as asked: %s" % (model, text[:200]))
 
 
+def item_words(line):
+    """A line as a list item: without its bullet or number, and without the comma or semicolon that ends it."""
+    return canon(BULLET.sub("", line)).rstrip(" ;,.")
+
+
 def choose(model, pack, did, d, page_no, page_text):
     """The sentences on one page the model says a filer needs. Returned as the model gave them, unchecked."""
     doc = pack["documents"][did]
     prompt = ("Below is page %d of a court document: %s, %s. It is for people who want to: %s (%s).\n\n"
               "Copy out every sentence on this page that such a person needs: what they must do, what happens next, a deadline, a limit, "
               "who can see what, what a word means, what the court can or cannot do for them. Leave out headings, page numbers, blanks to fill in, and signature lines.\n"
+              "When a sentence introduces a list (\"one of the following\", \"includes\"), copy each item of the list too, as its own entry, even when an item is one or two words.\n"
               "Copy each sentence EXACTLY as it is printed, every word and every mark. Do not shorten, join, fix or reword anything.\n\n"
               "PAGE:\n%s\n\nAnswer with one JSON object: {\"sentences\": [\"...\", \"...\"]}"
               % (page_no, doc.get("name", did), doc.get("title", ""), pack.get("process", ""), pack.get("who", "a person without a lawyer"), page_text))
@@ -63,8 +77,10 @@ def questions_for(model, pack, items):
     """{index: question} for up to ten court sentences. The model writes only the question."""
     listing = "\n".join("%d. %s" % (i + 1, t) for i, t in enumerate(items))
     prompt = ("These sentences are from court documents for people who want to: %s.\n\n%s\n\n"
-              "For each numbered sentence, write the question a person without a lawyer would type that this sentence answers. "
-              "Use everyday words and no more than 15 words. Write a question only: do not answer it, and do not ask what the person should do or whether they will win.\n\n"
+              "For each numbered sentence, write the question a person without a lawyer would ask a court clerk that this sentence answers. "
+              "No more than 15 words. Write it as a respectful adult would ask it. Use the sentence's own words for what happened and for people "
+              "(acts, conduct, violence, harassment, the respondent). Never judge or label: no \"bad\", no \"stuff\", no slang.\n"
+              "Write a question only: do not answer it, and do not ask what the person should do or whether they will win.\n\n"
               "Answer with one JSON object: {\"questions\": {\"1\": \"...\", \"2\": \"...\"}}" % (pack.get("process", ""), listing))
     got = ask(model, prompt, 900).get("questions", {})
     return {int(k): re.sub(r"\s+", " ", str(v)).strip() for k, v in got.items() if str(k).isdigit() and str(v).strip()}
@@ -77,45 +93,73 @@ def run(pack_dir, model="qwen3.8:27b", only=None, quiet=False):
     if not docs:
         raise SystemExit("no saved text in the pack: run part 1 first (python -I kit/sources.py <pack>)")
     t0, calls = time.time(), 0
-    kept, thrown, seen = [], [], set()
+    kept, aside, seen = [], [], set()
     for did, d in docs.items():
         if only and did not in only:
             continue
         if d["kind"] != "pdf" and not only:
             continue  # a long web page such as a glossary is a list of definitions, not a document to choose from
         n = 0
+        lead = None   # the last kept sentence in this document that introduces a list; a list can run on to the next page
         for i, page in enumerate(d["pages"]):
             if len(page.strip()) < 80:
                 continue
             calls += 1
             page_c = canon(page)
+            whole_lines = {item_words(ln) for ln in page.splitlines() if ln.strip()}
             for s in choose(model, pack, did, d, i + 1, page):
-                c = canon(s)
-                if len(c.split()) < 5 or c in seen:
+                c = canon(BULLET.sub("", s))
+                where = {"kind": "sentence", "document": did, "page": i + 1, "text": s}
+                if c in seen:
                     continue
-                if c in page_c:
-                    seen.add(c)
-                    n += 1
-                    kept.append({"key": "%s-%d-%d" % (did, i + 1, n), "document": did, "page": i + 1, "text": s})
-                else:
-                    thrown.append({"document": did, "page": i + 1, "text": s})
+                if c not in page_c:
+                    aside.append(dict(where, reason="it is not on the page word for word, so it cannot be shown as the court's"))
+                    continue
+                short = len(c.split()) < 5
+                is_line = item_words(s) in whole_lines   # printed on a line of its own, as a list item is
+                if short and not (lead and is_line):
+                    aside.append(dict(where, reason="it is under five words and does not follow a sentence that introduces a list, so it reads as a heading or a label"))
+                    continue
+                seen.add(c)
+                n += 1
+                item = {"key": "%s-%d-%d" % (did, i + 1, n), "document": did, "page": i + 1, "text": BULLET.sub("", s).strip()}
+                if lead and is_line and (short or not c.endswith((".", "?"))):
+                    item["under"] = lead["key"]          # an item of the list that sentence introduces
+                    lead.setdefault("items", []).append(item["key"])
+                elif LEAD_IN.search(c):
+                    lead = item
+                kept.append(item)
         say("  %s: %d sentences kept" % (did, n))
-    for i in range(0, len(kept), 10):
-        batch = kept[i:i + 10]
+    asks = [b for b in kept if not b.get("under")]   # a list item is shown with the sentence it belongs to
+    for i in range(0, len(asks), 10):
+        batch = asks[i:i + 10]
         calls += 1
         qs = questions_for(model, pack, [b["text"] for b in batch])
         for j, b in enumerate(batch):
             b["question"] = qs.get(j + 1, "")
+    for b in asks:   # one more try for a question that uses a casual or judging word
+        if b.get("question") and casual_words(b["text"], b["question"], pack):
+            calls += 1
+            b["first_question"] = b["question"]
+            b["question"] = questions_for(model, pack, [b["text"]]).get(1, "")
     entries, decline, no_q = [], [], []
-    for b in kept:
+    for b in asks:
         doc = pack["documents"][b["document"]]
-        if not b.get("question"):
+        qn = b.get("question", "")
+        where = {"kind": "question", "document": b["document"], "page": b["page"], "text": qn or b.get("first_question", ""), "for": b["text"]}
+        cas = casual_words(b["text"], qn, pack) if qn else []
+        if not qn:
             no_q.append(b["key"])
-        elif ADVICE_Q.search(b["question"]):
-            decline.append(b["question"])
+            aside.append(dict(where, reason="the model wrote no question for this sentence"))
+        elif ADVICE_Q.search(qn):
+            decline.append(qn)
+            aside.append(dict(where, reason="the question asks for advice, which a guide must decline"))
+        elif cas:
+            no_q.append(b["key"])
+            aside.append(dict(where, reason="the question uses a casual or judging word (%s), twice" % ", ".join(cas)))
         else:
-            entries.append({"question": b["question"], "lead": "%s, %s, says:" % (doc.get("name", b["document"]), doc.get("title", "")),
-                            "quotations": [b["key"]], "belongs_to": "", "reviewed": None})
+            entries.append({"question": qn, "lead": "%s, %s, says:" % (doc.get("name", b["document"]), doc.get("title", "")),
+                            "quotations": [b["key"]] + b.get("items", []), "belongs_to": "", "reviewed": None})
     # how this compares with what a person chose, when the pack has that
     hand = [q for q in load(os.path.join(pack_dir, "quotations.json"), []) if q["document"] in {k["document"] for k in kept}]
     kept_c = [canon(k["text"]) for k in kept]
@@ -123,8 +167,8 @@ def run(pack_dir, model="qwen3.8:27b", only=None, quiet=False):
     hand_c = [canon(q["text"]) for q in hand]
     new = [k for k in kept if not any(canon(k["text"]) in h or h in canon(k["text"]) for h in hand_c)]
     result = {"model": model, "proposed_on": time.strftime("%Y-%m-%d"), "calls": calls, "seconds": round(time.time() - t0),
-              "quotations": [{k: v for k, v in b.items() if k != "question"} for b in kept], "entries": entries,
-              "questions_to_decline": decline, "no_question": no_q, "thrown_away": thrown,
+              "quotations": [{k: v for k, v in b.items() if k not in ("question", "first_question")} for b in kept], "entries": entries,
+              "questions_to_decline": decline, "no_question": no_q, "set_aside": aside,
               "against_the_persons_list": {"chosen_by_a_person": len(hand), "also_proposed": len(found),
                                            "missed": [q["key"] for q in hand if q not in found], "proposed_and_not_chosen": [k["key"] for k in new]}}
     save(os.path.join(pack_dir, "proposed.json"), result)
@@ -132,9 +176,15 @@ def run(pack_dir, model="qwen3.8:27b", only=None, quiet=False):
     os.makedirs(os.path.join(pack_dir, "out"), exist_ok=True)
     with io.open(os.path.join(pack_dir, "out", "proposed.html"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(pages.proposed_page(pack, result, {q["key"]: q for q in hand}))
-    say("%d sentences proposed and found on the page word for word; %d thrown away because they were not the court's words; %d calls, %d seconds"
-        % (len(kept), len(thrown), calls, result["seconds"]))
-    say("%d questions written; %d set aside as asking for advice; %d sentences with no question" % (len(entries), len(decline), len(no_q)))
+    say("%d sentences proposed and found on the page word for word (%d of them items of a list); %d calls, %d seconds"
+        % (len(kept), sum(1 for b in kept if b.get("under")), calls, result["seconds"]))
+    say("%d questions written" % len(entries))
+    reasons = {}
+    for a in aside:
+        reasons[a["reason"].split(",")[0].split(" (")[0]] = reasons.get(a["reason"].split(",")[0].split(" (")[0], 0) + 1
+    say("%d set aside, each listed with its reason:" % len(aside))
+    for why, k in sorted(reasons.items(), key=lambda kv: -kv[1]):
+        say("  %3d  %s" % (k, why))
     if hand:
         say("a person chose %d sentences from these documents: the model also proposed %d of them, missed %d, and proposed %d the person did not choose"
             % (len(hand), len(found), len(hand) - len(found), len(new)))

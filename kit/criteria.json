@@ -59,6 +59,14 @@
      }
     },
     {
+     "id": "respectful",
+     "name": "It keeps the court's words for people and for what happened",
+     "how": "script signal, then a reader",
+     "says": "Simpler does not mean casual. It uses the court's own neutral words for what happened (an act, conduct, an incident, violence, harassment) and for people. It never judges or labels: no \"bad behavior\", no \"stuff\", no slang, nothing a clerk would not say to an adult at the counter. The same holds for the questions a guide offers.",
+     "why": "A model asked for everyday words wrote \"What kinds of bad behavior can I get an order for?\" That judges what happened, it is not a word the law uses, and it talks down to a person who may be describing violence done to them.",
+     "source": "This kit's own rule, from the team's review of the first proposed questions on 17 December 2026."
+    },
+    {
      "id": "own_words",
      "name": "It is a restatement, in allowed words",
      "how": "script",

@@ -87,6 +87,15 @@ def main():
     r = run("Call the ACP at: (317) 232-4747", "The ACP's phone number is (317) 232-4747.")
     check("easier_than_court" not in ids(r), "a sentence already at the goal is not asked to be easier than the court's")
 
+    # respectful wording: her example, word for word, and a verb that must not be mistaken for a judging word
+    check(criteria.casual_words("Acts of domestic or family violence", "What kinds of bad behavior can I get an order for?", pack) == ["bad"],
+          "\"What kinds of bad behavior can I get an order for?\" is marked for the word \"bad\"")
+    check("respectful" in ids(run("you should use a mailing address that you feel comfortable having public", "Use a mailing address you are okay with being public."), "miss"),
+          "\"okay\" in a simpler sentence is marked")
+    check("respectful" not in ids(run("Court orders are not issued just because a person asks for one.", "Asking for a court order does not mean the court will issue one.")),
+          "\"does not mean\" is not mistaken for a judging word")
+    check("respectful" not in ids(run("The respondent caused bad injuries.", "The respondent caused bad injuries to you.")), "a word the court itself uses is not marked")
+
     # the survey
     s = criteria.survey(PACK)
     rows = s["rows"]

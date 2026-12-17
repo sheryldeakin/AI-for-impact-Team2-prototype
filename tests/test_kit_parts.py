@@ -120,11 +120,33 @@ def main():
     propose.ask = stand_in
     r = propose.run(p5, model="stand-in", only={"po0102"}, quiet=True)
     check(len(r["quotations"]) == 1 and r["quotations"][0]["text"] == real, "a sentence the model copied exactly is kept, with its page")
-    check(len(r["thrown_away"]) == 1 and r["thrown_away"][0]["text"] == changed, "a sentence the model changed is thrown away, not passed on as the court's")
-    check(r["questions_to_decline"] == ["Should I file a case?"] and not r["entries"], "a question that asks for advice is set aside, not offered as a guide question")
+    why = {a["text"]: a["reason"] for a in r["set_aside"]}
+    check(changed in why and "word for word" in why[changed], "a sentence the model changed is not passed on as the court's, and is listed with the reason")
+    check("Too short." in why and why["Too short."], "an entry the model made up is listed with the reason, not dropped out of sight")
+    check(r["questions_to_decline"] == ["Should I file a case?"] and not r["entries"] and "advice" in why["Should I file a case?"],
+          "a question that asks for advice is set aside with the reason, not offered as a guide question")
     check(io.open(os.path.join(p5, "quotations.json"), encoding="utf-8").read() == before and os.path.exists(os.path.join(p5, "proposed.json")),
           "proposing writes its own file and leaves the person's list alone")
     check(r["against_the_persons_list"]["also_proposed"] == 1, "the proposal is compared with what a person chose")
+
+
+    lead_in = "A \u201csex offense\u201d means one of the following crimes under Indiana law (Indiana Code \u00a7 35-42-4):"
+
+    def stand_in2(model, prompt, predict=0):
+        if "PAGE:" in prompt:
+            return {"sentences": [lead_in, "Rape", "Child molesting"]} if "Child molesting" in prompt else {"sentences": ["Sexual battery", "Rev. by Ind."]}
+        return {"questions": {"1": "What kinds of bad behavior can I get an order for?"}}
+
+    propose.ask = stand_in2
+    p6 = copy_pack()
+    r = propose.run(p6, model="stand-in", only={"po0102"}, quiet=True)
+    texts = [x["text"] for x in r["quotations"]]
+    items = [x for x in r["quotations"] if x.get("under")]
+    check("Rape" in texts and "Child molesting" in texts and "Sexual battery" in texts and len(items) == 3,
+          "the items of a list are kept with the sentence that introduces them, however short, on to the next page", "kept: %s" % texts)
+    why = {a["text"]: a["reason"] for a in r["set_aside"]}
+    check(not r["entries"] and "casual or judging word (bad)" in why.get("What kinds of bad behavior can I get an order for?", ""),
+          "the question \"What kinds of bad behavior can I get an order for?\" is not offered, and is listed with the reason", "set aside: %s" % why)
 
     print("\n%d fault(s)" % len(faults))
     sys.exit(1 if faults else 0)

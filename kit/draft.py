@@ -46,6 +46,7 @@ def instructions(C, pack):
               "Do not chop one sentence into several very short ones. Keep every detail: who, what, when, and under what condition.",
               "Keep every condition and limit: if the court's sentence says \"if\", \"unless\", \"only\", \"until\", \"in general\", \"may\" or \"must\", your version says it too. Never split an \"if\" from what depends on it, and never turn \"if you were\" into \"you were\".",
               "Keep who each thing is about. Do not shorten \"protected household members\" to \"members\".",
+              "Simpler does not mean casual. Use the court's own neutral words for what happened and for people. Never judge or label: no \"bad\", no \"stuff\", no \"okay\", no slang.",
               "Do not explain a legal term. Keep it exactly as the court writes it; the reader is shown the court's definition separately.",
               "Never use a long dash. Never use these words: %s." % ", ".join(pack.get("banned_words", [])) if pack.get("banned_words") else "Never use a long dash."]
     return "\n".join(lines)

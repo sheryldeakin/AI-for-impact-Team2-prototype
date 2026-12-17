@@ -27,6 +27,16 @@ NOT_PASSIVE = {"married", "related", "called", "based", "required", "allowed", "
 NEGATIVE = re.compile(r"\b(not|no|never|cannot|without|unless|nor|neither|\w+n't)\b", re.I)
 HIDDEN_VERB = re.compile(r"\b(make|makes|made|give|gives|gave|provide|provides|conduct|conducts|perform|performs|have|has|take|takes|receive|receives)\s+(?:a|an|the|any)?\s*(\w+(?:tion|sion|ment|ance|ence|al)s?)\b", re.I)
 # A condition or a limit in the court's sentence, and the words that carry the same condition in a simpler one.
+# Words that judge, label or talk down. One of these in a simpler sentence or a question, when the court did not use it, is marked.
+CASUAL = ["bad", "badly", "stuff", "okay", "ok", "guy", "guys", "kid", "kids", "cop", "cops", "mess", "nasty", "scary", "creepy", "naughty", "bully", "jerk", "crazy", "awful", "terrible", "horrible", "gonna", "wanna", "kinda"]
+
+
+def casual_words(court, text, pack=None):
+    """The casual or judging words in text that the court's sentence does not use."""
+    words = CASUAL + list((pack or {}).get("casual_words", []))
+    return [w for w in words if re.search(r"\b%s\b" % re.escape(w), text, re.I) and not re.search(r"\b%s\b" % re.escape(w), court, re.I)]
+
+
 CONDITION_WORDS = {"if": "if|whether|when", "unless": "unless|only if|except", "only": "only|just|solely", "until": "until|before"}
 PAREN = re.compile(r"\(([^)]*)\)")
 
@@ -116,6 +126,9 @@ def check(court, plain, terms, pack):
         lost.append("in general")
     if lost:
         add("conditions_kept", "miss", "the court's sentence says \"%s\" and the simpler one does not" % "\", \"".join(lost))
+    cas = casual_words(court, plain, pack)
+    if cas:
+        add("respectful", "miss", "a casual or judging word the court does not use: %s" % ", ".join(cas))
     passive = [m.group(0) for m in PASSIVE.finditer(plain) if m.group(1).lower() not in NOT_PASSIVE]
     if passive:
         add("active", "signal", "may not name who acts: \"%s\"" % "\", \"".join(passive[:3]))

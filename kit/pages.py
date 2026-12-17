@@ -401,10 +401,15 @@ def proposed_page(pack, r, hand):
     out = [head("Proposed sentences and questions: " + pack.get("process", ""), "Court text kit, part 2: proposed by a model, not in use",
                 "Sentences worth quoting, and the question each answers",
                 "A model on this computer (%s) read each page and copied out the sentences a person filing needs. Each one below was then found on the page word for word; "
-                "%d the model changed or made up were thrown away. The question beside each sentence is the model's wording. Nothing here is in use until a person moves it into the pack."
-                % (esc(r["model"]), len(r["thrown_away"])))]
-    tiles_ = [(len(r["quotations"]), "sentences proposed, each found word for word"), (len(r["thrown_away"]), "thrown away: not the court's words"),
-              (len(r["entries"]), "questions written"), (len(r["questions_to_decline"]), "questions set aside as asking for advice")]
+                "The question beside each sentence is the model's wording. Nothing is dropped out of sight: the %d sentences and questions that were not kept are listed at the end, each with the reason. "
+                "Nothing here is in use until a person moves it into the pack."
+                % (esc(r["model"]), len(r["set_aside"])))]
+    items_of = {}
+    for q in r["quotations"]:
+        if q.get("under"):
+            items_of.setdefault(q["under"], []).append(q)
+    tiles_ = [(len(r["quotations"]), "sentences proposed, each found word for word"), (sum(len(v) for v in items_of.values()), "of them are items of a list, kept with the sentence that introduces it"),
+              (len(r["entries"]), "questions written"), (len(r["set_aside"]), "set aside, each with its reason")]
     if a["chosen_by_a_person"]:
         tiles_ += [("%d of %d" % (a["also_proposed"], a["chosen_by_a_person"]), "of the sentences a person chose were also proposed"),
                    (len(a["proposed_and_not_chosen"]), "proposed that the person did not choose")]
@@ -412,9 +417,12 @@ def proposed_page(pack, r, hand):
     new = set(a["proposed_and_not_chosen"])
 
     def rows(items):
+        def sentence(q):
+            listed = items_of.get(q["key"], [])
+            return esc(q["text"]) + ("<ul>%s</ul>" % "".join("<li>%s</li>" % esc(x["text"]) for x in listed) if listed else "")
         return "".join("<tr><td>%s, page %s%s</td><td>%s</td><td>%s</td></tr>" % (
             esc(docs.get(q["document"], {}).get("name", q["document"])), q["page"], "" if q["key"] in new or not a["chosen_by_a_person"] else "<br><span class=\"tag ok\">also chosen by a person</span>",
-            esc(q["text"]), esc(q_of.get(q["key"], "")) or "<span class=\"where\">none, or set aside</span>") for q in items)
+            sentence(q), esc(q_of.get(q["key"], "")) or "<span class=\"where\">none: see the set-aside list</span>") for q in items if not q.get("under"))
 
     th = "<thead><tr><th>Where</th><th>The court's sentence</th><th>The question it answers (the model's wording)</th></tr></thead>"
     if a["chosen_by_a_person"]:
@@ -427,10 +435,15 @@ def proposed_page(pack, r, hand):
                    % (len(missed), "".join("<tr><td>%s</td><td>%s</td></tr>" % (esc(docs.get(q["document"], {}).get("name", q["document"])), esc(q["text"])) for q in missed)))
     else:
         out.append("<h2>Proposed <small>%d</small></h2><div class=\"tw\"><table>%s<tbody>%s</tbody></table></div>" % (len(r["quotations"]), th, rows(r["quotations"])))
-    if r["thrown_away"]:
-        out.append("<h2>Thrown away <small>%d</small></h2><p class=\"sub\">The model gave these as the court's sentences, and they are not on the page word for word.</p><details><summary>Open the list</summary>%s</details>"
-                   % (len(r["thrown_away"]), "".join("<div class=\"card\">%s<p class=\"where\">%s, page %s</p></div>" % (esc(t["text"]), esc(docs.get(t["document"], {}).get("name", t["document"])), t["page"]) for t in r["thrown_away"])))
-    if r["questions_to_decline"]:
-        out.append("<h2>Questions set aside as asking for advice <small>%d</small></h2><ul>%s</ul>" % (len(r["questions_to_decline"]), "".join("<li>%s</li>" % esc(x) for x in r["questions_to_decline"])))
+    if r["set_aside"]:
+        groups = {}
+        for t in r["set_aside"]:
+            groups.setdefault((t["kind"], t["reason"].split(" (")[0]), []).append(t)
+        out.append("<h2>Set aside, and why <small>%d</small></h2><p class=\"sub\">Everything the model gave that was not kept. A person can put any of these back by hand.</p>" % len(r["set_aside"]))
+        for (kind, why), ts in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+            body = "".join("<div class=\"card\">%s%s<p class=\"where\">%s, page %s. %s</p></div>" % (
+                esc(t["text"]) or "<span class=\"where\">(nothing written)</span>", ("<p class=\"reason\">For the court's sentence: %s</p>" % esc(t["for"])) if t.get("for") else "",
+                esc(docs.get(t["document"], {}).get("name", t["document"])), t["page"], esc(t["reason"][:1].upper() + t["reason"][1:])) for t in ts)
+            out.append("<details%s><summary>%d %s: %s</summary>%s</details>" % (" open" if len(ts) <= 12 else "", len(ts), "sentence(s)" if kind == "sentence" else "question(s)", esc(why), body))
     out.append("</main></body></html>\n")
     return "\n".join(out)
