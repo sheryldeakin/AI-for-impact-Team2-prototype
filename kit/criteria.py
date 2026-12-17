@@ -26,6 +26,8 @@ PASSIVE = re.compile(r"\b%s\s+(?:\w+ly\s+)?(?:not\s+)?(\w+ed|%s)\b" % (BE, IRREG
 NOT_PASSIVE = {"married", "related", "called", "based", "required", "allowed", "supposed", "interested", "located", "limited"}
 NEGATIVE = re.compile(r"\b(not|no|never|cannot|without|unless|nor|neither|\w+n't)\b", re.I)
 HIDDEN_VERB = re.compile(r"\b(make|makes|made|give|gives|gave|provide|provides|conduct|conducts|perform|performs|have|has|take|takes|receive|receives)\s+(?:a|an|the|any)?\s*(\w+(?:tion|sion|ment|ance|ence|al)s?)\b", re.I)
+# A condition or a limit in the court's sentence, and the words that carry the same condition in a simpler one.
+CONDITION_WORDS = {"if": "if|whether|when", "unless": "unless|only if|except", "only": "only|just|solely", "until": "until|before"}
 PAREN = re.compile(r"\(([^)]*)\)")
 
 
@@ -106,6 +108,11 @@ def check(court, plain, terms, pack):
             and not any(w in have for w in t.split())]            # "Order for Protection" kept as "order"
     if gone:
         add("terms_kept", "miss", "the court's term is replaced: %s" % ", ".join(gone))
+    lost = [w for w, same in CONDITION_WORDS.items() if re.search(r"\b%s\b" % w, court, re.I) and not re.search(r"\b(%s)\b" % same, plain, re.I)]
+    if re.search(r"\bin general\b", court, re.I) and not re.search(r"\b(in general|generally|usually|in most cases)\b", plain, re.I):
+        lost.append("in general")
+    if lost:
+        add("conditions_kept", "miss", "the court's sentence says \"%s\" and the simpler one does not" % "\", \"".join(lost))
     passive = [m.group(0) for m in PASSIVE.finditer(plain) if m.group(1).lower() not in NOT_PASSIVE]
     if passive:
         add("active", "signal", "may not name who acts: \"%s\"" % "\", \"".join(passive[:3]))

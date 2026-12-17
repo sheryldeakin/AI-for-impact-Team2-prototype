@@ -12,6 +12,11 @@
     "miss": 32,
     "signal": 0
    },
+   "conditions_kept": {
+    "fail": 0,
+    "miss": 5,
+    "signal": 0
+   },
    "active": {
     "fail": 0,
     "miss": 0,
@@ -43,8 +48,8 @@
     "signal": 0
    }
   },
-  "meets_every_scripted_goal": 29,
-  "nothing_marked": 19,
+  "meets_every_scripted_goal": 28,
+  "nothing_marked": 18,
   "would_not_be_shown": 24
  },
  "terms": {
@@ -736,6 +741,11 @@
      "note": "a sentence of 22 words, over the goal of 20"
     },
     {
+     "id": "conditions_kept",
+     "level": "miss",
+     "note": "the court's sentence says \"if\" and the simpler one does not"
+    },
+    {
      "id": "active",
      "level": "signal",
      "note": "may not name who acts: \"be enforced\""
@@ -788,7 +798,13 @@
    "terms": [
     "order"
    ],
-   "marks": [],
+   "marks": [
+    {
+     "id": "conditions_kept",
+     "level": "miss",
+     "note": "the court's sentence says \"unless\" and the simpler one does not"
+    }
+   ],
    "key": "duration",
    "court": "Orders for Protection normally last 2 years, unless the Judge decides on a different duration.",
    "plain": "An order usually lasts 2 years. The judge can decide on a different length of time."
@@ -1220,6 +1236,11 @@
      "note": "a sentence of 21 words, over the goal of 20"
     },
     {
+     "id": "conditions_kept",
+     "level": "miss",
+     "note": "the court's sentence says \"if\" and the simpler one does not"
+    },
+    {
      "id": "active",
      "level": "signal",
      "note": "may not name who acts: \"is not served\", \"be held\""
@@ -1535,6 +1556,11 @@
      "id": "one_idea",
      "level": "miss",
      "note": "a sentence of 23 words, over the goal of 20"
+    },
+    {
+     "id": "conditions_kept",
+     "level": "miss",
+     "note": "the court's sentence says \"if\" and the simpler one does not"
     }
    ],
    "key": "forChild",
@@ -1818,6 +1844,11 @@
      "id": "grade",
      "level": "miss",
      "note": "grade 8.4 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "conditions_kept",
+     "level": "miss",
+     "note": "the court's sentence says \"if\" and the simpler one does not"
     }
    ],
    "key": "denyAffidavit",
