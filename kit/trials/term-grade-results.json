@@ -1,0 +1,732 @@
+{
+ "terms": 149,
+ "rows": [
+  {
+   "key": "notice",
+   "as_written": 4.8,
+   "terms_as_one_word": 4.8,
+   "terms": []
+  },
+  {
+   "key": "registry",
+   "as_written": 12.3,
+   "terms_as_one_word": 11.7,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "stillValid",
+   "as_written": 11.8,
+   "terms_as_one_word": 11.2,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "otherRelief",
+   "as_written": 11.8,
+   "terms_as_one_word": 10.9,
+   "terms": [
+    "petition"
+   ]
+  },
+  {
+   "key": "duration",
+   "as_written": 3.9,
+   "terms_as_one_word": 3.1,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "noCharges",
+   "as_written": 10.0,
+   "terms_as_one_word": 9.5,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "lifetime",
+   "as_written": 13.6,
+   "terms_as_one_word": 13.2,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "convInfo",
+   "as_written": 4.2,
+   "terms_as_one_word": 4.2,
+   "terms": []
+  },
+  {
+   "key": "judgeDecides",
+   "as_written": 12.3,
+   "terms_as_one_word": 11.2,
+   "terms": [
+    "petition"
+   ]
+  },
+  {
+   "key": "nine",
+   "as_written": 14.3,
+   "terms_as_one_word": 13.5,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "oneResp",
+   "as_written": 4.8,
+   "terms_as_one_word": 4.8,
+   "terms": []
+  },
+  {
+   "key": "confidential",
+   "as_written": 9.4,
+   "terms_as_one_word": 6.7,
+   "terms": [
+    "prosecutor",
+    "clerk"
+   ]
+  },
+  {
+   "key": "exclusion",
+   "as_written": 11.3,
+   "terms_as_one_word": 11.3,
+   "terms": []
+  },
+  {
+   "key": "harassAlone",
+   "as_written": 9.1,
+   "terms_as_one_word": 7.6,
+   "terms": [
+    "petition",
+    "petition"
+   ]
+  },
+  {
+   "key": "askHearing",
+   "as_written": 12.6,
+   "terms_as_one_word": 12.2,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "tier1",
+   "as_written": 4.8,
+   "terms_as_one_word": 4.8,
+   "terms": []
+  },
+  {
+   "key": "tier2",
+   "as_written": 5.4,
+   "terms_as_one_word": 4.7,
+   "terms": [
+    "order",
+    "right"
+   ]
+  },
+  {
+   "key": "tier3",
+   "as_written": 5.0,
+   "terms_as_one_word": 3.7,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "clerk",
+   "as_written": 6.1,
+   "terms_as_one_word": 6.1,
+   "terms": [
+    "clerk"
+   ]
+  },
+  {
+   "key": "notAuto",
+   "as_written": 3.1,
+   "terms_as_one_word": 2.2,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "detail",
+   "as_written": 11.7,
+   "terms_as_one_word": 9.9,
+   "terms": [
+    "petition",
+    "order"
+   ]
+  },
+  {
+   "key": "vague",
+   "as_written": 4.2,
+   "terms_as_one_word": 4.2,
+   "terms": []
+  },
+  {
+   "key": "noFees",
+   "as_written": -1.1,
+   "terms_as_one_word": -1.1,
+   "terms": []
+  },
+  {
+   "key": "service",
+   "as_written": 11.1,
+   "terms_as_one_word": 10.5,
+   "terms": [
+    "order",
+    "order"
+   ]
+  },
+  {
+   "key": "public",
+   "as_written": 3.5,
+   "terms_as_one_word": 1.5,
+   "terms": [
+    "petition"
+   ]
+  },
+  {
+   "key": "sentToResp",
+   "as_written": 8.5,
+   "terms_as_one_word": 6.9,
+   "terms": [
+    "order",
+    "petition"
+   ]
+  },
+  {
+   "key": "names",
+   "as_written": 2.3,
+   "terms_as_one_word": 2.3,
+   "terms": []
+  },
+  {
+   "key": "county",
+   "as_written": 3.6,
+   "terms_as_one_word": 3.6,
+   "terms": []
+  },
+  {
+   "key": "residency",
+   "as_written": 4.3,
+   "terms_as_one_word": 3.0,
+   "terms": [
+    "petition"
+   ]
+  },
+  {
+   "key": "cases",
+   "as_written": 8.1,
+   "terms_as_one_word": 8.1,
+   "terms": []
+  },
+  {
+   "key": "pubAddrFill",
+   "as_written": 9.1,
+   "terms_as_one_word": 6.0,
+   "terms": [
+    "attorney",
+    "petition"
+   ]
+  },
+  {
+   "key": "notSecret",
+   "as_written": 6.7,
+   "terms_as_one_word": 6.7,
+   "terms": []
+  },
+  {
+   "key": "confAddr",
+   "as_written": 7.8,
+   "terms_as_one_word": 7.8,
+   "terms": []
+  },
+  {
+   "key": "acp",
+   "as_written": 13.9,
+   "terms_as_one_word": 12.4,
+   "terms": [
+    "order",
+    "attorney"
+   ]
+  },
+  {
+   "key": "acpPhone",
+   "as_written": 0.5,
+   "terms_as_one_word": 0.5,
+   "terms": []
+  },
+  {
+   "key": "onlyYou",
+   "as_written": 9.3,
+   "terms_as_one_word": 8.8,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "affidavit",
+   "as_written": 12.9,
+   "terms_as_one_word": 10.0,
+   "terms": [
+    "petition",
+    "affidavit",
+    "order"
+   ]
+  },
+  {
+   "key": "sign",
+   "as_written": 2.3,
+   "terms_as_one_word": -1.1,
+   "terms": [
+    "petition"
+   ]
+  },
+  {
+   "key": "forChild",
+   "as_written": 8.8,
+   "terms_as_one_word": 7.2,
+   "terms": [
+    "order",
+    "clerk",
+    "right",
+    "petition"
+   ]
+  },
+  {
+   "key": "indianaRegistry",
+   "as_written": 13.1,
+   "terms_as_one_word": 11.3,
+   "terms": [
+    "order",
+    "order"
+   ]
+  },
+  {
+   "key": "carry",
+   "as_written": 13.1,
+   "terms_as_one_word": 12.4,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "secondPetition",
+   "as_written": 13.9,
+   "terms_as_one_word": 12.3,
+   "terms": [
+    "petition",
+    "order"
+   ]
+  },
+  {
+   "key": "juvenile",
+   "as_written": 8.7,
+   "terms_as_one_word": 8.0,
+   "terms": [
+    "petition"
+   ]
+  },
+  {
+   "key": "lawComputer",
+   "as_written": 11.1,
+   "terms_as_one_word": 11.1,
+   "terms": []
+  },
+  {
+   "key": "keepNumber",
+   "as_written": 3.6,
+   "terms_as_one_word": 3.6,
+   "terms": []
+  },
+  {
+   "key": "lawyer",
+   "as_written": 11.3,
+   "terms_as_one_word": 8.3,
+   "terms": [
+    "right",
+    "petition",
+    "petition",
+    "attorney"
+   ]
+  },
+  {
+   "key": "lawyer2",
+   "as_written": 9.1,
+   "terms_as_one_word": 7.8,
+   "terms": [
+    "attorney"
+   ]
+  },
+  {
+   "key": "everyDetail",
+   "as_written": 10.4,
+   "terms_as_one_word": 9.1,
+   "terms": [
+    "petition"
+   ]
+  },
+  {
+   "key": "denyFamily",
+   "as_written": 9.1,
+   "terms_as_one_word": 9.1,
+   "terms": []
+  },
+  {
+   "key": "denyResidency",
+   "as_written": 9.1,
+   "terms_as_one_word": 9.1,
+   "terms": []
+  },
+  {
+   "key": "denyDefs",
+   "as_written": 11.1,
+   "terms_as_one_word": 11.1,
+   "terms": []
+  },
+  {
+   "key": "denyAffidavit",
+   "as_written": 10.6,
+   "terms_as_one_word": 8.4,
+   "terms": [
+    "affidavit"
+   ]
+  },
+  {
+   "key": "noService",
+   "as_written": 10.9,
+   "terms_as_one_word": 10.4,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "copies",
+   "as_written": 10.1,
+   "terms_as_one_word": 9.0,
+   "terms": [
+    "order",
+    "clerk",
+    "file-stamped",
+    "clerk"
+   ]
+  },
+  {
+   "key": "hearingDate",
+   "as_written": 9.1,
+   "terms_as_one_word": 9.1,
+   "terms": [
+    "clerk"
+   ]
+  },
+  {
+   "key": "hearingPrep",
+   "as_written": 5.3,
+   "terms_as_one_word": 4.3,
+   "terms": [
+    "evidence"
+   ]
+  },
+  {
+   "key": "defPetitioner",
+   "as_written": 9.7,
+   "terms_as_one_word": 9.7,
+   "terms": []
+  },
+  {
+   "key": "defRespondent",
+   "as_written": 11.7,
+   "terms_as_one_word": 10.5,
+   "terms": [
+    "petition"
+   ]
+  },
+  {
+   "key": "defOrders",
+   "as_written": 7.2,
+   "terms_as_one_word": 5.5,
+   "terms": [
+    "order",
+    "order",
+    "order",
+    "order"
+   ]
+  },
+  {
+   "key": "defExParte",
+   "as_written": 6.6,
+   "terms_as_one_word": 6.6,
+   "terms": []
+  },
+  {
+   "key": "defExParte2",
+   "as_written": 8.0,
+   "terms_as_one_word": 7.7,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "defPetition",
+   "as_written": 10.3,
+   "terms_as_one_word": 9.8,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "defConfidential",
+   "as_written": 10.4,
+   "terms_as_one_word": 10.4,
+   "terms": [
+    "clerk"
+   ]
+  },
+  {
+   "key": "defService",
+   "as_written": 4.8,
+   "terms_as_one_word": 4.2,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "gAffidavit",
+   "as_written": 8.8,
+   "terms_as_one_word": 8.8,
+   "terms": []
+  },
+  {
+   "key": "gEvidence",
+   "as_written": 9.8,
+   "terms_as_one_word": 7.6,
+   "terms": [
+    "testimony"
+   ]
+  },
+  {
+   "key": "gWitness",
+   "as_written": 6.1,
+   "terms_as_one_word": 6.1,
+   "terms": []
+  },
+  {
+   "key": "gTestimony",
+   "as_written": 7.9,
+   "terms_as_one_word": 4.3,
+   "terms": [
+    "witness",
+    "trial",
+    "deposition",
+    "affidavit"
+   ]
+  },
+  {
+   "key": "gClerk",
+   "as_written": 3.7,
+   "terms_as_one_word": 3.1,
+   "terms": [
+    "appeal"
+   ]
+  },
+  {
+   "key": "gProSe",
+   "as_written": 8.4,
+   "terms_as_one_word": 6.9,
+   "terms": [
+    "attorney"
+   ]
+  },
+  {
+   "key": "gAttorney",
+   "as_written": 10.7,
+   "terms_as_one_word": 10.7,
+   "terms": []
+  },
+  {
+   "key": "gPetition",
+   "as_written": 4.0,
+   "terms_as_one_word": 4.0,
+   "terms": []
+  },
+  {
+   "key": "gFileStamped",
+   "as_written": 9.1,
+   "terms_as_one_word": 9.1,
+   "terms": [
+    "clerk"
+   ]
+  },
+  {
+   "key": "gDeposition",
+   "as_written": 9.8,
+   "terms_as_one_word": 7.3,
+   "terms": [
+    "testimony",
+    "witness"
+   ]
+  },
+  {
+   "key": "gDefendant",
+   "as_written": 4.2,
+   "terms_as_one_word": 1.7,
+   "terms": [
+    "criminal case",
+    "civil case",
+    "plaintiff"
+   ]
+  },
+  {
+   "key": "gOrder",
+   "as_written": 10.5,
+   "terms_as_one_word": 10.5,
+   "terms": []
+  },
+  {
+   "key": "gProsecutor",
+   "as_written": 12.3,
+   "terms_as_one_word": 10.5,
+   "terms": [
+    "prosecution"
+   ]
+  },
+  {
+   "key": "gTrial",
+   "as_written": 8.5,
+   "terms_as_one_word": 6.3,
+   "terms": [
+    "evidence",
+    "jury",
+    "verdict",
+    "judgment"
+   ]
+  },
+  {
+   "key": "petPublic",
+   "as_written": 5.4,
+   "terms_as_one_word": 5.4,
+   "terms": []
+  },
+  {
+   "key": "indefinite",
+   "as_written": 6.0,
+   "terms_as_one_word": 5.2,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "acpEmail",
+   "as_written": 6.3,
+   "terms_as_one_word": 6.3,
+   "terms": []
+  },
+  {
+   "key": "present",
+   "as_written": 3.8,
+   "terms_as_one_word": 3.8,
+   "terms": []
+  },
+  {
+   "key": "expenses",
+   "as_written": 7.7,
+   "terms_as_one_word": 7.7,
+   "terms": []
+  },
+  {
+   "key": "firearmsList",
+   "as_written": 5.0,
+   "terms_as_one_word": 5.0,
+   "terms": []
+  },
+  {
+   "key": "wireless",
+   "as_written": 10.1,
+   "terms_as_one_word": 10.1,
+   "terms": []
+  },
+  {
+   "key": "failAppear",
+   "as_written": 7.4,
+   "terms_as_one_word": 6.9,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "beliefAff",
+   "as_written": 14.3,
+   "terms_as_one_word": 12.2,
+   "terms": [
+    "petition",
+    "affidavit"
+   ]
+  },
+  {
+   "key": "lawOnly",
+   "as_written": 9.1,
+   "terms_as_one_word": 7.6,
+   "terms": [
+    "clerk",
+    "attorney"
+   ]
+  },
+  {
+   "key": "nonProtected",
+   "as_written": 8.5,
+   "terms_as_one_word": 8.5,
+   "terms": []
+  },
+  {
+   "key": "notifyQ",
+   "as_written": 7.5,
+   "terms_as_one_word": 6.9,
+   "terms": [
+    "order"
+   ]
+  },
+  {
+   "key": "notifyMatch",
+   "as_written": 4.7,
+   "terms_as_one_word": 4.7,
+   "terms": []
+  },
+  {
+   "key": "textFees",
+   "as_written": 7.6,
+   "terms_as_one_word": 7.6,
+   "terms": []
+  },
+  {
+   "key": "keepUpdated",
+   "as_written": 8.5,
+   "terms_as_one_word": 8.5,
+   "terms": [
+    "clerk"
+   ]
+  },
+  {
+   "key": "excluded",
+   "as_written": 15.4,
+   "terms_as_one_word": 15.4,
+   "terms": [
+    "stay"
+   ]
+  },
+  {
+   "key": "describe",
+   "as_written": 7.9,
+   "terms_as_one_word": 6.9,
+   "terms": [
+    "witness"
+   ]
+  }
+ ]
+}
