@@ -142,11 +142,36 @@ def main():
     r = propose.run(p6, model="stand-in", only={"po0102"}, quiet=True)
     texts = [x["text"] for x in r["quotations"]]
     items = [x for x in r["quotations"] if x.get("under")]
-    check("Rape" in texts and "Child molesting" in texts and "Sexual battery" in texts and len(items) == 3,
-          "the items of a list are kept with the sentence that introduces them, however short, on to the next page", "kept: %s" % texts)
+    check("Rape" in texts and "Child molesting" in texts and "Sexual battery" in texts and len(items) >= 12 and len(texts) == len(set(texts)),
+          "the items of a list are kept with the sentence that introduces them, however short, on to the next page, each once", "kept: %s" % texts)
     why = {a["text"]: a["reason"] for a in r["set_aside"]}
     check(not r["entries"] and "casual or judging word (bad)" in why.get("What kinds of bad behavior can I get an order for?", ""),
           "the question \"What kinds of bad behavior can I get an order for?\" is not offered, and is listed with the reason", "set aside: %s" % why)
+
+    # a colon announces what follows: the whole list comes off the page with its sentence, across a page break
+    pk = common.load(os.path.join(PACK, "pack.json"))
+    pp = common.saved_docs(PACK, pk)["po0102"]["pages"]
+    lead_text = "A \u201csex offense\u201d means one of the following crimes under Indiana law (Indiana Code \u00a7 35-42-4):"
+    at = [i for i, pg in enumerate(pp) if "Child molesting" in pg][0]
+    got = [t.rstrip(";. ") for _, t in propose.list_after(pp, at, lead_text)]
+    check(got[:3] == ["Rape", "Criminal deviate conduct (repealed)", "Child molesting"] and "Sexual battery" in got and "Sex offender Internet offense" in got,
+          "the list under \"one of the following crimes\" is read off the page whole, on to the next page", "got: %s" % got)
+    check(any(t.startswith("Vicarious sexual gratification") and t.endswith("a minor") for t in got), "an item that wraps on to a second line is joined up", "got: %s" % got)
+    check(not any("OJA-PO" in t or "Rev. by" in t for t in got), "the next page's header lines are not taken as list items")
+    check(propose.list_after(["Fill in the name of the county:\n\n\nThe court keeps a copy.\n"], 0, "Fill in the name of the county:") == [],
+          "a colon with no list after it takes nothing")
+
+    def stand_in3(model, prompt, predict=0):
+        if "PAGE:" in prompt:
+            return {"sentences": [lead_text]} if "Child molesting" in prompt else {"sentences": []}
+        return {"questions": {"1": "Which crimes count as a sex offense?"}}
+
+    propose.ask = stand_in3
+    p7 = copy_pack()
+    r = propose.run(p7, model="stand-in", only={"po0102"}, quiet=True)
+    under = [x for x in r["quotations"] if x.get("under")]
+    check(len(r["entries"]) == 1 and len(r["entries"][0]["quotations"]) == len(under) + 1 and len(under) >= 12 and all(x.get("read_from_the_page") for x in under),
+          "when the model copies only the sentence ending in a colon, the kit still brings the whole list with it, as one guide entry", "items: %d" % len(under))
 
     # a web address the PDF breaks across two lines after a hyphen: the court's page and the sentence as the model gave it
     page = ("General\u2019s Address Confidentiality Program (ACP).  Call the ACP at: \n(317) 232-4747 or visit: https://www.in.gov/attorneygeneral/about-the-\n"

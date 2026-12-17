@@ -59,12 +59,63 @@ def item_words(line):
     return canon(BULLET.sub("", line)).rstrip(" ;,.")
 
 
+def list_after(pages, page_index, sentence):
+    """The bulleted or numbered items that follow a sentence ending in a colon, read straight off the page:
+    [(page number, item text)]. A sentence that ends in a colon announces what comes next, so the whole list
+    travels with it whether or not the model copied every item. An item that wraps on to a second line is
+    joined up, and a list that runs on to the next page is followed past that page's header lines."""
+    words = [re.escape(w) for w in canon(sentence).split()[-6:]]
+    out = []
+    page = pages[page_index]
+    m = None
+    for m in re.finditer(r"\s+".join(words).replace("\\-", "[-\u2013\u2014]+").replace("'", "['\u2019]").replace('"', '["\u201c\u201d]'), page):
+        pass
+    if not m:
+        return out
+    rest = page[m.end():]
+    pi = page_index
+    while True:
+        cur, blanks, ended = None, 0, False
+        lines = rest.splitlines()
+        if pi != page_index:   # the top of a later page: step over its header lines to the first bullet
+            skip = 0
+            while skip < len(lines) and skip < 5 and not BULLET.match(lines[skip]):
+                skip += 1
+            if skip >= len(lines) or not BULLET.match(lines[skip]):
+                return out
+            lines = lines[skip:]
+        for ln in lines:
+            if not ln.strip():
+                blanks += 1
+                if blanks > 1 and out:
+                    ended = True
+                    break
+                continue
+            if BULLET.match(ln):
+                if cur:
+                    out.append((pi + 1, re.sub(r"\s+", " ", cur).strip()))
+                cur, blanks = BULLET.sub("", ln).strip(), 0
+            elif cur and blanks == 0 and not re.search(r"[.;:]\s*$", cur):
+                cur += " " + ln.strip()   # an item that wraps on to the next line
+            else:
+                ended = True
+                break
+        if cur:
+            out.append((pi + 1, re.sub(r"\s+", " ", cur).strip()))
+        if ended or pi + 1 >= len(pages) or not out:
+            return out
+        pi += 1
+        rest = pages[pi]
+
+
 def choose(model, pack, did, d, page_no, page_text):
     """The sentences on one page the model says a filer needs. Returned as the model gave them, unchecked."""
     doc = pack["documents"][did]
     prompt = ("Below is page %d of a court document: %s, %s. It is for people who want to: %s (%s).\n\n"
               "Copy out every sentence on this page that such a person needs: what they must do, what happens next, a deadline, a limit, "
-              "who can see what, what a word means, what the court can or cannot do for them. Leave out headings, page numbers, blanks to fill in, and signature lines.\n"
+              "who can see what, what a word means, what the court can or cannot do for them.\n"
+              "Leave out headings, page numbers, signature lines, and bare labels for blanks (such as \"Date of Birth\" or \"Case No.\").\n"
+              "KEEP any numbered item or instruction on a form that tells the person what to write, describe, attach, check or bring, even when it ends in a colon.\n"
               "When a sentence introduces a list (\"one of the following\", \"includes\"), copy each item of the list too, as its own entry, even when an item is one or two words.\n"
               "Copy each sentence EXACTLY as it is printed, every word and every mark. Do not shorten, join, fix or reword anything.\n\n"
               "PAGE:\n%s\n\nAnswer with one JSON object: {\"sentences\": [\"...\", \"...\"]}"
@@ -110,7 +161,7 @@ def run(pack_dir, model="qwen3.8:27b", only=None, quiet=False):
             for s in choose(model, pack, did, d, i + 1, page):
                 c = canon(BULLET.sub("", s))
                 where = {"kind": "sentence", "document": did, "page": i + 1, "text": s}
-                if c in seen:
+                if c in seen or item_words(s) in seen:
                     continue
                 if c not in page_c and not on_page(BULLET.sub("", s), page):
                     aside.append(dict(where, reason="it is not on the page word for word, so it cannot be shown as the court's"))
@@ -129,6 +180,19 @@ def run(pack_dir, model="qwen3.8:27b", only=None, quiet=False):
                 elif LEAD_IN.search(c):
                     lead = item
                 kept.append(item)
+                if lead is item and c.endswith(":"):
+                    # a colon announces what follows: take the whole list from the page, not only what the model copied
+                    for pno, text in list_after(d["pages"], i, item["text"]):
+                        text = re.sub(r"\s*[;,]\s*(?:and|or)?\s*$", "", text)   # the list's own joining marks, not part of the item
+                        ci = canon(text)
+                        if ci in seen or item_words(text) in seen:
+                            continue
+                        seen.add(ci)
+                        seen.add(item_words(text))
+                        n += 1
+                        sub = {"key": "%s-%d-%d" % (did, i + 1, n), "document": did, "page": pno, "text": text, "under": item["key"], "read_from_the_page": True}
+                        item.setdefault("items", []).append(sub["key"])
+                        kept.append(sub)
         say("  %s: %d sentences kept" % (did, n))
     asks = [b for b in kept if not b.get("under")]   # a list item is shown with the sentence it belongs to
     for i in range(0, len(asks), 10):
