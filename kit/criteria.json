@@ -75,11 +75,19 @@
    "criteria": [
     {
      "id": "grade",
-     "name": "Reading grade 6 is the goal, 9 is the limit",
+     "name": "Reading grade 6 is the target, 9 is the limit",
      "how": "script",
-     "says": "The grade is counted with the court's own terms set aside (see below). At or under 6 meets the goal. Over 6 is marked. Over 9 is not shown.",
+     "says": "The grade is counted with the court's own terms set aside (see below). Grade 6 is what a sentence aims at, not a ceiling to get far under. At or under 6 meets it. Over 6 is marked. Over 9 is not shown.",
      "why": "Courts that set a level set it at sixth grade or lower. A grade score is a signal, not proof the sentence is clear, which is why it is one criterion among several.",
      "source": "Illinois Supreme Court Policy on Plain Language, section (b)(1): sixth grade. National Association for Court Management, Plain Language Guide, p. 17: sixth grade benchmark. Massachusetts Trial Court: fifth grade or lower."
+    },
+    {
+     "id": "not_too_simple",
+     "name": "It is no simpler than it needs to be",
+     "how": "script signal, then a reader",
+     "says": "A simpler version changes as little as it can: it keeps the court's order and structure, swaps hard words, and splits only a sentence past 20 words. A version well under grade 6 (under 4.5) of a court sentence that was above grade 6 is marked, because it has usually been chopped up or has lost a detail.",
+     "why": "In the first drafting run a model asked to reach grade 6 went to an average of 3.5, and several of those sentences no longer said what the court's did.",
+     "source": "This kit's own rule, from its first drafting run on 17 December 2026."
     },
     {
      "id": "easier_than_court",

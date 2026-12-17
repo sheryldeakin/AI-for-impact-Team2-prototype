@@ -90,6 +90,9 @@ def check(court, plain, terms, pack):
         add("grade", "fail", "grade %.1f with the court's terms set aside, over the limit of %s" % (g_plain, limit))
     elif g_plain > goal:
         add("grade", "miss", "grade %.1f with the court's terms set aside, over the goal of %s" % (g_plain, goal))
+    floor = pack.get("reading_grade_floor", 4.5)
+    if g_plain < floor and g_court > goal and len(court.split()) > 12:
+        add("not_too_simple", "miss", "grade %.1f is well under the goal of %s for a court sentence at %.1f: it may be chopped up or missing detail" % (g_plain, goal, g_court))
     if g_plain >= g_court and g_plain > goal:  # a sentence already at the goal has nothing to prove
         add("easier_than_court", "miss", "grade %.1f against the court's %.1f" % (g_plain, g_court))
     longest = max((len(s.split()) for s in sentences(plain)), default=0)

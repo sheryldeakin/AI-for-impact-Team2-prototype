@@ -41,7 +41,9 @@ def instructions(C, pack):
     for cr in C["groups"][1]["criteria"]:
         if cr["how"] != "not checked yet":
             lines.append("- %s" % cr["says"])
-    lines += ["", "Write for a sixth grade reader: short common words, short sentences, one idea in each sentence.",
+    lines += ["", "Aim for a sixth grade reading level. Sixth grade is the target, not a ceiling to get far under: a version at grade 3 has usually lost something.",
+              "Change as little as you can. Keep the court's sentence order and its structure. Swap a hard word for a common one. Split a sentence only when it runs past 20 words, and then into two, not four.",
+              "Do not chop one sentence into several very short ones. Keep every detail: who, what, when, and under what condition.",
               "Keep every condition and limit: if the court's sentence says \"if\", \"unless\", \"only\", \"until\", \"in general\", \"may\" or \"must\", your version says it too. Never split an \"if\" from what depends on it, and never turn \"if you were\" into \"you were\".",
               "Keep who each thing is about. Do not shorten \"protected household members\" to \"members\".",
               "Do not explain a legal term. Keep it exactly as the court writes it; the reader is shown the court's definition separately.",
@@ -77,8 +79,10 @@ def judge(court, plain, terms, pack):
     return [m for m in marks if m["level"] != "signal"], r
 
 
-def score(against, r):
-    return (sum(1 for m in against if m["level"] == "fail"), len(against), r["grade"])
+def score(against, r, goal=6):
+    """Lower is better: nothing over a limit, then the fewest goals missed, then the grade nearest the target.
+    Nearest, not lowest: a draft far under the target has usually lost something."""
+    return (sum(1 for m in against if m["level"] == "fail"), len(against), abs(r["grade"] - goal))
 
 
 def draft_one(model, fixed, court, current, terms, pack):
@@ -90,17 +94,23 @@ def draft_one(model, fixed, court, current, terms, pack):
     best, tries, feedback = None, [], ""
     if current:
         against, r = judge(court, current, terms, pack)
-        feedback = "\nAn earlier simpler version was:\n\"%s\"\nIt has these problems: %s.\n" % (current, "; ".join(m["note"] for m in against) or "none")
+        # The version in use has already been read against the court's sentence by two readers. Editing it keeps
+        # that work; writing a new one from the court's sentence throws it away and, in the first runs, lost meaning.
+        feedback = ("\nThis simpler version has already been checked against the court's sentence and says the same thing:\n\"%s\"\n"
+                    "Edit THIS version. Fix only these problems: %s. Keep every other word, every detail and every condition as it is.\n"
+                    % (current, "; ".join(m["note"] for m in against) or "none"))
     for i in range(TRIES):
         prompt = base + feedback + "\nAnswer with one JSON object: {\"plain\": \"the simpler version\"}"
-        text = ask(model, prompt, 0.0 if i == 0 else 0.5)
+        text = ask(model, prompt, 0.0 if i == 0 else 0.3)
         against, r = judge(court, text, terms, pack)
         tries.append({"plain": text, "grade": r["grade"], "against": [m["note"] for m in against]})
         if best is None or score(against, r) < best[0]:
             best = (score(against, r), text, against, r)
         if not against:
             break
-        feedback = "\nYour last version was:\n\"%s\"\nIt has these problems: %s. Fix them and keep everything else true to the court's sentence.\n" % (text, "; ".join(m["note"] for m in against))
+        feedback = ("\nThis simpler version has already been checked against the court's sentence and says the same thing:\n\"%s\"\n"
+                    "Your edit of it was:\n\"%s\"\nYour edit has these problems: %s. Edit the checked version again, changing as few words as you can.\n"
+                    % (current or court, text, "; ".join(m["note"] for m in against)))
     return best, tries
 
 

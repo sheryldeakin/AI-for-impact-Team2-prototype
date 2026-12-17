@@ -32,6 +32,11 @@
     "miss": 0,
     "signal": 7
    },
+   "not_too_simple": {
+    "fail": 0,
+    "miss": 6,
+    "signal": 0
+   },
    "terms_kept": {
     "fail": 0,
     "miss": 8,
@@ -48,8 +53,8 @@
     "signal": 0
    }
   },
-  "meets_every_scripted_goal": 28,
-  "nothing_marked": 18,
+  "meets_every_scripted_goal": 25,
+  "nothing_marked": 16,
   "would_not_be_shown": 24
  },
  "terms": {
@@ -800,6 +805,11 @@
    ],
    "marks": [
     {
+     "id": "not_too_simple",
+     "level": "miss",
+     "note": "grade 3.1 is well under the goal of 6 for a court sentence at 10.9: it may be chopped up or missing detail"
+    },
+    {
      "id": "conditions_kept",
      "level": "miss",
      "note": "the court's sentence says \"unless\" and the simpler one does not"
@@ -882,7 +892,13 @@
    "grade_court": 6.8,
    "longest_sentence": 14,
    "terms": [],
-   "marks": [],
+   "marks": [
+    {
+     "id": "not_too_simple",
+     "level": "miss",
+     "note": "grade 4.2 is well under the goal of 6 for a court sentence at 6.8: it may be chopped up or missing detail"
+    }
+   ],
    "key": "convInfo",
    "court": "You will need to provide the Court with the information on the case and conviction.",
    "plain": "You will need to give the court the details of that case and conviction."
@@ -949,6 +965,11 @@
     "respondent"
    ],
    "marks": [
+    {
+     "id": "not_too_simple",
+     "level": "miss",
+     "note": "grade 1.5 is well under the goal of 6 for a court sentence at 6.6: it may be chopped up or missing detail"
+    },
     {
      "id": "terms_kept",
      "level": "miss",
@@ -1189,6 +1210,11 @@
    "longest_sentence": 20,
    "terms": [],
    "marks": [
+    {
+     "id": "not_too_simple",
+     "level": "miss",
+     "note": "grade 4.2 is well under the goal of 6 for a court sentence at 6.6: it may be chopped up or missing detail"
+    },
     {
      "id": "active",
      "level": "signal",
@@ -1703,7 +1729,13 @@
    "grade_court": 10.5,
    "longest_sentence": 15,
    "terms": [],
-   "marks": [],
+   "marks": [
+    {
+     "id": "not_too_simple",
+     "level": "miss",
+     "note": "grade 3.6 is well under the goal of 6 for a court sentence at 10.5: it may be chopped up or missing detail"
+    }
+   ],
    "key": "keepNumber",
    "court": "Allow Petitioner or a child to continue to use a telephone number for which Petitioner will be financially responsible.",
    "plain": "Let you or a child keep using a phone number, with you paying for it."
@@ -2257,6 +2289,11 @@
     "witness"
    ],
    "marks": [
+    {
+     "id": "not_too_simple",
+     "level": "miss",
+     "note": "grade 4.3 is well under the goal of 6 for a court sentence at 7.8: it may be chopped up or missing detail"
+    },
     {
      "id": "terms_kept",
      "level": "miss",
