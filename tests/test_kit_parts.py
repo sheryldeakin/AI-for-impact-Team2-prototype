@@ -1,0 +1,133 @@
+"""The kit's three parts, each run alone on a copy of this project's pack, and all three run together.
+
+    python -I tests/test_kit_parts.py
+
+Each part must give the same result alone as it does in the full run. Part 2's proposing step is tried with a
+stand-in for the model, so the test needs no graphics card: what matters is that a sentence the model changed is
+thrown away. Exit 1 on any fault.
+"""
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "kit"))
+import common  # noqa: E402
+import kit  # noqa: E402
+import propose  # noqa: E402
+import questions  # noqa: E402
+import sources  # noqa: E402
+import wording  # noqa: E402
+
+PACK = os.path.join(ROOT, "kit", "packs", "indiana-protection-order")
+faults = []
+
+
+def check(cond, good, bad=None):
+    print(("ok    " if cond else "FAIL  ") + (good if cond else (bad or good)))
+    if not cond:
+        faults.append(bad or good)
+
+
+def copy_pack(skip=("out", "previous")):
+    d = os.path.join(tempfile.mkdtemp(), "pack")
+    shutil.copytree(PACK, d, ignore=shutil.ignore_patterns(*skip))
+    return d
+
+
+def load(p, name):
+    with io.open(os.path.join(p, name), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    # all three together
+    p = copy_pack()
+    f, entries = kit.run(p, offline=True, quiet=True)
+    check((f["quotations"], f["matched"], f["shown"], f["held"], f["court_words_only"]) == (133, 133, 95, 21, 17) and f["ok"],
+          "the three parts run together give 133 quotations, 95 shown, 21 held, 17 in the court's words")
+    for name in ("sources.html", "questions.html", "review.html", "held.html", "report.html", "quotations.json", "guide.json", "plain.json"):
+        check(os.path.getsize(os.path.join(p, "out", name)) > 1500, "the full run writes out/%s" % name)
+    together = {n: io.open(os.path.join(p, "out", n), encoding="utf-8").read() for n in ("quotations.json", "guide.json", "plain.json")}
+
+    # part 1 alone
+    p = copy_pack()
+    s = sources.run(p, offline=True, quiet=True)
+    check(len(s["docs"]) == 5 and not s["refused"] and s["found"] and len(s["found"]["documents"]) >= 30,
+          "part 1 alone reads the pack's 5 documents and lists every document for the process")
+    check(not os.path.exists(os.path.join(p, "out", "plain.json")) and not os.path.exists(os.path.join(p, "out", "quotations.json")),
+          "part 1 alone writes nothing that belongs to the other parts")
+    saved = common.saved_docs(p, s["pack"])
+    check(all(common.canon(" ".join(saved[k]["pages"])) == common.canon(" ".join(s["docs"][k]["pages"])) and saved[k]["kind"] == s["docs"][k]["kind"] for k in s["docs"]),
+          "the text part 1 saves reads back as the same words, so part 2 can start from the saved files")
+
+    # part 2 alone, from the saved text
+    q = questions.run(p, quiet=True)
+    check(len(q["quotes"]) == 133 and all(x["matched"] for x in q["quotes"]) and len(q["guide"]) == 71 and not q["bad_guide"],
+          "part 2 alone finds all 133 quotations word for word and keeps all 71 guide questions")
+    check(io.open(os.path.join(p, "out", "quotations.json"), encoding="utf-8").read() == together["quotations.json"]
+          and io.open(os.path.join(p, "out", "guide.json"), encoding="utf-8").read() == together["guide.json"],
+          "part 2 alone writes the same quotations and guide files as the full run")
+    check(not os.path.exists(os.path.join(p, "out", "plain.json")), "part 2 alone writes no simpler wording")
+
+    # part 3 alone, from part 2's file
+    w = wording.run(p, quiet=True)
+    fg = w["figures"]
+    check((fg["shown"], fg["held"], fg["court_words_only"]) == (95, 21, 17) and io.open(os.path.join(p, "out", "plain.json"), encoding="utf-8").read() == together["plain.json"],
+          "part 3 alone, reading part 2's file, gives the same 95, 21 and 17 and the same file as the full run")
+    kit.write_pages(p, wording=w)
+    check(os.path.getsize(os.path.join(p, "out", "review.html")) > 5000, "part 3 alone writes the review page")
+
+    # each part says what it is missing
+    p2 = copy_pack()
+    try:
+        wording.run(p2, quiet=True)
+        check(False, "", "part 3 ran with no checked quotations")
+    except SystemExit as e:
+        check("part 2" in str(e), "part 3 with no checked quotations stops and says to run part 2")
+    p3 = copy_pack(skip=("out", "previous", "text"))
+    q3 = questions.run(p3, quiet=True)
+    check(not any(x["matched"] for x in q3["quotes"]) and len(q3["guide"]) == 0, "part 2 with no saved text finds nothing and keeps no question, and does not pretend otherwise")
+
+    # part 2 drops what is not the court's
+    p4 = copy_pack()
+    qs = load(p4, "quotations.json")
+    qs = [dict(x, text=x["text"].replace("correct name", "full legal name")) if x["key"] == "notice" else x for x in qs]
+    json.dump(qs, io.open(os.path.join(p4, "quotations.json"), "w", encoding="utf-8"))
+    q4 = questions.run(p4, quiet=True)
+    check(sum(1 for x in q4["quotes"] if not x["matched"]) == 1 and any("notice" in miss for _, miss in q4["bad_guide"]),
+          "part 2 alone drops a quotation with two words changed, and leaves out the guide question that used it")
+
+    # the proposing step, with a stand-in for the model
+    p5 = copy_pack()
+    before = io.open(os.path.join(p5, "quotations.json"), encoding="utf-8").read()
+    real = "In order to file a case, you must have the Respondent's correct name."
+    changed = "To file a case, you must have the Respondent's full legal name."
+
+    def stand_in(model, prompt, predict=0):
+        if "PAGE:" in prompt:
+            # the page's own line breaks fall inside the sentence, so compare the words, as the kit does
+            return {"sentences": [real, changed, "Too short."]} if common.canon(real) in common.canon(prompt) else {"sentences": []}
+        n = prompt.count("\n1. ") and len([ln for ln in prompt.split("\n") if ln[:1].isdigit() and ". " in ln[:4]])
+        return {"questions": {str(i + 1): ("Should I file a case?" if i == 0 else "What is this?") for i in range(max(1, n))}}
+
+    propose.ask = stand_in
+    r = propose.run(p5, model="stand-in", only={"po0102"}, quiet=True)
+    check(len(r["quotations"]) == 1 and r["quotations"][0]["text"] == real, "a sentence the model copied exactly is kept, with its page")
+    check(len(r["thrown_away"]) == 1 and r["thrown_away"][0]["text"] == changed, "a sentence the model changed is thrown away, not passed on as the court's")
+    check(r["questions_to_decline"] == ["Should I file a case?"] and not r["entries"], "a question that asks for advice is set aside, not offered as a guide question")
+    check(io.open(os.path.join(p5, "quotations.json"), encoding="utf-8").read() == before and os.path.exists(os.path.join(p5, "proposed.json")),
+          "proposing writes its own file and leaves the person's list alone")
+    check(r["against_the_persons_list"]["also_proposed"] == 1, "the proposal is compared with what a person chose")
+
+    print("\n%d fault(s)" % len(faults))
+    sys.exit(1 if faults else 0)
+
+
+main()

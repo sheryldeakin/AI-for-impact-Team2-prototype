@@ -391,3 +391,46 @@ def questions_page(r):
     out.append("<h2>Every sentence quoted <small>%d</small></h2><details><summary>Open the list</summary><div class=\"tw\"><table><thead><tr><th>Key</th><th>Where</th><th>Word for word</th><th>The court's sentence</th></tr></thead><tbody>%s</tbody></table></div></details>" % (len(quotes), qrows))
     out.append("</main></body></html>\n")
     return "\n".join(out)
+
+
+def proposed_page(pack, r, hand):
+    """out/proposed.html: what the model proposed for part 2, for a person to accept or leave."""
+    docs = pack.get("documents", {})
+    a = r["against_the_persons_list"]
+    q_of = {e["quotations"][0]: e["question"] for e in r["entries"]}
+    out = [head("Proposed sentences and questions: " + pack.get("process", ""), "Court text kit, part 2: proposed by a model, not in use",
+                "Sentences worth quoting, and the question each answers",
+                "A model on this computer (%s) read each page and copied out the sentences a person filing needs. Each one below was then found on the page word for word; "
+                "%d the model changed or made up were thrown away. The question beside each sentence is the model's wording. Nothing here is in use until a person moves it into the pack."
+                % (esc(r["model"]), len(r["thrown_away"])))]
+    tiles_ = [(len(r["quotations"]), "sentences proposed, each found word for word"), (len(r["thrown_away"]), "thrown away: not the court's words"),
+              (len(r["entries"]), "questions written"), (len(r["questions_to_decline"]), "questions set aside as asking for advice")]
+    if a["chosen_by_a_person"]:
+        tiles_ += [("%d of %d" % (a["also_proposed"], a["chosen_by_a_person"]), "of the sentences a person chose were also proposed"),
+                   (len(a["proposed_and_not_chosen"]), "proposed that the person did not choose")]
+    out.append("<div class=\"tiles\">%s</div>" % "".join("<div class=\"tile\"><b>%s</b><span>%s</span></div>" % t for t in tiles_))
+    new = set(a["proposed_and_not_chosen"])
+
+    def rows(items):
+        return "".join("<tr><td>%s, page %s%s</td><td>%s</td><td>%s</td></tr>" % (
+            esc(docs.get(q["document"], {}).get("name", q["document"])), q["page"], "" if q["key"] in new or not a["chosen_by_a_person"] else "<br><span class=\"tag ok\">also chosen by a person</span>",
+            esc(q["text"]), esc(q_of.get(q["key"], "")) or "<span class=\"where\">none, or set aside</span>") for q in items)
+
+    th = "<thead><tr><th>Where</th><th>The court's sentence</th><th>The question it answers (the model's wording)</th></tr></thead>"
+    if a["chosen_by_a_person"]:
+        mine = [q for q in r["quotations"] if q["key"] in new]
+        both = [q for q in r["quotations"] if q["key"] not in new]
+        out.append("<h2>Proposed, and not in the person's list <small>%d</small></h2><p class=\"sub\">Either the person passed over these, or the model found something worth adding.</p><div class=\"tw\"><table>%s<tbody>%s</tbody></table></div>" % (len(mine), th, rows(mine)))
+        out.append("<h2>Proposed, and also chosen by a person <small>%d</small></h2><details><summary>Open the list</summary><div class=\"tw\"><table>%s<tbody>%s</tbody></table></div></details>" % (len(both), th, rows(both)))
+        missed = [hand[k] for k in a["missed"] if k in hand]
+        out.append("<h2>Chosen by a person, and not proposed <small>%d</small></h2><p class=\"sub\">What the model would have left out.</p><details><summary>Open the list</summary><div class=\"tw\"><table><thead><tr><th>Where</th><th>The court's sentence</th></tr></thead><tbody>%s</tbody></table></div></details>"
+                   % (len(missed), "".join("<tr><td>%s</td><td>%s</td></tr>" % (esc(docs.get(q["document"], {}).get("name", q["document"])), esc(q["text"])) for q in missed)))
+    else:
+        out.append("<h2>Proposed <small>%d</small></h2><div class=\"tw\"><table>%s<tbody>%s</tbody></table></div>" % (len(r["quotations"]), th, rows(r["quotations"])))
+    if r["thrown_away"]:
+        out.append("<h2>Thrown away <small>%d</small></h2><p class=\"sub\">The model gave these as the court's sentences, and they are not on the page word for word.</p><details><summary>Open the list</summary>%s</details>"
+                   % (len(r["thrown_away"]), "".join("<div class=\"card\">%s<p class=\"where\">%s, page %s</p></div>" % (esc(t["text"]), esc(docs.get(t["document"], {}).get("name", t["document"])), t["page"]) for t in r["thrown_away"])))
+    if r["questions_to_decline"]:
+        out.append("<h2>Questions set aside as asking for advice <small>%d</small></h2><ul>%s</ul>" % (len(r["questions_to_decline"]), "".join("<li>%s</li>" % esc(x) for x in r["questions_to_decline"])))
+    out.append("</main></body></html>\n")
+    return "\n".join(out)

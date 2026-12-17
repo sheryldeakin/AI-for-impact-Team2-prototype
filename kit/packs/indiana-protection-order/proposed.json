@@ -1,0 +1,3984 @@
+{
+ "model": "qwen3.8:27b",
+ "proposed_on": "2026-12-17",
+ "calls": 48,
+ "seconds": 613,
+ "quotations": [
+  {
+   "key": "po0102-1-1",
+   "document": "po0102",
+   "page": 1,
+   "text": "Under the Indiana Civil Protection Order Act (Ind. Code § 34-26-5), courts can issue orders to protect people from domestic or family violence, stalking, a sex offense, or harassment."
+  },
+  {
+   "key": "po0102-1-2",
+   "document": "po0102",
+   "page": 1,
+   "text": "These court orders are called “Orders for Protection”."
+  },
+  {
+   "key": "po0102-1-3",
+   "document": "po0102",
+   "page": 1,
+   "text": "There are two (2) kinds of Orders for Protection—an Ex Parte Order for Protection, which may be issued without a hearing, and an Order for Protection Issued After a Hearing."
+  },
+  {
+   "key": "po0102-1-4",
+   "document": "po0102",
+   "page": 1,
+   "text": "Orders for Protection normally last 2 years, unless the Judge decides on a different duration."
+  },
+  {
+   "key": "po0102-1-5",
+   "document": "po0102",
+   "page": 1,
+   "text": "The protected person is called the “Petitioner.”"
+  },
+  {
+   "key": "po0102-1-6",
+   "document": "po0102",
+   "page": 1,
+   "text": "The Petitioner must file a Petition in a court of record, against the other person, called the “Respondent.”"
+  },
+  {
+   "key": "po0102-1-7",
+   "document": "po0102",
+   "page": 1,
+   "text": "This Instruction booklet explains how to fill out forms for a case in which the Petitioner is seeking protection for themselves, not on behalf of a child."
+  },
+  {
+   "key": "po0102-1-8",
+   "document": "po0102",
+   "page": 1,
+   "text": "If you want to apply for an Order for Protection on behalf of a child, please ask the Clerk of the Court for the proper Instruction booklet and Petition."
+  },
+  {
+   "key": "po0102-1-9",
+   "document": "po0102",
+   "page": 1,
+   "text": "In order to file a case, you must have the Respondent’s correct name."
+  },
+  {
+   "key": "po0102-1-10",
+   "document": "po0102",
+   "page": 1,
+   "text": "In order to assist law enforcement in enforcing the Order for Protection you should have the Respondent’s date of birth and/or Social Security number and current address."
+  },
+  {
+   "key": "po0102-1-11",
+   "document": "po0102",
+   "page": 1,
+   "text": "The Respondent’s current address may also be necessary for the Court to grant certain forms of other relief."
+  },
+  {
+   "key": "po0102-1-12",
+   "document": "po0102",
+   "page": 1,
+   "text": "Unless the Petitioner provides the Respondent’s date of birth or social security number, the protection order cannot be entered into the national Protection Order Registry."
+  },
+  {
+   "key": "po0102-1-13",
+   "document": "po0102",
+   "page": 1,
+   "text": "Even without this information, the protection order will still be included in the Indiana Protection Order Registry."
+  },
+  {
+   "key": "po0102-1-14",
+   "document": "po0102",
+   "page": 1,
+   "text": "Even if your protection order cannot be entered into the national Protection Order Registry, it will be valid and enforceable throughout the United States."
+  },
+  {
+   "key": "po0102-1-15",
+   "document": "po0102",
+   "page": 1,
+   "text": "It is highly recommended you carry your Order For Protection with you at all times, especially if you are traveling outside the State of Indiana."
+  },
+  {
+   "key": "po0102-1-16",
+   "document": "po0102",
+   "page": 1,
+   "text": "This Instruction booklet explains how to fill out the Petition and Confidential Form."
+  },
+  {
+   "key": "po0102-1-17",
+   "document": "po0102",
+   "page": 1,
+   "text": "It also contains some Instructions for Respondents."
+  },
+  {
+   "key": "po0102-1-18",
+   "document": "po0102",
+   "page": 1,
+   "text": "These Instructions cannot cover all of the problems and questions that may arise in a particular case."
+  },
+  {
+   "key": "po0102-1-19",
+   "document": "po0102",
+   "page": 1,
+   "text": "If you do not know what to do to protect your rights, you should see an attorney."
+  },
+  {
+   "key": "po0102-2-20",
+   "document": "po0102",
+   "page": 2,
+   "text": "The Indiana Civil Protection Order Act was passed to promote the protection and safety of all victims of domestic or family violence, sexual assault, stalking, and harassment, and to prevent future violence against such victims."
+  },
+  {
+   "key": "po0102-2-21",
+   "document": "po0102",
+   "page": 2,
+   "text": "In order to apply for protection under this law, a Petitioner must have been a victim of:"
+  },
+  {
+   "key": "po0102-2-22",
+   "document": "po0102",
+   "page": 2,
+   "text": "“Domestic or family violence” means a family or household member committed one or more of the following acts:"
+  },
+  {
+   "key": "po0102-2-23",
+   "document": "po0102",
+   "page": 2,
+   "text": "1. attempting to cause, threatening to cause, or actually causing physical harm to another family or household member;"
+  },
+  {
+   "key": "po0102-2-24",
+   "document": "po0102",
+   "page": 2,
+   "text": "2. placing a family or household member in fear of physical harm;"
+  },
+  {
+   "key": "po0102-2-25",
+   "document": "po0102",
+   "page": 2,
+   "text": "3. causing a family or household member to involuntarily engage in sexual activity by force, threat of force, or duress—in other words, forcing someone to engage in a sexual act against the person’s will; and"
+  },
+  {
+   "key": "po0102-2-26",
+   "document": "po0102",
+   "page": 2,
+   "text": "4. beating, torturing, mutilating, or killing a vertebrate animal without justification with an intent to threaten, intimidate, coerce, harass or terrorize a family or household member."
+  },
+  {
+   "key": "po0102-2-27",
+   "document": "po0102",
+   "page": 2,
+   "text": "Stalking, sex offenses and harassment are subject to a Protection Order whether or not committed by a household member."
+  },
+  {
+   "key": "po0102-2-28",
+   "document": "po0102",
+   "page": 2,
+   "text": "The Respondent must be either a:"
+  },
+  {
+   "key": "po0102-2-29",
+   "document": "po0102",
+   "page": 2,
+   "text": "The Petitioner and Respondent are “family or household members” if:"
+  },
+  {
+   "key": "po0102-2-30",
+   "document": "po0102",
+   "page": 2,
+   "text": "• The Petitioner and Respondent are now married to each other or used to be married to each other (“current or former spouse”);"
+  },
+  {
+   "key": "po0102-2-31",
+   "document": "po0102",
+   "page": 2,
+   "text": "• The Petitioner and Respondent are now dating each other or used to date each other;"
+  },
+  {
+   "key": "po0102-2-32",
+   "document": "po0102",
+   "page": 2,
+   "text": "• The Petitioner and the Respondent are now engaged in a sexual relationship with each other or used to be in a sexual relationship with each other;"
+  },
+  {
+   "key": "po0102-2-33",
+   "document": "po0102",
+   "page": 2,
+   "text": "• The Petitioner and the Respondent have a child in common;"
+  },
+  {
+   "key": "po0102-2-34",
+   "document": "po0102",
+   "page": 2,
+   "text": "• The Petitioner and the Respondent are related by blood or adoption (for example, they are a brother and sister with the same parents);"
+  },
+  {
+   "key": "po0102-3-35",
+   "document": "po0102",
+   "page": 3,
+   "text": "The Petitioner has adopted the child of the Respondent;"
+  },
+  {
+   "key": "po0102-3-36",
+   "document": "po0102",
+   "page": 3,
+   "text": "The Petitioner and the Respondent are now or used to be, in one of these kinds of relationships:"
+  },
+  {
+   "key": "po0102-3-37",
+   "document": "po0102",
+   "page": 3,
+   "text": "One of them was the other’s guardian;"
+  },
+  {
+   "key": "po0102-3-38",
+   "document": "po0102",
+   "page": 3,
+   "text": "One of them was the other’s ward;"
+  },
+  {
+   "key": "po0102-3-39",
+   "document": "po0102",
+   "page": 3,
+   "text": "One of them was the other’s custodian;"
+  },
+  {
+   "key": "po0102-3-40",
+   "document": "po0102",
+   "page": 3,
+   "text": "One of them was the other’s foster parent; or,"
+  },
+  {
+   "key": "po0102-3-41",
+   "document": "po0102",
+   "page": 3,
+   "text": "Finally, a “family or household member” could mean a minor child (under age 18) of a person in one of the kinds of relationships described above."
+  },
+  {
+   "key": "po0102-3-42",
+   "document": "po0102",
+   "page": 3,
+   "text": "“Stalking” is defined by Ind. Code § 35-45-10-1: “A knowing or intentional course of conduct involving repeated or continuing harassment of another person that would cause a reasonable person to feel terrorized, frightened, intimidated, or threatened and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened.”"
+  },
+  {
+   "key": "po0102-3-43",
+   "document": "po0102",
+   "page": 3,
+   "text": "The term “course of conduct” means two (2) or more incidents."
+  },
+  {
+   "key": "po0102-3-44",
+   "document": "po0102",
+   "page": 3,
+   "text": "“Harassment” is defined by Indiana law (Ind. Code § 34-6-2-51.5) as: “Conduct directed toward a victim that includes but is not limited to repeated or continuing impermissible contact that would cause a reasonable person to suffer emotional distress and that actually causes the victim to suffer emotional distress."
+  },
+  {
+   "key": "po0102-3-45",
+   "document": "po0102",
+   "page": 3,
+   "text": "Harassment does not include statutorily or constitutionally protected activity, such as lawful picketing pursuant to labor disputes or lawful employer-related activities pursuant to labor disputes.”"
+  },
+  {
+   "key": "po0102-3-46",
+   "document": "po0102",
+   "page": 3,
+   "text": "“Impermissible contact” includes (but is not limited to):"
+  },
+  {
+   "key": "po0102-3-47",
+   "document": "po0102",
+   "page": 3,
+   "text": "(1) Following or pursuing the victim;"
+  },
+  {
+   "key": "po0102-3-48",
+   "document": "po0102",
+   "page": 3,
+   "text": "(2) Communicating with the victim in person, in writing, by telephone, by telegraph, or through electronic means;"
+  },
+  {
+   "key": "po0102-3-49",
+   "document": "po0102",
+   "page": 3,
+   "text": "(3) Posting on social media, if the post:"
+  },
+  {
+   "key": "po0102-3-50",
+   "document": "po0102",
+   "page": 3,
+   "text": "(A) is directed to the victim; or"
+  },
+  {
+   "key": "po0102-3-51",
+   "document": "po0102",
+   "page": 3,
+   "text": "(B) refers to the victim, directly or indirectly."
+  },
+  {
+   "key": "po0102-3-52",
+   "document": "po0102",
+   "page": 3,
+   "text": "A “sex offense” means one of the following crimes under Indiana law (Indiana Code § 35-42-4):"
+  },
+  {
+   "key": "po0102-3-53",
+   "document": "po0102",
+   "page": 3,
+   "text": "Child exploitation—Possession of child pornography;"
+  },
+  {
+   "key": "po0102-3-54",
+   "document": "po0102",
+   "page": 3,
+   "text": "Vicarious sexual gratification—Performing sexual conduct in the presence of a minor;"
+  },
+  {
+   "key": "po0102-4-55",
+   "document": "po0102",
+   "page": 4,
+   "text": "In order for a person to ask for an Order for Protection because they were a victim of stalking or a sex offense, it is not necessary for criminal charges to actually be filed."
+  },
+  {
+   "key": "po0102-4-56",
+   "document": "po0102",
+   "page": 4,
+   "text": "However, a victim of one of these kinds of crimes should always seek help from the police or sheriff and the prosecutor."
+  },
+  {
+   "key": "po0102-4-57",
+   "document": "po0102",
+   "page": 4,
+   "text": "If you were the victim of a criminal sex offense where the defendant was convicted and required to register as a sexual or violent offender for life, the protection order may be issued for life."
+  },
+  {
+   "key": "po0102-4-58",
+   "document": "po0102",
+   "page": 4,
+   "text": "You will need to provide the Court with the information on the case and conviction."
+  },
+  {
+   "key": "po0102-4-59",
+   "document": "po0102",
+   "page": 4,
+   "text": "The judicial officer will decide who will be protected from the names listed on the Petition in Paragraph 9 and the names listed on the Confidential Form."
+  },
+  {
+   "key": "po0102-4-60",
+   "document": "po0102",
+   "page": 4,
+   "text": "Please be advised that IDACS/NCIC will only allow 9 protected household members per order."
+  },
+  {
+   "key": "po0102-4-61",
+   "document": "po0102",
+   "page": 4,
+   "text": "If you have more than 9 household members who need protection, a second petition must be filed, and a separate order must grant protection for the additional household members that need protection."
+  },
+  {
+   "key": "po0102-4-62",
+   "document": "po0102",
+   "page": 4,
+   "text": "The Petitioner should tell the Clerk how many Respondents they are filing against."
+  },
+  {
+   "key": "po0102-4-63",
+   "document": "po0102",
+   "page": 4,
+   "text": "The Clerk has to create a new and different court case for each Respondent—there can be only one Respondent per case."
+  },
+  {
+   "key": "po0102-4-64",
+   "document": "po0102",
+   "page": 4,
+   "text": "So, make sure the Petitioner has the correct number of Petitions, Confidential Forms, etc."
+  },
+  {
+   "key": "po0102-4-65",
+   "document": "po0102",
+   "page": 4,
+   "text": "If the Respondent is under 18 and still lives at home (is not “emancipated”), any court of record can hear the Petition."
+  },
+  {
+   "key": "po0102-4-66",
+   "document": "po0102",
+   "page": 4,
+   "text": "If a hearing is set, the case may be transferred to juvenile court."
+  },
+  {
+   "key": "po0102-4-67",
+   "document": "po0102",
+   "page": 4,
+   "text": "You will need to get the correct forms from the Clerk of the court, or from this Web site: https://www.in.gov/courts/iocs/publications/po-forms/."
+  },
+  {
+   "key": "po0102-5-68",
+   "document": "po0102",
+   "page": 5,
+   "text": "Here is a list of some of the different kinds of forms in a protective order case and the function of each form."
+  },
+  {
+   "key": "po0102-5-69",
+   "document": "po0102",
+   "page": 5,
+   "text": "If you want a complete list, ask the Clerk or go to the Web site."
+  },
+  {
+   "key": "po0102-5-70",
+   "document": "po0102",
+   "page": 5,
+   "text": "1. Petition for an Order for Protection and Request for a Hearing—Filed by Person Seeking Petition (“Petition”)—this is the form used by the Petitioner to ask the Judge to issue an Order for Protection and also to ask for a hearing, if a hearing is required by law."
+  },
+  {
+   "key": "po0102-5-71",
+   "document": "po0102",
+   "page": 5,
+   "text": "The Petitioner uses this form to explain to the Judge why the Petitioner needs an Order for Protection, to describe what happened, and to list every kind of relief the Petitioner is asking for."
+  },
+  {
+   "key": "po0102-5-72",
+   "document": "po0102",
+   "page": 5,
+   "text": "2. Confidential Form—this is the form used by the Petitioner and the Clerk of the court to record important information about the people involved in the case."
+  },
+  {
+   "key": "po0102-5-73",
+   "document": "po0102",
+   "page": 5,
+   "text": "The information on this form is entered into a computer that law enforcement officers (police, sheriff, etc.) can access."
+  },
+  {
+   "key": "po0102-5-74",
+   "document": "po0102",
+   "page": 5,
+   "text": "The information on this form is confidential according to state law."
+  },
+  {
+   "key": "po0102-5-75",
+   "document": "po0102",
+   "page": 5,
+   "text": "The only people who will have access to it are law enforcement officers, prosecutors, and court and clerk staff."
+  },
+  {
+   "key": "po0102-5-76",
+   "document": "po0102",
+   "page": 5,
+   "text": "This form must be submitted with the Petition at the time the case is filed."
+  },
+  {
+   "key": "po0102-5-77",
+   "document": "po0102",
+   "page": 5,
+   "text": "3. Notice of Exclusion Form."
+  },
+  {
+   "key": "po0102-5-78",
+   "document": "po0102",
+   "page": 5,
+   "text": "This Notice informs anyone reviewing the Court file that the Confidential Form, a document excluded from public access under Indiana law, has been filed with the Court."
+  },
+  {
+   "key": "po0102-5-79",
+   "document": "po0102",
+   "page": 5,
+   "text": "This form must be submitted with the Confidential Form at the time the case is filed."
+  },
+  {
+   "key": "po0102-5-80",
+   "document": "po0102",
+   "page": 5,
+   "text": "4. Respondent’s Verified Request for a Hearing—once a Respondent has received a copy of the Petition and the Ex Parte Order for Protection, they can ask the Judge to set the case for a hearing."
+  },
+  {
+   "key": "po0102-5-81",
+   "document": "po0102",
+   "page": 5,
+   "text": "The Respondent should use this form to make that request."
+  },
+  {
+   "key": "po0102-5-82",
+   "document": "po0102",
+   "page": 5,
+   "text": "Petitions based on harassment alone require notice to Respondent and a hearing within thirty (30) days before ANY relief may be granted."
+  },
+  {
+   "key": "po0102-5-83",
+   "document": "po0102",
+   "page": 5,
+   "text": "For all other petitions, if a Petitioner asks for certain things, or if the Judge orders certain things, then a hearing must automatically be set."
+  },
+  {
+   "key": "po0102-5-84",
+   "document": "po0102",
+   "page": 5,
+   "text": "Here is a list of the different kinds of things a Judge can order and whether the law requires a hearing."
+  },
+  {
+   "key": "po0102-5-85",
+   "document": "po0102",
+   "page": 5,
+   "text": "Remember, the Petitioner or Respondent can ask for a hearing, at any time after service of the Ex Parte Order or modification request."
+  },
+  {
+   "key": "po0102-5-86",
+   "document": "po0102",
+   "page": 5,
+   "text": "Things that don’t require a hearing unless the Respondent asks for one:"
+  },
+  {
+   "key": "po0102-5-87",
+   "document": "po0102",
+   "page": 5,
+   "text": "• Prohibiting the Respondent from committing, or threatening to commit, acts of domestic or family violence, stalking, or sex offenses against the Petitioner or the Petitioner’s family or household members;"
+  },
+  {
+   "key": "po0102-5-88",
+   "document": "po0102",
+   "page": 5,
+   "text": "• Prohibiting the Respondent from harassing, annoying, telephoning, contacting, or directly or indirectly communicating with the Petitioner;"
+  },
+  {
+   "key": "po0102-6-89",
+   "document": "po0102",
+   "page": 6,
+   "text": "Ordering the Respondent to stay away from the Petitioner’s residence, school, place of employment, or other places; and,"
+  },
+  {
+   "key": "po0102-6-90",
+   "document": "po0102",
+   "page": 6,
+   "text": "Ordering the Respondent to stay away from places where the Petitioner’s family or household members regularly go."
+  },
+  {
+   "key": "po0102-6-91",
+   "document": "po0102",
+   "page": 6,
+   "text": "Things that can be ordered by the Judge right away, but that require a hearing to be held within 30 days:"
+  },
+  {
+   "key": "po0102-6-92",
+   "document": "po0102",
+   "page": 6,
+   "text": "Evicting the Respondent from the Petitioner’s home;"
+  },
+  {
+   "key": "po0102-6-93",
+   "document": "po0102",
+   "page": 6,
+   "text": "Ordering the Respondent to give the Petitioner the possession and use of:"
+  },
+  {
+   "key": "po0102-6-94",
+   "document": "po0102",
+   "page": 6,
+   "text": "A home they both share;"
+  },
+  {
+   "key": "po0102-6-95",
+   "document": "po0102",
+   "page": 6,
+   "text": "A car or other motor vehicle;"
+  },
+  {
+   "key": "po0102-6-96",
+   "document": "po0102",
+   "page": 6,
+   "text": "Giving Petitioner possession of an animal;"
+  },
+  {
+   "key": "po0102-6-97",
+   "document": "po0102",
+   "page": 6,
+   "text": "Prohibiting Respondent from taking action against an animal;"
+  },
+  {
+   "key": "po0102-6-98",
+   "document": "po0102",
+   "page": 6,
+   "text": "Directing a law enforcement officer to accompany the Petitioner to the parties’ home to:"
+  },
+  {
+   "key": "po0102-6-99",
+   "document": "po0102",
+   "page": 6,
+   "text": "Ensure the Petitioner is safely restored to possession of the home, car, and other necessary personal items—including animals; or,"
+  },
+  {
+   "key": "po0102-6-100",
+   "document": "po0102",
+   "page": 6,
+   "text": "Supervise the Petitioner’s or Respondent’s removal of personal belongings and animals; and,"
+  },
+  {
+   "key": "po0102-6-101",
+   "document": "po0102",
+   "page": 6,
+   "text": "Things that can only be ordered by the Judge once a hearing has been held:"
+  },
+  {
+   "key": "po0102-6-102",
+   "document": "po0102",
+   "page": 6,
+   "text": "Parenting time—establish rules for parenting time, require that it be supervised by a third party, or deny parenting time altogether if necessary, to protect the safety of the Petitioner or child;"
+  },
+  {
+   "key": "po0102-6-103",
+   "document": "po0102",
+   "page": 6,
+   "text": "Ordering the Respondent to pay money to the Petitioner for various things, such as:"
+  },
+  {
+   "key": "po0102-6-104",
+   "document": "po0102",
+   "page": 6,
+   "text": "Medical expenses, counseling, shelter, repair or replacement of damaged property;"
+  },
+  {
+   "key": "po0102-6-105",
+   "document": "po0102",
+   "page": 6,
+   "text": "Pay the costs and expenses incurred in connection with using a GPS tracking device, if one is ordered by the Court;"
+  },
+  {
+   "key": "po0102-6-106",
+   "document": "po0102",
+   "page": 6,
+   "text": "Prohibiting the Respondent from possessing firearms, ammunition, or deadly weapons; and,"
+  },
+  {
+   "key": "po0102-6-107",
+   "document": "po0102",
+   "page": 6,
+   "text": "If the Respondent owns a firearm, ammunition, or a deadly weapon, ordering the Respondent to surrender those items to a local law enforcement agency for the duration of the Order for Protection."
+  },
+  {
+   "key": "po0102-7-108",
+   "document": "po0102",
+   "page": 7,
+   "text": "Allow Petitioner or a child to continue to use a telephone number for which Petitioner will be financially responsible."
+  },
+  {
+   "key": "po0102-7-109",
+   "document": "po0102",
+   "page": 7,
+   "text": "In general, you have the right to file a Petition and to defend against one and go to court with or without an attorney."
+  },
+  {
+   "key": "po0102-7-110",
+   "document": "po0102",
+   "page": 7,
+   "text": "Because your situation may involve unique problems, you may want to consult with an attorney."
+  },
+  {
+   "key": "po0102-7-111",
+   "document": "po0102",
+   "page": 7,
+   "text": "Whether or not you have a lawyer, the other party may have one."
+  },
+  {
+   "key": "po0102-7-112",
+   "document": "po0102",
+   "page": 7,
+   "text": "The Clerk, the Court, and other court staff are prohibited from giving you legal advice."
+  },
+  {
+   "key": "po0102-7-113",
+   "document": "po0102",
+   "page": 7,
+   "text": "The term ex parte means one-sided."
+  },
+  {
+   "key": "po0102-7-114",
+   "document": "po0102",
+   "page": 7,
+   "text": "A basic principle in our legal system is that all sides to a dispute get to present their case to a judge before the judge makes a decision on the case and issues an order or a ruling."
+  },
+  {
+   "key": "po0102-7-115",
+   "document": "po0102",
+   "page": 7,
+   "text": "All parties to a case have a right to be notified that a legal action is being taken against them, and they have a right to be heard and to dispute the action in court."
+  },
+  {
+   "key": "po0102-7-116",
+   "document": "po0102",
+   "page": 7,
+   "text": "An ex parte order is contrary to this principle."
+  },
+  {
+   "key": "po0102-7-117",
+   "document": "po0102",
+   "page": 7,
+   "text": "It is issued after the judge has only heard one side of the case, and before the opposing side even has notice that legal action is being taken against them."
+  },
+  {
+   "key": "po0102-7-118",
+   "document": "po0102",
+   "page": 7,
+   "text": "An ex parte order is rare in the justice system."
+  },
+  {
+   "key": "po0102-7-119",
+   "document": "po0102",
+   "page": 7,
+   "text": "Ex parte orders are granted by courts in exceptional circumstances."
+  },
+  {
+   "key": "po0102-7-120",
+   "document": "po0102",
+   "page": 7,
+   "text": "As just explained, ex parte orders are only granted in exceptional circumstances which require an immediate order without giving the other party an opportunity to respond."
+  },
+  {
+   "key": "po0102-7-121",
+   "document": "po0102",
+   "page": 7,
+   "text": "Court orders are not issued just because a person asks for one."
+  },
+  {
+   "key": "po0102-7-122",
+   "document": "po0102",
+   "page": 7,
+   "text": "It is important to pay attention to every detail in filling out your Petition for an Ex Parte Order for Protection."
+  },
+  {
+   "key": "po0102-7-123",
+   "document": "po0102",
+   "page": 7,
+   "text": "The Judge who reviews the Petition will carefully examine the information in the Petition to determine if the situation meets the statutory, or legal, requirements for an ex parte order."
+  },
+  {
+   "key": "po0102-7-124",
+   "document": "po0102",
+   "page": 7,
+   "text": "There are many reasons why the Ex Parte Order for Protection might be denied."
+  },
+  {
+   "key": "po0102-7-125",
+   "document": "po0102",
+   "page": 7,
+   "text": "Some of the most common reasons include:"
+  },
+  {
+   "key": "po0102-7-126",
+   "document": "po0102",
+   "page": 7,
+   "text": "The parties do not fit the statutory, or legal, definition of “family or household member.”"
+  },
+  {
+   "key": "po0102-7-127",
+   "document": "po0102",
+   "page": 7,
+   "text": "The parties do not meet Indiana residency or employment requirements."
+  },
+  {
+   "key": "po0102-7-128",
+   "document": "po0102",
+   "page": 7,
+   "text": "The factual allegations do not meet the statutory, or legal, definitions of “domestic or family violence,” “stalking,” or of a “sex offense.”"
+  },
+  {
+   "key": "po0102-7-129",
+   "document": "po0102",
+   "page": 7,
+   "text": "They lack a clear and understandable description of the time, place, or acts of the incident."
+  },
+  {
+   "key": "po0102-8-130",
+   "document": "po0102",
+   "page": 8,
+   "text": "If you are relying solely on what another person saw or told you, a failure to have a sworn affidavit from that other person."
+  },
+  {
+   "key": "po0102-8-131",
+   "document": "po0102",
+   "page": 8,
+   "text": "There are no fees associated with this kind of case."
+  },
+  {
+   "key": "po0102-8-132",
+   "document": "po0102",
+   "page": 8,
+   "text": "You should not be asked to pay a filing fee, a service of process fee, a witness fee, or a subpoena fee."
+  },
+  {
+   "key": "po0102-8-133",
+   "document": "po0102",
+   "page": 8,
+   "text": "You will need 4 copies of the Petition: 1 for a worksheet; 1 for the court’s file; 1 copy to be served on the Respondent; and, 1 copy for yourself."
+  },
+  {
+   "key": "po0102-8-134",
+   "document": "po0102",
+   "page": 8,
+   "text": "You will need 1 copy of the Confidential Form."
+  },
+  {
+   "key": "po0102-8-135",
+   "document": "po0102",
+   "page": 8,
+   "text": "Please note: you should have the Respondent’s correct name, correct date of birth or Social Security number, and correct, current address."
+  },
+  {
+   "key": "po0102-8-136",
+   "document": "po0102",
+   "page": 8,
+   "text": "Respondent’s date of birth and/or Social Security number is required by federal law to get the Order for Protection into the national computer database."
+  },
+  {
+   "key": "po0102-8-137",
+   "document": "po0102",
+   "page": 8,
+   "text": "Every law enforcement officer in the state of Indiana and the United States has access to this computer database."
+  },
+  {
+   "key": "po0102-8-138",
+   "document": "po0102",
+   "page": 8,
+   "text": "In order for your order to be enforceable by the police, sheriff, or court, it needs to go into the Protection Order Registry."
+  },
+  {
+   "key": "po0102-8-139",
+   "document": "po0102",
+   "page": 8,
+   "text": "A correct, current address is helpful so that the Respondent can be served with copies of the court’s orders and other papers."
+  },
+  {
+   "key": "po0102-8-140",
+   "document": "po0102",
+   "page": 8,
+   "text": "If the Respondent is not served with those copies, they may not be held responsible for violating the order."
+  },
+  {
+   "key": "po0102-8-141",
+   "document": "po0102",
+   "page": 8,
+   "text": "It tells the Respondent about the order and about the hearing (if one has been set)."
+  },
+  {
+   "key": "po0102-8-142",
+   "document": "po0102",
+   "page": 8,
+   "text": "Without service, there will not be a court hearing (if one has been set) and your Ex Parte Order will expire unless the Judge extends it."
+  },
+  {
+   "key": "po0102-8-143",
+   "document": "po0102",
+   "page": 8,
+   "text": "You will need 3 copies of the Notice of Exclusion: 1 for the court’s file; 1 copy to be served on the Respondent; and 1 copy for yourself."
+  },
+  {
+   "key": "po0102-8-144",
+   "document": "po0102",
+   "page": 8,
+   "text": "This Notice informs anyone reviewing the Court’s file that the Confidential Form, a document excluded from public access under Indiana law, has been filed with the Court."
+  },
+  {
+   "key": "po0102-8-145",
+   "document": "po0102",
+   "page": 8,
+   "text": "Some courts may require that the Petition be typewritten."
+  },
+  {
+   "key": "po0102-8-146",
+   "document": "po0102",
+   "page": 8,
+   "text": "The Petition is a public document."
+  },
+  {
+   "key": "po0102-8-147",
+   "document": "po0102",
+   "page": 8,
+   "text": "A copy of the Petition will be kept in the Court’s file."
+  },
+  {
+   "key": "po0102-8-148",
+   "document": "po0102",
+   "page": 8,
+   "text": "Also, if an Ex Parte Order for Protection is granted or if the case is set for a hearing, a copy of the Petition will be sent to the Respondent."
+  },
+  {
+   "key": "po0102-8-149",
+   "document": "po0102",
+   "page": 8,
+   "text": "Fill in the name of the county where the case will be filed and the court name."
+  },
+  {
+   "key": "po0102-8-150",
+   "document": "po0102",
+   "page": 8,
+   "text": "Fill in your name and the Respondent’s full name."
+  },
+  {
+   "key": "po0102-8-151",
+   "document": "po0102",
+   "page": 8,
+   "text": "Remember, you will need one Petition for each Respondent."
+  },
+  {
+   "key": "po0102-8-152",
+   "document": "po0102",
+   "page": 8,
+   "text": "Check (“X”) only the line which best applies to your case in Paragraph 2.a."
+  },
+  {
+   "key": "po0102-8-153",
+   "document": "po0102",
+   "page": 8,
+   "text": "Read each item carefully and fill in the necessary information."
+  },
+  {
+   "key": "po0102-8-154",
+   "document": "po0102",
+   "page": 8,
+   "text": "Make sure you list all the requested information about every court case in Paragraph 4 involving the Respondent, any child you may have with the Respondent, or yourself and note if you are in school with the Respondent, along with the school corporation so the school can be notified."
+  },
+  {
+   "key": "po0102-8-155",
+   "document": "po0102",
+   "page": 8,
+   "text": "Regarding Paragraph 5: there is no minimum residency requirement for filing a Petition."
+  },
+  {
+   "key": "po0102-9-156",
+   "document": "po0102",
+   "page": 9,
+   "text": "If you are not represented by an attorney, fill in your public mailing address in Paragraph 6 of the Petition."
+  },
+  {
+   "key": "po0102-9-157",
+   "document": "po0102",
+   "page": 9,
+   "text": "This address will NOT be kept secret, so you should use a mailing address that you feel comfortable having public."
+  },
+  {
+   "key": "po0102-9-158",
+   "document": "po0102",
+   "page": 9,
+   "text": "The address you place on the Confidential Form, PO-0104 will be kept confidential."
+  },
+  {
+   "key": "po0102-9-159",
+   "document": "po0102",
+   "page": 9,
+   "text": "If the order has been granted by the court, you may be eligible to obtain a confidential address through the Attorney General’s Address Confidentiality Program (ACP)."
+  },
+  {
+   "key": "po0102-9-160",
+   "document": "po0102",
+   "page": 9,
+   "text": "If you do not list the names of other family or household members you want protected in Paragraph 9 (and also list those people on the Confidential Form), you will be the only person protected by the Order for Protection."
+  },
+  {
+   "key": "po0102-9-161",
+   "document": "po0102",
+   "page": 9,
+   "text": "Remember to sign and date the Petition."
+  },
+  {
+   "key": "po0102-9-162",
+   "document": "po0102",
+   "page": 9,
+   "text": "If you are seeking an Order for Protection based on information given to you by other people (for example, a neighbor who saw the Respondent leave a threatening note in your mailbox, or follow you home one night), and not on the basis of what you personally observed, you must attach to the Petition affidavits by the people who do have personal knowledge of the facts that support the granting of an Order for Protection."
+  },
+  {
+   "key": "po0102-9-163",
+   "document": "po0102",
+   "page": 9,
+   "text": "Also, those people will have to appear in court in person, as witnesses, to testify for you if there is a hearing set in your case."
+  },
+  {
+   "key": "po0102-9-164",
+   "document": "po0102",
+   "page": 9,
+   "text": "Take all of your completed forms and all copies to the Clerk’s office."
+  },
+  {
+   "key": "po0102-9-165",
+   "document": "po0102",
+   "page": 9,
+   "text": "The Clerk will tell you where to take your papers."
+  },
+  {
+   "key": "po0102-9-166",
+   "document": "po0102",
+   "page": 9,
+   "text": "If you get an Ex Parte Order for Protection, make sure you get several copies from the clerk that are file-stamped and that have the judge’s signature on them."
+  },
+  {
+   "key": "po0102-9-167",
+   "document": "po0102",
+   "page": 9,
+   "text": "Think about how many copies of the Order you will need: 1 to carry with you; 1 copy to give to your employer; 1 copy for your landlord/security guard; 1 copy for your children’s school, etc."
+  },
+  {
+   "key": "po0102-9-168",
+   "document": "po0102",
+   "page": 9,
+   "text": "If the court must hold a hearing on your Petition, make sure you know the correct date and time of the hearing before you leave the Clerk’s office."
+  },
+  {
+   "key": "po0102-9-169",
+   "document": "po0102",
+   "page": 9,
+   "text": "Make sure you have the court’s telephone number so that you can call ahead a few days before the hearing and confirm the court date and time."
+  },
+  {
+   "key": "po0102-9-170",
+   "document": "po0102",
+   "page": 9,
+   "text": "If the court holds a hearing on your Petition, go to the court hearing with any and all evidence you might have."
+  },
+  {
+   "key": "po0102-9-171",
+   "document": "po0102",
+   "page": 9,
+   "text": "If there are any witnesses to the Respondent’s conduct, they must also be at the hearing."
+  },
+  {
+   "key": "po0102-9-172",
+   "document": "po0102",
+   "page": 9,
+   "text": "If the Judge issues an Order for Protection Issued After a Hearing, make sure to get enough signed, file-stamped copies for yourself, your employer, etc."
+  },
+  {
+   "key": "po0102-10-173",
+   "document": "po0102",
+   "page": 10,
+   "text": "If you are served with a Petition for an Order for Protection and Request for a Hearing and an Ex Parte Order for Protection, you should promptly seek legal advice."
+  },
+  {
+   "key": "po0102-10-174",
+   "document": "po0102",
+   "page": 10,
+   "text": "If you have no attorney, the lawyer referral service of your local bar association may be helpful."
+  },
+  {
+   "key": "po0102-10-175",
+   "document": "po0102",
+   "page": 10,
+   "text": "Read the papers served on you very carefully."
+  },
+  {
+   "key": "po0102-10-176",
+   "document": "po0102",
+   "page": 10,
+   "text": "The Ex Parte Order for Protection will forbid you from doing certain things, and may order you to do certain other things."
+  },
+  {
+   "key": "po0102-10-177",
+   "document": "po0102",
+   "page": 10,
+   "text": "If you disobey the court’s orders, criminal charges may be filed against you."
+  },
+  {
+   "key": "po0102-10-178",
+   "document": "po0102",
+   "page": 10,
+   "text": "If you wish to oppose the Petition or Order, or want to request your own Order for Protection, or if you want the court to have a hearing on the Petition and Order, you must go in person to the Clerk of the court that issued these papers."
+  },
+  {
+   "key": "po0102-10-179",
+   "document": "po0102",
+   "page": 10,
+   "text": "If you want to oppose the Petition or Order, you must do that at a hearing—the judge must hear your side of the case."
+  },
+  {
+   "key": "po0102-10-180",
+   "document": "po0102",
+   "page": 10,
+   "text": "To request a hearing, get a form from the Clerk entitled, “Petitioner/Respondent’s Verified Request for a Hearing” and fill it out completely any time after service of the Ex Parte Order or modification order."
+  },
+  {
+   "key": "po0102-10-181",
+   "document": "po0102",
+   "page": 10,
+   "text": "You should not be charged a fee to file this form with the court."
+  },
+  {
+   "key": "po0102-10-182",
+   "document": "po0102",
+   "page": 10,
+   "text": "If you want to ask for your own Order for Protection, you will need to follow the “Instructions for Petitioners” and file a separate case."
+  },
+  {
+   "key": "po0102-10-183",
+   "document": "po0102",
+   "page": 10,
+   "text": "If there is a hearing, you need to be there in person to allow the Judge to hear your side of the case."
+  },
+  {
+   "key": "po0102-10-184",
+   "document": "po0102",
+   "page": 10,
+   "text": "If you do not attend the hearing, the Judge can hear the case without you and issue orders in your absence."
+  },
+  {
+   "key": "po0102-10-185",
+   "document": "po0102",
+   "page": 10,
+   "text": "If you have any witnesses, they must attend the hearing in person in order to testify for your side."
+  },
+  {
+   "key": "po0100-1-1",
+   "document": "po0100",
+   "page": 1,
+   "text": "This is a public document and a copy of it will be placed in the Court’s file."
+  },
+  {
+   "key": "po0100-1-2",
+   "document": "po0100",
+   "page": 1,
+   "text": "A copy may also be sent to the Respondent."
+  },
+  {
+   "key": "po0100-2-3",
+   "document": "po0100",
+   "page": 2,
+   "text": "I have adopted the child of the respondent."
+  },
+  {
+   "key": "po0100-2-4",
+   "document": "po0100",
+   "page": 2,
+   "text": "I am the victim of a sex or violent offense committed by the Respondent in cause number ____________________________ of the _______________________ Court in the state of _________________."
+  },
+  {
+   "key": "po0100-2-5",
+   "document": "po0100",
+   "page": 2,
+   "text": "The date of conviction was ___________________________."
+  },
+  {
+   "key": "po0100-2-6",
+   "document": "po0100",
+   "page": 2,
+   "text": "As a result of this conviction, the respondent is a sex or violent offender as defined in I.C. 11-8-8-5 and is required to register as a lifetime sex or violent offender under I.C. 11-8-8-19."
+  },
+  {
+   "key": "po0100-2-7",
+   "document": "po0100",
+   "page": 2,
+   "text": "For this reason, any order of protection entered in this case should be effective indefinitely."
+  },
+  {
+   "key": "po0100-2-8",
+   "document": "po0100",
+   "page": 2,
+   "text": "If Respondent is not a family or household member as indicated above, but Respondent has committed stalking, a sex offense, or repeated acts of harassment (check only the line below which best applies):"
+  },
+  {
+   "key": "po0100-2-9",
+   "document": "po0100",
+   "page": 2,
+   "text": "the Respondent has committed stalking against me."
+  },
+  {
+   "key": "po0100-2-10",
+   "document": "po0100",
+   "page": 2,
+   "text": "the Respondent has committed a sex offense against me."
+  },
+  {
+   "key": "po0100-2-11",
+   "document": "po0100",
+   "page": 2,
+   "text": "the Respondent has committed repeated acts of harassment against me."
+  },
+  {
+   "key": "po0100-2-12",
+   "document": "po0100",
+   "page": 2,
+   "text": "How old is the Respondent? ________ years old."
+  },
+  {
+   "key": "po0100-2-13",
+   "document": "po0100",
+   "page": 2,
+   "text": "Please list all cases (divorce, protection orders, paternity, guardianship, criminal, juvenile, civil, military protection orders) involving the Respondent, yourself, or a child you have with the Respondent (attach additional sheets of paper if necessary):"
+  },
+  {
+   "key": "po0100-2-14",
+   "document": "po0100",
+   "page": 2,
+   "text": "If you and Respondent attend the same school, please list the school and school corporation."
+  },
+  {
+   "key": "po0100-2-15",
+   "document": "po0100",
+   "page": 2,
+   "text": "This case is filed in this county because:"
+  },
+  {
+   "key": "po0100-2-16",
+   "document": "po0100",
+   "page": 2,
+   "text": "the Respondent lives in this county."
+  },
+  {
+   "key": "po0100-2-17",
+   "document": "po0100",
+   "page": 2,
+   "text": "the incident(s) of domestic or family violence, stalking, sex offense, or harassment happened in this county."
+  },
+  {
+   "key": "po0100-2-18",
+   "document": "po0100",
+   "page": 2,
+   "text": "I live in this county."
+  },
+  {
+   "key": "po0100-2-19",
+   "document": "po0100",
+   "page": 2,
+   "text": "If you are not represented by an attorney, fill in your public mailing address:"
+  },
+  {
+   "key": "po0100-3-20",
+   "document": "po0100",
+   "page": 3,
+   "text": "This address will not be kept secret, so you should use a mailing address that you feel comfortable having public."
+  },
+  {
+   "key": "po0100-3-21",
+   "document": "po0100",
+   "page": 3,
+   "text": "If the Court grants the order, you may be eligible to obtain a confidential address through the Attorney General’s Address Confidentiality Program (ACP)."
+  },
+  {
+   "key": "po0100-3-22",
+   "document": "po0100",
+   "page": 3,
+   "text": "Email the ACP at: confidential@atg.state.in.us to get information on how to participate in that program."
+  },
+  {
+   "key": "po0100-3-23",
+   "document": "po0100",
+   "page": 3,
+   "text": "List the names of all of the people who were present during the incident."
+  },
+  {
+   "key": "po0100-3-24",
+   "document": "po0100",
+   "page": 3,
+   "text": "You must include your own name if you were present:"
+  },
+  {
+   "key": "po0100-4-25",
+   "document": "po0100",
+   "page": 4,
+   "text": "NOTE: The following requested relief may be granted immediately by the Judge without a hearing."
+  },
+  {
+   "key": "po0100-4-26",
+   "document": "po0100",
+   "page": 4,
+   "text": "However, if the petition is based on harassment alone, the relief may be granted ONLY after notice to the Respondent and after a hearing to be held within thirty (30) days."
+  },
+  {
+   "key": "po0100-5-27",
+   "document": "po0100",
+   "page": 5,
+   "text": "committed by the Respondent as described herein, and for which the Respondent is a sex or violent offender, who is required to register as a lifetime sex or violent offender."
+  },
+  {
+   "key": "po0100-5-28",
+   "document": "po0100",
+   "page": 5,
+   "text": "NOTE: The following requested relief may be granted immediately by the Judge, but the Court must hold a hearing within thirty (30) days."
+  },
+  {
+   "key": "po0100-5-29",
+   "document": "po0100",
+   "page": 5,
+   "text": "If the petition is based on harassment alone, the relief may be granted ONLY after notice to the Respondent and after a hearing to be held within thirty (30) days."
+  },
+  {
+   "key": "po0100-6-30",
+   "document": "po0100",
+   "page": 6,
+   "text": "Additional animals listed on Attachment 9(a)."
+  },
+  {
+   "key": "po0100-6-31",
+   "document": "po0100",
+   "page": 6,
+   "text": "Order that I will have the exclusive possession, care, custody, or control of an animal(s) owned, possessed, kept, or cared for by myself, the Respondent, a minor child of myself or the Respondent, or any other family or household member listed below."
+  },
+  {
+   "key": "po0100-6-32",
+   "document": "po0100",
+   "page": 6,
+   "text": "Order the following additional relief necessary to provide for my safety and welfare and the safety and welfare of my family or household members:"
+  },
+  {
+   "key": "po0100-6-33",
+   "document": "po0100",
+   "page": 6,
+   "text": "NOTE: The following requested relief may be granted ONLY after notice to the Respondent and after a hearing to be held within thirty (30) days:"
+  },
+  {
+   "key": "po0100-6-34",
+   "document": "po0100",
+   "page": 6,
+   "text": "Specify the arrangements for parenting time with our minor child(ren);"
+  },
+  {
+   "key": "po0100-6-35",
+   "document": "po0100",
+   "page": 6,
+   "text": "Require that parenting time be supervised by a third party;"
+  },
+  {
+   "key": "po0100-6-36",
+   "document": "po0100",
+   "page": 6,
+   "text": "Deny the Respondent parenting time;"
+  },
+  {
+   "key": "po0100-6-37",
+   "document": "po0100",
+   "page": 6,
+   "text": "Order the Respondent to pay my attorney fees;"
+  },
+  {
+   "key": "po0100-6-38",
+   "document": "po0100",
+   "page": 6,
+   "text": "Order the Respondent to pay rent for my residence;"
+  },
+  {
+   "key": "po0100-6-39",
+   "document": "po0100",
+   "page": 6,
+   "text": "Order the Respondent to make payment on a mortgage for my residence;"
+  },
+  {
+   "key": "po0100-6-40",
+   "document": "po0100",
+   "page": 6,
+   "text": "Order the Respondent to pay child support for our minor child(ren);"
+  },
+  {
+   "key": "po0100-6-41",
+   "document": "po0100",
+   "page": 6,
+   "text": "Order the Respondent to pay support/maintenance for me;"
+  },
+  {
+   "key": "po0100-6-42",
+   "document": "po0100",
+   "page": 6,
+   "text": "Order the Respondent to reimburse me for expenses related to the domestic or family violence, stalking, sex offense, or harassment as follows:"
+  },
+  {
+   "key": "po0100-6-43",
+   "document": "po0100",
+   "page": 6,
+   "text": "(specify the amount for each expense and bring documentation of the expense with you to Court for the Hearing):"
+  },
+  {
+   "key": "po0100-7-44",
+   "document": "po0100",
+   "page": 7,
+   "text": "A wireless service provider’s normal requirements for setting up a new cellular telephone account still apply."
+  },
+  {
+   "key": "po0100-7-45",
+   "document": "po0100",
+   "page": 7,
+   "text": "You should consider whether you will be able to set up an account in your own name and whether you will be able to pay for the account."
+  },
+  {
+   "key": "po0100-7-46",
+   "document": "po0100",
+   "page": 7,
+   "text": "By filing this Petition, I am respectfully requesting that the Court immediately issue an Ex Parte Order for Protection."
+  },
+  {
+   "key": "po0100-7-47",
+   "document": "po0100",
+   "page": 7,
+   "text": "I understand that, if I have asked the Court for any of the following:"
+  },
+  {
+   "key": "po0100-8-48",
+   "document": "po0100",
+   "page": 8,
+   "text": "forbidding the Respondent from possessing a firearm, ammunition, or a deadly weapon;"
+  },
+  {
+   "key": "po0100-8-49",
+   "document": "po0100",
+   "page": 8,
+   "text": "ordering the Respondent to surrender firearm(s), ammunition, or deadly weapons, or,"
+  },
+  {
+   "key": "po0100-8-50",
+   "document": "po0100",
+   "page": 8,
+   "text": "allowing me or a child to continue to use a telephone number for which I will be financially responsible;"
+  },
+  {
+   "key": "po0100-8-51",
+   "document": "po0100",
+   "page": 8,
+   "text": "I must also ask the Court to set a date for a Hearing within thirty (30) days of today’s date."
+  },
+  {
+   "key": "po0100-8-52",
+   "document": "po0100",
+   "page": 8,
+   "text": "I understand that if my petition is based on harassment alone, the Court may grant relief ONLY after notice to the Respondent and after a hearing to be held within thirty (30) days."
+  },
+  {
+   "key": "po0100-8-53",
+   "document": "po0100",
+   "page": 8,
+   "text": "I understand that if a Hearing is set, and if I fail to appear for the Hearing, the Court may terminate the Ex Parte Order and/or dismiss the case."
+  },
+  {
+   "key": "po0100-8-54",
+   "document": "po0100",
+   "page": 8,
+   "text": "I affirm, under the penalties for perjury, that the foregoing representations are true:"
+  },
+  {
+   "key": "po0100-8-55",
+   "document": "po0100",
+   "page": 8,
+   "text": "a. on the basis of my own personal knowledge."
+  },
+  {
+   "key": "po0100-8-56",
+   "document": "po0100",
+   "page": 8,
+   "text": "b. on the basis that I have been informed and believe that the facts stated are true."
+  },
+  {
+   "key": "po0100-8-57",
+   "document": "po0100",
+   "page": 8,
+   "text": "(NOTE: If this Petition is made solely on the basis of Petitioner’s information and belief, Petitioner must attach affidavits by one or more persons who have personal knowledge of the facts stated.)"
+  },
+  {
+   "key": "po0104-1-1",
+   "document": "po0104",
+   "page": 1,
+   "text": "For use by Court, Clerk, Prosecuting Attorney, and Law Enforcement Personnel ONLY"
+  },
+  {
+   "key": "po0104-1-2",
+   "document": "po0104",
+   "page": 1,
+   "text": "List the name(s), age, race, and sex of any person(s) residing at the household of the protected person who are NOT PROTECTED parties."
+  },
+  {
+   "key": "po0104-1-3",
+   "document": "po0104",
+   "page": 1,
+   "text": "Protected parties are listed on the Confidential Form which follows."
+  },
+  {
+   "key": "po0104-1-4",
+   "document": "po0104",
+   "page": 1,
+   "text": "Attach an additional sheet of paper if necessary."
+  },
+  {
+   "key": "po0104-2-5",
+   "document": "po0104",
+   "page": 2,
+   "text": "Note: The following information is confidential under Indiana law pursuant to Indiana Code § 5-2-9-7, and it may not be released."
+  },
+  {
+   "key": "po0104-2-6",
+   "document": "po0104",
+   "page": 2,
+   "text": "Do you wish to receive notifications when the order is issued, served, and about to expire? Yes No"
+  },
+  {
+   "key": "po0104-2-7",
+   "document": "po0104",
+   "page": 2,
+   "text": "You must provide data in the proper fields above to match the Method of notification chosen."
+  },
+  {
+   "key": "po0104-2-8",
+   "document": "po0104",
+   "page": 2,
+   "text": "See Notification Information at the bottom of this form."
+  },
+  {
+   "key": "po0104-2-9",
+   "document": "po0104",
+   "page": 2,
+   "text": "Attach an additional sheet of paper if necessary to list additional protected parties."
+  },
+  {
+   "key": "po0104-2-10",
+   "document": "po0104",
+   "page": 2,
+   "text": "The “Confidential Form” portion of this form must be on green paper according to Admin. Rule 9"
+  },
+  {
+   "key": "po0104-2-11",
+   "document": "po0104",
+   "page": 2,
+   "text": "The user will incur standard text-messaging fees for any messages received."
+  },
+  {
+   "key": "po0104-2-12",
+   "document": "po0104",
+   "page": 2,
+   "text": "The user is responsible to notify the Clerk’s office of any changes to their contact information which may include their cell phone number and email address."
+  },
+  {
+   "key": "po0104-2-13",
+   "document": "po0104",
+   "page": 2,
+   "text": "The Indiana Supreme Court’s Office of Judicial Administration may not be held liable for the failure of the receipt of a notification."
+  },
+  {
+   "key": "po0104-2-14",
+   "document": "po0104",
+   "page": 2,
+   "text": "The notifications sent to users are a service being provided by the Indiana Supreme Court’s Office of Judicial Administration."
+  },
+  {
+   "key": "pnw0102-1-1",
+   "document": "pnw0102",
+   "page": 1,
+   "text": "Contemporaneous with the [filing/tender] of this notice, [party name] has [filed/tendered] confidential information under the Indiana Rules on Access to Court Records."
+  },
+  {
+   "key": "pnw0102-1-2",
+   "document": "pnw0102",
+   "page": 1,
+   "text": "[party name], provides this notice that the confidential information is to remain excluded from public access in accordance with the authority listed below:"
+  }
+ ],
+ "entries": [
+  {
+   "question": "What kinds of bad behavior can I get an order for?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-1"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What is the official name of this court order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-2"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What are the different types of protection orders available?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-3"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How long does a protection order usually last?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-4"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What do I call myself in the court papers?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-5"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who do I name as the other person in the case?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-6"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does this booklet cover getting protection for my child?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-7"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where do I get forms to protect a child?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-8"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What information about the other person do I need to file?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-9"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What details help police enforce the order against the other person?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-10"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why does the court need the respondent's current address?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-11"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why do I need the respondent's birth date or SSN?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-12"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Is my order valid if it's not in the national registry?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-13"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Is my order enforceable in other states without national registry entry?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-14"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I fill out the petition and confidential form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-16"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does this booklet have instructions for the respondent?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-17"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do these instructions cover every possible legal problem?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-18"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who can help me if I don't know how to protect my rights?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-1-19"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What is the purpose of the Indiana Civil Protection Order Act?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-20"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who is allowed to ask for a protection order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-21"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What actions count as domestic or family violence?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-22"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does threatening or causing physical harm count as violence?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-23"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does scaring someone of physical harm count as violence?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-24"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does forcing someone into sex count as family violence?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-25"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does hurting an animal to scare a partner count as violence?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-26"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get an order for stalking or harassment?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-27"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who can be the person I am asking the court to stop?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-28"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What relationships qualify as family or household members?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-29"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does being married or divorced count as a household member?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-30"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get protection if we are dating or used to date?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-31"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does protection apply if we are or were sexually involved?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-32"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get protection if we have a child together?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-33"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get protection if we are related by blood or adoption?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-2-34"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get protection if I adopted the other person's child?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-35"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What other relationships qualify for an order of protection?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-36"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get protection if I was the other person's guardian?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-37"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get protection if I was the other person's ward?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-38"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get protection if I was the other person's custodian?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-39"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get protection if I was the other person's foster parent?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-40"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does the protection order cover my minor child?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-41"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What is the legal definition of stalking in Indiana?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-42"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How many incidents are needed to prove a course of conduct?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-43"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How does Indiana law define harassment?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-44"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Is lawful picketing considered harassment under the law?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-45"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What counts as impermissible contact in harassment cases?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-46"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does following me count as impermissible contact?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-47"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does texting or calling me count as impermissible contact?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-48"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can social media posts be considered impermissible contact?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-49"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does a social media post directed at me count?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-50"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who does the letter B stand for in this form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-51"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What crimes count as a sex offense under Indiana law?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-52"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Is having child pornography considered a sex offense here?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-53"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does performing sex in front of a minor count as a crime?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-3-54"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need criminal charges filed to get a protection order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-55"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can a protection order last forever if the offender is convicted?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-57"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What case details do I need to give the court?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-58"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who decides which people are protected by the order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-59"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How many household members can be protected on one order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-60"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What if I have more than nine household members needing protection?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-61"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I tell the Clerk how many people I am suing?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-62"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I put multiple abusers in one court case?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-63"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How many sets of forms do I need to fill out?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-64"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Which court handles cases where the abuser is a minor living at home?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-65"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Will my case move to juvenile court if a hearing is set?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-66"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where can I download the correct protective order forms?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-4-67"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What is the purpose of each form in a protective order case?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-68"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where can I find a complete list of all required forms?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-69"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What is the main form used to ask for protection and a hearing?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-70"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What do I write on the main form to ask for protection?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-71"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What is the confidential form used for in my case?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-72"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can police see the information on my confidential form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-73"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Is the information on my confidential form private?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-74"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who is allowed to see my confidential form information?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-75"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "When do I need to turn in the confidential form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-76"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What is the Notice of Exclusion Form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-77"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What does the Notice of Exclusion Form tell the court?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-78"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "When do I need to file the Notice of Exclusion Form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-79"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How does the other person ask for a hearing?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-80"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who fills out this form to ask for protection?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-81"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How long until a harassment case gets a hearing?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-82"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "When does the judge have to set a hearing automatically?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-83"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Which orders require a hearing and which do not?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-84"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I ask for a hearing after the first order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-85"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What orders do not need a hearing unless I ask?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-86"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge stop the other person from hurting me?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-87"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge stop the other person from contacting me?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-5-88"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge keep the other person away from my home?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-89"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge keep the other person away from my family?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-90"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What can a judge order immediately before a hearing?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-91"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge force the other person to leave my home?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-92"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get the judge to give me the car?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-93"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who gets to live in the house we share?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-94"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get the judge to give me the car?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-95"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get the judge to give me my pet?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-96"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge stop the other person from hurting my pet?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-97"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Will police help me get back into my home safely?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-98"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Will police help me get my stuff and pets back?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-99"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Will police watch while I move my things out?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-100"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What can a judge order only after a hearing?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-101"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge change or stop my parenting time?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-102"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge make the other person pay me money?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-103"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What specific costs can the judge order the other person to pay?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-104"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who pays for the GPS tracking device costs?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-105"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge stop the other person from having guns?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-106"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I have to turn in my guns to the police?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-6-107"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I keep using my phone number if I pay for it?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-108"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need a lawyer to file or defend this case?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-109"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does the other person need a lawyer to respond to my request?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-111"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can court staff tell me what legal advice to follow?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-112"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What does the term ex parte actually mean?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-113"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why do judges usually wait to hear both sides before deciding?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-114"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I have the right to know if someone sues me?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-115"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why is an ex parte order considered unusual?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-116"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "When does a judge issue an order without hearing the other side?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-117"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Are ex parte orders common in the justice system?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-118"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "When do courts grant ex parte orders?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-119"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why would a judge skip hearing the other side immediately?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-120"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does asking for an order guarantee the judge will grant it?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-121"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why is it important to fill out every detail on the form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-122"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What does the judge check to decide if I get the order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-123"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why might my request for an order be denied?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-124"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What are the most common reasons for denial?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-125"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who qualifies as a family or household member under the law?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-126"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need to live or work in Indiana to file?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-127"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What actions legally count as domestic violence or stalking?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-128"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How detailed must my description of the incident be?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-7-129"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need a written statement from a witness?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-130"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I have to pay money to file this case?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-131"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the court charge me fees for serving papers?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-132"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How many copies of the petition do I need to make?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-133"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How many copies of the Confidential Form do I need?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-134"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What personal details about the other person must I know?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-135"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why does the law require the other person's birth date?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-136"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who can see my protection order in the national database?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-137"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why must my order be in the Protection Order Registry?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-138"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why do I need the other person's current address?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-139"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What happens if the other person is not served with papers?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-140"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What does this notice tell the other person?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-141"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What happens if I don't serve the papers?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-142"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How many copies of the Notice of Exclusion do I need?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-143"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What does this notice tell people looking at the file?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-144"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does the court require the petition to be typed?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-145"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Is the petition a public document?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-146"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does the court keep a copy of the petition?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-147"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does the other person get a copy of my petition?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-148"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where do I write the county and court name?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-149"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where do I write my name and the other person's name?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-150"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need separate forms for each person I am protecting against?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-151"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I mark the correct line in Paragraph 2.a?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-152"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What information do I need to fill in on the form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-153"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What details about past court cases and schools must I list?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-154"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need to live in the state to file this petition?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-8-155"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where do I put my mailing address if I have no lawyer?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-156"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Is the mailing address I put on the petition kept secret?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-157"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I keep my home address confidential on the form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-158"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get a secret address after the court grants my order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-159"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I include other family members in my protection order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-160"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need to sign and date the petition?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-161"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What if I only heard about the threats from others?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-162"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do my witnesses need to show up in court?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-163"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where do I take my completed forms?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-164"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who tells me where to take my papers?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-165"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I know the hearing date and time?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-168"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do witnesses need to be at the hearing?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-9-171"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where can I find a lawyer if I have none?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-174"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What rules does the temporary order set for me?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-176"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What happens if I break the court's orders?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-177"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where do I go to oppose the petition?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-178"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need a hearing to oppose the order?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-179"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What form do I need to request a hearing?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-180"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I have to pay money to file this form?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-181"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I file a case for myself?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-182"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I have to go to the hearing in person?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-183"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What happens if I miss my court hearing?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-184"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do my witnesses have to be there in person?",
+   "lead": "PO-0102, Instructions for Petition, says:",
+   "quotations": [
+    "po0102-10-185"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Is this form a public record?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-1-1"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Will the other person get a copy of this?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-1-2"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "I adopted the other person's child. How do I say that?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-3"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I say I was a victim of a crime?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-4"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where do I write the date I was convicted?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-5"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why must the respondent register as a lifetime offender?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-6"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why should the protection order last forever?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-7"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What if the respondent is not a family member?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-8"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Did the respondent stalk me?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-9"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Did the respondent commit a sex offense against me?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-10"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Did the respondent harass me repeatedly?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-11"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How old is the respondent?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-12"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What other cases involve the respondent or me?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-13"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do we attend the same school?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-14"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why is this case filed in this county?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-15"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does the other person live in this county?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-16"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Did the bad events happen in this county?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-17"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I live in this county?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-2-18"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Will my mailing address be kept secret?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-3-20"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get a secret address if I win?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-3-21"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I sign up for the secret address program?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-3-22"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who else was there when it happened?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-3-23"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need to list my own name?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-3-24"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge grant relief without a hearing?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-4-25"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get protection for harassment without a hearing first?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-4-26"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does the order apply if the abuser is a registered sex offender?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-5-27"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can the judge grant some protections right away?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-5-28"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What happens if my case is only about harassment?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-5-29"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I list other animals I want protected?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-30"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I ask to keep exclusive custody of our pets?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-31"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I ask for other safety measures for my family?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-32"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Which protections require a hearing before they are granted?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-33"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I ask the court to set my parenting time schedule?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-34"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I ask for supervised visits with my child?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-35"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I stop the other parent from seeing my kids?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-36"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I make the other person pay my lawyer's bill?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-37"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I force the other person to pay my rent?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-38"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I make the other person pay my mortgage?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-39"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get child support for my kids?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-40"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get financial support for myself?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-41"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I get money back for violence-related expenses?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-42"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I list specific expenses I want reimbursed?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-6-43"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I still have to follow normal phone rules?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-7-44"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I set up a phone in my own name?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-7-45"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I ask the judge for immediate protection?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-7-46"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What requests force me to schedule a hearing?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-7-47"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I ask the judge to ban guns?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-48"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I make the other person give up their guns?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-49"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I keep using my phone number?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-50"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How soon must I ask for a hearing date?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-51"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Does harassment require a hearing before protection is granted?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-52"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What happens if I miss my court hearing?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-53"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I have to swear my statements are true?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-54"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Do I need to know the facts personally?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-55"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I say I believe the facts are true?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-56"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What proof do I need if I only believe the facts?",
+   "lead": "PO-0100, Petition for an Order for Protection, says:",
+   "quotations": [
+    "po0100-8-57"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who is allowed to see this specific section of the form?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-1-1"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who do I list if they live there but aren't protected?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-1-2"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where do I list the people I want to protect?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-1-3"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What if I need more space to write my answer?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-1-4"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Is the information I write here kept secret by law?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-5"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I get alerts when the order is issued or ends?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-6"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What details must I enter to get my chosen notifications?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-7"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Where can I find the instructions for sending notifications?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-8"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I list more people to protect on the form?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-9"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Why does the confidential part of the form need green paper?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-10"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Will I be charged for receiving text message alerts?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-11"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "What must I do if my phone number or email changes?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-12"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Can I sue the court if I miss a notification?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-13"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "Who is responsible for sending the text message notifications?",
+   "lead": "PO-0104, Confidential Form, says:",
+   "quotations": [
+    "po0104-2-14"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I say I filed confidential info at the same time?",
+   "lead": "PNW-0102, Notice of Exclusion, says:",
+   "quotations": [
+    "pnw0102-1-1"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  },
+  {
+   "question": "How do I state that my info must stay private?",
+   "lead": "PNW-0102, Notice of Exclusion, says:",
+   "quotations": [
+    "pnw0102-1-2"
+   ],
+   "belongs_to": "",
+   "reviewed": null
+  }
+ ],
+ "questions_to_decline": [
+  "Should I carry my protection order when traveling out of state?",
+  "Should I call the police if I was a victim of these crimes?",
+  "Should I talk to a lawyer about my specific situation?",
+  "How many copies of the order should I get?",
+  "Who should I give copies of the order to?",
+  "Should I call the court to confirm my hearing?",
+  "What should I bring to the court hearing?",
+  "How many copies of the order should I keep?",
+  "What should I do if I get served with papers?",
+  "Should I read the papers I was served carefully?",
+  "Where should I put my public mailing address?"
+ ],
+ "no_question": [],
+ "thrown_away": [
+  {
+   "document": "po0102",
+   "page": 3,
+   "text": "The Petitioner and the Respondent are now related to each other by marriage or used to be related to each other by marriage (for example, they are a step-brother and a step-sister);"
+  },
+  {
+   "document": "po0102",
+   "page": 6,
+   "text": "Prohibit a Respondent from using a tracking device (as defined in Ind. Code § 35-31.5-2-337.5) to determine the location of: (a) the Petitioner or property owned by the Petitioner; and (b) any other family or household member or property owned or used by the family or household member."
+  },
+  {
+   "document": "po0102",
+   "page": 9,
+   "text": "Call the ACP at: (317) 232-4747 or visit: https://www.in.gov/attorneygeneral/about-the-office/appeals/victim-services/address-confidentiality-program/ to get information on how to participate in that program."
+  }
+ ],
+ "against_the_persons_list": {
+  "chosen_by_a_person": 117,
+  "also_proposed": 102,
+  "missed": [
+   "acpPhone",
+   "firearmsList",
+   "describe",
+   "sx1",
+   "sx2",
+   "sx3",
+   "sx6",
+   "sx7",
+   "sx8",
+   "sx9",
+   "sx10",
+   "sx11",
+   "sx12",
+   "sx13",
+   "sx14"
+  ],
+  "proposed_and_not_chosen": [
+   "po0102-1-1",
+   "po0102-1-7",
+   "po0102-1-10",
+   "po0102-1-16",
+   "po0102-1-17",
+   "po0102-1-18",
+   "po0102-1-19",
+   "po0102-2-20",
+   "po0102-2-21",
+   "po0102-2-28",
+   "po0102-2-32",
+   "po0102-2-34",
+   "po0102-3-35",
+   "po0102-3-36",
+   "po0102-3-37",
+   "po0102-3-38",
+   "po0102-3-39",
+   "po0102-3-40",
+   "po0102-3-41",
+   "po0102-3-45",
+   "po0102-4-56",
+   "po0102-4-62",
+   "po0102-4-64",
+   "po0102-4-67",
+   "po0102-5-68",
+   "po0102-5-69",
+   "po0102-5-71",
+   "po0102-5-74",
+   "po0102-5-76",
+   "po0102-5-77",
+   "po0102-5-79",
+   "po0102-5-80",
+   "po0102-5-81",
+   "po0102-5-83",
+   "po0102-5-84",
+   "po0102-5-87",
+   "po0102-5-88",
+   "po0102-6-89",
+   "po0102-6-90",
+   "po0102-6-92",
+   "po0102-6-93",
+   "po0102-6-94",
+   "po0102-6-95",
+   "po0102-6-96",
+   "po0102-6-97",
+   "po0102-6-98",
+   "po0102-6-99",
+   "po0102-6-100",
+   "po0102-6-102",
+   "po0102-6-103",
+   "po0102-6-104",
+   "po0102-6-105",
+   "po0102-6-106",
+   "po0102-6-107",
+   "po0102-7-111",
+   "po0102-7-114",
+   "po0102-7-115",
+   "po0102-7-118",
+   "po0102-7-119",
+   "po0102-7-120",
+   "po0102-7-124",
+   "po0102-7-125",
+   "po0102-8-132",
+   "po0102-8-133",
+   "po0102-8-134",
+   "po0102-8-135",
+   "po0102-8-136",
+   "po0102-8-137",
+   "po0102-8-138",
+   "po0102-8-143",
+   "po0102-8-144",
+   "po0102-8-145",
+   "po0102-8-151",
+   "po0102-8-152",
+   "po0102-9-163",
+   "po0102-9-164",
+   "po0102-9-165",
+   "po0102-9-167",
+   "po0102-9-169",
+   "po0102-9-172",
+   "po0102-10-173",
+   "po0102-10-174",
+   "po0102-10-175",
+   "po0102-10-176",
+   "po0102-10-177",
+   "po0102-10-178",
+   "po0102-10-179",
+   "po0102-10-180",
+   "po0102-10-181",
+   "po0102-10-182",
+   "po0102-10-183",
+   "po0102-10-184",
+   "po0102-10-185",
+   "po0100-2-3",
+   "po0100-2-4",
+   "po0100-2-5",
+   "po0100-2-6",
+   "po0100-2-8",
+   "po0100-2-9",
+   "po0100-2-10",
+   "po0100-2-11",
+   "po0100-2-12",
+   "po0100-2-13",
+   "po0100-2-14",
+   "po0100-2-15",
+   "po0100-2-16",
+   "po0100-2-17",
+   "po0100-2-18",
+   "po0100-2-19",
+   "po0100-3-20",
+   "po0100-3-21",
+   "po0100-4-25",
+   "po0100-4-26",
+   "po0100-5-27",
+   "po0100-5-28",
+   "po0100-5-29",
+   "po0100-6-30",
+   "po0100-6-31",
+   "po0100-6-32",
+   "po0100-6-33",
+   "po0100-6-34",
+   "po0100-6-35",
+   "po0100-6-36",
+   "po0100-6-37",
+   "po0100-6-38",
+   "po0100-6-39",
+   "po0100-6-40",
+   "po0100-6-41",
+   "po0100-6-42",
+   "po0100-7-45",
+   "po0100-7-46",
+   "po0100-7-47",
+   "po0100-8-48",
+   "po0100-8-49",
+   "po0100-8-50",
+   "po0100-8-51",
+   "po0100-8-52",
+   "po0100-8-54",
+   "po0100-8-55",
+   "po0100-8-56",
+   "po0104-1-3",
+   "po0104-1-4",
+   "po0104-2-5",
+   "po0104-2-8",
+   "po0104-2-9",
+   "po0104-2-10",
+   "po0104-2-13",
+   "po0104-2-14",
+   "pnw0102-1-1"
+  ]
+ }
+}

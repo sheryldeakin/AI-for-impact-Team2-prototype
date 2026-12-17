@@ -2,7 +2,30 @@
 
 The kit takes the court's own documents for one process, checks every sentence quoted from them, checks the simpler wording written for each sentence, and writes data files that an interactive guide or another site can use. It also writes one page for the team to review and one list for court staff.
 
-Two cuts are built. The first runs on quotations and simpler wording that people have already written, and fetches and saves the court's files itself. The second finds every document the court publishes for a process from the name of the process. Choosing the sentences, drafting the simpler wording and writing guide questions are the next cut. The design is in `docs/reuse-kit-spec.html`.
+The design is in `docs/reuse-kit-spec.html`.
+
+## Three parts, usable one at a time
+
+| Part | Command | What it needs | What it gives | Rewords anything? |
+|---|---|---|---|---|
+| **1. Sources** | `python -I kit/sources.py <pack>` | The name of the process and the court's site, in `pack.json` | Every document the court publishes for the process and what each is for; the pack's documents saved with their text; the outside sites the court links to | No |
+| **2. Questions and answers** | `python -I kit/questions.py <pack>` | The documents' text in `text/` (from part 1, or put there by hand), `quotations.json`, `questions.json` | Each quotation with proof it is the court's, word for word; the questions a guide may answer with those sentences; the questions it must decline | No. An answer is the court's own sentences |
+| **3. Simpler wording** | `python -I kit/wording.py <pack>` | `out/quotations.json` (from part 2, or a checked list of your own), `plain.json` | Each simpler sentence checked, sorted and ready for review | Yes. This is the only part where meaning can be lost |
+
+**All three together:** `python -I kit/kit.py <pack>` (add `--offline` to use what is already saved). It runs part 1, then 2, then 3, and gives the same result as running them one by one.
+
+Each part reads and writes plain files in the pack folder, so a team can start at any part by supplying that part's input. Each writes its own page for a person to check: `out/sources.html`, `out/questions.html`, `out/review.html`.
+
+Steps that use a model, all on this computer through [Ollama](https://ollama.com) (install it, then `ollama pull qwen3.8:27b`, or name another model with `--model=`). No sentence leaves the computer:
+
+| Command | Part | What it does |
+|---|---|---|
+| `python -I kit/propose.py <pack>` | 2 | Reads each page and proposes the sentences worth quoting and the question each answers. A sentence that is not on the page word for word is thrown away. Writes `proposed.json` and `out/proposed.html`, and changes nothing a person chose |
+| `python -I kit/criteria.py <pack>` | 3 | Checks the shown sentences against the written criteria (no model). Writes `out/criteria.html` |
+| `python -I kit/draft.py <pack>` | 3 | Edits each sentence that misses a criterion, up to three tries. Writes `drafts.json` and `out/drafts.html`, and changes no sentence in use |
+| `python -I kit/reader.py <pack> --model=<name>` | 3 | Has a second model read each draft against the court's sentence |
+
+What a model proposes or drafts is never used until a person moves it into the pack and approves it on the review page.
 
 ## Find the sources
 
