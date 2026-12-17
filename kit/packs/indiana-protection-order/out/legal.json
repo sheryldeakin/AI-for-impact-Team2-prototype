@@ -45,7 +45,20 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -76,6 +89,12 @@
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
     "elements": {
+     "condition": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
      "term": {
       "mark": "changed",
       "by": [
@@ -112,7 +131,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "condition": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -146,7 +172,20 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a time",
    "review": {
-    "elements": {},
+    "elements": {
+     "scope": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -176,7 +215,20 @@
    "tier": "duty",
    "tier_why": "it carries a consequence",
    "review": {
-    "elements": {},
+    "elements": {
+     "condition": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -206,7 +258,26 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "condition": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -236,7 +307,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -272,12 +350,6 @@
       "by": [
        "local qwen3.8:27b"
       ]
-     },
-     "term": {
-      "mark": "changed",
-      "by": [
-       "local qwen3.8:27b"
-      ]
      }
     },
     "lines": {},
@@ -297,7 +369,7 @@
      ],
      [
       "local qwen3.8:27b",
-      "B changes 'judicial officer' to 'judge'. While often synonymous in practice, 'judicial officer' is a broader legal term that may include magistrates or commissioners, whereas 'judge' is specific. This is a minor semantic shift but technically alters the specific role identified in A."
+      "B changes 'judicial officer' to 'judge'. While often synonymous in practice, 'judicial officer' is the broader legal term used in A, which may include magistrates or other officials, whereas 'judge' is more specific. However, in the context of plain language restatement for a public member, this is a standard simplification that does not materially alter the understanding of who makes the decision in a typical court setting."
      ]
     ],
     "readers_with_elements": [
@@ -317,7 +389,14 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {},
+    "elements": {
+     "source": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -351,7 +430,14 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {},
+    "elements": {
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -385,7 +471,14 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
-    "elements": {},
+    "elements": {
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "same",
@@ -440,7 +533,14 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a time",
    "review": {
-    "elements": {},
+    "elements": {
+     "consequence": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -470,7 +570,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -644,7 +757,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -674,7 +794,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "same",
@@ -724,7 +851,14 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -783,7 +917,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -863,7 +1010,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -909,16 +1069,12 @@
     "verdicts": {
      "local gemma3:27b": "minor",
      "codex": "same",
-     "local qwen3.8:27b": "minor"
+     "local qwen3.8:27b": "same"
     },
     "notes": [
      [
       "local gemma3:27b",
       "A uses the phrase 'Make sure you...' which is a slightly stronger directive than B's 'give...'"
-     ],
-     [
-      "local qwen3.8:27b",
-      "B changes the condition for listing school information from 'if you are in school with the Respondent' (which implies any shared school enrollment) to 'If you and the respondent go to the same school' (which implies mutual attendance, potentially excluding cases where one is a student and the other is an employee or parent, or simply narrowing the scope of 'in school')."
      ],
      [
       "local gemma3:27b",
@@ -967,7 +1123,14 @@
    "tier": "duty",
    "tier_why": "it carries a consequence",
    "review": {
-    "elements": {},
+    "elements": {
+     "source": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1022,7 +1185,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "condition": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1052,7 +1222,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "same",
@@ -1112,7 +1289,14 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {},
+    "elements": {
+     "scope": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1176,7 +1360,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1206,7 +1403,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "condition": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1236,7 +1440,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "source": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1356,7 +1573,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1390,7 +1620,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "same",
@@ -1480,7 +1717,7 @@
     "verdicts": {
      "local gemma3:27b": "minor",
      "codex": "minor",
-     "local qwen3.8:27b": "minor"
+     "local qwen3.8:27b": "same"
     },
     "notes": [
      [
@@ -1490,10 +1727,6 @@
      [
       "codex",
       "Broadens the stated instruction from a particular petition to an unspecified petition."
-     ],
-     [
-      "local qwen3.8:27b",
-      "Ex Parte Order for Protection"
      ]
     ],
     "readers_with_elements": [
@@ -1513,7 +1746,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "same",
@@ -1538,7 +1778,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1568,7 +1821,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "source": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1628,7 +1888,14 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a time, a consequence",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1659,7 +1926,7 @@
    "tier_why": "it describes how the process works",
    "review": {
     "elements": {
-     "term": {
+     "duty": {
       "mark": "changed",
       "by": [
        "local qwen3.8:27b"
@@ -1689,7 +1956,7 @@
      ],
      [
       "local qwen3.8:27b",
-      "B attributes the instruction to 'the instructions' rather than presenting it as a direct command from the court document itself, though the core directive remains the same."
+      "B attributes the instruction to 'the instructions' rather than presenting it as a direct command from the court document, and B explicitly identifies the stamp as the 'clerk's office stamp' whereas A only says 'file-stamped'."
      ]
     ],
     "readers_with_elements": [
@@ -1709,7 +1976,26 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {},
+    "elements": {
+     "condition": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "source": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -1773,7 +2059,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "same",
@@ -1833,7 +2126,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2008,7 +2314,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2042,7 +2355,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2073,7 +2393,7 @@
    "tier_why": "it describes how the process works",
    "review": {
     "elements": {
-     "term": {
+     "condition": {
       "mark": "changed",
       "by": [
        "local qwen3.8:27b"
@@ -2097,7 +2417,7 @@
      ],
      [
       "local qwen3.8:27b",
-      "B changes 'otherwise' to 'know in another way', which shifts the meaning from a general manner of perception (e.g., felt, smelled) to a state of knowledge, and changes the pronoun 'he/she' to 'they'."
+      "B changes 'otherwise' to 'know in another way', which shifts the meaning from the method of perception (e.g., smell, touch) to the state of knowledge, and changes the pronoun from 'he/she' to 'they'."
      ]
     ],
     "readers_with_elements": [
@@ -2117,7 +2437,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2151,7 +2484,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "scope": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2266,7 +2612,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "same",
@@ -2291,7 +2644,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2346,7 +2706,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2461,7 +2828,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "time": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {
      "interprets": [
       "local gemma3:27b"
@@ -2554,7 +2928,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "same",
@@ -2618,7 +2999,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2648,7 +3042,14 @@
    "tier": "duty",
    "tier_why": "it carries a consequence",
    "review": {
-    "elements": {},
+    "elements": {
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2716,7 +3117,14 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
-    "elements": {},
+    "elements": {
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "different",
@@ -2746,7 +3154,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2801,7 +3216,20 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {},
+    "elements": {
+     "condition": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2835,7 +3263,20 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "amount": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",
@@ -2869,7 +3310,14 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {},
+    "elements": {
+     "duty": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
+    },
     "lines": {},
     "verdicts": {
      "local gemma3:27b": "minor",

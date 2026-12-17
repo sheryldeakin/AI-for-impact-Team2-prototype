@@ -30,9 +30,9 @@
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "none",
+     "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -84,7 +84,7 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "changed",
      "duty": "same",
      "condition": "same",
      "exception": "none",
@@ -92,8 +92,8 @@
      "amount": "none",
      "consequence": "same",
      "scope": "same",
-     "term": "same",
-     "source": "none"
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -145,9 +145,9 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
+     "who": "none",
+     "duty": "none",
+     "condition": "changed",
      "exception": "none",
      "time": "none",
      "amount": "none",
@@ -208,12 +208,12 @@
     "elements": {
      "who": "same",
      "duty": "same",
-     "condition": "same",
+     "condition": "changed",
      "exception": "none",
      "time": "none",
      "amount": "none",
-     "consequence": "same",
-     "scope": "same",
+     "consequence": "none",
+     "scope": "none",
      "term": "same",
      "source": "same"
     }
@@ -274,8 +274,8 @@
      "time": "same",
      "amount": "same",
      "consequence": "none",
-     "scope": "same",
-     "term": "same",
+     "scope": "changed",
+     "term": "changed",
      "source": "same"
     }
    }
@@ -737,14 +737,14 @@
     "elements": {
      "who": "same",
      "duty": "same",
-     "condition": "same",
+     "condition": "changed",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "none"
+     "scope": "none",
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -796,16 +796,16 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "changed",
      "duty": "same",
-     "condition": "same",
+     "condition": "changed",
      "exception": "none",
      "time": "same",
      "amount": "none",
      "consequence": "same",
      "scope": "none",
-     "term": "same",
-     "source": "none"
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -864,9 +864,9 @@
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "none"
+     "scope": "same",
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -914,19 +914,19 @@
    "local qwen3.8:27b": {
     "adds": "none",
     "drops": "none",
-    "changes": "B changes 'judicial officer' to 'judge'. While often synonymous in practice, 'judicial officer' is a broader legal term that may include magistrates or commissioners, whereas 'judge' is specific. This is a minor semantic shift but technically alters the specific role identified in A.",
+    "changes": "B changes 'judicial officer' to 'judge'. While often synonymous in practice, 'judicial officer' is the broader legal term used in A, which may include magistrates or other officials, whereas 'judge' is more specific. However, in the context of plain language restatement for a public member, this is a standard simplification that does not materially alter the understanding of who makes the decision in a typical court setting.",
     "advice": "no",
     "verdict": "minor",
     "elements": {
      "who": "changed",
      "duty": "same",
-     "condition": "none",
+     "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "changed",
+     "term": "none",
      "source": "none"
     }
    }
@@ -986,9 +986,9 @@
      "time": "none",
      "amount": "same",
      "consequence": "none",
-     "scope": "same",
+     "scope": "none",
      "term": "same",
-     "source": "same"
+     "source": "changed"
     }
    }
   },
@@ -1041,13 +1041,13 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "changed",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "none",
+     "scope": "same",
      "term": "same",
      "source": "same"
     }
@@ -1102,7 +1102,7 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "changed",
      "condition": "same",
      "exception": "none",
      "time": "none",
@@ -1163,8 +1163,8 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
-     "condition": "same",
+     "duty": "none",
+     "condition": "none",
      "exception": "none",
      "time": "none",
      "amount": "none",
@@ -1193,7 +1193,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "terminology",
+    "kind": "process",
     "line": "none",
     "why": "none"
    }
@@ -1229,10 +1229,10 @@
      "exception": "none",
      "time": "same",
      "amount": "same",
-     "consequence": "same",
+     "consequence": "changed",
      "scope": "none",
-     "term": "same",
-     "source": "none"
+     "term": "none",
+     "source": "same"
     }
    }
   },
@@ -1284,7 +1284,7 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "changed",
      "duty": "same",
      "condition": "same",
      "exception": "none",
@@ -1292,7 +1292,7 @@
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "changed",
      "source": "none"
     }
    }
@@ -1348,12 +1348,12 @@
      "who": "same",
      "duty": "same",
      "condition": "same",
-     "exception": "same",
+     "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "none",
      "source": "none"
     }
    }
@@ -1411,11 +1411,11 @@
      "condition": "same",
      "exception": "none",
      "time": "same",
-     "amount": "none",
+     "amount": "same",
      "consequence": "none",
      "scope": "none",
      "term": "none",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -1476,7 +1476,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "none",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -1537,7 +1537,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -1559,7 +1559,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "terminology",
+    "kind": "process",
     "line": "none",
     "why": "none"
    }
@@ -1598,7 +1598,7 @@
      "consequence": "same",
      "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -1651,7 +1651,7 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "changed",
      "condition": "same",
      "exception": "none",
      "time": "none",
@@ -1711,16 +1711,16 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
-     "duty": "same",
+     "who": "none",
+     "duty": "none",
      "condition": "same",
      "exception": "none",
      "time": "same",
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
-     "source": "same"
+     "term": "changed",
+     "source": "none"
     }
    }
   },
@@ -1742,7 +1742,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "terminology",
+    "kind": "consequence",
     "line": "none",
     "why": "none"
    }
@@ -1781,7 +1781,7 @@
      "consequence": "none",
      "scope": "same",
      "term": "none",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -1803,7 +1803,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "consequence",
+    "kind": "process",
     "line": "none",
     "why": "none"
    }
@@ -1833,15 +1833,15 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
-     "duty": "same",
+     "who": "changed",
+     "duty": "none",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "same",
      "scope": "none",
-     "term": "same",
+     "term": "none",
      "source": "none"
     }
    }
@@ -1903,7 +1903,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -1955,15 +1955,15 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "changed",
      "duty": "same",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "same",
-     "scope": "same",
-     "term": "same",
+     "scope": "none",
+     "term": "changed",
      "source": "none"
     }
    }
@@ -2025,7 +2025,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -2079,7 +2079,7 @@
     "elements": {
      "who": "same",
      "duty": "same",
-     "condition": "none",
+     "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
@@ -2138,8 +2138,8 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
-     "duty": "same",
+     "who": "changed",
+     "duty": "changed",
      "condition": "same",
      "exception": "none",
      "time": "same",
@@ -2147,7 +2147,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -2195,20 +2195,20 @@
    "local qwen3.8:27b": {
     "adds": "none",
     "drops": "none",
-    "changes": "B changes the condition for listing school information from 'if you are in school with the Respondent' (which implies any shared school enrollment) to 'If you and the respondent go to the same school' (which implies mutual attendance, potentially excluding cases where one is a student and the other is an employee or parent, or simply narrowing the scope of 'in school').",
+    "changes": "none",
     "advice": "no",
-    "verdict": "minor",
+    "verdict": "same",
     "elements": {
      "who": "same",
      "duty": "same",
      "condition": "changed",
      "exception": "none",
      "time": "none",
-     "amount": "same",
+     "amount": "none",
      "consequence": "same",
      "scope": "same",
-     "term": "same",
-     "source": "none"
+     "term": "none",
+     "source": "same"
     }
    }
   },
@@ -2269,7 +2269,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -2327,10 +2327,10 @@
      "exception": "none",
      "time": "none",
      "amount": "none",
-     "consequence": "none",
+     "consequence": "same",
      "scope": "none",
      "term": "none",
-     "source": "same"
+     "source": "changed"
     }
    }
   },
@@ -2352,7 +2352,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "recommendation",
+    "kind": "consequence",
     "line": "none",
     "why": "none"
    }
@@ -2384,14 +2384,14 @@
     "elements": {
      "who": "same",
      "duty": "same",
-     "condition": "none",
+     "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "same",
      "consequence": "same",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -2445,14 +2445,14 @@
     "elements": {
      "who": "same",
      "duty": "same",
-     "condition": "same",
+     "condition": "changed",
      "exception": "none",
      "time": "none",
      "amount": "none",
-     "consequence": "none",
-     "scope": "none",
+     "consequence": "same",
+     "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -2505,7 +2505,7 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "changed",
      "condition": "none",
      "exception": "none",
      "time": "none",
@@ -2633,9 +2633,9 @@
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "same",
+     "scope": "changed",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -2696,7 +2696,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -2749,15 +2749,15 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "changed",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "none"
+     "scope": "none",
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -2811,14 +2811,14 @@
     "elements": {
      "who": "same",
      "duty": "same",
-     "condition": "same",
+     "condition": "changed",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "same",
      "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -2878,8 +2878,8 @@
      "amount": "none",
      "consequence": "none",
      "scope": "same",
-     "term": "same",
-     "source": "same"
+     "term": "changed",
+     "source": "changed"
     }
    }
   },
@@ -3051,7 +3051,7 @@
      "consequence": "same",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -3112,7 +3112,7 @@
      "consequence": "same",
      "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -3172,7 +3172,7 @@
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "none",
      "source": "none"
     }
    }
@@ -3225,15 +3225,15 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
-     "duty": "same",
+     "who": "changed",
+     "duty": "changed",
      "condition": "none",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "none",
      "source": "none"
     }
    }
@@ -3294,8 +3294,8 @@
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
-     "source": "none"
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -3317,7 +3317,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "terminology",
+    "kind": "process",
     "line": "none",
     "why": "none"
    }
@@ -3403,10 +3403,10 @@
    },
    "local qwen3.8:27b": {
     "adds": "none",
-    "drops": "Ex Parte Order for Protection",
+    "drops": "none",
     "changes": "none",
     "advice": "no",
-    "verdict": "minor",
+    "verdict": "same",
     "elements": {
      "who": "same",
      "duty": "same",
@@ -3469,7 +3469,7 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "changed",
      "duty": "none",
      "condition": "none",
      "exception": "none",
@@ -3478,7 +3478,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "same"
+     "source": "none"
     }
    }
   },
@@ -3530,16 +3530,16 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
-     "duty": "same",
+     "who": "changed",
+     "duty": "none",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
      "scope": "same",
-     "term": "same",
-     "source": "none"
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -3561,7 +3561,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "process",
+    "kind": "consequence",
     "line": "none",
     "why": "none"
    }
@@ -3593,14 +3593,14 @@
     "elements": {
      "who": "none",
      "duty": "none",
-     "condition": "none",
+     "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "same"
+     "source": "changed"
     }
    }
   },
@@ -3653,7 +3653,7 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "none",
      "condition": "same",
      "exception": "none",
      "time": "none",
@@ -3661,7 +3661,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -3683,7 +3683,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "process",
+    "kind": "consequence",
     "line": "none",
     "why": "none"
    }
@@ -3713,7 +3713,7 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "changed",
      "duty": "same",
      "condition": "same",
      "exception": "same",
@@ -3722,7 +3722,7 @@
      "consequence": "same",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -3768,21 +3768,21 @@
     "verdict": "minor"
    },
    "local qwen3.8:27b": {
-    "adds": "B defines 'file-stamped' as having the clerk's office stamp showing the date it was accepted for filing. A does not provide this definition.",
+    "adds": "B defines 'file-stamped' as having the clerk's office stamp showing the date it was accepted for filing, which is not explicitly defined in A.",
     "drops": "none",
-    "changes": "B attributes the instruction to 'the instructions' rather than presenting it as a direct command from the court document itself, though the core directive remains the same.",
+    "changes": "B attributes the instruction to 'the instructions' rather than presenting it as a direct command from the court document, and B explicitly identifies the stamp as the 'clerk's office stamp' whereas A only says 'file-stamped'.",
     "advice": "no",
     "verdict": "minor",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "changed",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "same",
      "consequence": "none",
      "scope": "same",
-     "term": "changed",
+     "term": "same",
      "source": "changed"
     }
    }
@@ -3837,14 +3837,14 @@
     "elements": {
      "who": "same",
      "duty": "same",
-     "condition": "same",
+     "condition": "changed",
      "exception": "none",
      "time": "same",
      "amount": "none",
      "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+     "scope": "none",
+     "term": "changed",
+     "source": "changed"
     }
    }
   },
@@ -3965,7 +3965,7 @@
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "changed",
      "source": "none"
     }
    }
@@ -4027,7 +4027,7 @@
      "consequence": "none",
      "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -4079,16 +4079,16 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "none",
-     "duty": "same",
+     "who": "same",
+     "duty": "changed",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "same",
      "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "none"
+     "scope": "same",
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -4149,7 +4149,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -4202,7 +4202,7 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "none",
      "condition": "same",
      "exception": "none",
      "time": "same",
@@ -4210,7 +4210,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -4345,7 +4345,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -4398,15 +4398,15 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "none",
      "condition": "none",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "none",
+     "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -4459,7 +4459,7 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "none",
      "condition": "same",
      "exception": "none",
      "time": "none",
@@ -4467,7 +4467,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -4520,14 +4520,14 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "none",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "changed",
      "source": "none"
     }
    }
@@ -4588,7 +4588,7 @@
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "changed",
      "source": "none"
     }
    }
@@ -4637,19 +4637,19 @@
    "local qwen3.8:27b": {
     "adds": "none",
     "drops": "none",
-    "changes": "B changes 'otherwise' to 'know in another way', which shifts the meaning from a general manner of perception (e.g., felt, smelled) to a state of knowledge, and changes the pronoun 'he/she' to 'they'.",
+    "changes": "B changes 'otherwise' to 'know in another way', which shifts the meaning from the method of perception (e.g., smell, touch) to the state of knowledge, and changes the pronoun from 'he/she' to 'they'.",
     "advice": "no",
     "verdict": "minor",
     "elements": {
      "who": "same",
-     "duty": "same",
-     "condition": "same",
+     "duty": "none",
+     "condition": "changed",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "changed",
+     "term": "none",
      "source": "none"
     }
    }
@@ -4672,7 +4672,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "terminology",
+    "kind": "legal definition",
     "line": "none",
     "why": "none"
    }
@@ -4702,15 +4702,15 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "changed",
      "duty": "none",
-     "condition": "same",
+     "condition": "none",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "changed",
      "source": "none"
     }
    }
@@ -4770,9 +4770,9 @@
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "none"
+     "scope": "changed",
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -4831,9 +4831,9 @@
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "none",
+     "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -4887,14 +4887,14 @@
     "elements": {
      "who": "same",
      "duty": "none",
-     "condition": "none",
+     "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "none",
+     "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -4953,7 +4953,7 @@
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "none",
+     "scope": "same",
      "term": "same",
      "source": "none"
     }
@@ -4977,7 +4977,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "terminology",
+    "kind": "legal definition",
     "line": "none",
     "why": "none"
    }
@@ -5014,9 +5014,9 @@
      "time": "same",
      "amount": "none",
      "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+     "scope": "none",
+     "term": "changed",
+     "source": "none"
     }
    }
   },
@@ -5076,7 +5076,7 @@
      "amount": "none",
      "consequence": "none",
      "scope": "same",
-     "term": "same",
+     "term": "changed",
      "source": "none"
     }
    }
@@ -5099,7 +5099,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "terminology",
+    "kind": "legal definition",
     "line": "none",
     "why": "none"
    }
@@ -5138,7 +5138,7 @@
      "consequence": "none",
      "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -5160,7 +5160,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "terminology",
+    "kind": "legal definition",
     "line": "none",
     "why": "none"
    }
@@ -5191,15 +5191,15 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "none",
      "condition": "none",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+     "scope": "none",
+     "term": "changed",
+     "source": "none"
     }
    }
   },
@@ -5260,7 +5260,7 @@
      "consequence": "none",
      "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -5313,15 +5313,15 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "none",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
-     "consequence": "none",
+     "consequence": "same",
      "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -5343,7 +5343,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "terminology",
+    "kind": "legal definition",
     "line": "none",
     "why": "none"
    }
@@ -5381,7 +5381,7 @@
      "amount": "none",
      "consequence": "same",
      "scope": "same",
-     "term": "same",
+     "term": "none",
      "source": "same"
     }
    }
@@ -5404,7 +5404,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "process",
+    "kind": "consequence",
     "line": "none",
     "why": "none"
    }
@@ -5438,7 +5438,7 @@
      "duty": "same",
      "condition": "same",
      "exception": "none",
-     "time": "same",
+     "time": "changed",
      "amount": "none",
      "consequence": "none",
      "scope": "same",
@@ -5504,7 +5504,7 @@
      "consequence": "same",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -5565,7 +5565,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "none",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -5624,9 +5624,9 @@
      "time": "same",
      "amount": "same",
      "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "none"
+     "scope": "same",
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -5687,7 +5687,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "none",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -5739,16 +5739,16 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "changed",
      "duty": "same",
      "condition": "same",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "none"
+     "scope": "none",
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -5800,7 +5800,7 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "changed",
      "duty": "same",
      "condition": "same",
      "exception": "none",
@@ -5809,7 +5809,7 @@
      "consequence": "same",
      "scope": "none",
      "term": "same",
-     "source": "same"
+     "source": "none"
     }
    }
   },
@@ -5870,7 +5870,7 @@
      "consequence": "none",
      "scope": "none",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -5923,8 +5923,8 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
-     "condition": "same",
+     "duty": "changed",
+     "condition": "none",
      "exception": "none",
      "time": "none",
      "amount": "none",
@@ -5991,7 +5991,7 @@
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "changed",
      "source": "none"
     }
    }
@@ -6051,9 +6051,9 @@
      "time": "same",
      "amount": "none",
      "consequence": "none",
-     "scope": "none",
+     "scope": "same",
      "term": "same",
-     "source": "none"
+     "source": "same"
     }
    }
   },
@@ -6107,14 +6107,14 @@
     "elements": {
      "who": "same",
      "duty": "same",
-     "condition": "same",
+     "condition": "changed",
      "exception": "none",
      "time": "none",
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
-     "source": "none"
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -6171,11 +6171,11 @@
      "condition": "same",
      "exception": "none",
      "time": "none",
-     "amount": "same",
+     "amount": "changed",
      "consequence": "same",
      "scope": "none",
-     "term": "same",
-     "source": "none"
+     "term": "changed",
+     "source": "same"
     }
    }
   },
@@ -6228,7 +6228,7 @@
     "verdict": "same",
     "elements": {
      "who": "same",
-     "duty": "same",
+     "duty": "changed",
      "condition": "same",
      "exception": "none",
      "time": "none",
@@ -6288,7 +6288,7 @@
     "advice": "no",
     "verdict": "same",
     "elements": {
-     "who": "same",
+     "who": "none",
      "duty": "same",
      "condition": "same",
      "exception": "none",
@@ -6296,7 +6296,7 @@
      "amount": "none",
      "consequence": "none",
      "scope": "none",
-     "term": "same",
+     "term": "none",
      "source": "same"
     }
    }
@@ -6319,7 +6319,7 @@
     "better": "none"
    },
    "local qwen3.8:27b": {
-    "kind": "process",
+    "kind": "consequence",
     "line": "none",
     "why": "none"
    }
@@ -6357,7 +6357,7 @@
      "amount": "none",
      "consequence": "none",
      "scope": "same",
-     "term": "none",
+     "term": "same",
      "source": "same"
     }
    }

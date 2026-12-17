@@ -70,8 +70,9 @@ def main():
 
     # the one reader's question carries all three parts, so there is one review and not two
     import reader
-    check(all(k in reader.ANSWER for k in ("verdict", "elements", "kind", "line")) and list(reader.ELEMENTS) == legal.ELEMENTS == [e["id"] for e in q2["elements"]],
-          "the reader is asked for the meaning, the ten elements and the guide's lines in one question, and the element list is the framework's")
+    check(all(k in reader.ANSWER for k in ("verdict", "kind", "line")) and "Be strict" in reader.ASK_ELEMENTS and "is \"same\"." not in reader.ASK_ELEMENTS.split("neither sentence has it.")[1]
+          and list(reader.ELEMENTS) == legal.ELEMENTS == [e["id"] for e in q2["elements"]],
+          "one reading holds the meaning, the guide's lines and the ten elements; the elements are asked strictly and alone, and the list is the framework's")
 
     print("\n%d fault(s)" % len(faults))
     sys.exit(1 if faults else 0)
