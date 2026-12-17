@@ -160,7 +160,11 @@ def run(pack_dir, quotes=None, quiet=False):
             e["rule_faults"] = rule_faults(q["text"], p, pack)
             saved = readings.get(k, {})
             if saved.get("for") == e["checked_for"]:
-                e["readings"], e["information"] = saved.get("meaning", {}), saved.get("information", {})
+                # A reader sorts sentences only when a person has listed it in pack.json. Other readings are kept
+                # and shown, and move nothing until someone decides that reader is to be relied on.
+                sorters = set(pack.get("readers", []))
+                e["readings"] = {w: r for w, r in saved.get("meaning", {}).items() if not sorters or w in sorters}
+                e["information"] = {w: r for w, r in saved.get("information", {}).items() if not sorters or w in sorters}
         if k in plain_pack.get("court_words_only", {}) and len(q["text"].split()) > ASIS_WORDS and "already plain" in plain_pack["court_words_only"][k]:
             e["rule_faults"].append("listed as already plain, but is %d words long" % len(q["text"].split()))
         entries.append(sort_entry(e, plain_pack, review))

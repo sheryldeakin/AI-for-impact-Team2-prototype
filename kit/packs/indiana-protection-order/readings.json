@@ -15,6 +15,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -33,6 +52,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -52,6 +76,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -70,6 +113,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -89,6 +137,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "same",
+     "term": "changed",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -107,6 +174,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -126,6 +198,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -144,6 +235,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -163,6 +259,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "same",
+     "time": "same",
+     "amount": "same",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -181,6 +296,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -607,6 +727,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -625,6 +764,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -644,6 +788,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -662,6 +825,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -681,6 +849,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -699,6 +886,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -718,6 +910,25 @@
     "changes": "Replaces 'judicial officer' with the narrower 'judge.'",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B changes 'judicial officer' to 'judge'. While often synonymous in practice, 'judicial officer' is a broader legal term that may include magistrates or commissioners, whereas 'judge' is specific. This is a minor semantic shift but technically alters the specific role identified in A.",
+    "advice": "no",
+    "verdict": "minor",
+    "elements": {
+     "who": "changed",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "changed",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -736,6 +947,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -755,6 +971,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -773,6 +1008,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -792,6 +1032,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -810,6 +1069,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -829,6 +1093,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "none",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -847,6 +1130,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -866,6 +1154,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -884,6 +1191,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -903,6 +1215,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "same",
+     "consequence": "same",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -921,6 +1252,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -940,6 +1276,25 @@
     "changes": "B substitutes 'you' for 'the Petitioner,' making the statement depend on the reader's identity.",
     "advice": "no",
     "verdict": "different"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -958,6 +1313,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -977,6 +1337,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "same",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -995,6 +1374,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1014,6 +1398,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "none",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1032,6 +1435,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1051,6 +1459,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "none",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1069,6 +1496,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1088,6 +1520,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1106,6 +1557,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1125,6 +1581,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1143,6 +1618,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1162,6 +1642,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -1180,6 +1679,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1199,6 +1703,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -1217,6 +1740,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1236,6 +1764,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "none",
+     "duty": "none",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "none",
+     "scope": "same",
+     "term": "none",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1254,6 +1801,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1273,6 +1825,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1291,6 +1862,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1310,6 +1886,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1328,6 +1923,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1347,6 +1947,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1365,6 +1984,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1384,6 +2008,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1402,6 +2045,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1421,6 +2069,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -1439,6 +2106,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1458,6 +2130,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1476,6 +2167,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1495,6 +2191,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B changes the condition for listing school information from 'if you are in school with the Respondent' (which implies any shared school enrollment) to 'If you and the respondent go to the same school' (which implies mutual attendance, potentially excluding cases where one is a student and the other is an employee or parent, or simply narrowing the scope of 'in school').",
+    "advice": "no",
+    "verdict": "minor",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "changed",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "same",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1513,6 +2228,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1532,6 +2252,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1550,6 +2289,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1569,6 +2313,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "none",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -1587,6 +2350,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "recommendation",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1606,6 +2374,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "same",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1624,6 +2411,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1643,6 +2435,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1661,6 +2472,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1680,6 +2496,25 @@
     "changes": "Turns a direction to call into a statement of the phone number.",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1698,6 +2533,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1717,6 +2557,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "same",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -1735,6 +2594,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1754,6 +2618,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1772,6 +2655,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1791,6 +2679,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1809,6 +2716,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1828,6 +2740,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1846,6 +2777,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1865,6 +2801,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -1883,6 +2838,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -1902,6 +2862,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -1920,6 +2899,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "recommendation",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2050,6 +3034,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "same",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2068,6 +3071,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2087,6 +3095,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2105,6 +3132,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2124,6 +3156,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2142,6 +3193,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2161,6 +3217,25 @@
     "changes": "'Paying for it' substitutes actual payment for financial responsibility.",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2179,6 +3254,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2198,6 +3278,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2216,6 +3315,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2235,6 +3339,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "none",
+     "source": "changed"
+    }
    }
   },
   "information": {
@@ -2253,6 +3376,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "recommendation",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2272,6 +3400,25 @@
     "changes": "Broadens the stated instruction from a particular petition to an unspecified petition.",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "Ex Parte Order for Protection",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "minor",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "changed",
+     "term": "changed",
+     "source": "changed"
+    }
    }
   },
   "information": {
@@ -2290,6 +3437,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "recommendation",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2309,6 +3461,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "none",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -2327,6 +3498,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2346,6 +3522,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2364,6 +3559,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2383,6 +3583,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "none",
+     "duty": "none",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -2401,6 +3620,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2420,6 +3644,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2438,6 +3681,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2457,6 +3705,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "same",
+     "time": "same",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2475,6 +3742,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2494,6 +3766,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "B defines 'file-stamped' as having the clerk's office stamp showing the date it was accepted for filing. A does not provide this definition.",
+    "drops": "none",
+    "changes": "B attributes the instruction to 'the instructions' rather than presenting it as a direct command from the court document itself, though the core directive remains the same.",
+    "advice": "no",
+    "verdict": "minor",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "none",
+     "scope": "same",
+     "term": "changed",
+     "source": "changed"
+    }
    }
   },
   "information": {
@@ -2512,6 +3803,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2531,6 +3827,25 @@
     "changes": "B broadens the condition from a required hearing on your petition to any required hearing.",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -2549,6 +3864,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2568,6 +3888,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -2586,6 +3925,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2605,6 +3949,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "none",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2623,6 +3986,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2642,6 +4010,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2660,6 +4047,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2679,6 +4071,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "none",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2697,6 +4108,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2716,6 +4132,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "none",
+     "duty": "none",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2734,6 +4169,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2753,6 +4193,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2771,6 +4230,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2864,6 +4328,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2882,6 +4365,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2901,6 +4389,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2919,6 +4426,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2938,6 +4450,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2956,6 +4487,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -2975,6 +4511,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -2993,6 +4548,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3012,6 +4572,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "none",
+     "duty": "none",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3030,6 +4609,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3049,6 +4633,25 @@
     "changes": "B uses \"speaks under oath\" for \"testifies under oath\" and interprets \"or otherwise\" as knowledge obtained another way.",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "B changes 'otherwise' to 'know in another way', which shifts the meaning from a general manner of perception (e.g., felt, smelled) to a state of knowledge, and changes the pronoun 'he/she' to 'they'.",
+    "advice": "no",
+    "verdict": "minor",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "changed",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3067,6 +4670,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3086,6 +4694,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "none",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3104,6 +4731,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3123,6 +4755,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3141,6 +4792,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3160,6 +4816,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "none",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3178,6 +4853,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3197,6 +4877,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "none",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3215,6 +4914,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3234,6 +4938,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "none",
+     "duty": "none",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3252,6 +4975,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3271,6 +4999,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "none",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -3289,6 +5036,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3308,6 +5060,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3326,6 +5097,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3345,6 +5121,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "none",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3363,6 +5158,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3382,6 +5182,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -3400,6 +5219,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3419,6 +5243,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3437,6 +5280,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "legal definition",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3456,6 +5304,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3474,6 +5341,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "terminology",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3493,6 +5365,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -3511,6 +5402,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3530,6 +5426,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -3548,6 +5463,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "recommendation",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3567,6 +5487,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "same",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3585,6 +5524,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3604,6 +5548,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "none",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3622,6 +5585,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3641,6 +5609,25 @@
     "changes": "B requires writing the amounts; A says to specify them without expressly requiring a written form.",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "none",
+     "exception": "none",
+     "time": "same",
+     "amount": "same",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3659,6 +5646,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3678,6 +5670,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "none",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3696,6 +5707,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3715,6 +5731,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3733,6 +5768,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3752,6 +5792,25 @@
     "changes": "Turns a first-person acknowledgment into a direct explanation of the consequences.",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "same",
+     "scope": "none",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -3770,6 +5829,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3789,6 +5853,25 @@
     "changes": "B substitutes the reader for the petitioner, making the statement depend on the reader's identity.",
     "advice": "no",
     "verdict": "different"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3807,6 +5890,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3826,6 +5914,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "none",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3844,6 +5951,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3863,6 +5975,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "same",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3881,6 +6012,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3900,6 +6036,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3918,6 +6073,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3937,6 +6097,25 @@
     "changes": "A requires data matching the selected notification method without identifying the notification recipient; B makes it notification of the reader.",
     "advice": "no",
     "verdict": "different"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3955,6 +6134,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -3974,6 +6158,25 @@
     "changes": "Recasts a definite statement that fees will be incurred as application of the plan's usual charges, which could be zero.",
     "advice": "no",
     "verdict": "minor"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "same",
+     "consequence": "same",
+     "scope": "none",
+     "term": "same",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -3992,6 +6195,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "consequence",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -4011,6 +6219,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "none",
+     "source": "none"
+    }
    }
   },
   "information": {
@@ -4029,6 +6256,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -4048,6 +6280,25 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "none",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "none",
+     "term": "same",
+     "source": "same"
+    }
    }
   },
   "information": {
@@ -4066,6 +6317,11 @@
     "clear": "yes",
     "awkward": "none",
     "better": "none"
+   },
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
    }
   }
  },
@@ -4085,8 +6341,33 @@
     "changes": "none",
     "advice": "no",
     "verdict": "same"
+   },
+   "local qwen3.8:27b": {
+    "adds": "none",
+    "drops": "none",
+    "changes": "none",
+    "advice": "no",
+    "verdict": "same",
+    "elements": {
+     "who": "same",
+     "duty": "same",
+     "condition": "same",
+     "exception": "none",
+     "time": "same",
+     "amount": "none",
+     "consequence": "none",
+     "scope": "same",
+     "term": "none",
+     "source": "same"
+    }
    }
   },
-  "information": {}
+  "information": {
+   "local qwen3.8:27b": {
+    "kind": "process",
+    "line": "none",
+    "why": "none"
+   }
+  }
  }
 }

@@ -89,6 +89,15 @@ def main():
         s = info.get(k)
         if s and s.get("sig") == m["sig"]:
             out[k]["information"] = s["readings"]
+    # Readings made inside the kit by other readers are kept, as long as they were made for the wording still in use.
+    old_path = os.path.join(PACK, "readings.json")
+    old = json.load(io.open(old_path, encoding="utf-8")) if os.path.exists(old_path) else {}
+    for k, new in out.items():
+        was = old.get(k, {})
+        if was.get("for") == new["for"]:
+            for part in ("meaning", "information"):
+                for who, r in was.get(part, {}).items():
+                    new[part].setdefault(who, r)
     write("readings.json", out)
     write("questions.json", {
         "entries": [{"question": a["q"], "lead": a["intro"], "quotations": a["quotes"], "belongs_to": a["part"]} for a in site["asks"]],

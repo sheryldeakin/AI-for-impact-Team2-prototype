@@ -31,7 +31,8 @@ def main():
     check(all(c["says"] and c["line"] for c in q1["checks"]) and q1["open_question"], "each check on what is allowed names the line it comes from, and the open question is stated")
     check(all(s["url"].startswith("http") and s["read"] and s["used_for"] for s in F["sources"]) and F["not_read"] and F["limits"],
           "every source has its address, how much was read and what it is used for; what was not read and the limits are listed")
-    check("not a legal opinion" in F["what"].lower() or any("not a legal opinion" in x.lower() for x in F["limits"]), "the framework says it is not a legal opinion")
+    check("not a legal opinion" in F["what"].lower() and "does not show that the simplification is permitted" in F["what"], "the framework says it is not a legal opinion and does not show the simplification is permitted")
+    check(all("not approval" in tr["who"] for tr in q3["tiers"][1:]), "no tier lets a sentence through on readers' agreement alone")
 
     t = legal.tier("A “sex offense” means one of the following crimes under Indiana law (Indiana Code § 35-42-4):")[0]
     check(t == "law", "a sentence that defines a term under Indiana law is sorted as set by law", t)
@@ -41,15 +42,36 @@ def main():
     check(t == "process", "a sentence about how the process works is sorted as process", t)
     check(legal.tier("anything", "dvDef", {"held": {"dvDef": "x"}})[0] == "law", "a sentence the pack already holds as a legal definition is sorted as set by law")
 
-    row = {"review": {"elements": dict({e: "same" for e in legal.ELEMENTS}, duty="changed", who="missing"), "lines": dict({x: "no" for x in legal.LINES}, directs="yes"), "note": ""}}
-    check(legal.flags(row) == (["who", "duty"], ["directs"]), "a review's marks are read as the elements not kept and the lines crossed")
-    rows = [dict(row, key="a", court="c", plain="p", tier="duty", tier_why="w"),
-            {"key": "b", "court": "c", "plain": "p", "tier": "process", "tier_why": "w", "review": {"elements": {e: "same" for e in legal.ELEMENTS}, "lines": {x: "no" for x in legal.LINES}, "note": "none"}}]
+    # one review, gathered from every reader's saved reading
+    same = {e: "same" for e in legal.ELEMENTS}
+    saved = {"for": "x",
+             "meaning": {"codex": {"adds": "none", "drops": "none", "changes": "none", "advice": "no", "verdict": "same"},
+                         "local qwen3.8:27b": {"adds": "none", "drops": "the Clerk as the one who must act", "changes": "none", "advice": "no", "verdict": "minor",
+                                               "elements": dict(same, who="missing", duty="changed")}},
+             "information": {"codex": {"kind": "process", "line": "none", "why": "none"},
+                             "local gemma3:27b": {"kind": "process", "line": "directs", "why": "B tells the reader to carry the order."}}}
+    g = legal.gather(saved)
+    check(sorted(g["elements"]) == ["duty", "who"] and g["elements"]["who"] == {"mark": "missing", "by": ["local qwen3.8:27b"]},
+          "an element a reader marked is gathered with the reader's name")
+    check(g["lines"] == {"directs": ["local gemma3:27b"]} and g["verdicts"]["codex"] == "same" and g["readers_with_elements"] == ["local qwen3.8:27b"],
+          "a line of the guide marked by an earlier reader is gathered into the same record, beside the verdicts")
+    check(legal.gather({})["readers"] == [] and legal.line_of("none") is None and legal.line_of("Interprets the statute") == "interprets" and legal.line_of("applies") == "specific",
+          "a pair with no reading has no readers, and a reader's line is read into the framework's own")
+    rows = [{"key": "a", "court": "c", "plain": "p", "tier": "duty", "tier_why": "w", "review": g},
+            {"key": "b", "court": "c", "plain": "p", "tier": "process", "tier_why": "w",
+             "review": legal.gather({"meaning": {"codex": {"verdict": "same", "elements": same}}, "information": {"codex": {"line": "none"}}})}]
+    check(legal.flags(rows[0]) == (["who", "duty"], ["directs"]) and legal.flags(rows[1]) == ([], []), "a row's marks are the elements not kept and the lines crossed, by any reader")
     s = legal.summary(rows)
     check((s["clean"], s["element_flagged"], s["line_crossed"]) == (1, 1, 1), "the counts separate sentences with nothing marked from those marked")
-    html = legal_page.page({"documents": {}}, {"model": "stand-in", "of": "shown", "rows": rows})
-    check("Not a legal opinion" in html and "The question this framework cannot answer" in html and "—" not in html and html.count("class=\"card\"") == 1,
+    html = legal_page.page({"documents": {}}, {"readers": g["readers"], "readers_with_elements": g["readers_with_elements"], "of": "shown", "rows": rows})
+    check("Not a legal opinion" in html and "The question this self-check cannot answer" in html and "\u2014" not in html and html.count("class=\"card\"") == 1,
           "the page states it is not a legal opinion, states the open question, and lists the marked sentence")
+    check("no sentence is approved because models agree" in html, "the page says a reader's agreement is not approval")
+
+    # the one reader's question carries all three parts, so there is one review and not two
+    import reader
+    check(all(k in reader.ANSWER for k in ("verdict", "elements", "kind", "line")) and list(reader.ELEMENTS) == legal.ELEMENTS == [e["id"] for e in q2["elements"]],
+          "the reader is asked for the meaning, the ten elements and the guide's lines in one question, and the element list is the framework's")
 
     print("\n%d fault(s)" % len(faults))
     sys.exit(1 if faults else 0)

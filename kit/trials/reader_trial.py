@@ -38,6 +38,18 @@ def post(path, body, timeout=600):
 
 
 def read(model, court, plain):
+    """The verdict of the kit's one reader (kit/reader.py), so the trial tests what the kit uses."""
+    sys.path.insert(0, os.path.dirname(HERE))
+    import reader
+    try:
+        r = reader.read(model, court, plain)
+    except reader.BadAnswer as e:
+        raise SystemExit("STOPPED: %s" % e)
+    m = r["meaning"]
+    return m["verdict"], " / ".join(str(m.get(k, "")) for k in ("adds", "drops", "changes") if str(m.get(k, "")).strip().lower() not in ("", "none"))
+
+
+def read_old(model, court, plain):
     prompt = ASK + '\n\nA: "%s"\nB: "%s"\n\nAnswer with one JSON object with the keys adds, drops, changes, advice, verdict.' % (court, plain)
     r = post("/api/generate", {"model": model, "prompt": prompt, "stream": False, "think": False, "format": "json",
                                "options": {"num_ctx": 4096, "temperature": 0, "num_predict": 300}})

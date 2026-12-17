@@ -1,6 +1,16 @@
 {
- "model": "qwen3.8:27b",
- "reviewed_on": "2026-12-17",
+ "readers": [
+  "codex",
+  "local gemma3:27b",
+  "local qwen3.8:27b"
+ ],
+ "readers_with_elements": [
+  "local qwen3.8:27b"
+ ],
+ "sorting_readers": [
+  "codex",
+  "local gemma3:27b"
+ ],
  "of": "shown",
  "rows": [
   {
@@ -10,27 +20,23 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "registry",
@@ -39,27 +45,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the actor from the specific legal role of 'Petitioner' to the generic 'you', which may misidentify the responsible party in a formal legal context."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A states a condition preventing entry into the registry; B states a condition *allowing* entry. While logically equivalent, the framing is different and could subtly shift understanding."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "stillValid",
@@ -69,26 +76,34 @@
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
     "elements": {
-     "who": "none",
-     "duty": "same",
-     "condition": "changed",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "changed",
-     "source": "none"
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "note": "Sentence B changes the condition from a hypothetical inability to enter the order ('cannot be entered') to a factual state of not being in the registry ('not in'), and generalizes the specific 'protection order' to just 'an order'."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B uses the phrase 'anywhere in the United States' which is slightly broader than 'throughout the United States' though functionally equivalent in this context."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "otherRelief",
@@ -97,27 +112,32 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "changed",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B adds the condition that the relief is 'requested in a petition,' which is not present in Sentence A."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "['“Necessary” in A implies a requirement; “may need” in B suggests possibility, not a strict condition.']"
+     ],
+     [
+      "codex",
+      "B says the help is requested in a petition and that the form calls it \"relief\"; A does not specify either."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "duration",
@@ -126,27 +146,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a time",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "same",
-     "time": "same",
-     "amount": "same",
-     "consequence": "same",
-     "scope": "changed",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B drops the specific legal term 'Orders for Protection' and replaces it with the generic 'order', which alters the scope and defined term of the statement."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The phrase 'Orders for Protection' is dropped, replaced with 'An order'. This could slightly broaden the understanding to include any order, not specifically protection orders, though the context likely clarifies this."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "noCharges",
@@ -155,27 +176,28 @@
    "tier": "duty",
    "tier_why": "it carries a consequence",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B drops the specific legal term 'Order for Protection' and replaces it with the generic 'order', which may obscure the specific type of relief being sought."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The phrase 'Order for Protection' is simplified to 'an order'. The specific phrasing 'it is not necessary for' is dropped."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "lifetime",
@@ -184,27 +206,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "none",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "yes",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the perspective from a general third-person statement to a specific second-person scenario ('against you'), which may mislead readers about the universal applicability of the rule."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A focuses on the condition of the defendant being *required* to register, while B focuses on the respondent *must* register. This is a subtle shift in emphasis, but doesn't fundamentally alter the meaning."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "convInfo",
@@ -213,27 +236,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "B replaces the specific legal requirement to provide 'information' with the vaguer term 'details', which may alter the scope of required documentation."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“information on” in A is replaced with “details of” in B. While similar, “details” is less formal and could imply a broader range of information than “information on,” though not significantly."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "judgeDecides",
@@ -243,26 +267,48 @@
    "tier_why": "it describes how the process works",
    "review": {
     "elements": {
-     "who": "changed",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+     "who": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "minor"
     },
-    "note": "Sentence B changes the actor from 'judicial officer' to 'judge', which may exclude other authorized judicial officers permitted under Indiana law."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the word 'judge' to clarify 'judicial officer'. B uses the verb 'chooses' which implies a selection process not explicitly stated in A."
+     ],
+     [
+      "codex",
+      "Replaces 'judicial officer' with the narrower 'judge.'"
+     ],
+     [
+      "local qwen3.8:27b",
+      "B changes 'judicial officer' to 'judge'. While often synonymous in practice, 'judicial officer' is a broader legal term that may include magistrates or commissioners, whereas 'judge' is specific. This is a minor semantic shift but technically alters the specific role identified in A."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "nine",
@@ -271,27 +317,32 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "changed",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "changed"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B incorrectly attributes the 9-member limit to the databases themselves rather than the court's order, and changes the source from a court advisory to a statement about database capabilities."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A uses the phrase 'Please be advised,' which is a direct address to the reader. A also implies a warning or notification."
+     ],
+     [
+      "codex",
+      "Identifies IDACS/NCIC as law enforcement databases."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "oneResp",
@@ -300,27 +351,32 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "changed",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B omits the specific actor (the Clerk) and weakens the mandatory duty ('has to') to a general need ('needs'), altering the legal obligation."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The specific role of 'The Clerk' is dropped. The phrasing 'has to' is dropped, making B less forceful."
+     ],
+     [
+      "codex",
+      "The clerk is responsible for creating each separate case."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "confidential",
@@ -329,27 +385,23 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "exclusion",
@@ -358,27 +410,28 @@
    "tier": "law",
    "tier_why": "it defines a term or cites the law",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A specifies the Confidential Form is a 'document', which B omits. While obvious, it's a detail lost in translation."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "harassAlone",
@@ -387,27 +440,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a time",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "same",
-     "consequence": "changed",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the actor for the prohibition from the general 'ANY relief' (implying the court) to specifically 'The judge', and alters the phrasing of the consequence from 'relief may be granted' to 'grant anything in the petition', which is a slight semantic shift in scope."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A specifies the petition is for relief; B omits this."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "askHearing",
@@ -416,27 +470,32 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "different",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B alters the defined legal term 'modification request' to the informal phrase 'request to change it', which may obscure the specific procedural requirement."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A specifies 'Petitioner or Respondent' by name; B uses 'You or the respondent'. A mentions 'modification request' specifically; B generalizes it to 'a request to change it'."
+     ],
+     [
+      "codex",
+      "B substitutes 'you' for 'the Petitioner,' making the statement depend on the reader's identity."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "tier1",
@@ -445,27 +504,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "same",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A uses the more formal and legally precise term \"Respondent\" throughout, while B does not define who the respondent is, assuming the reader knows."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "tier2",
@@ -474,27 +534,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a time",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the active voice 'The judge can order' making it clear *who* can order these things, which is not explicit in A."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "tier3",
@@ -503,27 +564,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The explicit mention that these are 'things' that can be ordered. The phrase 'once a hearing has been held' is simplified to 'after a hearing'."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "clerk",
@@ -532,27 +594,23 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "notAuto",
@@ -561,27 +619,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "detail",
@@ -590,27 +644,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "changed",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the mandatory duty implied by 'will carefully examine' in A to a descriptive statement 'reads... closely' in B, removing the binding nature of the judge's action."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The detail that the judge reviewing the petition will 'carefully examine' the information, and the explicit mention that the requirements are 'statutory'."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "vague",
@@ -619,27 +674,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "none",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B drops the specific legal standard of 'clear and understandable' and the specific reference to 'allegations' found in Sentence A."
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "noFees",
@@ -648,27 +699,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "none",
-     "duty": "none",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "same",
-     "term": "none",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "service",
@@ -677,27 +724,32 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "yes",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B adds a definition for 'served' ('formally delivering') that is not present in Sentence A, constituting an interpretation beyond the original text."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds explanation of 'served' as 'formally delivering copies'."
+     ],
+     [
+      "codex",
+      "Identifies the court as responsible for serving the respondent; A does not specify who serves the papers."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "public",
@@ -706,27 +758,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "sentToResp",
@@ -735,27 +783,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "same",
-     "condition": "changed",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "none",
-     "term": "same",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B incorrectly attributes the action of sending the petition to the judge, whereas Sentence A states it as a passive process without specifying the actor."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The phrase 'Also,' which is introductory and doesn't affect meaning. The specific mention that the petition is sent *if the case is set for a hearing* is slightly deemphasized, though still implied by 'or sets a hearing'."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "names",
@@ -764,27 +813,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "county",
@@ -793,27 +838,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "none",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "residency",
@@ -822,27 +863,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the concept of 'you' filing, making it directly addressed to the reader. B repeats the idea of 'no minimum time' for emphasis."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "cases",
@@ -852,26 +894,46 @@
    "tier_why": "it describes how the process works",
    "review": {
     "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "changed",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "none",
-     "source": "same"
+     "condition": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
     },
     "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
+     "directs": [
+      "local gemma3:27b"
+     ]
     },
-    "note": "Sentence B changes the condition for listing school information from 'if you are in school with the Respondent' to 'If you and the respondent go to the same school', which alters the legal requirement by adding a condition that the respondent must also be attending the school."
-   },
-   "independent": true
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "minor"
+    },
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A uses the phrase 'Make sure you...' which is a slightly stronger directive than B's 'give...'"
+     ],
+     [
+      "local qwen3.8:27b",
+      "B changes the condition for listing school information from 'if you are in school with the Respondent' (which implies any shared school enrollment) to 'If you and the respondent go to the same school' (which implies mutual attendance, potentially excluding cases where one is a student and the other is an employee or parent, or simply narrowing the scope of 'in school')."
+     ],
+     [
+      "local gemma3:27b",
+      "B tells the reader *how* to fulfill the requirement in A ('give all the requested information', 'say so') rather than simply stating the requirement."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "pubAddrFill",
@@ -880,27 +942,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "notSecret",
@@ -909,27 +967,28 @@
    "tier": "duty",
    "tier_why": "it carries a consequence",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "none",
-     "term": "none",
-     "source": "changed"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B incorrectly attributes the instruction to 'The instructions' rather than the court document itself, altering the source of the directive."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B drops the direct address 'you' and the explicit 'so' connecting the lack of secrecy to the advice."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "confAddr",
@@ -938,27 +997,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "same",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "acp",
@@ -967,27 +1022,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "changed",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the condition from a completed past action ('has been granted') to a general present/future action ('grants'), altering the temporal state required for eligibility."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“has been granted” in A becomes “grants” in B. This is a slight shift in tense but doesn't alter the core meaning."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "acpPhone",
@@ -996,27 +1052,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "changed",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence A is an imperative instruction to call, while Sentence B is a declarative statement of fact, altering the duty from an action to a description."
-   },
-   "independent": true
+    "notes": [
+     [
+      "codex",
+      "Turns a direction to call into a statement of the phone number."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "onlyYou",
@@ -1025,27 +1082,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the clarifying statement that 'the order protects only you' which is an implication of A but not explicitly stated."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "affidavit",
@@ -1054,27 +1112,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "changed",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B omits the specific legal designation 'Order for Protection,' replacing it with the generic 'the order,' which alters the scope of the requirement."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the explanation that affidavits are 'sworn written statements' and clarifies 'personal knowledge' as 'first-hand knowledge'."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "sign",
@@ -1083,27 +1142,32 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
-    },
+    "elements": {},
     "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
+     "directs": [
+      "local gemma3:27b"
+     ]
     },
-    "note": "none"
-   },
-   "independent": true
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
+    },
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B tells the reader *how* to complete the petition, going beyond simply reminding them to do it."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "forChild",
@@ -1112,27 +1176,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B omits the specific legal term 'Order for Protection,' replacing it with the generic phrase 'an order,' which alters the defined legal scope of the request."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The phrase 'If you want to apply for' and 'proper' are removed."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "indianaRegistry",
@@ -1141,27 +1206,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "changed",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B drops the word 'Even' from the condition, which slightly alters the emphasis on the sufficiency of the condition but does not change the core legal outcome."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the possessive 's to 'Indiana's' implying ownership of the registry, which A does not."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "carry",
@@ -1170,27 +1236,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "changed",
-     "source": "changed"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B attributes the recommendation to 'The instructions' rather than the court document itself, altering the source of the advice."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“It is highly recommended you” changed to “The instructions strongly recommend”, which shifts the source of the recommendation from a direct address to the person to a statement about the instructions themselves."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "secondPetition",
@@ -1199,27 +1266,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "same",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "the phrase 'that need protection' at the end of the second clause in A, which slightly clarifies *who* the separate order protects."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "juvenile",
@@ -1228,27 +1296,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "The substitution of 'transferred' with 'moved' is a minor lexical change that preserves the legal meaning of the procedural action."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“transferred” in A becomes “moved” in B. While semantically similar, “moved” is less formal and could imply a simpler process than a legal “transfer.”"
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "lawComputer",
@@ -1257,27 +1326,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A uses the parenthetical 'police, sheriff, etc.' which provides an example but doesn't limit the scope. B removes the explicit mention of it being an example."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "keepNumber",
@@ -1286,27 +1356,32 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "changed",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "yes",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the legal subject from the formal 'Petitioner' to the informal 'you' and shifts the duty from 'Allow' (permission granted by the court) to 'Let' (casual permission), altering the legal tone and specific party identification."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A specifies the legal role of the person requesting the order ('Petitioner'). A also explicitly states financial *responsibility* while B uses the simpler 'paying for it'."
+     ],
+     [
+      "codex",
+      "'Paying for it' substitutes actual payment for financial responsibility."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "lawyer",
@@ -1315,27 +1390,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "lawyer2",
@@ -1345,26 +1416,38 @@
    "tier_why": "it describes how the process works",
    "review": {
     "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "changed"
+     "source": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "note": "Sentence B incorrectly attributes the statement to 'The instructions' rather than the court or document itself, altering the source of the advice."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds that the advice comes from 'the instructions'."
+     ],
+     [
+      "codex",
+      "B explicitly attributes the advice to the instructions."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "everyDetail",
@@ -1374,26 +1457,54 @@
    "tier_why": "it describes how the process works",
    "review": {
     "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "changed",
-     "term": "changed",
-     "source": "changed"
+     "scope": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "source": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "minor"
     },
-    "note": "Sentence B omits the specific legal term 'Ex Parte Order for Protection' and incorrectly attributes the statement to 'The instructions' rather than the court's direct address."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds that the importance is stated in 'the instructions'."
+     ],
+     [
+      "codex",
+      "Broadens the stated instruction from a particular petition to an unspecified petition."
+     ],
+     [
+      "local qwen3.8:27b",
+      "Ex Parte Order for Protection"
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "denyFamily",
@@ -1402,27 +1513,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "none",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the subject from the legal term 'parties' to the less precise 'people in the case', which may alter the scope of who is being described."
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "denyResidency",
@@ -1431,27 +1538,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "B replaces the specific legal term 'parties' with the generic 'people in the case' and paraphrases 'residency or employment requirements' as 'requirements about living or working', which alters the precise legal terminology."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the clarifying phrase 'about living or working in the state,' which explains what the 'requirements' are."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "denyDefs",
@@ -1460,27 +1568,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "none",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "None"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A uses 'statutory, or legal' while B uses 'the law's'. This is a slight simplification, but doesn't alter the core meaning."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "denyAffidavit",
@@ -1489,27 +1598,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "None"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The phrase 'is' and the concluding phrase 'a failure to...' which implies a negative consequence not explicitly stated in B."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "noService",
@@ -1518,27 +1628,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a time, a consequence",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "same",
-     "condition": "same",
-     "exception": "same",
-     "time": "same",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B explicitly identifies the 'respondent' as the party who must be served, whereas Sentence A uses the passive voice without specifying who the service is directed at."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the phrase 'the respondent is not served', clarifying *who* needs to be served. B also uses the more common term 'ex parte order' instead of 'Ex Parte Order'."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "copies",
@@ -1548,26 +1659,48 @@
    "tier_why": "it describes how the process works",
    "review": {
     "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "changed"
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     },
+     "source": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "yes",
-     "directs": "no",
-     "supplies_words": "no"
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "minor"
     },
-    "note": "Sentence B adds an interpretive definition of 'file-stamped' and attributes the instruction to 'the instructions' rather than presenting it as a direct directive from the court document."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A specifies *who* should get the copies (you)."
+     ],
+     [
+      "codex",
+      "B explains that file-stamped means bearing the clerk's office stamp showing the date the order was accepted for filing; A does not provide that definition."
+     ],
+     [
+      "local qwen3.8:27b",
+      "B attributes the instruction to 'the instructions' rather than presenting it as a direct command from the court document itself, though the core directive remains the same."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "hearingDate",
@@ -1576,27 +1709,32 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "changed",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "changed"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B omits the specific object 'on your Petition' from the hearing condition and incorrectly attributes the instruction to 'the instructions' rather than the court's direct command."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds that the information about knowing the date and time comes from 'instructions'."
+     ],
+     [
+      "codex",
+      "B broadens the condition from a required hearing on your petition to any required hearing."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "hearingPrep",
@@ -1605,27 +1743,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The phrase 'on your Petition' which clarifies the hearing is specifically regarding the petitioner's request. The phrase 'any and all' is shortened to 'all'."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "defPetitioner",
@@ -1634,27 +1773,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "none",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the capitalization of the defined term 'Petitioner' to 'petitioner', which may alter the legal definition or reference intended by the court."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B uses the phrase 'person being protected' which is slightly more descriptive than A's 'protected person', but conveys the same meaning."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "defRespondent",
@@ -1663,27 +1803,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B uses 'who is called' instead of 'called', which is a slight rephrasing but doesn't alter the meaning."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "defOrders",
@@ -1692,27 +1833,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "changed",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "same",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B alters the legal terminology by shortening the defined term 'Order for Protection' to 'order' in the second instance, which may obscure the specific legal classification defined in Sentence A."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B uses 'can be issued' instead of 'may be issued'. While similar, 'may' implies permission while 'can' implies ability. This is a minor semantic shift."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "defExParte",
@@ -1721,27 +1863,23 @@
    "tier": "law",
    "tier_why": "it defines a term or cites the law",
    "review": {
-    "elements": {
-     "who": "none",
-     "duty": "none",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "defExParte2",
@@ -1750,27 +1888,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the phrase 'a case has been started' which is implied in A's 'legal action is being taken against them' but is more direct."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "defPetition",
@@ -1779,27 +1918,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The phrase 'if a hearing is required by law' is slightly less emphatic in B, potentially downplaying the conditional nature of the hearing request. A explicitly states this is *the* form, while B uses 'the form', which is less definitive."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "defConfidential",
@@ -1808,27 +1948,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "none",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The phrase 'this is' and the explicit statement that the form is 'used by' both parties. This slightly softens the statement in B."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "defService",
@@ -1837,27 +1978,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A uses 'very important' while B uses 'matters'. While similar, 'very important' is a stronger statement of emphasis."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gAffidavit",
@@ -1866,27 +2008,32 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B omits the specific legal phrase 'under oath' and the defined role of the 'declarant', replacing them with the less precise 'sworn to be true'."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A specifies it is a 'declaration of facts' *written down*. B simply says 'written statement,' which could theoretically include other forms of written communication beyond a declaration."
+     ],
+     [
+      "codex",
+      "B leaves implicit that the person making the statement is the person who swears to it."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gEvidence",
@@ -1895,27 +2042,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "none",
-     "duty": "none",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "B alters the legal term 'tangible objects' to 'physical objects' and simplifies 'tend to prove or disprove' to 'help show whether... is true or not', which slightly shifts the precise legal standard of evidentiary tendency."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“Tend to prove or disprove” in A is softened to “help show whether…is true or not” in B. This is a shift in precision; 'tend to prove or disprove' suggests a legal standard of evidence, while 'help show' is more general."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gWitness",
@@ -1925,26 +2073,42 @@
    "tier_why": "it describes how the process works",
    "review": {
     "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "changed",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+     "term": {
+      "mark": "changed",
+      "by": [
+       "local qwen3.8:27b"
+      ]
+     }
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "minor"
     },
-    "note": "Sentence B changes the condition by replacing the neutral phrase 'otherwise' with 'know in another way,' which incorrectly implies the witness must have knowledge rather than just perceiving the event."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds 'know in another way', expanding beyond just seeing or hearing."
+     ],
+     [
+      "codex",
+      "B uses \"speaks under oath\" for \"testifies under oath\" and interprets \"or otherwise\" as knowledge obtained another way."
+     ],
+     [
+      "local qwen3.8:27b",
+      "B changes 'otherwise' to 'know in another way', which shifts the meaning from a general manner of perception (e.g., felt, smelled) to a state of knowledge, and changes the pronoun 'he/she' to 'they'."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gTestimony",
@@ -1953,27 +2117,32 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "none",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B replaces the legally defined term 'competent witness' with the non-legal term 'qualified witness', altering the specific legal standard required."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "While 'competent' and 'qualified' are often used interchangeably, they have distinct legal meanings. 'Competent' refers to legal ability to testify, while 'qualified' can refer to expertise. This is a subtle shift."
+     ],
+     [
+      "codex",
+      "B omits the explicit characterization of the witness's statement as evidence."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gClerk",
@@ -1982,27 +2151,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the defined legal term 'appellate courts' to the less precise 'appeals courts'."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B uses the phrase 'appeals courts' instead of 'appellate courts', and uses 'one' instead of repeating 'a clerk'. B also uses 'the court's' which is slightly more conversational."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gProSe",
@@ -2011,27 +2181,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The explicit mention of 'himself or herself' – B uses 'themselves' which is inclusive but less specific in detailing the self-representation."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gAttorney",
@@ -2040,27 +2211,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B uses 'people' instead of 'others', which is slightly more conversational but doesn't alter the meaning."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gPetition",
@@ -2069,27 +2241,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "none",
-     "duty": "none",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "The removal of the word 'made' in Sentence B is a minor stylistic simplification that does not alter the legal definition or meaning of the term."
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gFileStamped",
@@ -2098,27 +2266,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B omits the qualifier 'official' from 'official stamp', potentially altering the strict requirement for the type of stamp."
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gDeposition",
@@ -2127,27 +2291,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B clarifies that the testimony is *given* outside of court, which A only implies by stating it's 'out-of-court'. B also explicitly states the recording *happens* before any writing, clarifying the temporal order."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gDefendant",
@@ -2156,27 +2321,23 @@
    "tier": "duty",
    "tier_why": "it carries a consequence",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gOrder",
@@ -2185,27 +2346,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B reorders the phrases 'written or oral' and 'delivered by a court or judge' to 'written or spoken, from a court or judge'. This doesn't change the meaning, but alters the emphasis slightly."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gProsecutor",
@@ -2214,27 +2376,28 @@
    "tier": "duty",
    "tier_why": "it carries a consequence",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "changed",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the verb from 'conduct' to 'carry out', which is a minor semantic variation but technically alters the specific wording of the duty."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“conduct” in A is replaced with “carry out” in B. While similar, “carry out” implies completion or execution of the prosecutions, while “conduct” is more neutral about the process."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "gTrial",
@@ -2243,27 +2406,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "none",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "petPublic",
@@ -2272,27 +2431,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The explicit warning 'IMPORTANT:'"
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "indefinite",
@@ -2301,27 +2461,36 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
-    },
+    "elements": {},
     "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
+     "interprets": [
+      "local gemma3:27b"
+     ]
     },
-    "note": "none"
-   },
-   "independent": true
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
+    },
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“indefinitely” and “no end date” have the same practical meaning in this context, but “indefinitely” is more formal legal language."
+     ],
+     [
+      "local gemma3:27b",
+      "B interprets 'indefinitely' as 'no end date', choosing one meaning and potentially limiting the scope of what 'indefinitely' could cover."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "acpEmail",
@@ -2330,27 +2499,23 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "same",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "present",
@@ -2359,27 +2524,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "The phrase 'You must' is dropped, making the instruction less forceful."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "expenses",
@@ -2388,27 +2554,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "same",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "B changes the legal term 'documentation' to the broader 'documents', which may alter the evidentiary standard required."
-   },
-   "independent": true
+    "notes": [
+     [
+      "codex",
+      "B requires writing the amounts; A says to specify them without expressly requiring a written form."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "firearmsList",
@@ -2417,27 +2584,32 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds the implication that you should only add another sheet if you *need* more room, while A simply states you can if necessary."
+     ],
+     [
+      "codex",
+      "The instruction to list the items below."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "wireless",
@@ -2446,27 +2618,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B replaces the specific legal term 'wireless service provider' with the generic 'phone company,' which may alter the scope of entities covered by the rule."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“wireless service provider” changed to “phone company” – while generally equivalent, this could be a slight narrowing of scope. A wireless service provider could be a company other than the direct phone service provider."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "failAppear",
@@ -2475,27 +2648,32 @@
    "tier": "duty",
    "tier_why": "it carries a consequence",
    "review": {
-    "elements": {
-     "who": "changed",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "same",
-     "scope": "none",
-     "term": "same",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the perspective from the declarant's first-person understanding to a direct second-person address, altering the 'who' element."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A uses the formal language 'I understand that' and 'fail to appear', which B omits. A also uses the legal term 'Ex Parte Order' without definition, while B simply calls it 'the ex parte order'."
+     ],
+     [
+      "codex",
+      "Turns a first-person acknowledgment into a direct explanation of the consequences."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "beliefAff",
@@ -2504,27 +2682,32 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "same",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "different",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A uses the legal term 'Petitioner' repeatedly, which B replaces with 'you' and 'your'."
+     ],
+     [
+      "codex",
+      "B substitutes the reader for the petitioner, making the statement depend on the reader's identity."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "lawOnly",
@@ -2533,27 +2716,28 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit, a consequence",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "changed",
-     "condition": "none",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "different",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B changes the legal nature of the restriction from a mandatory prohibition (implied by 'ONLY' in a header) to a permissive statement ('may use'), which could be interpreted as allowing others to use it if they choose, rather than strictly forbidding it."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A explicitly states *who* should not use the document (the general public), while B only states who *may* use it. This omission could lead someone to believe they are allowed to use it if not specifically excluded."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "nonProtected",
@@ -2562,27 +2746,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "same",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B replaces the defined legal term 'NOT PROTECTED parties' with the general phrase 'not being protected,' which may obscure the specific legal status required by the court form."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A specifies \"household\" while B uses \"home\". While often interchangeable, \"household\" can have a broader legal meaning."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "notifyQ",
@@ -2591,27 +2776,23 @@
    "tier": "duty",
    "tier_why": "it carries a time",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "same",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "notifyMatch",
@@ -2620,27 +2801,32 @@
    "tier": "duty",
    "tier_why": "it carries a duty or a limit",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "changed",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "different",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B omits the requirement that the data be 'proper,' which is a critical legal standard for validity."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“data” in A is less specific than “fill in the fields” in B. While both convey the need for information, B is more action-oriented and clarifies *how* to provide the information."
+     ],
+     [
+      "codex",
+      "A requires data matching the selected notification method without identifying the notification recipient; B makes it notification of the reader."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "textFees",
@@ -2649,27 +2835,32 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "changed",
-     "consequence": "same",
-     "scope": "none",
-     "term": "changed",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "minor",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "yes",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B interprets the undefined term 'standard text-messaging fees' as 'usual charges,' which may alter the legal meaning of the fee structure."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "A uses the more formal term 'user,' while B uses 'you,' which is less formal but doesn't change the meaning. A specifies 'standard' text-messaging fees, B does not."
+     ],
+     [
+      "codex",
+      "Recasts a definite statement that fees will be incurred as application of the plan's usual charges, which could be zero."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "keepUpdated",
@@ -2678,27 +2869,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "changed",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "none"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "Sentence B weakens the mandatory duty 'is responsible to notify' to the permissive 'It is up to you to tell', altering the legal obligation."
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B uses the phrase 'It is up to you' which implies personal responsibility and agency, not explicitly stated in A."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "excluded",
@@ -2707,27 +2899,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "none",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "none",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "none",
-     "term": "none",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "“is to remain” becomes “must stay” – a slight shift in phrasing from passive future to more direct present/future obligation, but functionally equivalent in this context."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   },
   {
    "key": "describe",
@@ -2736,27 +2929,28 @@
    "tier": "process",
    "tier_why": "it describes how the process works",
    "review": {
-    "elements": {
-     "who": "same",
-     "duty": "same",
-     "condition": "same",
-     "exception": "none",
-     "time": "same",
-     "amount": "none",
-     "consequence": "none",
-     "scope": "same",
-     "term": "same",
-     "source": "same"
+    "elements": {},
+    "lines": {},
+    "verdicts": {
+     "local gemma3:27b": "minor",
+     "codex": "same",
+     "local qwen3.8:27b": "same"
     },
-    "lines": {
-     "specific": "no",
-     "interprets": "no",
-     "directs": "no",
-     "supplies_words": "no"
-    },
-    "note": "none"
-   },
-   "independent": true
+    "notes": [
+     [
+      "local gemma3:27b",
+      "B adds 'or dates' and 'or places', making the phrasing more inclusive of multiple dates/places. B also adds introductory phrasing 'listed above'."
+     ]
+    ],
+    "readers_with_elements": [
+     "local qwen3.8:27b"
+    ],
+    "readers": [
+     "codex",
+     "local gemma3:27b",
+     "local qwen3.8:27b"
+    ]
+   }
   }
  ]
 }

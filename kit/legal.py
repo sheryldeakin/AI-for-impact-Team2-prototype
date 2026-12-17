@@ -1,39 +1,33 @@
-"""Part 3, the legal review: is a simpler sentence legally sound, by the framework in legal.json?
+"""Part 3, the legal view of the one review: what the saved readings say about legal soundness, by legal.json.
 
-    python -I kit/legal.py kit/packs/<name> [--model=qwen3.8:27b] [--drafts] [--no-model]
+    python -I kit/legal.py kit/packs/<name>
 
-For every shown simpler sentence (or, with --drafts, every new draft) it answers the framework's three questions:
+It calls no model. Every simpler sentence is read once by each reader (kit/reader.py), and that one reading holds
+the meaning, the ten legal elements and the lines of Indiana's guide. This command gathers what every reader said,
+sorts each court sentence by its legal weight, and writes out/legal.json and out/legal.html: the framework's three
+questions, and for each sentence what any reader marked.
 
-  1  Is offering it allowed?        a model on this computer checks it against the lines Indiana's guide draws
-  2  Does it keep every legal element?  the same model compares ten elements of the two sentences, one by one
-  3  Who has to approve it?         a script sorts the court's sentence by its legal weight
-
-It writes out/legal.json and out/legal.html. It changes nothing in the pack and decides nothing: it is a second
-opinion for the people who approve the wording, and it is not a legal opinion.
-
-It stops without writing anything if a call fails or the model answers in a form that cannot be used.
+It changes nothing in the pack and decides nothing. A reader's mark is a question for a person.
 """
 import io
-import json
 import os
 import re
 import sys
-import time
-import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import wording as kit  # noqa: E402
+from reader import ELEMENTS as _ELEMENTS  # noqa: E402
 
 F = kit.load(os.path.join(HERE, "legal.json"))
-HOST = "http://127.0.0.1:11434"
-ELEMENTS = [e["id"] for e in F["questions"][1]["elements"]]
+ELEMENTS = list(_ELEMENTS)
 LINES = ["specific", "interprets", "directs", "supplies_words"]
 
 LAW = re.compile(r"\bmeans\b|\bIndiana Code\b|\bI\.?C\.?\s*§?\s*\d|\bInd\. Code\b|\bas defined\b|\bunder Indiana law\b", re.I)
 DUTY = re.compile(r"\b(must|shall|required|requires?|have to|has to|cannot|can not|may not|must not|prohibit\w*|only|unless)\b", re.I)
 TIME = re.compile(r"\b(\d+|two|thirty)\s*\)?\s*(days?|years?|hours?|months?)\b|\bwithin\b|\bdeadline\b|\bexpire\w*\b", re.I)
 CONSEQUENCE = re.compile(r"\b(denied|dismiss\w*|contempt|perjury|penalt\w+|crime|criminal|arrest\w*|prosecut\w+|will not be|cannot be entered|invalid)\b", re.I)
+BAD = ("changed", "missing", "added")
 
 
 def tier(court, key="", plain_pack=None):
@@ -48,81 +42,79 @@ def tier(court, key="", plain_pack=None):
     return "process", "it describes how the process works"
 
 
-def ask(model, court, plain):
-    q1, q2 = F["questions"][0], F["questions"][1]
-    prompt = ("Sentence A is quoted from an Indiana court document. Sentence B is a simpler restatement of A, shown to the public on a website beside A.\n"
-              "You are checking B for a court. Be strict. Judge only what the two sentences say.\n\n"
-              "PART 1. For each legal element, compare A and B. Answer \"same\" if B keeps it unchanged, \"changed\" if B alters it, "
-              "\"missing\" if A has it and B drops it, \"added\" if B has it and A does not, \"none\" if neither sentence has it.\n"
-              + "\n".join("- %s: %s" % (e["id"], e["says"]) for e in q2["elements"]) +
-              "\n\nPART 2. Answer \"yes\" or \"no\" for each:\n"
-              "- specific: B talks about one person's particular situation instead of the process for anyone.\n"
-              "- interprets: B says what the law or the court's sentence means beyond what A itself says.\n"
-              "- directs: B tells the reader what they should do, or what will happen in their case, when A does not.\n"
-              "- supplies_words: B tells the reader what words to write on a form or say in court, when A does not.\n\n"
-              "A: \"%s\"\nB: \"%s\"\n\n"
-              "Answer with one JSON object: {\"elements\": {%s}, \"lines\": {%s}, \"note\": \"one sentence on the most serious difference, or none\"}"
-              % (court, plain, ", ".join("\"%s\": \"...\"" % e for e in ELEMENTS), ", ".join("\"%s\": \"...\"" % x for x in LINES)))
-    body = {"model": model, "prompt": prompt, "stream": False, "think": False, "format": "json",
-            "options": {"num_ctx": 4096, "temperature": 0, "num_predict": 400}}
-    req = urllib.request.Request(HOST + "/api/generate", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-    r = json.load(urllib.request.urlopen(req, timeout=600))
-    text = r.get("response", "").strip()
-    if not text:
-        raise SystemExit("STOPPED, nothing saved: %s returned nothing after %s tokens" % (model, r.get("eval_count")))
-    try:
-        d = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
-        el = {e: str(d["elements"].get(e, "")).strip().lower() for e in ELEMENTS}
-        ln = {x: str(d["lines"].get(x, "")).strip().lower() for x in LINES}
-    except Exception:  # noqa: BLE001
-        raise SystemExit("STOPPED, nothing saved: %s did not answer as asked: %s" % (model, text[:200]))
-    bad = [e for e, v in el.items() if v not in ("same", "changed", "missing", "added", "none")] + [x for x, v in ln.items() if v not in ("yes", "no")]
-    if bad:
-        raise SystemExit("STOPPED, nothing saved: %s gave an answer that is not one of the choices for: %s" % (model, ", ".join(bad)))
-    return {"elements": el, "lines": ln, "note": str(d.get("note", "")).strip()}
+def line_of(text):
+    """The guide's line a reader named, as one of this framework's four, or None."""
+    t = str(text or "").lower()
+    if not t or t.startswith("none"):
+        return None
+    for word, line in (("interpret", "interprets"), ("appl", "specific"), ("specific", "specific"), ("word", "supplies_words"), ("direct", "directs"), ("tell", "directs")):
+        if word in t:
+            return line
+    return None
 
 
-def run(pack_dir, model="qwen3.8:27b", drafts=False, use_model=True, quiet=False):
+def gather(saved):
+    """One review record from every reader's saved reading of a pair: {elements: {id: {mark, by}}, lines: {id: by},
+    verdicts: {reader: verdict}, notes: [(reader, text)], readers_with_elements: [...]}."""
+    meaning, info = saved.get("meaning", {}), saved.get("information", {})
+    el, lines, notes, with_el = {}, {}, [], []
+    for who, m in meaning.items():
+        marks = m.get("elements") or {}
+        if marks:
+            with_el.append(who)
+        for e in ELEMENTS:
+            if marks.get(e) in BAD:
+                el.setdefault(e, {"mark": marks[e], "by": []})["by"].append(who)
+        for k in ("changes", "drops", "adds"):
+            if not kit.none(m.get(k)):
+                notes.append((who, m[k]))
+                break
+    for who, i in info.items():
+        ln = line_of(i.get("line"))
+        if ln:
+            lines.setdefault(ln, []).append(who)
+            if not kit.none(i.get("why")):
+                notes.append((who, i["why"]))
+    return {"elements": el, "lines": lines, "verdicts": {w: str(m.get("verdict", "")).lower() for w, m in meaning.items()},
+            "notes": notes, "readers_with_elements": with_el, "readers": sorted(set(meaning) | set(info))}
+
+
+def flags(row):
+    """(elements not kept, lines crossed) for one row, by any reader."""
+    r = row.get("review") or {"elements": {}, "lines": {}}
+    return [e for e in ELEMENTS if e in r["elements"]], [x for x in LINES if x in r["lines"]]
+
+
+def run(pack_dir, quiet=False):
     say = (lambda *a: None) if quiet else print
     pack = kit.load(os.path.join(pack_dir, "pack.json"))
     plain_pack = kit.load(os.path.join(pack_dir, "plain.json"), {})
+    readings = kit.load(os.path.join(pack_dir, "readings.json"), {})
     quotes = {q["key"]: q["text"] for q in kit.load(os.path.join(pack_dir, "out", "quotations.json"), [])}
-    if drafts:
-        d = kit.load(os.path.join(pack_dir, "drafts.json"), {"drafts": {}})
-        pairs = [(k, x["court"], x["draft"], x.get("model", "")) for k, x in d["drafts"].items()]
-    else:
-        pairs = [(e["key"], quotes[e["key"]], e["plain"], "") for e in kit.load(os.path.join(pack_dir, "out", "plain.json"), []) if e["status"] == "shown"]
-    rows, t0 = [], time.time()
-    for n, (k, court, plain, writer) in enumerate(pairs):
-        t, why = tier(court, k, plain_pack)
-        row = {"key": k, "court": court, "plain": plain, "tier": t, "tier_why": why, "review": None}
-        if use_model:
-            row["review"] = ask(model, court, plain)
-            row["independent"] = model != writer
-        rows.append(row)
-        if (n + 1) % 20 == 0:
-            say("  %d of %d reviewed" % (n + 1, len(pairs)), flush=True)
-    result = {"model": model if use_model else None, "reviewed_on": time.strftime("%Y-%m-%d"), "of": "drafts" if drafts else "shown", "rows": rows}
-    name = "legal-drafts" if drafts else "legal"
-    kit.save(os.path.join(pack_dir, "out", name + ".json"), result)
+    rows = []
+    for e in kit.load(os.path.join(pack_dir, "out", "plain.json"), []):
+        if e["status"] != "shown":
+            continue
+        saved = readings.get(e["key"], {})
+        current = saved if saved.get("for") == e["checked_for"] else {}
+        t, why = tier(quotes[e["key"]], e["key"], plain_pack)
+        rows.append({"key": e["key"], "court": quotes[e["key"]], "plain": e["plain"], "tier": t, "tier_why": why, "review": gather(current)})
+    readers = sorted({w for r in rows for w in r["review"]["readers"]})
+    result = {"readers": readers, "readers_with_elements": sorted({w for r in rows for w in r["review"]["readers_with_elements"]}),
+              "sorting_readers": pack.get("readers", []), "of": "shown", "rows": rows}
+    kit.save(os.path.join(pack_dir, "out", "legal.json"), result)
     import legal_page
-    with io.open(os.path.join(pack_dir, "out", name + ".html"), "w", encoding="utf-8", newline="\n") as fh:
+    with io.open(os.path.join(pack_dir, "out", "legal.html"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(legal_page.page(pack, result))
     s = summary(rows)
     say("%d sentences: %d defined or set by law, %d carrying a duty, a time or a consequence, %d about the process"
         % (len(rows), s["tier"]["law"], s["tier"]["duty"], s["tier"]["process"]))
-    if use_model:
-        say("%s, %.1f seconds a sentence: %d keep every legal element, %d have an element changed, missing or added; %d cross a line of the guide"
-            % (model, (time.time() - t0) / max(1, len(rows)), s["clean"], s["element_flagged"], s["line_crossed"]))
-        for e, c in sorted(s["by_element"].items(), key=lambda kv: -kv[1]):
-            say("  %-12s %d" % (e, c))
+    say("read by: %s" % ", ".join(readers))
+    say("%d with nothing marked by any reader; %d with a legal element marked; %d with a line of the guide marked"
+        % (s["clean"], s["element_flagged"], s["line_crossed"]))
+    for k, c in sorted(s["by_element"].items(), key=lambda kv: -kv[1]):
+        say("  %-22s %d" % (k, c))
     return result
-
-
-def flags(row):
-    """(elements not kept, lines crossed) for one reviewed row."""
-    r = row.get("review") or {"elements": {}, "lines": {}}
-    return [e for e, v in r["elements"].items() if v in ("changed", "missing", "added")], [x for x, v in r["lines"].items() if v == "yes"]
 
 
 def summary(rows):
@@ -135,7 +127,7 @@ def summary(rows):
             by["line: " + k] = by.get("line: " + k, 0) + 1
         el += bool(e)
         li += bool(x)
-        clean += bool(row.get("review")) and not e and not x
+        clean += bool(row["review"]["readers"]) and not e and not x
     return {"tier": {t: sum(1 for r in rows if r["tier"] == t) for t in ("law", "duty", "process")},
             "clean": clean, "element_flagged": el, "line_crossed": li, "by_element": by}
 
@@ -145,4 +137,4 @@ if __name__ == "__main__":
     if len(args) != 1:
         sys.exit(__doc__)
     sys.stdout.reconfigure(encoding="utf-8")
-    run(os.path.abspath(args[0]), model=opt.get("--model", "qwen3.8:27b"), drafts="--drafts" in opt, use_model="--no-model" not in opt)
+    run(os.path.abspath(args[0]))
