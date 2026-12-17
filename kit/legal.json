@@ -1,0 +1,68 @@
+{
+ "what": "A framework for reviewing whether a simpler version of a court sentence is legally sound. It asks three questions of every sentence: is offering it allowed, does it keep every legal element of the court's sentence, and who has to approve it. It is a review method, not a legal opinion. It was written by people who are not lawyers, from the published sources listed, and it is meant to be corrected by court staff or a lawyer.",
+ "status": "Draft of 17 December 2026. Not reviewed by a lawyer or by court staff.",
+ "questions": [
+  {
+   "id": "allowed",
+   "name": "1. Is offering it allowed?",
+   "asks": "Does the simpler sentence stay legal information, as Indiana's own guide for non-lawyers defines it, and stay clear of everything that guide says a non-lawyer may not do?",
+   "basis": "Indiana Judicial Branch, Legal Information vs. Legal Advice. It defines legal information as general factual information about the law and the legal process, and legal advice as applying legal knowledge to another person's specific facts. It lists what a non-lawyer may and may not do.",
+   "checks": [
+    {"id": "general", "name": "It is general", "says": "It is about the process and the law for anyone, never about one person's situation.", "line": "Legal advice is applying legal knowledge to a person's specific facts."},
+    {"id": "no_interpretation", "name": "It does not interpret", "says": "It says what the court's sentence says and does not say what a law, a ruling or a rule means beyond that.", "line": "A non-lawyer may not provide legal interpretations of laws, judicial opinions or guidelines."},
+    {"id": "no_direction", "name": "It does not say what to do", "says": "It gives no opinion on whether to file, what a person should do, or what will happen in their case.", "line": "A non-lawyer may not answer questions asking for an opinion on what a person should do, or advise whether to file or what will happen."},
+    {"id": "no_words", "name": "It does not supply words", "says": "It does not tell a person what to write on a form or say in court.", "line": "A non-lawyer may not tell a person what words to use when completing forms, or advise what to say in court."},
+    {"id": "labelled", "name": "It is shown as the site's wording, with the court's own beside it", "says": "A reader always sees that the simpler sentence is not the court's, and can read the court's exact sentence in one press.", "line": "This kit's own safeguard. It is how the site avoids presenting its wording as the court's."}
+   ],
+   "open_question": "The guide permits a general explanation of how the court process works and information on legal terminology. It forbids legal interpretations. It does not say on which side a plain restatement of the court's own instructions falls, and it does not mention software. That question is for the court to answer. Until it does, every simpler sentence is shown as the site's wording with the court's sentence beside it."
+  },
+  {
+   "id": "accurate",
+   "name": "2. Does it keep every legal element?",
+   "asks": "A court sentence carries up to ten things that give it legal effect. Each one in the court's sentence must be in the simpler one, unchanged.",
+   "basis": "This list is the kit's own. No published checklist of this kind was found in the sources read. The sources support single items: courts say to keep a necessary legal term and define it (Illinois, Massachusetts), and a plain-language authority shows how much turns on one word of obligation (Kimble 2013, on 'shall').",
+   "elements": [
+    {"id": "who", "name": "Who", "says": "Who must act, who may act, and who is affected: the petitioner, the respondent, the court, the clerk, law enforcement.", "example": "'The Clerk has to create a new case' must not become 'a new case is needed'."},
+    {"id": "duty", "name": "How strong the duty is", "says": "Must, may, can, should, cannot. A duty must stay a duty, a permission a permission, a recommendation a recommendation.", "example": "'It is highly recommended you carry your order' must not become 'the court says to carry your order'."},
+    {"id": "condition", "name": "The condition", "says": "If, unless, only, when, in general. What has to be true for the sentence to apply.", "example": "'If you were the victim...' must not become 'You were the victim.'"},
+    {"id": "exception", "name": "The exception", "says": "Except, but not, does not include, other than.", "example": "'Harassment does not include protected activity' must keep what is left out."},
+    {"id": "time", "name": "The time", "says": "A deadline, a duration, a point in the process: within 30 days, for 2 years, after service, before a hearing.", "example": "'a hearing within thirty (30) days' must keep both the number and 'within'."},
+    {"id": "amount", "name": "The number or amount", "says": "Every number, fee, limit, phone number and address.", "example": "'will only allow 9' must not become 'allows 9'."},
+    {"id": "consequence", "name": "What happens", "says": "What follows if the thing is done or not done: the order expires, the petition is denied, the case is dismissed, a person can be charged.", "example": "'a failure to have a sworn affidavit' is a reason for denial, not a requirement to get one."},
+    {"id": "scope", "name": "Where and what it covers", "says": "Which court, which county, which state, which kind of case or order.", "example": "'valid and enforceable throughout the United States' must not narrow to Indiana."},
+    {"id": "term", "name": "The legal term", "says": "A term the court or the law defines stays as written, with the court's own definition shown beside it.", "example": "'the defendant was convicted' must not become 'the respondent was convicted'."},
+    {"id": "source", "name": "Who says so", "says": "Whether the sentence is the law, the court's instruction, or a recommendation, stays the same, and the simpler sentence does not add an authority.", "example": "'It is recommended' must not become 'The court requires'."}
+   ]
+  },
+  {
+   "id": "approval",
+   "name": "3. Who has to approve it?",
+   "asks": "The more legal weight a sentence carries, the higher the approval it needs before a simpler version is shown.",
+   "basis": "This sorting is the kit's own proposal, for the court to change. It follows how courts that publish plain-language forms review them: a group of subject experts drafts, and a court committee approves before publication (Illinois Supreme Court Commission on Access to Justice forms process).",
+   "tiers": [
+    {"id": "law", "name": "A definition or rule set by law", "who": "Court staff or a lawyer. Until then the court's words are shown.", "what": "A definition the statute sets, or a sentence quoting the law."},
+    {"id": "duty", "name": "A duty, a deadline, a limit or a consequence", "who": "The team reads it, two readers that did not write it must agree, and it is put to court staff as a list they can strike from.", "what": "A sentence that says what someone must or cannot do, by when, how many, or what happens otherwise."},
+    {"id": "process", "name": "How the process works", "who": "The team, after two readers agree.", "what": "Where to file, what a form is for, what happens next, who sees what."}
+   ]
+  }
+ ],
+ "sources": [
+  {"name": "Indiana Judicial Branch, Legal Information vs. Legal Advice", "url": "https://www.in.gov/courts/publications/legal-info-guide/", "read": "In full, 17 December 2026", "used_for": "Question 1: the definitions of legal information and legal advice, and the lists of what a non-lawyer may and may not do."},
+  {"name": "Indiana Rules of Professional Conduct, Rule 5.5, comment 2", "url": "https://rules.incourts.gov/Content/prof-conduct/rule5-5/current.htm", "read": "In full", "used_for": "The practice of law is defined by law and differs by state. The rule itself gives no test."},
+  {"name": "Indiana Admission and Discipline Rule 24", "url": "https://rules.incourts.gov/Content/admission-discipline/rule24/current.htm", "read": "In full", "used_for": "Who may bring an action over the unauthorized practice of law. It does not define the practice of law."},
+  {"name": "Illinois Supreme Court, Policy on Plain Language (2018)", "url": "https://www.illinoiscourts.gov/CivilJustice/Training_Education/Plain_Language_Policy.pdf", "read": "In full", "used_for": "A necessary legal term stays, with a plain definition beside it."},
+  {"name": "Massachusetts Trial Court, readability guidelines (2018)", "url": "https://www.mass.gov/info-details/readability-guidelines-for-massachusetts-trial-court-printed-self-help-materials-and-forms", "read": "In full", "used_for": "Define difficult legal terms and do not remove them. State the line between information and advice in self-help materials."},
+  {"name": "Joseph Kimble, 'You Think the Law Requires Legalese?', Michigan Bar Journal, November 2013", "url": "https://www.michbar.org/file/barjournal/article/documents/pdf4article2296.pdf", "read": "In full (3 pages)", "used_for": "True terms of art are few and are a small part of a legal document, so most wording can be plain while those few stay. 'Shall' is ambiguous from misuse."},
+  {"name": "National Association for Court Management, Plain Language Guide (2019)", "url": "https://nacmnet.org/wp-content/uploads/NACM-Plain-Language-Guide-20190107.pdf", "read": "Searched by topic", "used_for": "Court clerks work within limits about the unauthorized practice of law (p. 25). A table of plainer words for 'shall' and 'is authorized to' (p. 46)."}
+ ],
+ "not_read": [
+  "State ex rel. Indiana Supreme Court Disciplinary Commission v. Farmer (Indiana Supreme Court, 2012), which is likely to state Indiana's test for the practice of law. The site that hosts it refused the request.",
+  "Any Indiana opinion, order or ethics guidance on software or AI giving legal information. None was found.",
+  "ISO 24495-2, the plain language standard's part on legal communication, which was in preparation."
+ ],
+ "limits": [
+  "This is not a legal opinion and nobody who wrote it is a lawyer.",
+  "A model's reading of legal elements is a second opinion. It missed changes of meaning in this project's own trials.",
+  "Whether a plain restatement is legal information or a legal interpretation in Indiana is undecided in the sources read."
+ ]
+}
