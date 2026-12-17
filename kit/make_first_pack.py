@@ -59,15 +59,19 @@ def main():
     documents = {k: {"name": d["name"], "title": d["title"], "revision": d.get("rev", ""), "url": urls[k], "kind": "court"} for k, d in site["docs"].items() if k in urls}
     if "glossary" in urls and "glossary" not in documents:
         documents["glossary"] = {"name": "Glossary", "title": "Glossary of Legal Terms", "revision": "", "url": urls["glossary"], "kind": "court"}
-    write("pack.json", {
+    # Settings a person added to the pack by hand (where to find sources, the court's terms, the grade targets,
+    # decisions about sources) are kept: this script owns only the keys it writes below.
+    kept_path = os.path.join(PACK, "pack.json")
+    kept = json.load(io.open(kept_path, encoding="utf-8")) if os.path.exists(kept_path) else {}
+    write("pack.json", {**{k: v for k, v in kept.items() if k in ("find", "terms", "sources_decisions", "role_rules", "reading_grade_limit")}, **{
         "process": "Ask for an order for protection", "who": "a person filing for themselves", "state": "Indiana",
         "court": "Indiana Judicial Branch", "documents": documents,
         "information_guide": "https://www.in.gov/courts/publications/legal-info-guide/",
-        "reading_grade_goal": 9, "readers": ["codex", "local gemma3:27b"],
+        "reading_grade_goal": kept.get("reading_grade_goal", 6), "readers": ["codex", "local gemma3:27b"],
         "label": "The site's wording, not the court's.",
         "banned_words": ["chatbot", "helper"],
         "not_numbers": ["PO-0104", "35-42-4", "IDACS/NCIC"],
-    })
+    }})
     write("quotations.json", [{"key": k, "document": q["doc"], "page": q["page"], "text": q["text"]} for k, q in site["quotes"].items()])
 
     hold, asis = plain.get("_hold", []), plain.get("_asis", [])

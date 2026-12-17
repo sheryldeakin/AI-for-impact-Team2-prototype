@@ -1,12 +1,46 @@
 {
- "process": "Ask for an order for protection",
- "who": "a person filing for themselves",
- "state": "Indiana",
- "court": "Indiana Judicial Branch",
  "find": {
   "site": "https://www.in.gov",
   "under": "/courts/"
  },
+ "reading_grade_limit": 9,
+ "terms": {
+  "glossary_document": "glossary",
+  "defined_by_quotation": {
+   "petitioner": "defPetitioner",
+   "respondent": "defRespondent",
+   "order for protection": "defOrders",
+   "ex parte": "defExParte",
+   "service": "defService",
+   "family or household member": "famLead",
+   "domestic or family violence": "dvDef",
+   "stalking": "stalking",
+   "course of conduct": "course",
+   "harassment": "harassment",
+   "impermissible contact": "impermLead",
+   "sex offense": "defSexOffense"
+  },
+  "official_names": [
+   "Address Confidentiality Program",
+   "ACP",
+   "IDACS/NCIC",
+   "Confidential Form",
+   "Attorney General",
+   "Protection Order Registry",
+   "Indiana"
+  ],
+  "everyday_words": [
+   "right",
+   "stay"
+  ],
+  "said_as_you": [
+   "petitioner"
+  ]
+ },
+ "process": "Ask for an order for protection",
+ "who": "a person filing for themselves",
+ "state": "Indiana",
+ "court": "Indiana Judicial Branch",
  "documents": {
   "po0102": {
    "name": "PO-0102",
@@ -45,7 +79,7 @@
   }
  },
  "information_guide": "https://www.in.gov/courts/publications/legal-info-guide/",
- "reading_grade_goal": 9,
+ "reading_grade_goal": 6,
  "readers": [
   "codex",
   "local gemma3:27b"

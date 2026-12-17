@@ -1,0 +1,2798 @@
+{
+ "counts": {
+  "sentences": 95,
+  "by": {
+   "grade": {
+    "fail": 24,
+    "miss": 35,
+    "signal": 0
+   },
+   "one_idea": {
+    "fail": 0,
+    "miss": 32,
+    "signal": 0
+   },
+   "active": {
+    "fail": 0,
+    "miss": 0,
+    "signal": 33
+   },
+   "easier_than_court": {
+    "fail": 0,
+    "miss": 15,
+    "signal": 0
+   },
+   "no_parentheses": {
+    "fail": 0,
+    "miss": 0,
+    "signal": 7
+   },
+   "terms_kept": {
+    "fail": 0,
+    "miss": 8,
+    "signal": 0
+   },
+   "positive": {
+    "fail": 0,
+    "miss": 0,
+    "signal": 3
+   },
+   "you": {
+    "fail": 0,
+    "miss": 3,
+    "signal": 0
+   }
+  },
+  "meets_every_scripted_goal": 29,
+  "nothing_marked": 19,
+  "would_not_be_shown": 24
+ },
+ "terms": {
+  "adversary": {
+   "definition": "The opponent in a case or the other party to a case.",
+   "from": "glossary"
+  },
+  "affidavit": {
+   "definition": "A voluntary declaration of facts written down and sworn to by the declarant under oath.",
+   "from": "glossary"
+  },
+  "affirm": {
+   "definition": "To confirm the decision or actions of a lower court.",
+   "from": "glossary"
+  },
+  "alternative dispute resolution": {
+   "definition": "Ways to settle a case without requiring a trial; ADR can sometimes be court ordered to be completed prior to a trial. Mediation and arbitration are examples of alternative dispute resolution.",
+   "from": "glossary"
+  },
+  "appeal": {
+   "definition": "A party-initiated review by an appellate court of what happened in a trial court or certain administrative agencies to determine if errors occurred and if the errors are significant enough to require some form of relief to the party that raised the error or errors.",
+   "from": "glossary"
+  },
+  "appellant": {
+   "definition": "The party appealing a decision, who wants the appellate court to reverse or modify the judgment of the trial court.",
+   "from": "glossary"
+  },
+  "appellant's brief": {
+   "definition": "A written document explaining the legal errors the appellant believes were made during the trial that justify overturning the decision of the trial court.",
+   "from": "glossary"
+  },
+  "appellate court": {
+   "definition": "A court that hears appeals from a lower court.",
+   "from": "glossary"
+  },
+  "appellate rules": {
+   "definition": "Rules developed by the Indiana Supreme Court that tell how the appellate process must work. These include timelines for filing appeals .",
+   "from": "glossary"
+  },
+  "appellee": {
+   "definition": "The party against whom an appeal is take, whose role is to respond to that appeal.",
+   "from": "glossary"
+  },
+  "appellee's brief": {
+   "definition": "A written document responding to the appeal of an appellant, seeking affirmance or confirmation of the lower court's decision.",
+   "from": "glossary"
+  },
+  "arbitration": {
+   "definition": "A way to settle a dispute, instead of going to trial, in which an impartial party called an arbitrator decides the facts and hears the arguments and may make a binding decision for the parties.",
+   "from": "glossary"
+  },
+  "arrest": {
+   "definition": "The restraint and seizure of a person by a police officer in connection with a crime, in which the person is not free to leave.",
+   "from": "glossary"
+  },
+  "attorney": {
+   "definition": "A person who has been trained and licensed to represent others in legal matters.",
+   "from": "glossary"
+  },
+  "attorney-client privilege": {
+   "definition": "The client’s right to refuse to disclose and to prevent any other person from disclosing confidential communications between the client and the attorney.",
+   "from": "glossary"
+  },
+  "bail": {
+   "definition": "A security such as cash or a bond deposited with the court by a defendant who is awaiting trial to guarantee his or her appearance in court after being released from jail.",
+   "from": "glossary"
+  },
+  "bailiff": {
+   "definition": "A court official who keeps order in the courtroom and assists the jury.",
+   "from": "glossary"
+  },
+  "bench trial": {
+   "definition": "A trial before a judge without a jury where the judge decides questions of fact and questions of law before making a decision.",
+   "from": "glossary"
+  },
+  "binding": {
+   "definition": "To be required legally. Court decisions are binding or require submission to a higher authority.",
+   "from": "glossary"
+  },
+  "brief": {
+   "definition": "A written presentation of arguments. The Appellate Rules govern the format and contents of the Appellant's and Appellee's briefs.",
+   "from": "glossary"
+  },
+  "certificate of service": {
+   "definition": "A statement saying how and when you served a party a document. The rules require that you send a copy of any document or brief that you file with the court to each opposing party.",
+   "from": "glossary"
+  },
+  "certified question": {
+   "definition": "A request from a federal court to the Indiana Supreme Court asking for the Court's opinion on a specific matter of Indiana law that the federal court is considering in a pending matter.",
+   "from": "glossary"
+  },
+  "citation": {
+   "definition": "A reference to legal precedent or authority such as a case statute, or the state or federal constitution. This can also be a reference to the appendix or the transcript in the case.",
+   "from": "glossary"
+  },
+  "civil case": {
+   "definition": "A lawsuit to enforce a right or to gain repayment for a wrong done to a person or party by another person or party. These cases usually involve money damages or equitable relief (e.g., injunction or specific performance).",
+   "from": "glossary"
+  },
+  "civil suit": {
+   "definition": "A lawsuit to enforce a right or to gain repayment for a wrong done to a person or party by another person or party. These cases usually involve money damages or equitable relief (e.g., injunction or specific performance).",
+   "from": "glossary"
+  },
+  "clerk": {
+   "definition": "Court official who keeps court records and, official files. Each county has a clerk and the appellate courts have a clerk.",
+   "from": "glossary"
+  },
+  "clerk's record": {
+   "definition": "The record maintained by the clerk of the trial court or the Administrative Agency and shall consist of the Chronological Case Summary (CCS) and all papers, pleadings, documents, orders, judgments, and other materials filed in the trial court or Administrative Agency or listed in the CCS.",
+   "from": "glossary"
+  },
+  "client": {
+   "definition": "A person or entity that employs an attorney for advice or representation.",
+   "from": "glossary"
+  },
+  "compensatory damages": {
+   "definition": "Damages awarded to repay actual losses to an injured person.",
+   "from": "glossary"
+  },
+  "complaint": {
+   "definition": "A document filed to begin a civil case.",
+   "from": "glossary"
+  },
+  "concurrent jurisdiction": {
+   "definition": "When two or more courts share the authority to hear a certain kind of case.",
+   "from": "glossary"
+  },
+  "concurring opinion": {
+   "definition": "A written opinion of an appellate court in which the writing judge agrees with the decision reached by the majority of the judges, but uses different legal reasoning to reach that decision.",
+   "from": "glossary"
+  },
+  "contract": {
+   "definition": "An agreement between two or more parties that creates legally enforceable obligations.",
+   "from": "glossary"
+  },
+  "course of conduct": {
+   "definition": "The term \"course of conduct\" means two (2) or more incidents.",
+   "from": "po0102",
+   "quotation": "course"
+  },
+  "court of appeals": {
+   "definition": "The intermediate-level appellate court in Indiana. The Court of Appeals hears appeals of cases that have taken place in the trial court or administrative agencies.",
+   "from": "glossary"
+  },
+  "criminal case": {
+   "definition": "A case brought by the government against a person accused of violating Indiana's criminal laws.",
+   "from": "glossary"
+  },
+  "damages": {
+   "definition": "Money claimed by, or ordered to be paid to, a person as compensation for a loss or injury.",
+   "from": "glossary"
+  },
+  "de novo": {
+   "definition": "To begin anew; for example, de novo appellate review in Indiana allows the appellate court to independently review questions of law without giving deference to the trial court's conclusions.",
+   "from": "glossary"
+  },
+  "defendant": {
+   "definition": "In a criminal case, the person who is charged with a crime; in a civil case, the person sued by the plaintiff.",
+   "from": "glossary"
+  },
+  "defense attorney": {
+   "definition": "The lawyer who represents the defendant or the accused person.",
+   "from": "glossary"
+  },
+  "deliberation": {
+   "definition": "The process by which the jury carefully considers the evidence presented to determine in private whether a defendant is guilty or not guilty, or liable or not liable.",
+   "from": "glossary"
+  },
+  "denial of transfer": {
+   "definition": "The Supreme Court's refusal to grant a request for a Motion or Petition to Transfer or take a case from a lower court.",
+   "from": "glossary"
+  },
+  "deposition": {
+   "definition": "A witness's recorded out-of-court testimony that may later be reduced to writing for later use in court.",
+   "from": "glossary"
+  },
+  "detain": {
+   "definition": "To keep in custody or temporary confinement, such as in jail.",
+   "from": "glossary"
+  },
+  "direct appeal": {
+   "definition": "Certain cases that, if appealed, moves directly from the trial court to the supreme court; it bypasses intermediate appellate courts.",
+   "from": "glossary"
+  },
+  "discovery": {
+   "definition": "The process by which facts or documents are disclosed.  The primary discovery devices are interrogatories, depositions, requests for admission and requests for production of documents.",
+   "from": "glossary"
+  },
+  "discretionary jurisdiction": {
+   "definition": "When a court is not required to hear a case but may if it chooses.",
+   "from": "glossary"
+  },
+  "dispositive order": {
+   "definition": "An order that resolves a distinct and definite issue, making it appealable as a final judgment.",
+   "from": "glossary"
+  },
+  "dissenting opinion": {
+   "definition": "A written opinion of an appellate court in which the writing judge disagrees with the decision reached by the majority of the judges and writes a separate opinion describing their reasoning.",
+   "from": "glossary"
+  },
+  "docket": {
+   "definition": "See Chronological Case Summary.",
+   "from": "glossary"
+  },
+  "domestic or family violence": {
+   "definition": "\"Domestic or family violence\" means a family or household member committed one or more of the following acts:",
+   "from": "po0102",
+   "quotation": "dvDef"
+  },
+  "double jeopardy": {
+   "definition": "The name for putting a criminal on trial again after he or she has been found not guilty once. This is unconstitutional. (Indiana Constitution article 1, section 14; U.S. Constitution, Fifth Amendment).",
+   "from": "glossary"
+  },
+  "evidence": {
+   "definition": "Testimony, documents, and tangible objects that tend to prove or disprove the existence of an alleged fact.",
+   "from": "glossary"
+  },
+  "ex parte": {
+   "definition": "The term ex parte means one-sided.",
+   "from": "po0102",
+   "quotation": "defExParte"
+  },
+  "expedited appeals": {
+   "definition": "The Court of Appeals will hear cases involving issues of child custody, support, visitation, adoption, paternity, determination that a child is in need of services, termination of parental rights, and all other appeals entitled to priority by rule or statute, sooner than other matters.",
+   "from": "glossary"
+  },
+  "family or household member": {
+   "definition": "The Petitioner and Respondent are \"family or household members\" if:",
+   "from": "po0102",
+   "quotation": "famLead"
+  },
+  "felony": {
+   "definition": "A major crime usually punishable by a fine and/or a prison sentence. In Indiana, examples of felonies are assault with a deadly weapon, burglary, murder, and possession of a controlled substance with intent to sell.",
+   "from": "glossary"
+  },
+  "file-stamped": {
+   "definition": "A document that has the official stamp of a clerk's office indicating the date on which a document was accepted for filing.",
+   "from": "glossary"
+  },
+  "final judgment": {
+   "definition": "Final decision by the trial court. This judgment resolves all of the issues that were presented in the trial court or administrative agency.",
+   "from": "glossary"
+  },
+  "grand jury": {
+   "definition": "A group of citizens who decide whether or not there is enough evidence to charge a suspect with a crime.",
+   "from": "glossary"
+  },
+  "guilty": {
+   "definition": "A person can enter a plea of \"guilty\" by admitting in court that he or she committed the offense for which he/she is charged. The jury can render a verdict of \"guilty\" if it finds beyond a reasonable doubt, based on the evidence, that the defendant committed the offense.",
+   "from": "glossary"
+  },
+  "harassment": {
+   "definition": "Conduct directed toward a victim that includes but is not limited to repeated or continuing impermissible contact that would cause a reasonable person to suffer emotional distress and that actually causes the victim to suffer emotional distress.",
+   "from": "po0102",
+   "quotation": "harassment"
+  },
+  "hung jury": {
+   "definition": "A jury unable to reach a verdict because not all the jurors could agree.",
+   "from": "glossary"
+  },
+  "impermissible contact": {
+   "definition": "\"Impermissible contact\" includes (but is not limited to):",
+   "from": "po0102",
+   "quotation": "impermLead"
+  },
+  "incarceration": {
+   "definition": "Imprisonment; being locked up in a jail, prison, or penitentiary.",
+   "from": "glossary"
+  },
+  "indigent": {
+   "definition": "Someone who is unable to afford to pay the fees and costs related to a case. A party must make a motion in the trial court or administrative agency asking to be declared indigent. Any questions about this motion should be directed to the trial court or administrative agency. (See also Pauper Status)",
+   "from": "glossary"
+  },
+  "infraction": {
+   "definition": "A violation of an ordinance. Infractions are civil, not criminal, and the prosecutor must show the infraction occurred by preponderance of the evidence.",
+   "from": "glossary"
+  },
+  "interlocutory appeal": {
+   "definition": "An appeal that occurs during the course of a trial, before the trial court reaches a decision.",
+   "from": "glossary"
+  },
+  "interrogatory": {
+   "definition": "Used in discovery, a written question submitted to an opposing party in a lawsuit, to be answered under oath.",
+   "from": "glossary"
+  },
+  "jail": {
+   "definition": "A building designated by law, or regularly used, for the confinement of persons awaiting trial or serving misdemeanor sentences.",
+   "from": "glossary"
+  },
+  "judgment": {
+   "definition": "A court’s final determination of the rights and obligations of the parties in a civil case, or the final determination of a criminal case.",
+   "from": "glossary"
+  },
+  "jurisdiction": {
+   "definition": "The authority or power the court has to act or hear a case and make a decision.",
+   "from": "glossary"
+  },
+  "jury": {
+   "definition": "A group of citizens randomly selected and chosen by law and given the power to decide question of fact and return a verdict.",
+   "from": "glossary"
+  },
+  "jury trial": {
+   "definition": "Often referred to as \"trial by jury,\" this is a trial in which a jury hears the facts of a case and renders a verdict based on the facts presented to them.",
+   "from": "glossary"
+  },
+  "liability": {
+   "definition": "A legal responsibility, obligation, or debt.",
+   "from": "glossary"
+  },
+  "liable": {
+   "definition": "A legal responsibility, obligation, or debt.",
+   "from": "glossary"
+  },
+  "litigants": {
+   "definition": "The persons or entities that are parties in a lawsuit.",
+   "from": "glossary"
+  },
+  "litigate": {
+   "definition": "To contest in a legal proceeding.",
+   "from": "glossary"
+  },
+  "litigation": {
+   "definition": "To contest in a legal proceeding.",
+   "from": "glossary"
+  },
+  "lower court": {
+   "definition": "A court that is subject to review by a higher court.",
+   "from": "glossary"
+  },
+  "majority opinion": {
+   "definition": "An opinion that is signed by more than half of the judges considering an appeal case.",
+   "from": "glossary"
+  },
+  "malpractice": {
+   "definition": "An instance of negligence or lack of competence on the part of a professional.",
+   "from": "glossary"
+  },
+  "mandamus": {
+   "definition": "An order from an appellate court directing a lower court to take a specified action.  For example, a party may file a Petition for Writ of Mandamus asking the Indiana Supreme Court to order a judge or trial court to do something.",
+   "from": "glossary"
+  },
+  "mandate of funds": {
+   "definition": "The Supreme Court reviews an order by a special judge that requires the county commissioners to fund court operations or other court related functions. Mandate of funds are typically ordered when a county executive branch does not provide adequate funding to its local judicial branch.",
+   "from": "glossary"
+  },
+  "mandatory jurisdiction": {
+   "definition": "When a court MUST hear a case brought before it on appeal.",
+   "from": "glossary"
+  },
+  "mediation": {
+   "definition": "A way to settle a dispute instead of going to trial in which an impartial third party called a mediator tries to help the parties reach a compromise.",
+   "from": "glossary"
+  },
+  "medical malpractice": {
+   "definition": "A case involving a doctor's alleged failure to provide care at an acceptable level.",
+   "from": "glossary"
+  },
+  "memorandum decision": {
+   "definition": "An unpublished Court of Appeals opinion.  See Appellate Rule 65.",
+   "from": "glossary"
+  },
+  "misdemeanor": {
+   "definition": "A crime that is less serious than a felonyand is punishable by a fine or confinement in jail.  In Indiana, a Class A misdemeanor is punishable by a jail term of not more than one year and/or a fine of no more than $5,000.",
+   "from": "glossary"
+  },
+  "motion": {
+   "definition": "A written or oral application requesting a court to make a specified ruling or order.",
+   "from": "glossary"
+  },
+  "movant": {
+   "definition": "The party asking the court for something. This is usually done in the form of a motion to the Court.",
+   "from": "glossary"
+  },
+  "not liable": {
+   "definition": "Where a person is not responsible or legally obligated.",
+   "from": "glossary"
+  },
+  "notice of appeal": {
+   "definition": "A document that initiates an appeal. See Appellate Rule 9.",
+   "from": "glossary"
+  },
+  "opinion": {
+   "definition": "A court’s written statement explaining its decision in a given case. Opinions for recent Indiana Tax Court, Court of Appeals and Supreme Court cases can be found online. There are different types of opinions issued by the court, see also concurring, dissenting and majority opinion.",
+   "from": "glossary"
+  },
+  "oral argument": {
+   "definition": "The presentation of information before an appellate court that states a party's position and the reasoning behind it. Either the appellants or the appellees may request to make oral arguments before the court. The court does not have to agree to hear oral arguments; they may feel that the written record is sufficient. On the other hand, they may request that the representatives of each party present oral arguments.",
+   "from": "glossary"
+  },
+  "order": {
+   "definition": "A written or oral command or direction delivered by a court or judge that resolves a matter and/or directs the parties to do something.",
+   "from": "glossary"
+  },
+  "order for protection": {
+   "definition": "These court orders are called \"Orders for Protection\". There are two (2) kinds of Orders for Protection--an Ex Parte Order for Protection, which may be issued without a hearing, and an Order for Protection Issued After a Hearing.",
+   "from": "po0102",
+   "quotation": "defOrders"
+  },
+  "ordinances": {
+   "definition": "Laws passed by the legislative body of a municipal (city) corporation; ie., city laws.",
+   "from": "glossary"
+  },
+  "original action": {
+   "definition": "A request by a party asking the Supreme Court to order a lower state court to perform an act required by law or to stop acting in a way the law does not allow.",
+   "from": "glossary"
+  },
+  "party": {
+   "definition": "One side in a lawsuit.",
+   "from": "glossary"
+  },
+  "pauper status": {
+   "definition": "A party without the financial resources to pay all of the court fees and costs, and to whom the court grants permission to proceed without paying all the fees and costs. See also Indigent.",
+   "from": "glossary"
+  },
+  "peremptory challenge": {
+   "definition": "A request by an attorney for either side to disqualify a juror; the attorney does not have to give a reason for his request. The number of peremptory challenges varies depending on the kind of case. Attorneys are also allowed to request that a juror be dismissed for cause. In a challenge for cause the attorney argues that the juror would not be able carry out his/her duties for some reason specified by the attorney.",
+   "from": "glossary"
+  },
+  "petition": {
+   "definition": "A formal written request made to a court.",
+   "from": "glossary"
+  },
+  "petition for a writ of certiorari": {
+   "definition": "A document filed to request that the United States Supreme Court review a decision made by a state supreme court or a U.S. Court of Appeals.",
+   "from": "glossary"
+  },
+  "petition for rehearing": {
+   "definition": "A document filed that points out errors in an appellate court opinion and requests that the same court that issued the opinion reconsider its decision.",
+   "from": "glossary"
+  },
+  "petition to transfer": {
+   "definition": "A document filed to request that the Indiana Supreme Court accept jurisdiction over an appeal after the Court of Appeals issues its opinion or decision on rehearing.",
+   "from": "glossary"
+  },
+  "petitioner": {
+   "definition": "The protected person is called the \"Petitioner.\"",
+   "from": "po0102",
+   "quotation": "defPetitioner"
+  },
+  "plaintiff": {
+   "definition": "The party who starts a lawsuit, or in criminal cases, the prosecutor acting on behalf of the State of Indiana.",
+   "from": "glossary"
+  },
+  "plea": {
+   "definition": "Defendant's response to a criminal charge (for example: \"guilty\" or \"not guilty\").",
+   "from": "glossary"
+  },
+  "plea bargaining": {
+   "definition": "Negotiations between a defense attorney and a prosecutor in which a guilty plea is exchanged for either a lesser charge or a lesser sentence.",
+   "from": "glossary"
+  },
+  "post-conviction relief": {
+   "definition": "The procedure where a defendant in a criminal case can argue that the conviction or sentence was made in violation of the Constitution, that the court which sentenced him was without the authority to do so, or that the sentence imposed exceeds the maximum sentence in the statute, among other things. A Petition for Post-Conviction Relief is filed in the trial court and the final judgment can be appealed to the appropriate appellate court .",
+   "from": "glossary"
+  },
+  "precedent": {
+   "definition": "A decided case that furnishes a basis for determining later cases involving similar facts or issues.",
+   "from": "glossary"
+  },
+  "prison": {
+   "definition": "A building designated by law, or regularly used, for the confinement of persons convicted of crimes.",
+   "from": "glossary"
+  },
+  "pro se": {
+   "definition": "A Latin term to describe a person, not represented by an attorney, who is representing himself or herself in a case.",
+   "from": "glossary"
+  },
+  "probate court": {
+   "definition": "A trial court that handles cases involving the administration of the estates of people who have passed away, guardianships, and mental health hearings.",
+   "from": "glossary"
+  },
+  "prosecution": {
+   "definition": "In criminal cases, it is the state (government) that initiates the case; they are referred to as the prosecution.",
+   "from": "glossary"
+  },
+  "prosecutor": {
+   "definition": "The public official elected in each county to conduct criminal prosecutions on behalf of the state or people.",
+   "from": "glossary"
+  },
+  "public defender": {
+   "definition": "An attorney appointed by and paid by the government to represent people accused of crimes who cannot afford to hire their own lawyers.",
+   "from": "glossary"
+  },
+  "punitive damages": {
+   "definition": "Damages awarded in addition to actual damages when the intent is to punish the guilty or liable party for an action. They are generally awarded when it has been determined that the defendant acted with recklessness, malice, or deceit.",
+   "from": "glossary"
+  },
+  "question of law": {
+   "definition": "An issue to be decided by the judge, not a jury, concerning the application or interpretation of the law.",
+   "from": "glossary"
+  },
+  "relator": {
+   "definition": "The party in whose behalf writs are filed, issued, or ordered.",
+   "from": "glossary"
+  },
+  "remand": {
+   "definition": "To return a case from an appellate court back to the lower court to correct an error or modify the decision.",
+   "from": "glossary"
+  },
+  "remedy": {
+   "definition": "The means of enforcing a right or preventing or redressing a wrong; legal or equitable relief.",
+   "from": "glossary"
+  },
+  "remit": {
+   "definition": "The court's reduction of the damages awarded in a jury trial.",
+   "from": "glossary"
+  },
+  "reply brief": {
+   "definition": "In an appeal, a second brief filed by the appellant in response to the legal arguments made in the brief of the appellee.",
+   "from": "glossary"
+  },
+  "request for admission": {
+   "definition": "Used in discovery, a party's written factual statement served on another party who must admit, deny or object to the substance of the statement.",
+   "from": "glossary"
+  },
+  "request for production": {
+   "definition": "Used in discovery, a party's written request that another party provide specified documents or other tangible things for inspection or copying.",
+   "from": "glossary"
+  },
+  "respondent": {
+   "definition": "The Petitioner must file a Petition in a court of record, against the other person, called the \"Respondent.\"",
+   "from": "po0102",
+   "quotation": "defRespondent"
+  },
+  "reverse": {
+   "definition": "To set aside or cancel a judgment or decision by making a contrary decision.",
+   "from": "glossary"
+  },
+  "sentence": {
+   "definition": "The punishment imposed on someone found guilty of committing a crime.",
+   "from": "glossary"
+  },
+  "service": {
+   "definition": "Service is very important. It tells the Respondent about the order and about the hearing (if one has been set).",
+   "from": "po0102",
+   "quotation": "defService"
+  },
+  "sex offense": {
+   "definition": "A \"sex offense\" means one of the following crimes under Indiana law (Indiana Code § 35-42-4):",
+   "from": "po0102",
+   "quotation": "defSexOffense"
+  },
+  "show cause order": {
+   "definition": "An order from the Court requiring a party to explain why a certain thing should or should not be permitted. An example would be if a Notice of Appeal was not timely filed, the Court may issue a show cause order asking the Appellant to show why the case should not be dismissed for failure to file a timely Notice of Appeal.",
+   "from": "glossary"
+  },
+  "stalking": {
+   "definition": "A knowing or intentional course of conduct involving repeated or continuing harassment of another person that would cause a reasonable person to feel terrorized, frightened, intimidated, or threatened and that actually causes the victim to feel terrorized, frightened, intimidated, or threatened.",
+   "from": "po0102",
+   "quotation": "stalking"
+  },
+  "stare decisis": {
+   "definition": "Latin for \"let the decision stand.\" This is the doctrine under which courts follow previous court decisions or precedents on questions of law in order to insure certainty, consistency, and stability in the way the law is applied.",
+   "from": "glossary"
+  },
+  "statute": {
+   "definition": "A law passed by the legislative body.",
+   "from": "glossary"
+  },
+  "statute of limitations": {
+   "definition": "a legally established time limit (based on the date the claim accrued for civil cases or the date of the crime for criminal cases) for entering a suit (civil) or beginning a prosecution (criminal). A reasonable time limit is established so that the defendant may still be able to find witnesses, evidence, etc. pertinent to the case.",
+   "from": "glossary"
+  },
+  "subpoena": {
+   "definition": "A document commanding a person to appear before a court, subject to a penalty for failing to comply.",
+   "from": "glossary"
+  },
+  "summary judgment": {
+   "definition": "A judgment issued by a judge where there is agreement about a set of relevant facts. It is a procedural device that allows for the speedy resolution of some controversies without the need for a trial.",
+   "from": "glossary"
+  },
+  "supreme court": {
+   "definition": "The highest court in the State of Indiana. The Supreme Court consists of five justices. The Supreme Court hears criminal cases where the defendant was sentenced to death or life without the possibility of parole. The Court also hears all cases involving attorney admission and discipline and original actions. Once a case has been decided by the Court of Appeals, parties may file a Petition to Transfer asking the Supreme Court to hear the case. The Court has the discretion to decide whether or not to take these cases.",
+   "from": "glossary"
+  },
+  "table of authorities": {
+   "definition": "A listing of all the legal cases, statutes, and secondary authority used in the brief and the page(s) on which each authority was cited.",
+   "from": "glossary"
+  },
+  "testimony": {
+   "definition": "Evidence that a competent witness under oath or affirmation gives at a trial or deposition, or by affidavit.",
+   "from": "glossary"
+  },
+  "toll": {
+   "definition": "To stop the running of time, especially regarding time allowed before filing a lawsuit. See Statute of Limitations.",
+   "from": "glossary"
+  },
+  "tort": {
+   "definition": "A private or civil wrong or injury where there is no contract (for example: trespass); the remedy that is sought is usually a monetary award for damages.",
+   "from": "glossary"
+  },
+  "transcript": {
+   "definition": "The written version of everything that was said at the trial or hearings in the case. The transcript is prepared by the court reporter assigned to the trial court.",
+   "from": "glossary"
+  },
+  "trial": {
+   "definition": "Proceedings in open court where evidence is presented and arguments are made before a judge and sometimes a jury, concluding with a verdict or judgment.",
+   "from": "glossary"
+  },
+  "trial court": {
+   "definition": "The city or county court where a case starts; the court that decides the facts and law in the case.",
+   "from": "glossary"
+  },
+  "verdict": {
+   "definition": "A formal decision or finding made by a jury.",
+   "from": "glossary"
+  },
+  "verified complaint": {
+   "definition": "The charging document in which the Disciplinary Commission alleges misconduct by an attorney and asks the Supreme Court to impose appropriate discipline for the misconduct.",
+   "from": "glossary"
+  },
+  "voir dire": {
+   "definition": "The act or process of questioning prospective jurors, by the trial counsel or the trial judge, to determine which are qualified for service on a jury.",
+   "from": "glossary"
+  },
+  "with prejudice": {
+   "definition": "In a way that finally ends a party's claim and prevents any future action on the claim.",
+   "from": "glossary"
+  },
+  "without prejudice": {
+   "definition": "In a way that does not harm or cancel the legal rights or privileges of a party.",
+   "from": "glossary"
+  },
+  "witness": {
+   "definition": "One who testifies under oath to what he/she saw, heard, or otherwise.",
+   "from": "glossary"
+  },
+  "writ": {
+   "definition": "An extraordinary remedy that can be sought from the Indiana Supreme Court. A writ can be sought to compel a person to do something or to stop doing something. Writs are usually sought to compel the trial court to perform a duty or obligation that it is required to do. This option should be used when there is no other legal remedy to solve the problem.",
+   "from": "glossary"
+  }
+ },
+ "rows": [
+  {
+   "grade_as_written": 4.8,
+   "grade": 2.5,
+   "grade_court": 4.0,
+   "longest_sentence": 10,
+   "terms": [
+    "respondent"
+   ],
+   "marks": [],
+   "key": "notice",
+   "court": "In order to file a case, you must have the Respondent's correct name.",
+   "plain": "To file a case, you need the respondent's correct name."
+  },
+  {
+   "grade_as_written": 12.3,
+   "grade": 10.6,
+   "grade_court": 13.4,
+   "longest_sentence": 21,
+   "terms": [
+    "order",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 10.6 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 21 words, over the goal of 20"
+    }
+   ],
+   "key": "registry",
+   "court": "Unless the Petitioner provides the Respondent's date of birth or social security number, the protection order cannot be entered into the national Protection Order Registry.",
+   "plain": "The order can go into the national registry only if you give the respondent's date of birth or Social Security number."
+  },
+  {
+   "grade_as_written": 11.8,
+   "grade": 11.2,
+   "grade_court": 13.9,
+   "longest_sentence": 22,
+   "terms": [
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 11.2 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 22 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be enforced\""
+    }
+   ],
+   "key": "stillValid",
+   "court": "Even if your protection order cannot be entered into the national Protection Order Registry, it will be valid and enforceable throughout the United States.",
+   "plain": "An order that is not in the national registry is still valid, and can still be enforced, anywhere in the United States."
+  },
+  {
+   "grade_as_written": 11.8,
+   "grade": 10.0,
+   "grade_court": 9.1,
+   "longest_sentence": 26,
+   "terms": [
+    "petition",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 10.0 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 10.0 against the court's 9.1"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 26 words, over the goal of 20"
+    },
+    {
+     "id": "no_parentheses",
+     "level": "signal",
+     "note": "in parentheses: (the form calls this help \"relief\")"
+    }
+   ],
+   "key": "otherRelief",
+   "court": "The Respondent's current address may also be necessary for the Court to grant certain forms of other relief.",
+   "plain": "The court may also need the respondent's current address to grant some other types of help requested in a petition (the form calls this help \"relief\")."
+  },
+  {
+   "grade_as_written": 3.9,
+   "grade": 3.1,
+   "grade_court": 10.9,
+   "longest_sentence": 10,
+   "terms": [
+    "order"
+   ],
+   "marks": [],
+   "key": "duration",
+   "court": "Orders for Protection normally last 2 years, unless the Judge decides on a different duration.",
+   "plain": "An order usually lasts 2 years. The judge can decide on a different length of time."
+  },
+  {
+   "grade_as_written": 10.0,
+   "grade": 8.1,
+   "grade_court": 13.2,
+   "longest_sentence": 21,
+   "terms": [
+    "order",
+    "sex offense",
+    "stalking"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.1 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 21 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"were filed\""
+    }
+   ],
+   "key": "noCharges",
+   "court": "In order for a person to ask for an Order for Protection because they were a victim of stalking or a sex offense, it is not necessary for criminal charges to actually be filed.",
+   "plain": "A person can ask for an order because of stalking or a sex offense even if no criminal charges were filed."
+  },
+  {
+   "grade_as_written": 13.6,
+   "grade": 11.8,
+   "grade_court": 15.0,
+   "longest_sentence": 29,
+   "terms": [
+    "order",
+    "respondent",
+    "sex offense"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 11.8 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 29 words, over the goal of 20"
+    },
+    {
+     "id": "terms_kept",
+     "level": "miss",
+     "note": "the court's term is replaced: defendant"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"was convicted\""
+    }
+   ],
+   "key": "lifetime",
+   "court": "If you were the victim of a criminal sex offense where the defendant was convicted and required to register as a sexual or violent offender for life, the protection order may be issued for life.",
+   "plain": "If the respondent was convicted of a criminal sex offense against you and must register as a sexual or violent offender for life, the order may last for life."
+  },
+  {
+   "grade_as_written": 4.2,
+   "grade": 4.2,
+   "grade_court": 6.8,
+   "longest_sentence": 14,
+   "terms": [],
+   "marks": [],
+   "key": "convInfo",
+   "court": "You will need to provide the Court with the information on the case and conviction.",
+   "plain": "You will need to give the court the details of that case and conviction."
+  },
+  {
+   "grade_as_written": 12.3,
+   "grade": 9.5,
+   "grade_court": 12.1,
+   "longest_sentence": 23,
+   "terms": [
+    "petition"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 9.5 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 23 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is protected\""
+    }
+   ],
+   "key": "judgeDecides",
+   "court": "The judicial officer will decide who will be protected from the names listed on the Petition in Paragraph 9 and the names listed on the Confidential Form.",
+   "plain": "The judge decides who is protected, choosing from the names in Paragraph 9 of the petition and the names on the Confidential Form."
+  },
+  {
+   "grade_as_written": 14.3,
+   "grade": 13.1,
+   "grade_court": 9.4,
+   "longest_sentence": 14,
+   "terms": [
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 13.1 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 13.1 against the court's 9.4"
+    }
+   ],
+   "key": "nine",
+   "court": "Please be advised that IDACS/NCIC will only allow 9 protected household members per order.",
+   "plain": "The law enforcement databases (IDACS/NCIC) allow only 9 protected household members on one order."
+  },
+  {
+   "grade_as_written": 4.8,
+   "grade": 1.5,
+   "grade_court": 6.6,
+   "longest_sentence": 7,
+   "terms": [
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "terms_kept",
+     "level": "miss",
+     "note": "the court's term is replaced: clerk"
+    }
+   ],
+   "key": "oneResp",
+   "court": "The Clerk has to create a new and different court case for each Respondent--there can be only one Respondent per case.",
+   "plain": "Each respondent needs a separate court case. A case can have only one respondent."
+  },
+  {
+   "grade_as_written": 9.4,
+   "grade": 6.7,
+   "grade_court": 8.6,
+   "longest_sentence": 13,
+   "terms": [
+    "clerk",
+    "prosecutor"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.7 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "confidential",
+   "court": "The only people who will have access to it are law enforcement officers, prosecutors, and court and clerk staff.",
+   "plain": "Only law enforcement officers, prosecutors, and court and clerk staff can see it."
+  },
+  {
+   "grade_as_written": 11.3,
+   "grade": 8.8,
+   "grade_court": 12.7,
+   "longest_sentence": 26,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.8 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 26 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"been filed\""
+    }
+   ],
+   "key": "exclusion",
+   "court": "This Notice informs anyone reviewing the Court file that the Confidential Form, a document excluded from public access under Indiana law, has been filed with the Court.",
+   "plain": "This notice tells anyone reading the court file that a Confidential Form has been filed and that Indiana law keeps that form out of public view."
+  },
+  {
+   "grade_as_written": 9.1,
+   "grade": 6.1,
+   "grade_court": 10.6,
+   "longest_sentence": 22,
+   "terms": [
+    "harassment",
+    "petition",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.1 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 22 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be notified\", \"be held\""
+    }
+   ],
+   "key": "harassAlone",
+   "court": "Petitions based on harassment alone require notice to Respondent and a hearing within thirty (30) days before ANY relief may be granted.",
+   "plain": "If a petition is based only on harassment, the respondent must be notified and a hearing must be held within 30 days. The judge cannot grant anything in the petition before that."
+  },
+  {
+   "grade_as_written": 12.6,
+   "grade": 11.1,
+   "grade_court": 10.2,
+   "longest_sentence": 28,
+   "terms": [
+    "ex parte",
+    "order",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 11.1 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 11.1 against the court's 10.2"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 28 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"been served\""
+    },
+    {
+     "id": "no_parentheses",
+     "level": "signal",
+     "note": "in parentheses: (formally delivered)"
+    }
+   ],
+   "key": "askHearing",
+   "court": "Remember, the Petitioner or Respondent can ask for a hearing, at any time after service of the Ex Parte Order or modification request.",
+   "plain": "You or the respondent can ask for a hearing at any time after the ex parte order, or a request to change it, has been served (formally delivered)."
+  },
+  {
+   "grade_as_written": 4.8,
+   "grade": 2.9,
+   "grade_court": 3.8,
+   "longest_sentence": 12,
+   "terms": [
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "positive",
+     "level": "signal",
+     "note": "two negatives in one sentence"
+    }
+   ],
+   "key": "tier1",
+   "court": "Things that don't require a hearing unless the Respondent asks for one:",
+   "plain": "These do not need a hearing unless the respondent asks for one:"
+  },
+  {
+   "grade_as_written": 5.4,
+   "grade": 4.7,
+   "grade_court": 7.6,
+   "longest_sentence": 17,
+   "terms": [
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be held\""
+    }
+   ],
+   "key": "tier2",
+   "court": "Things that can be ordered by the Judge right away, but that require a hearing to be held within 30 days:",
+   "plain": "The judge can order these right away, but a hearing must then be held within 30 days:"
+  },
+  {
+   "grade_as_written": 5.0,
+   "grade": 3.7,
+   "grade_court": 5.2,
+   "longest_sentence": 9,
+   "terms": [
+    "order"
+   ],
+   "marks": [],
+   "key": "tier3",
+   "court": "Things that can only be ordered by the Judge once a hearing has been held:",
+   "plain": "The judge can order these only after a hearing:"
+  },
+  {
+   "grade_as_written": 6.1,
+   "grade": 6.1,
+   "grade_court": 7.6,
+   "longest_sentence": 16,
+   "terms": [
+    "clerk"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.1 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "clerk",
+   "court": "The Clerk, the Court, and other court staff are prohibited from giving you legal advice.",
+   "plain": "The clerk, the court and other court staff are not allowed to give you legal advice."
+  },
+  {
+   "grade_as_written": 3.1,
+   "grade": 2.2,
+   "grade_court": 3.8,
+   "longest_sentence": 13,
+   "terms": [
+    "order"
+   ],
+   "marks": [],
+   "key": "notAuto",
+   "court": "Court orders are not issued just because a person asks for one.",
+   "plain": "Asking for a court order does not mean the court will issue one."
+  },
+  {
+   "grade_as_written": 11.7,
+   "grade": 9.8,
+   "grade_court": 15.7,
+   "longest_sentence": 20,
+   "terms": [
+    "ex parte",
+    "order",
+    "petition"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 9.8 with the court's terms set aside, over the limit of 9"
+    }
+   ],
+   "key": "detail",
+   "court": "The Judge who reviews the Petition will carefully examine the information in the Petition to determine if the situation meets the statutory, or legal, requirements for an ex parte order.",
+   "plain": "The judge reads the petition closely to decide whether the situation meets the legal requirements for an ex parte order."
+  },
+  {
+   "grade_as_written": 4.2,
+   "grade": 4.2,
+   "grade_court": 6.6,
+   "longest_sentence": 20,
+   "terms": [],
+   "marks": [
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"was done\""
+    }
+   ],
+   "key": "vague",
+   "court": "The allegations are vague. They lack a clear and understandable description of the time, place, or acts of the incident.",
+   "plain": "The description is too vague: it does not clearly say when or where the incident happened, or what was done."
+  },
+  {
+   "grade_as_written": -1.1,
+   "grade": -1.1,
+   "grade_court": 3.7,
+   "longest_sentence": 7,
+   "terms": [],
+   "marks": [],
+   "key": "noFees",
+   "court": "There are no fees associated with this kind of case.",
+   "plain": "This kind of case has no fees."
+  },
+  {
+   "grade_as_written": 11.1,
+   "grade": 9.3,
+   "grade_court": 8.5,
+   "longest_sentence": 21,
+   "terms": [
+    "order",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 9.3 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 9.3 against the court's 8.5"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 21 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is not served\", \"be held\""
+    },
+    {
+     "id": "positive",
+     "level": "signal",
+     "note": "two negatives in one sentence"
+    }
+   ],
+   "key": "service",
+   "court": "A correct, current address is helpful so that the Respondent can be served with copies of the court's orders and other papers. If the Respondent is not served with those copies, they may not be held responsible for violating the order.",
+   "plain": "A correct, current address helps the court serve the respondent, which means formally delivering copies of its orders and other papers. A respondent who is not served with those copies may not be held responsible for violating the order."
+  },
+  {
+   "grade_as_written": 3.5,
+   "grade": 1.5,
+   "grade_court": 3.0,
+   "longest_sentence": 8,
+   "terms": [
+    "petition"
+   ],
+   "marks": [],
+   "key": "public",
+   "court": "The Petition is a public document. A copy of the Petition will be kept in the Court's file.",
+   "plain": "The petition is public. The court keeps a copy in its file."
+  },
+  {
+   "grade_as_written": 8.5,
+   "grade": 5.5,
+   "grade_court": 8.5,
+   "longest_sentence": 22,
+   "terms": [
+    "ex parte",
+    "order",
+    "petition",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 22 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is sent\""
+    }
+   ],
+   "key": "sentToResp",
+   "court": "Also, if an Ex Parte Order for Protection is granted or if the case is set for a hearing, a copy of the Petition will be sent to the Respondent.",
+   "plain": "If the judge grants an ex parte order, or sets a hearing, a copy of the petition is sent to the respondent."
+  },
+  {
+   "grade_as_written": 2.3,
+   "grade": -0.7,
+   "grade_court": -0.3,
+   "longest_sentence": 8,
+   "terms": [
+    "respondent"
+   ],
+   "marks": [],
+   "key": "names",
+   "court": "Fill in your name and the Respondent's full name.",
+   "plain": "Write your name and the respondent's full name."
+  },
+  {
+   "grade_as_written": 3.6,
+   "grade": 3.6,
+   "grade_court": 4.2,
+   "longest_sentence": 15,
+   "terms": [],
+   "marks": [
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be filed\""
+    }
+   ],
+   "key": "county",
+   "court": "Fill in the name of the county where the case will be filed and the court name.",
+   "plain": "Write the county where the case will be filed, and the name of the court."
+  },
+  {
+   "grade_as_written": 4.3,
+   "grade": 3.0,
+   "grade_court": 10.7,
+   "longest_sentence": 13,
+   "terms": [
+    "petition"
+   ],
+   "marks": [],
+   "key": "residency",
+   "court": "there is no minimum residency requirement for filing a Petition.",
+   "plain": "You can file a petition no matter how long you have lived here. There is no minimum time."
+  },
+  {
+   "grade_as_written": 8.1,
+   "grade": 6.6,
+   "grade_court": 19.8,
+   "longest_sentence": 24,
+   "terms": [
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.6 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 24 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be notified\""
+    }
+   ],
+   "key": "cases",
+   "court": "Make sure you list all the requested information about every court case in Paragraph 4 involving the Respondent, any child you may have with the Respondent, or yourself and note if you are in school with the Respondent, along with the school corporation so the school can be notified.",
+   "plain": "In Paragraph 4, give all the requested information about every court case involving you, the respondent, or a child you have with the respondent. If you and the respondent go to the same school, say so and name the school corporation. That is so the school can be notified."
+  },
+  {
+   "grade_as_written": 9.1,
+   "grade": 6.0,
+   "grade_court": 8.6,
+   "longest_sentence": 16,
+   "terms": [
+    "attorney",
+    "petition"
+   ],
+   "marks": [],
+   "key": "pubAddrFill",
+   "court": "If you are not represented by an attorney, fill in your public mailing address in Paragraph 6 of the Petition.",
+   "plain": "If you have no attorney, write your public mailing address in Paragraph 6 of the petition."
+  },
+  {
+   "grade_as_written": 6.7,
+   "grade": 6.7,
+   "grade_court": 9.3,
+   "longest_sentence": 13,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.7 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is not kept\""
+    }
+   ],
+   "key": "notSecret",
+   "court": "This address will NOT be kept secret, so you should use a mailing address that you feel comfortable having public.",
+   "plain": "This address is not kept secret. The instructions say to use a mailing address you are comfortable having public."
+  },
+  {
+   "grade_as_written": 7.8,
+   "grade": 4.8,
+   "grade_court": 4.8,
+   "longest_sentence": 12,
+   "terms": [],
+   "marks": [
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is kept\""
+    }
+   ],
+   "key": "confAddr",
+   "court": "The address you place on the Confidential Form, PO-0104 will be kept confidential.",
+   "plain": "The address you write on the Confidential Form (PO-0104) is kept confidential."
+  },
+  {
+   "grade_as_written": 13.9,
+   "grade": 7.6,
+   "grade_court": 10.3,
+   "longest_sentence": 23,
+   "terms": [
+    "attorney",
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.6 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 23 words, over the goal of 20"
+    }
+   ],
+   "key": "acp",
+   "court": "If the order has been granted by the court, you may be eligible to obtain a confidential address through the Attorney General's Address Confidentiality Program (ACP).",
+   "plain": "If the court grants the order, you may be able to get a confidential address through the Attorney General's Address Confidentiality Program (ACP)."
+  },
+  {
+   "grade_as_written": 0.5,
+   "grade": 0.5,
+   "grade_court": -2.2,
+   "longest_sentence": 7,
+   "terms": [],
+   "marks": [
+    {
+     "id": "no_parentheses",
+     "level": "signal",
+     "note": "in parentheses: (317)"
+    }
+   ],
+   "key": "acpPhone",
+   "court": "Call the ACP at: (317) 232-4747",
+   "plain": "The ACP's phone number is (317) 232-4747."
+  },
+  {
+   "grade_as_written": 9.3,
+   "grade": 5.3,
+   "grade_court": 13.4,
+   "longest_sentence": 23,
+   "terms": [
+    "family or household member",
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 23 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"are protected\""
+    }
+   ],
+   "key": "onlyYou",
+   "court": "If you do not list the names of other family or household members you want protected in Paragraph 9 (and also list those people on the Confidential Form), you will be the only person protected by the Order for Protection.",
+   "plain": "Only people you name are protected. If you do not list other family or household members in Paragraph 9 and on the Confidential Form, the order protects only you."
+  },
+  {
+   "grade_as_written": 12.9,
+   "grade": 10.0,
+   "grade_court": 9.3,
+   "longest_sentence": 24,
+   "terms": [
+    "affidavit",
+    "order",
+    "petition"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 10.0 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 10.0 against the court's 9.3"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 24 words, over the goal of 20"
+    },
+    {
+     "id": "no_parentheses",
+     "level": "signal",
+     "note": "in parentheses: (affidavits)"
+    }
+   ],
+   "key": "affidavit",
+   "court": "you must attach to the Petition affidavits by the people who do have personal knowledge of the facts that support the granting of an Order for Protection.",
+   "plain": "You must attach to the petition sworn written statements (affidavits) from people who have first-hand knowledge of the facts that support granting the order."
+  },
+  {
+   "grade_as_written": 2.3,
+   "grade": -1.1,
+   "grade_court": 2.3,
+   "longest_sentence": 7,
+   "terms": [
+    "petition"
+   ],
+   "marks": [],
+   "key": "sign",
+   "court": "Remember to sign and date the Petition.",
+   "plain": "Sign the petition and write the date."
+  },
+  {
+   "grade_as_written": 8.8,
+   "grade": 7.2,
+   "grade_court": 9.4,
+   "longest_sentence": 23,
+   "terms": [
+    "clerk",
+    "order",
+    "petition"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.2 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 23 words, over the goal of 20"
+    }
+   ],
+   "key": "forChild",
+   "court": "If you want to apply for an Order for Protection on behalf of a child, please ask the Clerk of the Court for the proper Instruction booklet and Petition.",
+   "plain": "To ask for an order on behalf of a child, ask the clerk of the court for the right instruction booklet and petition."
+  },
+  {
+   "grade_as_written": 13.1,
+   "grade": 10.4,
+   "grade_court": 9.1,
+   "longest_sentence": 13,
+   "terms": [
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 10.4 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 10.4 against the court's 9.1"
+    }
+   ],
+   "key": "indianaRegistry",
+   "court": "Even without this information, the protection order will still be included in the Indiana Protection Order Registry.",
+   "plain": "Without this information, the order still goes into Indiana's own protection order registry."
+  },
+  {
+   "grade_as_written": 13.1,
+   "grade": 11.1,
+   "grade_court": 11.3,
+   "longest_sentence": 18,
+   "terms": [
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 11.1 with the court's terms set aside, over the limit of 9"
+    }
+   ],
+   "key": "carry",
+   "court": "It is highly recommended you carry your Order For Protection with you at all times, especially if you are traveling outside the State of Indiana.",
+   "plain": "The instructions strongly recommend carrying your order with you at all times, especially when you travel outside Indiana."
+  },
+  {
+   "grade_as_written": 13.9,
+   "grade": 12.3,
+   "grade_court": 15.5,
+   "longest_sentence": 23,
+   "terms": [
+    "order",
+    "petition"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 12.3 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 23 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be filed\""
+    }
+   ],
+   "key": "secondPetition",
+   "court": "If you have more than 9 household members who need protection, a second petition must be filed, and a separate order must grant protection for the additional household members that need protection.",
+   "plain": "If more than 9 household members need protection, a second petition must be filed, and a separate order must protect the additional members."
+  },
+  {
+   "grade_as_written": 8.7,
+   "grade": 7.4,
+   "grade_court": 7.7,
+   "longest_sentence": 22,
+   "terms": [
+    "petition",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.4 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 22 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is set\", \"be moved\""
+    },
+    {
+     "id": "no_parentheses",
+     "level": "signal",
+     "note": "in parentheses: (is not \"emancipated\")"
+    }
+   ],
+   "key": "juvenile",
+   "court": "If the Respondent is under 18 and still lives at home (is not \"emancipated\"), any court of record can hear the Petition. If a hearing is set, the case may be transferred to juvenile court.",
+   "plain": "If the respondent is under 18 and still lives at home (is not \"emancipated\"), any court of record can hear the petition. If a hearing is set, the case may be moved to juvenile court."
+  },
+  {
+   "grade_as_written": 11.1,
+   "grade": 11.1,
+   "grade_court": 13.6,
+   "longest_sentence": 21,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 11.1 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 21 words, over the goal of 20"
+    }
+   ],
+   "key": "lawComputer",
+   "court": "The information on this form is entered into a computer that law enforcement officers (police, sheriff, etc.) can access.",
+   "plain": "What you write on this form goes into a computer system that police, sheriffs and other law enforcement officers can use."
+  },
+  {
+   "grade_as_written": 3.6,
+   "grade": 3.6,
+   "grade_court": 10.5,
+   "longest_sentence": 15,
+   "terms": [],
+   "marks": [],
+   "key": "keepNumber",
+   "court": "Allow Petitioner or a child to continue to use a telephone number for which Petitioner will be financially responsible.",
+   "plain": "Let you or a child keep using a phone number, with you paying for it."
+  },
+  {
+   "grade_as_written": 11.3,
+   "grade": 8.3,
+   "grade_court": 8.5,
+   "longest_sentence": 23,
+   "terms": [
+    "attorney",
+    "petition"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.3 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 23 words, over the goal of 20"
+    }
+   ],
+   "key": "lawyer",
+   "court": "In general, you have the right to file a Petition and to defend against one and go to court with or without an attorney.",
+   "plain": "In general, you have the right to file a petition, defend against a petition, and go to court with or without an attorney."
+  },
+  {
+   "grade_as_written": 9.1,
+   "grade": 7.8,
+   "grade_court": 7.6,
+   "longest_sentence": 18,
+   "terms": [
+    "attorney"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.8 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 7.8 against the court's 7.6"
+    }
+   ],
+   "key": "lawyer2",
+   "court": "Because your situation may involve unique problems, you may want to consult with an attorney.",
+   "plain": "The instructions say your situation may involve unique problems, so you may want to talk with an attorney."
+  },
+  {
+   "grade_as_written": 10.4,
+   "grade": 9.1,
+   "grade_court": 8.5,
+   "longest_sentence": 18,
+   "terms": [
+    "petition"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 9.1 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 9.1 against the court's 8.5"
+    },
+    {
+     "id": "terms_kept",
+     "level": "miss",
+     "note": "the court's term is replaced: ex parte, order for protection"
+    }
+   ],
+   "key": "everyDetail",
+   "court": "It is important to pay attention to every detail in filling out your Petition for an Ex Parte Order for Protection.",
+   "plain": "The instructions say it is important to pay attention to every detail when you fill out the petition."
+  },
+  {
+   "grade_as_written": 9.1,
+   "grade": 4.9,
+   "grade_court": 8.8,
+   "longest_sentence": 16,
+   "terms": [
+    "family or household member"
+   ],
+   "marks": [],
+   "key": "denyFamily",
+   "court": "The parties do not fit the statutory, or legal, definition of \"family or household member.\"",
+   "plain": "The people in the case do not fit the law's definition of \"family or household member.\""
+  },
+  {
+   "grade_as_written": 9.1,
+   "grade": 8.4,
+   "grade_court": 10.7,
+   "longest_sentence": 17,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.4 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "denyResidency",
+   "court": "The parties do not meet Indiana residency or employment requirements.",
+   "plain": "The people in the case do not meet Indiana's requirements about living or working in the state."
+  },
+  {
+   "grade_as_written": 11.1,
+   "grade": 6.0,
+   "grade_court": 10.4,
+   "longest_sentence": 19,
+   "terms": [
+    "domestic or family violence",
+    "sex offense",
+    "stalking"
+   ],
+   "marks": [],
+   "key": "denyDefs",
+   "court": "The factual allegations do not meet the statutory, or legal, definitions of \"domestic or family violence,\" \"stalking,\" or of a \"sex offense.\"",
+   "plain": "The facts described do not meet the law's definitions of \"domestic or family violence,\" \"stalking,\" or a \"sex offense.\""
+  },
+  {
+   "grade_as_written": 10.6,
+   "grade": 8.4,
+   "grade_court": 10.0,
+   "longest_sentence": 16,
+   "terms": [
+    "affidavit"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.4 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "denyAffidavit",
+   "court": "If you are relying solely on what another person saw or told you, a failure to have a sworn affidavit from that other person.",
+   "plain": "Relying only on what another person saw or told you, without having that person's sworn affidavit."
+  },
+  {
+   "grade_as_written": 10.9,
+   "grade": 9.3,
+   "grade_court": 8.3,
+   "longest_sentence": 26,
+   "terms": [
+    "ex parte",
+    "order",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 9.3 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 9.3 against the court's 8.3"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 26 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is not served\", \"was set\""
+    },
+    {
+     "id": "positive",
+     "level": "signal",
+     "note": "two negatives in one sentence"
+    }
+   ],
+   "key": "noService",
+   "court": "Without service, there will not be a court hearing (if one has been set) and your Ex Parte Order will expire unless the Judge extends it.",
+   "plain": "If the respondent is not served, any hearing that was set will not happen, and your ex parte order will expire unless the judge extends it."
+  },
+  {
+   "grade_as_written": 10.1,
+   "grade": 8.1,
+   "grade_court": 9.1,
+   "longest_sentence": 24,
+   "terms": [
+    "clerk",
+    "ex parte",
+    "file-stamped",
+    "order for protection"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.1 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 24 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"was accepted\""
+    },
+    {
+     "id": "no_parentheses",
+     "level": "signal",
+     "note": "in parentheses: (it has the clerk's office stamp showing )"
+    }
+   ],
+   "key": "copies",
+   "court": "If you get an Ex Parte Order for Protection, make sure you get several copies from the clerk that are file-stamped and that have the judge's signature on them.",
+   "plain": "If you get an ex parte order for protection, the instructions say to get several copies from the clerk. Each copy should be file-stamped (it has the clerk's office stamp showing the date it was accepted for filing) and have the judge's signature."
+  },
+  {
+   "grade_as_written": 9.1,
+   "grade": 9.1,
+   "grade_court": 9.2,
+   "longest_sentence": 26,
+   "terms": [
+    "clerk"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 9.1 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 26 words, over the goal of 20"
+    },
+    {
+     "id": "terms_kept",
+     "level": "miss",
+     "note": "the court's term is replaced: petition"
+    }
+   ],
+   "key": "hearingDate",
+   "court": "If the court must hold a hearing on your Petition, make sure you know the correct date and time of the hearing before you leave the Clerk's office.",
+   "plain": "If the court must hold a hearing, the instructions say to make sure you know the correct date and time before you leave the clerk's office."
+  },
+  {
+   "grade_as_written": 5.3,
+   "grade": 3.3,
+   "grade_court": 5.8,
+   "longest_sentence": 13,
+   "terms": [
+    "evidence",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "terms_kept",
+     "level": "miss",
+     "note": "the court's term is replaced: petition"
+    }
+   ],
+   "key": "hearingPrep",
+   "court": "If the court holds a hearing on your Petition, go to the court hearing with any and all evidence you might have. If there are any witnesses to the Respondent's conduct, they must also be at the hearing.",
+   "plain": "If there is a hearing, bring all the evidence you have. Anyone who witnessed what the respondent did must be at the hearing too."
+  },
+  {
+   "grade_as_written": 9.7,
+   "grade": 5.2,
+   "grade_court": 5.7,
+   "longest_sentence": 8,
+   "terms": [
+    "petitioner"
+   ],
+   "marks": [
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"being protected\""
+    }
+   ],
+   "key": "defPetitioner",
+   "court": "The protected person is called the \"Petitioner.\"",
+   "plain": "The person being protected is called the \"petitioner.\""
+  },
+  {
+   "grade_as_written": 11.7,
+   "grade": 7.6,
+   "grade_court": 7.2,
+   "longest_sentence": 20,
+   "terms": [
+    "petition",
+    "petitioner",
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.6 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 7.6 against the court's 7.2"
+    },
+    {
+     "id": "you",
+     "level": "miss",
+     "note": "says \"the petitioner\" where it could say \"you\""
+    }
+   ],
+   "key": "defRespondent",
+   "court": "The Petitioner must file a Petition in a court of record, against the other person, called the \"Respondent.\"",
+   "plain": "The petitioner must file a petition in a court of record against the other person, who is called the \"respondent.\""
+  },
+  {
+   "grade_as_written": 7.2,
+   "grade": 5.5,
+   "grade_court": 6.9,
+   "longest_sentence": 30,
+   "terms": [
+    "ex parte",
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 30 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be issued\""
+    }
+   ],
+   "key": "defOrders",
+   "court": "These court orders are called \"Orders for Protection\". There are two (2) kinds of Orders for Protection--an Ex Parte Order for Protection, which may be issued without a hearing, and an Order for Protection Issued After a Hearing.",
+   "plain": "These court orders are called \"Orders for Protection.\" There are 2 kinds: an ex parte order, which can be issued without a hearing, and an order issued after a hearing."
+  },
+  {
+   "grade_as_written": 6.6,
+   "grade": 6.6,
+   "grade_court": 4.4,
+   "longest_sentence": 4,
+   "terms": [
+    "ex parte"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.6 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 6.6 against the court's 4.4"
+    }
+   ],
+   "key": "defExParte",
+   "court": "The term ex parte means one-sided.",
+   "plain": "\"Ex parte\" means one-sided."
+  },
+  {
+   "grade_as_written": 8.0,
+   "grade": 7.7,
+   "grade_court": 8.6,
+   "longest_sentence": 26,
+   "terms": [
+    "ex parte",
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.7 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 26 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"been given\", \"been started\""
+    }
+   ],
+   "key": "defExParte2",
+   "court": "An ex parte order is contrary to this principle. It is issued after the judge has only heard one side of the case, and before the opposing side even has notice that legal action is being taken against them.",
+   "plain": "An ex parte order goes against this principle. The judge issues it after hearing only one side, before the other side has even been given notice that a case has been started against them."
+  },
+  {
+   "grade_as_written": 10.3,
+   "grade": 6.6,
+   "grade_court": 10.3,
+   "longest_sentence": 23,
+   "terms": [
+    "order for protection",
+    "petitioner"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.6 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 23 words, over the goal of 20"
+    },
+    {
+     "id": "you",
+     "level": "miss",
+     "note": "says \"the petitioner\" where it could say \"you\""
+    }
+   ],
+   "key": "defPetition",
+   "court": "this is the form used by the Petitioner to ask the Judge to issue an Order for Protection and also to ask for a hearing, if a hearing is required by law.",
+   "plain": "The form the petitioner uses to ask the judge for an Order for Protection, and for a hearing when the law requires one."
+  },
+  {
+   "grade_as_written": 10.4,
+   "grade": 8.5,
+   "grade_court": 11.2,
+   "longest_sentence": 18,
+   "terms": [
+    "clerk",
+    "petitioner"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.5 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "you",
+     "level": "miss",
+     "note": "says \"the petitioner\" where it could say \"you\""
+    }
+   ],
+   "key": "defConfidential",
+   "court": "this is the form used by the Petitioner and the Clerk of the court to record important information about the people involved in the case.",
+   "plain": "The form the petitioner and the clerk use to record important information about the people in the case."
+  },
+  {
+   "grade_as_written": 4.8,
+   "grade": 2.6,
+   "grade_court": 3.7,
+   "longest_sentence": 19,
+   "terms": [
+    "order",
+    "respondent",
+    "service"
+   ],
+   "marks": [
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is told\", \"been set\""
+    }
+   ],
+   "key": "defService",
+   "court": "Service is very important. It tells the Respondent about the order and about the hearing (if one has been set).",
+   "plain": "Service matters. It is how the respondent is told about the order, and about the hearing if one has been set."
+  },
+  {
+   "grade_as_written": 8.8,
+   "grade": 8.8,
+   "grade_court": 9.9,
+   "longest_sentence": 12,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.8 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "gAffidavit",
+   "court": "A voluntary declaration of facts written down and sworn to by the declarant under oath.",
+   "plain": "A written statement of facts, given voluntarily and sworn to be true."
+  },
+  {
+   "grade_as_written": 9.8,
+   "grade": 7.6,
+   "grade_court": 9.8,
+   "longest_sentence": 16,
+   "terms": [
+    "testimony"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.6 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "gEvidence",
+   "court": "Testimony, documents, and tangible objects that tend to prove or disprove the existence of an alleged fact.",
+   "plain": "Testimony, documents, and physical objects that help show whether a claimed fact is true or not."
+  },
+  {
+   "grade_as_written": 6.1,
+   "grade": 6.1,
+   "grade_court": 5.8,
+   "longest_sentence": 16,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.1 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 6.1 against the court's 5.8"
+    }
+   ],
+   "key": "gWitness",
+   "court": "One who testifies under oath to what he/she saw, heard, or otherwise.",
+   "plain": "A person who speaks under oath about what they saw, heard, or know in another way."
+  },
+  {
+   "grade_as_written": 7.9,
+   "grade": 4.3,
+   "grade_court": 7.8,
+   "longest_sentence": 14,
+   "terms": [
+    "affidavit",
+    "deposition",
+    "trial",
+    "witness"
+   ],
+   "marks": [
+    {
+     "id": "terms_kept",
+     "level": "miss",
+     "note": "the court's term is replaced: evidence"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be given\""
+    }
+   ],
+   "key": "gTestimony",
+   "court": "Evidence that a competent witness under oath or affirmation gives at a trial or deposition, or by affidavit.",
+   "plain": "What a qualified witness says under oath or affirmation. It can be given at a trial, in a deposition, or in an affidavit."
+  },
+  {
+   "grade_as_written": 3.7,
+   "grade": 3.1,
+   "grade_court": 4.2,
+   "longest_sentence": 10,
+   "terms": [
+    "appeal"
+   ],
+   "marks": [
+    {
+     "id": "terms_kept",
+     "level": "miss",
+     "note": "the court's term is replaced: clerk"
+    }
+   ],
+   "key": "gClerk",
+   "court": "Court official who keeps court records and, official files. Each county has a clerk and the appellate courts have a clerk.",
+   "plain": "The court official who keeps the court's records and files. Each county has one, and so do the appeals courts."
+  },
+  {
+   "grade_as_written": 8.4,
+   "grade": 6.9,
+   "grade_court": 10.6,
+   "longest_sentence": 16,
+   "terms": [
+    "attorney"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.9 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "gProSe",
+   "court": "A Latin term to describe a person, not represented by an attorney, who is representing himself or herself in a case.",
+   "plain": "A Latin term for a person who has no attorney and represents themselves in a case."
+  },
+  {
+   "grade_as_written": 10.7,
+   "grade": 10.7,
+   "grade_court": 9.3,
+   "longest_sentence": 12,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 10.7 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 10.7 against the court's 9.3"
+    }
+   ],
+   "key": "gAttorney",
+   "court": "A person who has been trained and licensed to represent others in legal matters.",
+   "plain": "A person trained and licensed to represent other people in legal matters."
+  },
+  {
+   "grade_as_written": 4.0,
+   "grade": 4.0,
+   "grade_court": 3.8,
+   "longest_sentence": 7,
+   "terms": [],
+   "marks": [],
+   "key": "gPetition",
+   "court": "A formal written request made to a court.",
+   "plain": "A formal written request to a court."
+  },
+  {
+   "grade_as_written": 9.1,
+   "grade": 9.1,
+   "grade_court": 11.8,
+   "longest_sentence": 18,
+   "terms": [
+    "clerk"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 9.1 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"was accepted\""
+    }
+   ],
+   "key": "gFileStamped",
+   "court": "A document that has the official stamp of a clerk's office indicating the date on which a document was accepted for filing.",
+   "plain": "A document with the clerk's office stamp on it, showing the date the document was accepted for filing."
+  },
+  {
+   "grade_as_written": 9.8,
+   "grade": 7.3,
+   "grade_court": 9.1,
+   "longest_sentence": 19,
+   "terms": [
+    "testimony",
+    "witness"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.3 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is recorded\", \"be written\""
+    }
+   ],
+   "key": "gDeposition",
+   "court": "A witness's recorded out-of-court testimony that may later be reduced to writing for later use in court.",
+   "plain": "Testimony a witness gives outside court that is recorded, and may later be written down for use in court."
+  },
+  {
+   "grade_as_written": 4.2,
+   "grade": 1.7,
+   "grade_court": 1.9,
+   "longest_sentence": 10,
+   "terms": [
+    "civil case",
+    "criminal case",
+    "plaintiff"
+   ],
+   "marks": [],
+   "key": "gDefendant",
+   "court": "In a criminal case, the person who is charged with a crime; in a civil case, the person sued by the plaintiff.",
+   "plain": "In a criminal case, the person charged with a crime. In a civil case, the person sued by the plaintiff."
+  },
+  {
+   "grade_as_written": 10.5,
+   "grade": 10.5,
+   "grade_court": 13.0,
+   "longest_sentence": 24,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 10.5 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 24 words, over the goal of 20"
+    }
+   ],
+   "key": "gOrder",
+   "court": "A written or oral command or direction delivered by a court or judge that resolves a matter and/or directs the parties to do something.",
+   "plain": "A command or direction from a court or judge, written or spoken, that settles a matter, tells the parties to do something, or both."
+  },
+  {
+   "grade_as_written": 12.3,
+   "grade": 10.5,
+   "grade_court": 10.4,
+   "longest_sentence": 20,
+   "terms": [
+    "prosecution"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 10.5 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 10.5 against the court's 10.4"
+    }
+   ],
+   "key": "gProsecutor",
+   "court": "The public official elected in each county to conduct criminal prosecutions on behalf of the state or people.",
+   "plain": "The public official elected in each county to carry out criminal prosecutions on behalf of the state or the people."
+  },
+  {
+   "grade_as_written": 8.5,
+   "grade": 6.3,
+   "grade_court": 12.1,
+   "longest_sentence": 20,
+   "terms": [
+    "evidence",
+    "judgment",
+    "jury",
+    "verdict"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.3 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is presented\", \"are made\""
+    }
+   ],
+   "key": "gTrial",
+   "court": "Proceedings in open court where evidence is presented and arguments are made before a judge and sometimes a jury, concluding with a verdict or judgment.",
+   "plain": "A proceeding in open court where evidence is presented and arguments are made before a judge, and sometimes a jury. It ends with a verdict or judgment."
+  },
+  {
+   "grade_as_written": 5.4,
+   "grade": 4.2,
+   "grade_court": 4.1,
+   "longest_sentence": 16,
+   "terms": [
+    "respondent"
+   ],
+   "marks": [
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be sent\""
+    }
+   ],
+   "key": "petPublic",
+   "court": "IMPORTANT: This is a public document and a copy of it will be placed in the Court's file. A copy may also be sent to the Respondent.",
+   "plain": "This document is public. A copy goes into the court's file, and a copy may be sent to the respondent."
+  },
+  {
+   "grade_as_written": 6.0,
+   "grade": 5.2,
+   "grade_court": 12.3,
+   "longest_sentence": 15,
+   "terms": [
+    "order"
+   ],
+   "marks": [],
+   "key": "indefinite",
+   "court": "For this reason, any order of protection entered in this case should be effective indefinitely.",
+   "plain": "For this reason, any order of protection in this case should have no end date."
+  },
+  {
+   "grade_as_written": 6.3,
+   "grade": 6.3,
+   "grade_court": 6.7,
+   "longest_sentence": 13,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.3 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "acpEmail",
+   "court": "Email the ACP at: confidential@atg.state.in.us to get information on how to participate in that program.",
+   "plain": "To find out how to join that program, email the ACP at confidential@atg.state.in.us."
+  },
+  {
+   "grade_as_written": 3.8,
+   "grade": 3.8,
+   "grade_court": 4.8,
+   "longest_sentence": 8,
+   "terms": [],
+   "marks": [],
+   "key": "present",
+   "court": "List the names of all of the people who were present during the incident. You must include your own name if you were present:",
+   "plain": "List everyone who was there during the incident. If you were there, include your own name."
+  },
+  {
+   "grade_as_written": 7.7,
+   "grade": 7.7,
+   "grade_court": 9.8,
+   "longest_sentence": 17,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.7 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "expenses",
+   "court": "specify the amount for each expense and bring documentation of the expense with you to Court for the Hearing",
+   "plain": "Write the amount of each expense, and bring documents showing each expense to court for the hearing."
+  },
+  {
+   "grade_as_written": 5.0,
+   "grade": 5.0,
+   "grade_court": 10.4,
+   "longest_sentence": 14,
+   "terms": [],
+   "marks": [],
+   "key": "firearmsList",
+   "court": "list each item below and attach an additional sheet of paper if necessary",
+   "plain": "List each item, and add another sheet of paper if you need more room."
+  },
+  {
+   "grade_as_written": 10.1,
+   "grade": 10.1,
+   "grade_court": 13.5,
+   "longest_sentence": 14,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 10.1 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "terms_kept",
+     "level": "miss",
+     "note": "the court's term is replaced: service"
+    }
+   ],
+   "key": "wireless",
+   "court": "A wireless service provider's normal requirements for setting up a new cellular telephone account still apply.",
+   "plain": "The phone company's usual requirements for opening a new cell phone account still apply."
+  },
+  {
+   "grade_as_written": 7.4,
+   "grade": 6.6,
+   "grade_court": 10.8,
+   "longest_sentence": 25,
+   "terms": [
+    "ex parte",
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.6 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 25 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"is set\""
+    }
+   ],
+   "key": "failAppear",
+   "court": "I understand that if a Hearing is set, and if I fail to appear for the Hearing, the Court may terminate the Ex Parte Order and/or dismiss the case.",
+   "plain": "If a hearing is set and you do not come to it, the court may end the ex parte order, dismiss the case, or both."
+  },
+  {
+   "grade_as_written": 14.3,
+   "grade": 12.2,
+   "grade_court": 13.2,
+   "longest_sentence": 28,
+   "terms": [
+    "affidavit",
+    "petition"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 12.2 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 28 words, over the goal of 20"
+    },
+    {
+     "id": "no_parentheses",
+     "level": "signal",
+     "note": "in parentheses: (sworn written statements)"
+    }
+   ],
+   "key": "beliefAff",
+   "court": "If this Petition is made solely on the basis of Petitioner's information and belief, Petitioner must attach affidavits by one or more persons who have personal knowledge of the facts stated.",
+   "plain": "If the petition is based only on your information and belief, you must attach affidavits (sworn written statements) from one or more people who know the facts first-hand."
+  },
+  {
+   "grade_as_written": 9.1,
+   "grade": 7.6,
+   "grade_court": 9.7,
+   "longest_sentence": 15,
+   "terms": [
+    "attorney",
+    "clerk"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.6 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "lawOnly",
+   "court": "For use by Court, Clerk, Prosecuting Attorney, and Law Enforcement Personnel ONLY",
+   "plain": "Only the court, the clerk, the prosecuting attorney and law enforcement may use this form."
+  },
+  {
+   "grade_as_written": 8.5,
+   "grade": 8.5,
+   "grade_court": 11.6,
+   "longest_sentence": 22,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.5 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 22 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"being protected\""
+    }
+   ],
+   "key": "nonProtected",
+   "court": "List the name(s), age, race, and sex of any person(s) residing at the household of the protected person who are NOT PROTECTED parties.",
+   "plain": "List the name, age, race and sex of each person who lives in the protected person's home and is not being protected."
+  },
+  {
+   "grade_as_written": 7.5,
+   "grade": 6.9,
+   "grade_court": 9.1,
+   "longest_sentence": 22,
+   "terms": [
+    "order"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.9 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 22 words, over the goal of 20"
+    },
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be told\", \"is issued\", \"is served\""
+    }
+   ],
+   "key": "notifyQ",
+   "court": "Do you wish to receive notifications when the order is issued, served, and about to expire?",
+   "plain": "Do you want to be told when the order is issued, when it is served, and when it is about to expire?"
+  },
+  {
+   "grade_as_written": 4.7,
+   "grade": 4.7,
+   "grade_court": 9.8,
+   "longest_sentence": 16,
+   "terms": [],
+   "marks": [
+    {
+     "id": "active",
+     "level": "signal",
+     "note": "may not name who acts: \"be notified\""
+    }
+   ],
+   "key": "notifyMatch",
+   "court": "You must provide data in the proper fields above to match the Method of notification chosen.",
+   "plain": "You must fill in the fields above that match the way you chose to be notified."
+  },
+  {
+   "grade_as_written": 7.6,
+   "grade": 7.6,
+   "grade_court": 12.3,
+   "longest_sentence": 14,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 7.6 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "textFees",
+   "court": "The user will incur standard text-messaging fees for any messages received.",
+   "plain": "Your phone plan's usual charges for text messages apply to any message you get."
+  },
+  {
+   "grade_as_written": 8.5,
+   "grade": 8.5,
+   "grade_court": 14.1,
+   "longest_sentence": 24,
+   "terms": [
+    "clerk"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 8.5 with the court's terms set aside, over the goal of 6"
+    },
+    {
+     "id": "one_idea",
+     "level": "miss",
+     "note": "a sentence of 24 words, over the goal of 20"
+    }
+   ],
+   "key": "keepUpdated",
+   "court": "The user is responsible to notify the Clerk's office of any changes to their contact information which may include their cell phone number and email address.",
+   "plain": "It is up to you to tell the clerk's office when your contact details change, such as your cell phone number or email address."
+  },
+  {
+   "grade_as_written": 15.4,
+   "grade": 15.4,
+   "grade_court": 15.3,
+   "longest_sentence": 15,
+   "terms": [],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "fail",
+     "note": "grade 15.4 with the court's terms set aside, over the limit of 9"
+    },
+    {
+     "id": "easier_than_court",
+     "level": "miss",
+     "note": "grade 15.4 against the court's 15.3"
+    }
+   ],
+   "key": "excluded",
+   "court": "the confidential information is to remain excluded from public access in accordance with the authority listed below",
+   "plain": "The confidential information must stay excluded from public access, under the legal authority listed below."
+  },
+  {
+   "grade_as_written": 7.9,
+   "grade": 6.9,
+   "grade_court": 9.9,
+   "longest_sentence": 15,
+   "terms": [
+    "witness"
+   ],
+   "marks": [
+    {
+     "id": "grade",
+     "level": "miss",
+     "note": "grade 6.9 with the court's terms set aside, over the goal of 6"
+    }
+   ],
+   "key": "describe",
+   "court": "Describe what happened in each of the above incidents including the date(s), place(s) and witnesses to each incident",
+   "plain": "Describe what happened in each incident listed above. Include the date or dates, the place or places, and the witnesses to each incident."
+  }
+ ]
+}

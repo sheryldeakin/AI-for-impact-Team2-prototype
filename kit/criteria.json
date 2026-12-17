@@ -1,0 +1,102 @@
+{
+ "what": "What a simpler version of a court sentence has to meet. The drafting step is given these as its instructions, the checks test them, the review page shows them per sentence, and the page that explains the method is written from them. Sources are in criteria-sources.md.",
+ "groups": [
+  {
+   "id": "true",
+   "name": "It says what the court says",
+   "rule": "Every one of these must hold. A sentence that misses one is not shown; the court's words are shown in its place.",
+   "criteria": [
+    {"id": "numbers", "name": "Every number stays", "how": "script",
+     "says": "Each number, dollar amount, phone number and email address in the court's sentence is in the simpler one, and none is added.",
+     "why": "A changed number is a changed deadline, fee or limit.",
+     "source": "This kit's own rule."},
+    {"id": "no_advice", "name": "It does not advise", "how": "script",
+     "says": "No \"you should\", \"we recommend\", \"it is best\" or \"make sure\", unless the sentence says the court's instructions say so.",
+     "why": "Telling a person what to do is one of the three lines the court's guide on legal information draws.",
+     "source": "Indiana Judicial Branch, Legal Information vs. Legal Advice."},
+    {"id": "meaning", "name": "Nothing added, dropped or changed", "how": "two readers, then a person",
+     "says": "It adds no fact, drops no condition, and changes no meaning. Two models that did not write it read each pair, and a person reads it at the review.",
+     "why": "This is the one thing a script cannot test.",
+     "source": "This kit's own rule. No published guide read says how to check it."},
+    {"id": "no_interpreting", "name": "It does not interpret, apply or direct", "how": "two readers",
+     "says": "It does not say what the law means, apply it to the reader's facts, or tell the reader what to do or what words to use.",
+     "why": "These are the three lines between legal information and legal advice.",
+     "source": "Indiana Judicial Branch, Legal Information vs. Legal Advice."},
+    {"id": "terms_kept", "name": "A legal term is kept, with the court's definition beside it", "how": "script",
+     "says": "A term the court defines stays in the simpler sentence as the court writes it. A site shows the court's own definition when the reader points at or presses the term. The kit writes no definition of its own.",
+     "why": "The reader will meet the same word on the form and in the courtroom. Courts' own guides say to define a legal term, not remove it.",
+     "source": "Massachusetts Trial Court readability guidelines; Illinois Supreme Court Policy on Plain Language, section (c).",
+     "example": {"key": "confAddr", "note": "\"Confidential Form\" and its number are kept."}},
+    {"id": "own_words", "name": "It is a restatement, in allowed words", "how": "script",
+     "says": "It is not a copy of the court's sentence and not much longer than it, and it uses none of the pack's banned words and no long dash.",
+     "why": "A copy helps nobody, and a longer version is not simpler.",
+     "source": "This kit's own rule."}
+   ]
+  },
+  {
+   "id": "easier",
+   "name": "It is easier to read",
+   "rule": "Each of these is a goal. A sentence that misses one is drafted again, up to three times, and what it still misses is marked on the review page. Only the reading-grade limit and the 40-word limit keep a sentence from being shown.",
+   "criteria": [
+    {"id": "grade", "name": "Reading grade 6 is the goal, 9 is the limit", "how": "script",
+     "says": "The grade is counted with the court's own terms set aside (see below). At or under 6 meets the goal. Over 6 is marked. Over 9 is not shown.",
+     "why": "Courts that set a level set it at sixth grade or lower. A grade score is a signal, not proof the sentence is clear, which is why it is one criterion among several.",
+     "source": "Illinois Supreme Court Policy on Plain Language, section (b)(1): sixth grade. National Association for Court Management, Plain Language Guide, p. 17: sixth grade benchmark. Massachusetts Trial Court: fifth grade or lower."},
+    {"id": "easier_than_court", "name": "It reads easier than the court's sentence", "how": "script",
+     "says": "Its grade is lower than the grade of the sentence it restates, counted the same way.",
+     "why": "A restatement that is no easier adds a second wording for nothing.",
+     "source": "This kit's own rule."},
+    {"id": "one_idea", "name": "One idea in a sentence", "how": "script",
+     "says": "No sentence runs past 20 words as a goal, and none past 40 as a limit. A long sentence is split into two or three.",
+     "why": "A reader holds one thing at a time. The guides say one idea per sentence; 20 words is this kit's own number for it.",
+     "source": "US Plain Language Guide Series: one idea in each sentence. National Association for Court Management guide, p. 29: divide long sentences into two or three.",
+     "example": {"key": "gTrial", "note": "One long sentence becomes two."}},
+    {"id": "you", "name": "It speaks to the reader as \"you\"", "how": "script",
+     "says": "Where the court says \"the Petitioner\" and means the person reading, the simpler sentence says \"you\".",
+     "why": "The reader does not have to work out which party they are.",
+     "source": "Massachusetts Trial Court: write as if speaking to the court user. US Plain Language Guide Series.",
+     "example": {"key": "keepNumber", "note": "\"Petitioner\" becomes \"you\"."}},
+    {"id": "active", "name": "It names who does the action", "how": "script signal, then a reader",
+     "says": "\"The court keeps a copy\", not \"a copy will be kept\".",
+     "why": "The active voice shows who is responsible for each step.",
+     "source": "All four guides read.",
+     "example": {"key": "public", "note": "\"will be kept in the Court's file\" becomes \"the court keeps a copy\"."}},
+    {"id": "positive", "name": "It says what is so, not what is not", "how": "script signal",
+     "says": "A positive word where one exists, and never two negatives in one sentence.",
+     "why": "Each negative is one more step for the reader to undo.",
+     "source": "US Plain Language Guide Series. National Association for Court Management guide, p. 29: readable sentences are affirmative."},
+    {"id": "direct_verb", "name": "It uses the plain verb", "how": "script signal",
+     "says": "\"Decide\", not \"make a decision\". \"Tell\", not \"provide notification\".",
+     "why": "A verb turned into a noun hides the action and adds words.",
+     "source": "US Plain Language Guide Series.",
+     "example": {"key": "notifyQ", "note": "\"receive notifications\" becomes \"be told\"."}},
+    {"id": "no_parentheses", "name": "Nothing sits in parentheses", "how": "script signal",
+     "says": "An explanation in parentheses moves to the definition shown with the term, or to its own sentence. A form number in parentheses is allowed.",
+     "why": "A reader has to hold the sentence open while reading the aside.",
+     "source": "Massachusetts Trial Court readability guidelines."},
+    {"id": "same_word", "name": "The same word for the same thing", "how": "not checked yet",
+     "says": "One chosen everyday word for each idea, used in every sentence, from a list kept in the pack.",
+     "why": "A second word makes the reader wonder whether a second thing is meant.",
+     "source": "US Plain Language Guide Series."},
+    {"id": "lists", "name": "Three or more items become a list", "how": "not checked yet",
+     "says": "A run of three or more conditions or items is set out as a list where the page allows it.",
+     "why": "A list shows at a glance how many things there are.",
+     "source": "US Plain Language Guide Series."}
+   ]
+  }
+ ],
+ "terms": {
+  "name": "The court's own terms, set aside when the grade is counted",
+  "says": "A word is set aside only if the court itself defines it or it is an official name: a term in the court's glossary, a term a court form defines in a quoted sentence, or a name the pack lists such as a program or a database. Each one counts as one short word in the grade, because the reader has the court's definition beside it. A legal word with no definition from the court counts in full. Both grades are printed, so the adjustment is never out of sight."
+ },
+ "verdicts": {
+  "name": "What a reader's verdict means",
+  "same": "The simpler sentence says what the court's says. A reader acting on either would do the same thing.",
+  "minor": "The wording differs in a way that changes nothing a reader would do or believe about their rights, duties, deadlines, or who must act. Examples from this pack: \"you\" where the court says \"the Petitioner\"; the words \"this form\" added to name the form the sentence is printed on.",
+  "different": "A reader acting on the simpler sentence could do something else, or believe something else about a right, a duty, a deadline, a place, or who must act. Examples: \"will be kept confidential\" restated as \"may be kept confidential\"; \"when it is about to expire\" left out of a list of three events."
+ },
+ "not_covered": [
+  "Whether real readers understand the simpler sentence better. Two of the three court guides say to test with the people who will use the text. The kit does not do that.",
+  "Whether a restatement is permitted. That is for the court to decide."
+ ]
+}
