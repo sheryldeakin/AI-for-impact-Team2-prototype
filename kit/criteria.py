@@ -16,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import kit  # noqa: E402
+import wording as kit  # noqa: E402  part 3, with the shared helpers
 
 CRITERIA = kit.load(os.path.join(HERE, "criteria.json"))
 GOAL_WORDS, LIMIT_WORDS = 20, kit.MAX_WORDS

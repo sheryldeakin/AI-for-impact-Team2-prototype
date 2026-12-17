@@ -26,7 +26,7 @@ import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import kit  # noqa: E402  fetch, convert, load, save, Refused
+import common as kit  # noqa: E402  fetch, convert, load, save, Refused
 
 SMALL_WORDS = {"ask", "for", "an", "a", "the", "to", "of", "get", "getting", "file", "filing", "request", "and", "in"}
 FILLS, READS = "the filer fills it in", "the filer reads it"

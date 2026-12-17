@@ -345,3 +345,49 @@ def report_page(ctx):
         out.append("<h2>Guide questions left out</h2>%s" % "".join("<p><b>%s</b>: names %s</p>" % (esc(a), esc(", ".join(b))) for a, b in ctx["bad_guide"]))
     out.append("</main></body></html>\n")
     return "\n".join(out)
+
+
+# ---- the page each part writes when it is run alone ----------------------------------------------------------
+
+def sources_page(ctx):
+    """out/sources.html: part 1 alone. The pack's documents as read, and every document found for the process."""
+    pack = ctx["pack"]
+    out = [head("Sources: " + pack.get("process", ""), "Court text kit, part 1: sources", pack.get("process", "The sources"),
+                "The documents this pack uses, as read on this run, and every document the court publishes for the process. Nothing here is reworded.")]
+    out.append("<h2>The pack's documents <small>%d</small></h2>%s" % (len(pack.get("documents", {})), sources_table(ctx)))
+    out.append("<h2>Every document found for the process</h2>%s" % found_part(ctx))
+    out.append("</main></body></html>\n")
+    return "\n".join(out)
+
+
+def questions_page(r):
+    """out/questions.html: part 2 alone. Each quotation with proof it is the court's, and each guide question with
+    the court's sentences that answer it."""
+    pack, quotes, guide = r["pack"], r["quotes"], r["guide"]
+    by_key = {q["key"]: q for q in quotes}
+    docs = pack.get("documents", {})
+    dropped = [q for q in quotes if not q["matched"]]
+    out = [head("Questions and answers: " + pack.get("process", ""), "Court text kit, part 2: questions and answers", pack.get("process", "Questions and answers"),
+                "Every sentence quoted from the court, with proof it is in the court's document word for word, and every question an interactive guide may answer with those sentences. "
+                "Nothing here is reworded: an answer is the court's own sentences.")]
+    out.append("<div class=\"tiles\">%s</div>" % "".join("<div class=\"tile\"><b>%s</b><span>%s</span></div>" % t for t in [
+        (len(quotes), "sentences quoted from the court"), (len(quotes) - len(dropped), "found in the court's documents word for word"),
+        (len(dropped), "not found, and not used"), (len(guide), "questions a guide may answer"), (len(r["bad_guide"]), "questions left out"),
+        (len(r["refuse"]), "questions a guide must decline")]))
+    if dropped:
+        out.append("<h2>Not found in the court's document <small>%d</small></h2>%s" % (len(dropped), "".join("<div class=\"card\"><b>%s</b> (%s)<p>%s</p></div>" % (esc(q["key"]), esc(docs.get(q["document"], {}).get("name", q["document"])), esc(q["text"])) for q in dropped)))
+    if r["bad_guide"]:
+        out.append("<h2>Questions left out <small>%d</small></h2>%s" % (len(r["bad_guide"]), "".join("<p><b>%s</b>: names %s</p>" % (esc(a), esc(", ".join(b))) for a, b in r["bad_guide"])))
+    rows = []
+    for g in guide:
+        ans = "".join("<p>%s <span class=\"where\">%s%s</span></p>" % (esc(by_key[k]["text"]), esc(docs.get(by_key[k]["document"], {}).get("name", by_key[k]["document"])),
+                                                                     (", page %s" % (by_key[k].get("found_page") or by_key[k].get("page"))) if (by_key[k].get("found_page") or by_key[k].get("page")) else "") for k in g["quotations"])
+        rows.append("<tr><td><b>%s</b>%s</td><td>%s</td><td>%s</td></tr>" % (esc(g["question"]), ("<br><small>%s</small>" % esc(g["belongs_to"])) if g.get("belongs_to") else "", esc(g["lead"]), ans))
+    out.append("<h2>Questions a guide may answer <small>%d</small></h2><p class=\"sub\">Each answer is a fixed lead-in followed by the court's own sentences.</p><div class=\"tw\"><table><thead><tr><th>Question</th><th>Lead-in</th><th>The court's sentences shown</th></tr></thead><tbody>%s</tbody></table></div>" % (len(guide), "".join(rows)))
+    out.append("<h2>Questions a guide must decline <small>%d</small></h2><p class=\"sub\">Answering these would be advice.</p><ul>%s</ul>" % (len(r["refuse"]), "".join("<li>%s</li>" % esc(x if isinstance(x, str) else x.get("question", str(x))) for x in r["refuse"])))
+    qrows = "".join("<tr><td>%s</td><td>%s%s</td><td>%s</td><td>%s</td></tr>" % (esc(q["key"]), esc(docs.get(q["document"], {}).get("name", q["document"])),
+                    (", page %s" % (q.get("found_page") or q.get("page"))) if (q.get("found_page") or q.get("page")) else "",
+                    "<span class=\"tag ok\">found</span>" if q["matched"] else "<span class=\"tag bad\">not found</span>", esc(q["text"])) for q in quotes)
+    out.append("<h2>Every sentence quoted <small>%d</small></h2><details><summary>Open the list</summary><div class=\"tw\"><table><thead><tr><th>Key</th><th>Where</th><th>Word for word</th><th>The court's sentence</th></tr></thead><tbody>%s</tbody></table></div></details>" % (len(quotes), qrows))
+    out.append("</main></body></html>\n")
+    return "\n".join(out)

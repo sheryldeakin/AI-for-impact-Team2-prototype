@@ -23,7 +23,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import criteria  # noqa: E402
-import kit  # noqa: E402
+import wording as kit  # noqa: E402
 import pages  # noqa: E402
 from pages import esc  # noqa: E402
 
