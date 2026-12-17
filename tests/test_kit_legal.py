@@ -64,8 +64,10 @@ def main():
     s = legal.summary(rows)
     check((s["clean"], s["element_flagged"], s["line_crossed"]) == (1, 1, 1), "the counts separate sentences with nothing marked from those marked")
     html = legal_page.page({"documents": {}}, {"readers": g["readers"], "readers_with_elements": g["readers_with_elements"], "of": "shown", "rows": rows})
-    check("Not a legal opinion" in html and "The question this self-check cannot answer" in html and "\u2014" not in html and html.count("class=\"card\"") == 1,
+    check("Not a legal opinion" in html and "The question this self-check cannot answer" in html and "\u2014" not in html and html.count("class=\"pair\"") == 1,
           "the page states it is not a legal opinion, states the open question, and lists the marked sentence")
+    check("Next steps, in order" in html and "could not reach an Indiana lawyer" in html and len(F["next_steps"]) >= 5,
+          "the page says no lawyer has reviewed it and lists the next steps")
     check("no sentence is approved because models agree" in html, "the page says a reader's agreement is not approval")
 
     # the one reader's question carries all three parts, so there is one review and not two

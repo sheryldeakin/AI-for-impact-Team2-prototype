@@ -1,6 +1,6 @@
 {
  "what": "A self-check, done before court staff review, of whether a simpler version of a court sentence is legally sound. It asks three questions of every sentence: is offering it allowed, does it keep every legal element of the court's sentence, and who has to approve it. All three are answered from one review: each sentence is read once by each reader, and that reading records the meaning, the ten legal elements and the lines of Indiana's guide. It is a review method, not a legal opinion, and it does not show that the simplification is permitted. It was written by people who are not lawyers, from the published sources listed, and it is meant to be corrected by court staff or a lawyer.",
- "status": "Draft of 17 December 2026. Not reviewed by a lawyer or by court staff. A council of two outside models reviewed it the same day and rejected the claim that following it makes the simplification legally viable.",
+ "status": "Draft of 17 December 2026. Not reviewed by a lawyer or by court staff. The team could not reach an Indiana lawyer before handoff. A council of two outside models reviewed it the same day and rejected the claim that following it makes the simplification legally viable.",
  "questions": [
   {
    "id": "allowed",
@@ -197,5 +197,13 @@
   "Whether a plain restatement is legal information or a legal interpretation in Indiana is undecided in the sources read.",
   "Two readers agreeing is weak evidence: models share blind spots, and in this project's trials a model reading its own drafts caught 2 of 6 real changes.",
   "The elements are checked one sentence at a time. A simpler sentence can keep all ten and still mislead when the sentence around it is missing, or when the reader is not the petitioner the word \"you\" assumes."
+ ],
+ "next_steps": [
+  "Put one question to court staff, with five or six simpler sentences shown beside the court's: may a site restate the court's own instructions in plainer words, labeled as the site's wording, with the court's exact sentence beside it?",
+  "Ask an Indiana lawyer to read this framework and the marked sentences. This has not been done.",
+  "Have court staff strike from two lists: the legal definitions held back, and the sentences that carry a duty, a deadline or a consequence.",
+  "Have a person read every simpler sentence and record a decision, starting with the ones a reader marked.",
+  "Until then, show the court's exact words first, with the simpler wording one press away.",
+  "Test the simpler sentences with people who would file without a lawyer."
  ]
 }

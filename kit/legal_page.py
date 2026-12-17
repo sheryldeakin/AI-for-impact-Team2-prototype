@@ -31,6 +31,7 @@ def page(pack, result):
                       ).replace("</style>", CSS + "</style>")]
     out.append("<div class=\"three\">%s</div>" % "".join("<div><b>%s</b>%s</div>" % (esc(q["name"]), esc(q["asks"])) for q in F["questions"]))
     out.append("<div class=\"note\"><b>The question this self-check cannot answer.</b> %s</div>" % esc(q1["open_question"]))
+    out.append("<div class=\"card\"><b>Where this stands.</b> %s<p style=\"margin-top:10px\"><b>Next steps, in order:</b></p><ol>%s</ol></div>" % (esc(F["status"]), "".join("<li>%s</li>" % esc(x) for x in F.get("next_steps", []))))
     out.append("<h2>One review, read three ways</h2><p class=\"sub\">Each simpler sentence is read once by each reader, a model that did not write it. That one reading records the meaning (what is added, dropped or changed, and a verdict), "
                "ten legal elements, and the lines Indiana's guide draws. The three questions below are three ways of reading the same record. A reader's mark is a question for a person; no sentence is approved because models agree.</p>")
 

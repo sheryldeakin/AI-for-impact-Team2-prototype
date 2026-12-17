@@ -27,6 +27,42 @@ Steps that use a model, all on this computer through [Ollama](https://ollama.com
 
 What a model proposes or drafts is never used until a person moves it into the pack and approves it on the review page.
 
+## Where this stands, and what comes next
+
+As of 17 December 2026. Read this before using anything the kit produces.
+
+**What has not happened**
+
+- **No lawyer has reviewed any of it.** The team could not reach an Indiana lawyer before handoff. Nothing here is a legal opinion.
+- **Court staff have not reviewed the simpler wording.** 21 legal definitions are held back and show only the court's words. The other 95 simpler sentences have been read by models and by the team, not by the court.
+- **No simpler sentence has a recorded approval by a person** in the kit's review file.
+- **Nobody has tested the simpler sentences with the people who would read them.**
+
+**The one question to put to the court first**
+
+May a site restate the court's own instructions in plainer words, labeled as the site's wording, with the court's exact sentence beside it? Indiana's guide "Legal Information vs. Legal Advice" allows a general explanation of how the court process works and forbids legal interpretations of laws. It does not say which a plain restatement is, and it does not mention software. Everything in part 3 depends on the answer.
+
+**Next steps, in order**
+
+1. Put that question to court staff, with five or six of the simpler sentences shown beside the court's as a reader sees them.
+2. Ask an Indiana lawyer to read the framework in `kit/legal.json` and the marked sentences in `out/legal.html`. An hour would do.
+3. Have court staff strike from two lists: the 21 held definitions, and the sentences that carry a duty, a deadline or a consequence.
+4. Have a person read every simpler sentence on `out/review.html` and record a decision. Start with the ones a reader marked.
+5. Until steps 1 to 4 are done, a site should show the court's exact words first, with the simpler wording one press away.
+6. Test the simpler sentences with people who have filed, or would file, without a lawyer.
+
+**What can be relied on today**
+
+- Parts 1 and 2 reword nothing. Every quotation is checked against the court's document word for word, and a guide answer is the court's own sentences.
+- Part 3's checks and readers point a person at sentences worth a second look. They do not approve anything. In this project's trials the same model caught a dropped duty or missed it depending on one sentence in the question it was asked.
+
+**What is unfinished in the kit itself**
+
+- The new drafts in `drafts.json` have not been read by a model other than the one that wrote them. They are not in use.
+- A model small enough for an ordinary laptop could not do the reading. The readers used here need a graphics card with about 18 GB of memory.
+- The sources and proposals cannot be accepted from the review page; a person edits the pack's files.
+- The kit has been run on one process in one state.
+
 ## Find the sources
 
 ```
