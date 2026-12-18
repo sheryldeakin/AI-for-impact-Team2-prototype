@@ -73,6 +73,32 @@ Before relying on part 3: no lawyer and no court staff have reviewed its output,
 | `deploy/` | The folder published to the live site |
 | `docs/` | The documents above and the developer guide |
 
+## How it is deployed
+
+The live site at https://indiana-filing-prototype.vercel.app is a static website hosted on [Vercel](https://vercel.com). There is no server of our own: the whole prototype is one self-contained page, `indiana-filing.html`, built by `build.py` and published as `index.html`.
+
+| Address | Page |
+|---|---|
+| `/` | The prototype |
+| `/who-can-tell-you-what.html` | Who can tell you what: legal information and legal advice |
+| `/legal-help-lesson.html` | What help can you get without a lawyer? |
+| `/legal-help-storyboard.html` | Legal information and legal advice, as a storyboard |
+| `/ai-tools-lesson.html` | AI tools and legal text: why it is a grey area |
+
+- **What is published** is the `deploy/indiana-filing-prototype/` folder and nothing else. `vercel.json` at the top of the repository names that folder, so a Vercel project connected to this repository publishes the same thing.
+- **The database** is a Supabase project, used for the clerk's demo queue of sample filings and for recording usability test runs. The page reaches it with Supabase's publishable key, and row-level security limits what that key can read or write. Everything in it is synthetic.
+- **Search engines** are asked not to list the site (an `X-Robots-Tag: noindex` header), because it is a prototype and not a court service.
+
+**To publish a new version:**
+
+```
+python -I build.py
+cp indiana-filing.html deploy/indiana-filing-prototype/index.html
+cd deploy/indiana-filing-prototype && vercel deploy --prod --yes
+```
+
+The Vercel project currently belongs to a team member's personal account. To take the site over, create your own Vercel project from this repository, or run the commands above while signed in to your own account; the address will change to your project's.
+
 ## Run it
 
 Open `indiana-filing.html` in a browser. To build and check it:
