@@ -4,3 +4,6 @@ node_modules/
 .vercel/
 .env
 .env.*
+
+# Pitch deck: kept on this computer, not on GitHub
+docs/pitch/
