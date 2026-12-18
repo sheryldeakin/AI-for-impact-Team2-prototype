@@ -63,7 +63,7 @@ with sync_playwright() as p:
     # the switch itself
     sw = pg.locator(".navrow .words")
     names = sw.locator("button").all_inner_texts()
-    check(sw.count() == 1 and sw.is_visible() and names == ["Simpler language", "Court\u2019s exact language"], "the section bar has one switch: Simpler language, Court's exact language", "the section bar's switch is %s" % names)
+    check(sw.count() == 1 and sw.is_visible() and names == ["Simpler language", "Court\u2019s exact language", "Simpler, with draft definitions"], "the section bar has one switch: Simpler language, Court's exact language, and since 18 December 2026 a third setting for the draft definitions (tests/draft_defs_page.py)", "the section bar's switch is %s" % names)
     bar, box = pg.locator(".navrow").bounding_box(), sw.bounding_box()
     tabs = pg.locator("#tab-track").bounding_box()
     last = pg.locator(".navrow .words-why").bounding_box()

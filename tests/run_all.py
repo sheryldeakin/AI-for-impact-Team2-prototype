@@ -41,6 +41,7 @@ steps += [
     ("typing into fields: county list, tidied phone, five-box address, quick choices, notes never block", [sys.executable, "-I", os.path.join(HERE, "inputs_page.py")]),
     ("defined words: bold underlined terms, chips, no-definition answer", [sys.executable, "-I", os.path.join(HERE, "terms_page.py")]),
     ("wording switch: simpler language first, the court's exact language one press away, nothing redrawn", [sys.executable, "-I", os.path.join(HERE, "twoways_page.py")]),
+    ("wording switch, third setting: draft definitions show only when chosen, marked as not reviewed by the court", [sys.executable, "-I", os.path.join(HERE, "draft_defs_page.py")]),
     ("every page: one heading, in line with the masthead, no sideways scroll, named in the tab, every link has a target", [sys.executable, "-I", os.path.join(HERE, "pages_page.py")]),
     ("the page before the site: what this is, four ways in, five cards, the kit page, every link opens the page it names", [sys.executable, "-I", os.path.join(HERE, "welcome_page.py")]),
     ("court text kit: the same figures as the site's own page, and each safeguard fails when broken", [sys.executable, "-I", os.path.join(HERE, "test_kit.py")]),

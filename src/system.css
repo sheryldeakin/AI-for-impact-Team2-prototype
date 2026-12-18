@@ -110,6 +110,9 @@ html:not(.at-home) .bl-home,html:not(.at-home) .bl-sign,.pg-home .bl-home,.pg-si
 .tw-pane{display:flex;flex-direction:column;gap:4px}
 .tw-ours{font-size:12.5px;line-height:18px;color:var(--ink-2)}
 html:not([data-words="exact"]) .tw-pane[data-twpane="exact"],html[data-words="exact"] .tw-pane[data-twpane="plain"]{display:none}
+/* A held legal definition: the court's words, except under the third setting, which shows the site's draft. */
+html:not([data-words="all"]) .tw-pane[data-twdpane="draft"],html[data-words="all"] .tw-pane[data-twdpane="exact"]{display:none}
+.tw-draft{font-weight:600;color:var(--ink)}
 .at-home .navrow{display:none}
 .at-home.pg-info .navrow,.at-home.pg-bg .navrow,.at-home.pg-gd .navrow,.at-home.pg-st .navrow,.at-home.pg-rs .navrow{display:flex}
 #rs .bg-sec li strong:first-child{display:inline}
@@ -619,7 +622,8 @@ fieldset.rec legend,fieldset.rf legend{font-size:15px;font-weight:800;color:var(
   /* The row of four page links under the masthead repeats the Menu's links and ran past the screen's edge; on a phone the Menu and the way-back line carry them. */
   .at-home.pg-info .navrow,.at-home.pg-bg .navrow,.at-home.pg-gd .navrow,.at-home.pg-st .navrow,.at-home.pg-rs .navrow{display:none}
   .navrow{flex-wrap:wrap;row-gap:0}
-  .navrow .words{margin:0 0 8px}
+  /* Three settings do not fit one line on a phone: the switch wraps inside the screen's width. */
+  .navrow .words{margin:0 0 8px;flex-wrap:wrap;flex:0 1 auto;max-width:100%;border-radius:18px}
   .navrow .words-why{margin:0 0 8px}
   .bar-links{gap:0 14px}
   .parts.prep-top{padding:16px 14px;margin-top:18px}

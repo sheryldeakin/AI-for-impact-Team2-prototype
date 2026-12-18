@@ -90,7 +90,7 @@ This is why lawyers are wary of rewrites. A law reform commission that favors pl
 So the site does three things.
 
 - **It keeps the court's sentence whole.** The switch at the top of the petition pages shows it in one press.
-- **It shows simpler wording only where the risk is low.** Instructions and glossary entries have a simpler version, written and checked ahead of time. A definition set by law has none.
+- **It shows simpler wording only where the risk is low.** Instructions and glossary entries have a simpler version, written and checked ahead of time. A definition set by law is shown in the court's words. Its draft simpler version appears only if you choose "Simpler, with draft definitions", and it is marked as a draft the court has not reviewed.
 - **It shows the court's own definition of each term**, one at a time.
 
 The next page, "How the simpler language is written and checked", says how each simpler sentence was made.
@@ -113,7 +113,7 @@ A lawyer can do what this site cannot. The [Indiana Self-Service Legal Center](h
 
 # How the simpler language is written and checked
 
-The switch at the top of the petition pages shows what the court says in two wordings: simpler language, or the court's exact language. This page says where the simpler wording comes from, how it was checked, and what it does not cover.
+The switch at the top of the petition pages shows what the court says in two wordings: simpler language, or the court's exact language. A third setting, "Simpler, with draft definitions", also shows our drafts of the definitions set by law, each marked as a draft the court has not reviewed. This page says where the simpler wording comes from, how it was checked, and what it does not cover.
 
 ## What the switch does
 
@@ -154,7 +154,7 @@ The sentences a reader marked as different are kept as they are, for two reasons
 
 ## What is not simplified, and why
 
-- **Definitions set by law.** Stalking, harassment and {PLAIN_HELD_MORE} other definitions, or parts of definitions, show the court's words alone. In an early draft, "knowing or intentional" became "on purpose", and a reader marked it as a change in meaning. A plainer word in a definition can change who the law covers, so these wait for court staff.
+- **Definitions set by law.** Stalking, harassment and {PLAIN_HELD_MORE} other definitions, or parts of definitions, show the court's words alone. In an early draft, "knowing or intentional" became "on purpose", and a reader marked it as a change in meaning. A plainer word in a definition can change who the law covers, so these wait for court staff. Their drafts can be read under "Simpler, with draft definitions", where each one says the court has not reviewed it.
 - **Words the court defines.** A bold underlined word opens the court's own definition, not ours.
 - **The questions and the Track pages.** Only court quotations on the petition pages and in the guide have a simpler version so far.
 
