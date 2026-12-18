@@ -333,8 +333,10 @@ with sync_playwright() as p:
     check(tel == ["tel:18007997233", "sms:88788?body=START", "tel:18003327385", "tel:18662119966"], "the four help lines dial or text the numbers shown", "the help lines link to: %s" % tel)
     near = plain.eval_on_selector_all("#home .near-g a", "els => els.map(e => e.href)")
     check(len(near) == 3 and all(u.startswith("https://") for u in near), "three find-help links, all https", "the find-help links are wrong: %s" % near)
-    foot = plain.eval_on_selector_all(".site-foot a", "els => els.filter(e => !/^https:\\/\\//.test(e.getAttribute('href')) || e.target !== '_blank').length")
-    check(foot == 0 and plain.locator("#quick-exit").is_visible(), "the footer's outside links are https in a new tab, and Quick exit is there", "%d footer links are not https in a new tab, or Quick exit is missing" % foot)
+    # The footer has one link to a page of this site's own (welcome.html, the page before the site), opened in the same tab. Every other link goes outside.
+    foot = plain.eval_on_selector_all(".site-foot a", "els => els.filter(e => e.getAttribute('href') !== 'welcome.html').filter(e => !/^https:\\/\\//.test(e.getAttribute('href')) || e.target !== '_blank').length")
+    own = plain.eval_on_selector_all(".site-foot a", "els => els.filter(e => e.getAttribute('href') === 'welcome.html' && e.target !== '_blank').length")
+    check(foot == 0 and own == 1 and plain.locator("#quick-exit").is_visible(), "the footer's outside links are https in a new tab, its one link to the page before the site opens in the same tab, and Quick exit is there", "%d footer links are not https in a new tab, %d link to the page before the site, or Quick exit is missing" % (foot, own))
 
     # How this site works: the full steps for each role, what the site is, and the Background list
     plain.locator(".hero-link[data-page='info']").click()

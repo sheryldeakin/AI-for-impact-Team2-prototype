@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About this prototype | Protection order e-filing</title>
+<!-- The page a visitor sees before the site. It says what the prototype is, who it is for,
+     what is on it and what to do first. It is one file with no scripts; every link opens the
+     site (index.html) at the page named. -->
+<style>
+:root{--ink:#000F5D;--ink-2:#3b4470;--muted:#5b6388;--line:#d5d9e6;--card:#ffffff;--bg:#ffffff;--off:#f7f8fb;--gold:#FEB903;--r:6px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/26px "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1376px;margin:0 auto;padding-left:48px;padding-right:48px}
+.bar{background:var(--ink);border-bottom:4px solid var(--gold);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.bar b{font-size:17px;line-height:22px}
+.bar nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.bar a{color:#fff;font-weight:700;font-size:15px;text-underline-offset:4px}
+.bar a.enter{background:var(--gold);color:var(--ink);font-size:17px;line-height:24px;padding:10px 22px;border-radius:var(--r);text-decoration:none}
+.bar a.enter:hover{background:#ffc933}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:24px;background:var(--off);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--r);padding:22px 24px}
+.kit h2{font-size:22px;line-height:28px;margin:0 0 4px}
+.kit p{margin:0;font-size:15.5px;line-height:24px;color:var(--ink-2);max-width:86ch}
+.kit .btn{width:auto;padding-left:22px;padding-right:22px}
+.tag{display:inline-block;margin:0;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:4px 10px;border-radius:4px;align-self:flex-start}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start;padding-top:64px;padding-bottom:56px}
+.what{display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(36px,3.9vw,62px);line-height:1.08;letter-spacing:-.02em}
+.lead{margin:0;font-size:clamp(18px,1.4vw,22px);line-height:1.55;color:var(--ink-2);max-width:52ch}
+.ways{display:flex;flex-direction:column;gap:14px}
+.ways-h{margin:0;font-size:14px;line-height:20px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.way{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.way.main{border:1.5px solid var(--ink);box-shadow:0 8px 24px rgba(0,15,93,.08)}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.way-t{display:flex;flex-direction:column;gap:2px}
+.way-t b{font-size:19px;line-height:26px}
+.way-t span{font-size:15px;line-height:22px;color:var(--ink-2)}
+.btn{display:inline-block;width:204px;text-align:center;font-size:15px;line-height:22px;font-weight:700;padding:11px 12px;border-radius:var(--r);border:1.5px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none}
+.btn:hover{background:#0a1c85}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.ghost:hover{background:var(--off)}
+.on{padding-top:8px;padding-bottom:72px}
+h2{margin:0 0 6px;font-size:28px;line-height:34px}
+.on>p{margin:0 0 22px;color:var(--ink-2)}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.cards li{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cards li.main{border:1.5px solid var(--ink);box-shadow:0 8px 24px rgba(0,15,93,.08)}
+.who{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cards b{font-size:17px;line-height:23px}
+.flag{align-self:flex-start;font-size:12px;line-height:16px;font-weight:700;color:var(--ink);background:var(--gold);padding:2px 8px;border-radius:4px}
+.cards .t{font-size:14.5px;line-height:21px;color:var(--ink-2)}
+.cards .where{margin-top:auto;padding-top:8px;font-size:13.5px;line-height:19px;border-top:1px solid var(--line)}
+.cards .where a{font-weight:700;text-underline-offset:3px}
+.foot{background:var(--ink);color:#c9cfee;font-size:13px;line-height:20px}
+.foot .wrap{padding-top:18px;padding-bottom:18px}
+@media (max-width:1000px){
+  .wrap{padding-left:24px;padding-right:24px}
+  .top{grid-template-columns:1fr;padding-top:40px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .cards{grid-template-columns:1fr}
+  .way{grid-template-columns:auto minmax(0,1fr)}
+  .way .btn{grid-column:1/-1;justify-self:start}
+  .kit{grid-template-columns:1fr}
+  .kit .btn{justify-self:start}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <b>Protection order e-filing prototype</b>
+  <nav aria-label="Pages"><a href="kit.html">The court text kit</a><a class="enter" href="index.html">Enter the site →</a></nav>
+</div></header>
+
+<main>
+  <div class="wrap top">
+    <div class="what">
+      <p class="tag">Class prototype, not a court service</p>
+      <h1>An interactive guide inside Indiana’s protection order petition</h1>
+      <p class="lead">This prototype shows how a petition could answer a filer’s questions as they go, in the court’s own published words and without legal advice. It is made for people who file without a lawyer, and for the court staff who review their filings.</p>
+      <p class="lead">A student team built it for a university course. The data is made up, and nothing you enter is sent to a court.</p>
+    </div>
+    <div class="ways">
+      <p class="ways-h">What to do first</p>
+      <div class="way main">
+        <span class="n">1</span>
+        <span class="way-t"><b>Start a petition as a demo petitioner</b><span>Answer a few questions and ask the interactive guide beside them. No account is needed.</span></span>
+        <a class="btn" href="index.html?go=start">Start</a>
+      </div>
+      <div class="way">
+        <span class="n">2</span>
+        <span class="way-t"><b>See what court staff see</b><span>The clerk’s review of a filing, and a dashboard that shows where filers struggle.</span></span>
+        <a class="btn ghost" href="index.html?go=clerk">Court staff sign in</a>
+      </div>
+      <div class="way">
+        <span class="n">3</span>
+        <span class="way-t"><b>Short on time? Watch it instead</b><span>A walkthrough presses each button for you and gives made-up answers.</span></span>
+        <a class="btn ghost" href="index.html?tour=filer">Open the walkthrough</a>
+      </div>
+      <div class="way">
+        <span class="n">4</span>
+        <span class="way-t"><b>View the entire site</b><span>Open its home page, as a petitioner would first see it, and look around from there.</span></span>
+        <a class="btn ghost" href="index.html">Enter the site</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap on">
+    <h2>What is on this site</h2>
+    <p>Five parts. The first four need the demo sign-in, which asks for no account.</p>
+    <ul class="cards">
+      <li class="main"><span class="who">Petitioner</span><b>Prepare your petition</b><span class="flag">The main thing to see</span><span class="t">The petition’s questions, one at a time, with the interactive guide beside each. A review page lists what is missing before sending.</span><span class="where"><a href="index.html?go=start">Start a petition</a>, then Continue as demo petitioner</span></li>
+      <li><span class="who">Petitioner</span><b>Track your filing</b><span class="t">Where a sent filing is. If the clerk sends it back, the page lists what to fix and the date to fix it by.</span><span class="where"><a href="index.html?go=track">Open Track your filing</a>, as the demo petitioner</span></li>
+      <li><span class="who">Court staff</span><b>Clerk review</b><span class="t">A filing with what an automatic check found missing, and the notice that goes back to the filer.</span><span class="where"><a href="index.html?go=clerk">Open Clerk review</a>, through the court staff sign-in</span></li>
+      <li><span class="who">Court staff</span><b>Dashboard</b><span class="t">What is most often missing and where filers struggle, counted automatically during filing. The sample figures are made up.</span><span class="where"><a href="index.html?go=dash">Open the dashboard</a>, as the demo clerk</span></li>
+      <li><span class="who">Anyone, no sign-in</span><b>Reading pages</b><span class="t">Step-by-step guides, where each guide answer comes from, how the simpler language is checked, resources and background.</span><span class="where"><a href="index.html?go=info">How this site works</a>, <a href="index.html?go=gd">Court forms and the interactive guide</a>, <a href="index.html?go=rs">Resources</a>, <a href="index.html?go=bg">Background</a></span></li>
+    </ul>
+    <div class="kit">
+      <div>
+        <h2>Also built: the court text kit</h2>
+        <p>The scripts that prepared the site’s text: they find a court’s published documents, prove each quoted sentence is the court’s own, and check simpler wording against written criteria. A court can run them on another filing process, one part or all three. The kit is not part of the site.</p>
+      </div>
+      <a class="btn" href="kit.html">About the court text kit</a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">A class demonstration with made-up data. Nothing you enter is sent to a court. It does not give legal advice.</div></footer>
+</body>
+</html>

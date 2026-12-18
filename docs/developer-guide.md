@@ -44,6 +44,7 @@ Set `PAGE_URL` to run the browser tests against a deployed copy (`run_all.py` th
 ```
 python -I build.py
 cp indiana-filing.html deploy/indiana-filing-prototype/index.html
+cp src/welcome.html deploy/indiana-filing-prototype/welcome.html
 cd deploy/indiana-filing-prototype && vercel deploy --prod --yes
 ```
 

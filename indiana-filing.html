@@ -1018,7 +1018,7 @@ main.front{padding:0}
 .sf-bot b{color:#fff}
 .demo-note{margin:0;font-size:calc((13px) * var(--ts,1));color:#c9cfee;text-align:left}
 .sf-links{margin-left:auto;display:flex;gap:18px}
-.sf-links button{font:inherit;color:#c9cfee;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sf-links a,.sf-links button{font:inherit;color:#c9cfee;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 html:not(.at-home) .sf-signin{display:none}
 
 /* ---- guide panel ---- */
@@ -2272,7 +2272,7 @@ if (!/[?&]controls\b/.test(location.search)) document.documentElement.classList.
   <div class="sf-bot">
     <b>Indiana Judicial Branch · Protection order e-filing</b>
     <span class="demo-note">A class demonstration with made-up data. Nothing you enter is sent to a court.</span>
-    <span class="sf-links"><button type="button" data-page="about">Privacy</button></span>
+    <span class="sf-links"><a href="welcome.html">About this prototype</a><button type="button" data-page="about">Privacy</button></span>
   </div>
 </footer>
 
@@ -6751,7 +6751,17 @@ window.addEventListener("pagehide", function (event) {
       }).join("") + "</ul></section></div>";
   })();
 
-  if (rootEl.classList.contains("at-home")) goHome();
+  /* The page before the site (welcome.html) links straight to a page here: ?go=start, ?go=clerk
+     (the court staff sign-in), a reading page, or a tab behind the demo sign-in (?go=track as the
+     demo petitioner, ?go=dash as the demo clerk). Anything else opens the home page. */
+  var goTo = (/[?&]go=(start|info|gd|rs|bg|clerk|track|dash)\b/.exec(location.search) || [])[1];
+  if (rootEl.classList.contains("at-home")) {
+    if (goTo === "clerk") askSignIn("clerk");
+    else if (goTo === "track") { enter("filer"); show("track"); }
+    else if (goTo === "dash") { enter("clerk"); show("dash"); }
+    else if (goTo) go(goTo);
+    else goHome();
+  }
   else document.getElementById("who").textContent = "Demo controls on";
 })();
 

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The court text kit | Protection order e-filing prototype</title>
+<!-- A page beside the page before the site (welcome.html), about the court text kit. One file, no
+     scripts. Its three parts, its steps and its test figures are the ones in README.md, and
+     tests/welcome_page.py fails when the figures sentence here and there differ. -->
+<style>
+:root{--ink:#000F5D;--ink-2:#3b4470;--muted:#5b6388;--line:#d5d9e6;--card:#ffffff;--bg:#ffffff;--off:#f7f8fb;--gold:#FEB903;--r:6px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/26px "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1376px;margin:0 auto;padding-left:48px;padding-right:48px}
+.bar{background:var(--ink);border-bottom:4px solid var(--gold);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.bar b{font-size:17px;line-height:22px}
+.bar nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.bar a{color:#fff;font-weight:700;font-size:15px}
+.bar a.enter{background:var(--gold);color:var(--ink);font-size:17px;line-height:24px;padding:10px 22px;border-radius:var(--r);text-decoration:none}
+.bar a.enter:hover{background:#ffc933}
+.tag{display:inline-block;margin:0;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:4px 10px;border-radius:4px;align-self:flex-start}
+.top{display:flex;flex-direction:column;gap:22px;padding-top:56px;padding-bottom:28px}
+h1{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(34px,3.6vw,56px);line-height:1.08;letter-spacing:-.02em;max-width:22ch}
+.lead{margin:0;font-size:clamp(18px,1.4vw,22px);line-height:1.55;color:var(--ink-2);max-width:68ch}
+section{padding-top:28px;padding-bottom:28px}
+h2{margin:0 0 6px;font-size:28px;line-height:34px}
+h2+p{margin:0 0 22px;color:var(--ink-2);max-width:80ch}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch}
+.part{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.part.care{border:1.5px solid var(--ink)}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.part b.h{font-size:20px;line-height:26px}
+.part p{margin:0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.part .rw{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:21px;color:var(--ink)}
+.part code,.steps code{font:13.5px/20px ui-monospace,Consolas,monospace;background:var(--off);border:1px solid var(--line);border-radius:4px;padding:1px 6px;overflow-wrap:anywhere}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--muted)}
+.shows-h{margin:26px 0 12px;font-size:14px;line-height:20px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);max-width:none}
+.shows{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch}
+.show{grid-column:span 1;display:flex;flex-direction:column;gap:10px;background:var(--off);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.show:nth-child(2){grid-column:3}
+.show:nth-child(3){grid-column:5}
+.show h3{margin:0;font-size:16px;line-height:22px}
+.show p{margin:0;font-size:14.5px;line-height:22px;color:var(--ink-2);max-width:none}
+.show ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.show li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;font-size:14px;line-height:20px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.show li span{font-size:12.5px;line-height:18px;color:var(--muted);text-align:right}
+.say{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.say .lab{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.say q,.say .q{font-size:14.5px;line-height:22px;color:var(--ink);quotes:"\201C" "\201D"}
+.say .cite{font-size:12.5px;line-height:18px;color:var(--muted)}
+.say.no{border-left:4px solid var(--ink)}
+.say.flag{border-left:4px solid var(--gold)}
+.show .sum{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:21px;color:var(--ink)}
+.person{margin:18px 0 0;padding:14px 18px;background:var(--off);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--r);font-size:16px;line-height:25px;max-width:none}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:15.5px;line-height:24px;color:var(--ink-2)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.box h3{margin:0;font-size:19px;line-height:26px}
+.box p{margin:0;font-size:15.5px;line-height:24px;color:var(--ink-2)}
+.box p.src{font-size:13.5px;line-height:20px;color:var(--muted)}
+.warn{border-left:5px solid var(--ink)}
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.docs a{display:flex;flex-direction:column;gap:6px;height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-decoration:none}
+.docs a:hover{border-color:var(--ink)}
+.docs b{font-size:17px;line-height:23px;text-decoration:underline;text-underline-offset:3px}
+.docs span{font-size:14.5px;line-height:21px;color:var(--ink-2)}
+.last{padding-bottom:72px}
+.foot{background:var(--ink);color:#c9cfee;font-size:13px;line-height:20px}
+.foot .wrap{padding-top:18px;padding-bottom:18px}
+@media (max-width:1000px){
+  .wrap{padding-left:24px;padding-right:24px}
+  .flow,.shows{grid-template-columns:1fr}
+  .shows{gap:14px}
+  .show:nth-child(2),.show:nth-child(3){grid-column:1}
+  .arrow{height:30px;transform:rotate(90deg)}
+  .two,.docs{grid-template-columns:1fr}
+}
+@media (max-width:640px){.wrap{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <b>Protection order e-filing prototype</b>
+  <nav aria-label="Pages"><a href="welcome.html">← About this prototype</a><a class="enter" href="index.html">Enter the site →</a></nav>
+</div></header>
+
+<main>
+  <div class="wrap top">
+    <p class="tag">For courts: a tool to use again</p>
+    <h1>The court text kit</h1>
+    <p class="lead">The interactive guide on the site answers in the court’s own published words, and shows a simpler version beside them. The kit is the set of scripts that prepared that text. A court can run it on another filing process to do the same, using one part or all three.</p>
+  </div>
+
+  <section class="wrap" aria-labelledby="parts-t">
+    <h2 id="parts-t">Three parts, used separately or together</h2>
+    <p>Each part writes a page for a person to check before anything is used.</p>
+    <div class="flow">
+      <div class="part">
+        <span class="n">1</span><b class="h">Sources</b>
+        <p>Finds every document the court publishes for a process, saves each one with its text, and lists the outside sites the court links to.</p>
+        <p><code>python -I kit/sources.py &lt;pack&gt;</code></p>
+        <p class="rw"><b>Rewords anything?</b> No.</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="part">
+        <span class="n">2</span><b class="h">Questions and answers</b>
+        <p>Proves every quoted sentence is the court’s own, word for word, and lists the questions a guide may answer with those sentences and the ones it must decline.</p>
+        <p><code>python -I kit/questions.py &lt;pack&gt;</code></p>
+        <p class="rw"><b>Rewords anything?</b> No. An answer is the court’s own sentences.</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="part care">
+        <span class="n">3</span><b class="h">Simpler wording</b>
+        <p>Checks a simpler version of each court sentence against written criteria (reading level, every number and condition kept, no advice added, respectful wording), and has a second model compare it with the court’s sentence.</p>
+        <p><code>python -I kit/wording.py &lt;pack&gt;</code></p>
+        <p class="rw"><b>Rewords anything?</b> Yes. This is the only part where meaning can be lost, so every result is a question for a person, not an approval.</p>
+      </div>
+    </div>
+    <p class="shows-h">A little of what each part produced for Indiana’s protection order process</p>
+    <div class="shows">
+      <div class="show">
+        <h3>Part 1 found 37 documents on in.gov and sorted each one</h3>
+        <ul>
+          <li><b>PO-0100</b><span>the filer fills it in · kept</span></li>
+          <li><b>PO-0102</b><span>the filer reads it · kept</span></li>
+          <li><b>PO-0104</b><span>the filer fills it in · kept</span></li>
+          <li><b>PNW-0102</b><span>the filer fills it in · kept</span></li>
+          <li><b>Committee minutes, 2025</b><span>background, not a form · left out</span></li>
+          <li><b>Instructions for Registering a Paralegal</b><span>not sorted · a person decides</span></li>
+        </ul>
+        <p class="sum">4 kept for the guide, 30 left out with a reason each, and 3 left for a person to sort.</p>
+      </div>
+      <div class="show">
+        <h3>Part 2 pairs a question with the court’s own sentence</h3>
+        <div class="say"><span class="lab">A question it may answer</span><span class="q">Do I need their correct name?</span></div>
+        <div class="say"><span class="lab">The answer</span><span class="q">Yes. The instructions say: <q>In order to file a case, you must have the Respondent’s correct name.</q></span><span class="cite">PO-0102, page 1</span></div>
+        <div class="say no"><span class="lab">A question it must decline</span><span class="q">Which type should I pick?</span></div>
+        <p class="sum">133 court sentences proved word for word. 71 questions to answer, 37 requests for advice to decline, and 8 questions outside this process.</p>
+      </div>
+      <div class="show">
+        <h3>Part 3 checks a simpler version and marks what a person must decide</h3>
+        <div class="say"><span class="lab">The court’s sentence, reading grade 13.4</span><span class="q"><q>Unless the Petitioner provides the Respondent’s date of birth or social security number, the protection order cannot be entered into the national Protection Order Registry.</q></span><span class="cite">PO-0102, page 1</span></div>
+        <div class="say"><span class="lab">The simpler version, reading grade 10.6 without the legal words it has to keep</span><span class="q">The order can go into the national registry only if you give the respondent’s date of birth or Social Security number.</span></div>
+        <div class="say flag"><span class="lab">What the check marked</span><span class="q">Still too hard to read: the limit is grade 9. Its sentence has 21 words, and the goal is 20 or fewer. A person decides whether to shorten it or keep the court’s sentence.</span></div>
+        <p class="sum">Of the 133 sentences, 95 have a simpler version to review, 21 are held in the court’s words until court staff approve one, and 17 stay in the court’s words only.</p>
+      </div>
+    </div>
+    <p class="person">Nothing a model proposes is used until a person moves it into the pack and approves it.</p>
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <h2>How to use it</h2>
+      <p>The kit is in the <code>kit/</code> folder of the project’s repository, with the full instructions in <code>kit/README.md</code>.</p>
+      <ol class="steps">
+        <li>Install Python and Ollama, then download the model: <code>ollama pull qwen3.8:27b</code>. The model runs on your own computer, so no court text leaves it. It needs a graphics card with about 18 GB of memory.</li>
+        <li>Describe the process in a pack: a folder under <code>kit/packs/</code> with a <code>pack.json</code> naming the process and the court’s site. <code>kit/packs/indiana-protection-order/</code> is the worked example.</li>
+        <li>Run all three parts with <code>python -I kit/kit.py kit/packs/&lt;name&gt;</code>, or one part at a time with the commands above.</li>
+        <li>Open the pages it writes in the pack’s <code>out/</code> folder, and review the simpler sentences on <code>out/review.html</code>.</li>
+        <li>To ask court staff about the simpler wording, <code>python -I kit/brief.py kit/packs/&lt;name&gt;</code> writes the brief and the review packet below.</li>
+      </ol>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="box">
+        <h3>What its tests showed</h3>
+        <p id="figures">A hosted Claude model can draft the simpler wording instead of the local one. On the same 70 sentences, a blind judge found its drafts changed the meaning in 7, against 16 and 17 for the local model with two kinds of prompting, and 61 of its 70 landed near the target reading level, against 41 and 43.</p>
+        <p class="src">Source: the kit’s report, linked below.</p>
+      </div>
+      <div class="box warn">
+        <h3>Before relying on part 3</h3>
+        <p>No lawyer and no court staff have reviewed its output, and the kit has been run on one process in one state.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap last" aria-labelledby="docs-t">
+    <h2 id="docs-t">Documents for the court</h2>
+    <p>Three pages the kit wrote for Indiana’s protection order process.</p>
+    <ul class="docs">
+      <li><a href="court-text-kit-brief.html"><b>The brief</b><span>The one question for the court about plainer wording, with six sentences as the public would see them.</span></a></li>
+      <li><a href="court-text-kit-review-packet.html"><b>The review packet</b><span>The plainer sentences to review and mark up.</span></a></li>
+      <li><a href="court-text-kit-report.html"><b>The report</b><span>How the court text kit works and what its tests showed.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">A class demonstration. The kit does not give legal advice, and its simpler wording has not been reviewed by a lawyer or by court staff.</div></footer>
+</body>
+</html>

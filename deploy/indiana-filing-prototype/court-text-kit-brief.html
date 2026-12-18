@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A question for the court: plainer wording beside the court&#x27;s protection order instructions</title><style>
+:root{--ink:#000F5D;--ink-2:#3d4870;--muted:#5c6685;--line:#dfe3ef;--soft:#f7f8fb;--gold:#FEB903;--gold-ink:#855207;--gold-soft:#fff4d6;--staff:#5b3fa0;--staff-bg:#f3efff;--good:#0b6b0b;--good-bg:#e7f3e7;--bad:#a4161a;--bad-bg:#fdecec}
+*{box-sizing:border-box}
+body{margin:0;font:16px/26px "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+main{max-width:1080px;margin:0 auto;padding:36px 24px 120px}
+.eyebrow{margin:0 0 6px;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+h1{margin:0;font-size:36px;line-height:44px;font-weight:800;letter-spacing:-.015em}
+.lead{margin:10px 0 0;font-size:18px;line-height:29px;color:var(--ink-2);max-width:72ch}
+h2{margin:48px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--ink);font-size:24px;line-height:32px;font-weight:800}
+h2 small{font-size:15px;font-weight:600;color:var(--muted);margin-left:8px}
+.sub{margin:0 0 14px;color:var(--ink-2);max-width:80ch}
+p{margin:0 0 10px}
+table{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:15px;line-height:23px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink)}
+.tw{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 0}
+.tile{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.tile b{display:block;font-size:28px;line-height:34px;font-weight:800}
+.tile span{font-size:14px;line-height:20px;color:var(--ink-2)}
+.card{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 12px;background:#fff}
+.card.done{border-color:var(--good);background:var(--good-bg)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair h3{margin:0 0 4px;font-size:12.5px;line-height:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pair p{margin:0;font-size:16px;line-height:25px}
+.where{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.says{margin:10px 0 0;padding:8px 10px;background:var(--soft);border-radius:4px;font-size:14.5px;line-height:22px}
+.says b{font-weight:700}
+.v-different{color:var(--bad);font-weight:700}.v-minor{color:var(--gold-ink);font-weight:700}.v-same{color:var(--good);font-weight:700}
+.reason{margin:8px 0 0;font-size:14.5px;line-height:22px;color:var(--ink-2)}
+.choose{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.choose label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+textarea,input[type=text]{font:inherit;font-size:15px;line-height:23px;color:var(--ink);border:1.5px solid #b9c0d6;border-radius:6px;padding:7px 10px;width:100%}
+textarea{min-height:64px;resize:vertical}
+.field{margin:10px 0 0}.field span{display:block;font-size:13.5px;font-weight:700;margin-bottom:3px}
+button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:6px;padding:9px 18px;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;z-index:5}
+.bar input{width:220px;border-color:#fff}
+.bar button{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.bar .count{margin-left:auto;font-size:15px}
+.tag{display:inline-block;font-size:12px;line-height:18px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.ok{background:var(--good-bg);color:var(--good)}.tag.c{background:var(--staff-bg);color:var(--staff)}.tag.p{background:var(--gold-soft);color:var(--gold-ink)}
+details{margin:0 0 12px}summary{cursor:pointer;font-weight:700;padding:6px 0}
+.note{background:var(--gold-soft);border-radius:6px;padding:12px 14px;margin:14px 0;max-width:80ch}
+.box{display:inline-block;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:3px;vertical-align:-2px;margin-right:6px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}h1{font-size:30px;line-height:36px}}
+@media print{.bar{display:none}main{padding:0}.card{break-inside:avoid}}
+
+main{max-width:860px}
+h1{font-size:30px;line-height:38px}
+h2{margin:30px 0 8px;font-size:19px;line-height:26px;padding-bottom:5px}
+.ask{font-size:21px;line-height:31px;font-weight:800;margin:10px 0 12px;padding:14px 18px;border-left:6px solid var(--gold);background:var(--gold-soft);border-radius:0 6px 6px 0}
+.lab{display:block;margin:0 0 3px;font-size:12px;line-height:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}
+.answers div{border:1px solid var(--line);border-radius:6px;padding:10px 14px;background:var(--soft)}
+.answers b{display:block;font-size:17px;margin-bottom:2px}
+ul.tight{margin:0 0 10px;padding-left:22px}ul.tight li{margin:0 0 5px;max-width:76ch}
+.first{font-size:19px;line-height:28px;font-weight:800;margin:14px 0 6px}
+.look{border-left:6px solid var(--gold)}
+.asked{margin:8px 0 0;font-size:14.5px;line-height:22px;color:var(--gold-ink)}
+.asked b{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;background:var(--gold-soft);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.mark{display:grid;grid-template-columns:auto auto auto;gap:6px 22px;justify-content:start;align-items:center;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.mark label{display:inline-flex;gap:7px;align-items:center;cursor:pointer}
+.mark input{width:17px;height:17px;accent-color:var(--ink)}
+.lines{display:block;margin:8px 0 0}
+.lines span{display:block;font-size:13.5px;font-weight:700;margin-bottom:3px}
+.lines textarea{min-height:52px}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin:14px 0 6px;max-width:760px}
+.who span{display:block;font-size:13.5px;font-weight:700;margin-bottom:3px}
+.printbtn{margin:10px 0 0}
+@media (max-width:760px){.answers{grid-template-columns:1fr}.mark{grid-template-columns:1fr}.who{grid-template-columns:1fr}}
+@page{size:Letter;margin:0.5in}
+@media print{
+ body{font-size:11.5px;line-height:16px}main{max-width:none}
+ h1{font-size:21px;line-height:26px}.lead{font-size:12.5px;line-height:18px;max-width:none;margin:5px 0 0}.sub{max-width:none;margin:0 0 6px}
+ h2{margin:11px 0 4px;padding-bottom:3px;font-size:14.5px;line-height:19px;break-after:avoid}
+ .ask{font-size:14.5px;line-height:20px;padding:7px 11px;margin:5px 0 6px}
+ .card{padding:6px 9px;margin:0 0 5px}.pair p{font-size:11.5px;line-height:16px}.lab{font-size:9.5px;line-height:13px;margin:0 0 1px}
+ .printbtn{display:none}.note{margin:6px 0;padding:6px 10px;max-width:none}.first{font-size:14px;line-height:19px;margin:6px 0 4px}
+ textarea,input[type=text]{border:0;border-bottom:1px solid #000F5D;border-radius:0;padding:2px 0}
+ .lines textarea{min-height:30px}.lines{margin:4px 0 0}
+ a{color:inherit;text-decoration:none}
+ /* A printed Letter page is narrower than the phone breakpoint, so the side-by-side layouts are restored here. */
+ .pair{grid-template-columns:1fr 1fr;gap:12px}.answers{grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.answers div{padding:6px 9px}.answers b{font-size:13px}
+ .mark{grid-template-columns:auto auto auto;margin:6px 0 0;padding-top:5px}.who{grid-template-columns:2fr 1fr}
+ .asked,.where{font-size:11px;line-height:15px;margin:4px 0 0}
+ p{margin:0 0 5px}ul.tight{margin:0 0 5px}ul.tight li{margin:0 0 2px;max-width:none}
+}
+</style></head><body><main>
+<p class="eyebrow">For the Indiana courts. Draft, 17 December 2026</p><h1>A question for the court: plainer wording beside the court&#x27;s instructions</h1><p class="lead">A test website walks a person through Indiana's protection order petition. It is a class project, not a court service.</p>
+
+<h2>The question</h2>
+<p class="ask">May a website restate the court's own instructions in plainer words, if each plainer sentence is labeled as the website's wording and the court's exact sentence is one press away?</p>
+<p class="sub">Indiana's guide <a href="https://www.in.gov/courts/publications/legal-info-guide/" rel="noopener">Legal Information vs. Legal Advice</a> allows a non-lawyer to give a "General explanation of how the court process works" and "information on legal terminology", and not to "Provide legal interpretations of laws, judicial opinions or guidelines". It does not say which of these a plainer version of the court's own sentence is.</p>
+<h2>What the public would see</h2><p class="sub">3 examples. Each plainer sentence carries the label "The site&#x27;s wording, not the court&#x27;s."</p>
+<div class="card"><div class="pair"><div><span class="lab">The court's words</span><p>The judicial officer will decide who will be protected from the names listed on the Petition in Paragraph 9 and the names listed on the Confidential Form.</p></div><div><span class="lab">Plainer wording</span><p>The judge decides who is protected, choosing from the names in Paragraph 9 of the petition and the names on the Confidential Form.</p></div></div></div>
+<div class="card"><div class="pair"><div><span class="lab">The court's words</span><p>Petitions based on harassment alone require notice to Respondent and a hearing within thirty (30) days before ANY relief may be granted.</p></div><div><span class="lab">Plainer wording</span><p>If a petition is based only on harassment, the respondent must be notified and a hearing must be held within 30 days. The judge cannot grant anything in the petition before that.</p></div></div></div>
+<div class="card"><div class="pair"><div><span class="lab">The court's words</span><p>Unless the Petitioner provides the Respondent&#x27;s date of birth or social security number, the protection order cannot be entered into the national Protection Order Registry.</p></div><div><span class="lab">Plainer wording</span><p>The order can go into the national registry only if you give the respondent&#x27;s date of birth or Social Security number.</p></div></div></div>
+<h2>Safeguards</h2><ul class="tight"><li>The court's exact sentence is always one press away, word for word from the court's published documents.</li><li>Every number in the court's sentence, including every deadline, is checked to be in the plainer sentence.</li><li>No advice is added. Each plainer sentence is checked for words that tell a person what to do.</li><li>Legal definitions are not reworded. For those the website shows the court's words only.</li></ul>
+<h2>What has not been done</h2><p class="sub">No lawyer and no court staff have reviewed the plainer wording, and it has not been tested with people who file without a lawyer. It was drafted with an AI model and read by the project team.</p>
+<h2>What we need from you</h2><p class="sub">One of three answers. One line is enough.</p>
+<div class="answers"><div><b>Yes</b>Plainer sentences may be shown as labeled.</div><div><b>Yes, with conditions</b>For example: only some kinds of sentence, or only sentences the court has read.</div><div><b>No</b>The website shows the court's exact words only.</div></div>
+<p class="sub">If this is not yours to answer, please tell us who to ask. Reply to the person who sent you this page.</p>
+<p class="sub"><b>Attached:</b> a <a href="court-text-kit-review-packet.html">review packet</a> of 56 sentences, each with boxes to mark. Please check the first 35, which state a requirement, a deadline, a limit or a consequence, or define a term. The other 21 are legal definitions the public does not see reworded, and are optional.</p>
+</main></body></html>

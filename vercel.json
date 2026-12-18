@@ -3,6 +3,19 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "deploy/indiana-filing-prototype",
+  "redirects": [
+    {
+      "source": "/",
+      "missing": [
+        { "type": "query", "key": "tour" },
+        { "type": "query", "key": "go" },
+        { "type": "query", "key": "controls" },
+        { "type": "query", "key": "source" }
+      ],
+      "destination": "/welcome.html",
+      "permanent": false
+    }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
   ]

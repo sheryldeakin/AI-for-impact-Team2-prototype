@@ -753,6 +753,16 @@ window.addEventListener("pagehide", function (event) {
       }).join("") + "</ul></section></div>";
   })();
 
-  if (rootEl.classList.contains("at-home")) goHome();
+  /* The page before the site (welcome.html) links straight to a page here: ?go=start, ?go=clerk
+     (the court staff sign-in), a reading page, or a tab behind the demo sign-in (?go=track as the
+     demo petitioner, ?go=dash as the demo clerk). Anything else opens the home page. */
+  var goTo = (/[?&]go=(start|info|gd|rs|bg|clerk|track|dash)\b/.exec(location.search) || [])[1];
+  if (rootEl.classList.contains("at-home")) {
+    if (goTo === "clerk") askSignIn("clerk");
+    else if (goTo === "track") { enter("filer"); show("track"); }
+    else if (goTo === "dash") { enter("clerk"); show("dash"); }
+    else if (goTo) go(goTo);
+    else goHome();
+  }
   else document.getElementById("who").textContent = "Demo controls on";
 })();

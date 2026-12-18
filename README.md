@@ -87,6 +87,7 @@ The live site at https://indiana-filing-prototype.vercel.app is a static website
 
 - **What is published** is the `deploy/indiana-filing-prototype/` folder and nothing else. `vercel.json` at the top of the repository names that folder, so a Vercel project connected to this repository publishes the same thing.
 - **The database** is a Supabase project, used for the clerk's demo queue of sample filings and for recording usability test runs. The page reaches it with Supabase's publishable key, and row-level security limits what that key can read or write. Everything in it is synthetic.
+- **The first page a visitor sees** is `/welcome.html` (`src/welcome.html`): what the prototype is, who it is for, what is on the site and what to do first. The bare site address is sent there; the site itself is `/index.html`, and addresses that carry `?tour=`, `?go=`, `?controls` or `?source=` open it directly.
 - **Search engines** are asked not to list the site (an `X-Robots-Tag: noindex` header), because it is a prototype and not a court service.
 
 **To publish a new version:**
@@ -94,6 +95,7 @@ The live site at https://indiana-filing-prototype.vercel.app is a static website
 ```
 python -I build.py
 cp indiana-filing.html deploy/indiana-filing-prototype/index.html
+cp src/welcome.html deploy/indiana-filing-prototype/welcome.html
 cd deploy/indiana-filing-prototype && vercel deploy --prod --yes
 ```
 

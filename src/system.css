@@ -363,7 +363,7 @@ main.front{padding:0}
 .sf-bot b{color:#fff}
 .demo-note{margin:0;font-size:13px;color:#c9cfee;text-align:left}
 .sf-links{margin-left:auto;display:flex;gap:18px}
-.sf-links button{font:inherit;color:#c9cfee;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sf-links a,.sf-links button{font:inherit;color:#c9cfee;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 html:not(.at-home) .sf-signin{display:none}
 
 /* ---- guide panel ---- */
