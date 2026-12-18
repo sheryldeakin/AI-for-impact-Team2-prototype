@@ -31,6 +31,8 @@ What a model proposes or drafts is never used until a person moves it into the p
 
 As of 17 December 2026. Read this before using anything the kit produces.
 
+**Two pages to send to court staff.** `python -I kit/brief.py kit/packs/<name>` writes `docs/court-text-kit-brief.html` (the one question for the court, a few sentences as the public would see them, and how to answer) and `docs/court-text-kit-review-packet.html` (the simpler sentences that carry legal weight, then the legal definitions, each with boxes to mark and a place to write). Both are written for people who have not seen this project, and both print. To print who receives the answer and by when, add `"brief": {"reply_to": "...", "reply_by": "..."}` to `pack.json`.
+
 **What has not happened**
 
 - **No lawyer has reviewed any of it.** The team could not reach an Indiana lawyer before handoff. Nothing here is a legal opinion.

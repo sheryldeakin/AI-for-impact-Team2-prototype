@@ -270,6 +270,8 @@ def page(pack_dir):
     out.append("<h2>Where things are</h2><div class=\"tw\"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody>%s</tbody></table></div>" % "".join(
         "<tr><td><code>%s</code></td><td>%s</td></tr>" % (esc(a), esc(b)) for a, b in [
             ("kit/README.md", "How to run each part, the pack's layout, and where the work stands"),
+            ("docs/court-text-kit-brief.html", "For court staff: the one question, a few sentences as the public would see them, and how to answer"),
+            ("docs/court-text-kit-review-packet.html", "For court staff: the sentences to mark, with boxes and a place to write"),
             ("kit/criteria.json", "The written criteria for a simpler sentence, each with its reason and source"),
             ("kit/legal.json", "The self-check for legal soundness, its sources and its limits"),
             ("kit/packs/%s/" % name, "The first pack: this project's own material"),

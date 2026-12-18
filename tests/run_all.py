@@ -46,6 +46,7 @@ steps += [
     ("court text kit, finding sources: all 30 of the court's documents from the process name, and each safeguard fails when broken", [sys.executable, "-I", os.path.join(HERE, "test_kit_find.py")]),
     ("court text kit, three parts: each alone gives the same result as all together, and a sentence a model changed is thrown away", [sys.executable, "-I", os.path.join(HERE, "test_kit_parts.py")]),
     ("court text kit, legal soundness: the framework is complete and sorts sentences by legal weight", [sys.executable, "-I", os.path.join(HERE, "test_kit_legal.py")]),
+    ("court text kit, pages for court staff: every count and sentence from the pack, plain words, and the build stops when the pack changes", [sys.executable, "-I", os.path.join(HERE, "test_kit_brief.py")]),
     ("court text kit, criteria: the court's own terms, the grade with them set aside, and each scripted check", [sys.executable, "-I", os.path.join(HERE, "test_kit_criteria.py")]),
     ("court text kit review page: decisions made in a browser are saved and read back", [sys.executable, "-I", os.path.join(HERE, "kit_page.py")]),
     ("accessibility: WCAG 2.1 A and AA scan of every step and tab, keyboard focus", [sys.executable, "-I", os.path.join(HERE, "a11y_page.py")]),
