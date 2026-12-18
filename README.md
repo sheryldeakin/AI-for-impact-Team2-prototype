@@ -32,6 +32,30 @@ These pages are HTML. Download one and open it in a browser.
 | [`docs/guide-coverage-review.md`](docs/guide-coverage-review.md) | Whether the guide goes right up to the line between legal information and legal advice |
 | [`docs/design/`](docs/design/) | The design specification the site follows |
 
+## The court text kit
+
+The kit is a separate tool in [`kit/`](kit/) for courts that want to explain a process in their own words. It does three jobs, each of which can run on its own:
+
+| Part | What it does | Rewords anything? |
+|---|---|---|
+| **1. Sources** | Finds every document the court publishes for a process, saves each one with its text, and lists the outside sites the court links to | No |
+| **2. Questions and answers** | Proves every quoted sentence is the court's own, word for word, and lists the questions a guide may answer with those sentences and the ones it must decline | No. An answer is the court's own sentences |
+| **3. Simpler wording** | Checks a simpler version of each court sentence against written criteria (reading level, every number and condition kept, no advice added, respectful wording), and has a second model compare it with the court's sentence | Yes. This is the only part where meaning can be lost, so every result is a question for a person, not an approval |
+
+Each part writes a page for a person to check. Nothing a model proposes is used until a person moves it into the pack and approves it.
+
+**How to use it**
+
+1. Install Python and [Ollama](https://ollama.com), then download the model: `ollama pull qwen3.8:27b`. The model runs on your own computer, so no court text leaves it. It needs a graphics card with about 18 GB of memory.
+2. Describe the process in a pack: a folder under `kit/packs/` with a `pack.json` naming the process and the court's site. `kit/packs/indiana-protection-order/` is the worked example.
+3. Run all three parts with `python -I kit/kit.py kit/packs/<name>`, or one part at a time with `kit/sources.py`, `kit/questions.py` and `kit/wording.py`.
+4. Open the pages it writes in the pack's `out/` folder, and review the simpler sentences on `out/review.html`.
+5. To ask court staff about the simpler wording, `python -I kit/brief.py kit/packs/<name>` writes the brief and the review packet listed above.
+
+A hosted Claude model can draft the simpler wording instead of the local one. On the same 70 sentences, a blind judge found its drafts changed the meaning in 7, against 16 and 17 for the local model with two kinds of prompting, and 61 of its 70 landed near the target reading level, against 41 and 43. The comparison is in the report. The full instructions, every command and what is still unfinished are in [`kit/README.md`](kit/README.md).
+
+Before relying on part 3: no lawyer and no court staff have reviewed its output, and the kit has been run on one process in one state.
+
 ## What is in this repository
 
 | Folder or file | What it holds |
@@ -67,3 +91,7 @@ The browser checks need Python with Playwright and a local Chrome. Every command
 - The reasons a clerk can give for returning a filing are a placeholder list. The court sets the real one.
 - No lawyer or court staff have reviewed the plainer wording, and the prototype has not been tested with people filing for a protection order.
 - The database's public key is a publishable key, made to sit in a web page. Its data is protected by row-level security, and it holds synthetic data only.
+
+## Team
+
+Built by Sheryl Deakin, Saumya Suripeddi, Daymian Snowden, Monal Akash Singh, Alexander Guo, Mahaveer Tonge and Vaishavi, in Northeastern University's AI for Impact course, Fall 2026, for the Indiana Office of Judicial Administration.
