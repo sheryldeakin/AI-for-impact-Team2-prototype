@@ -57,7 +57,7 @@ if live:
     steps = [s for s in steps if s[1][0] != "node"]  # the node checks read the source, not the deployed page
 steps.append(("qa: every button, both themes, phone, keyboard", [sys.executable, "-I", os.path.join(HERE, "qa_page.py")]))
 
-bad = 0
+bad = crashed = 0
 for name, cmd in steps:
     # Read each step's output as UTF-8: on Windows the default is the console's own encoding, and a step that
     # prints a curly quotation mark then ends this runner before it has printed a single result.
@@ -66,10 +66,18 @@ for name, cmd in steps:
     if r.returncode == 0:
         print("pass     " + name)
     elif "Page crashed" in out and "qa_page" in cmd[-1]:
+        crashed += 1
         print("crashed  " + name)
     else:
         bad += 1
         print("FAIL     " + name)
         print("\n".join(l for l in out.splitlines() if l.startswith("FAIL") or "refused" in l)[:600])
 print("%d failing step(s)" % bad)
+if not live:
+    # The result of the last full run on this computer, for documents that state it (the pitch deck reads it).
+    import datetime
+    import json
+    with open(os.path.join(HERE, "last_run.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"steps": len(steps), "passed": len(steps) - bad - crashed, "failing": bad, "crashed": crashed, "run_on": datetime.datetime.now().strftime("%Y-%m-%d %H:%M")}, fh, indent=1)
+        fh.write("\n")
 sys.exit(1 if bad else 0)
