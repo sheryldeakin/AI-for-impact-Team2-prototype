@@ -94,4 +94,4 @@ The browser checks need Python with Playwright and a local Chrome. Every command
 
 ## Team
 
-Built by Sheryl Deakin, Saumya Suripeddi, Daymian Snowden, Monal Akash Singh, Alexander Guo, Mahaveer Tonge and Vaishavi, in Northeastern University's AI for Impact course, Fall 2026, for the Indiana Office of Judicial Administration.
+Built by Sheryl Deakin, Saumya Suripeddi, Monal Akash Singh, Alexander Guo, Mahaveer, Vaishavi Jayashankar and Daymian Snowden, in Northeastern University's AI for Impact course, Fall 2026, for the Indiana Office of Judicial Administration.
