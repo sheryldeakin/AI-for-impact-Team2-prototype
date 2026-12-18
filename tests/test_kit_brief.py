@@ -43,7 +43,7 @@ def text_of(page):
 
 
 def court_sentences(page):
-    return [html.unescape(m) for m in re.findall(r"<h3>The court's words</h3><p>(.*?)</p>", page, flags=re.S)]
+    return [html.unescape(m) for m in re.findall(r"<span class=\"lab\">The court's words</span><p>(.*?)</p>", page, flags=re.S)]
 
 
 def small_pack(tmp, change=None, settings=None):
@@ -94,9 +94,20 @@ def main():
               "the counts are the pack's: %d quoted, %d with a plainer version, %d definitions, %d in the court's words only" % (c["quoted"], c["shown"], c["definitions"], c["court_only"]))
         check((c["law"], c["duty"]) == (s["tier"]["law"], s["tier"]["duty"]), "the sentences that carry legal weight are the ones the legal review sorted that way: %d and %d" % (c["law"], c["duty"]))
         tb = text_of(b)
-        check(all(re.search(r"\b%d\b" % n, tb) for n in (c["quoted"], c["shown"], c["definitions"], c["court_only"], c["weighty"], c["marked"])), "the brief prints each of those counts")
+        check(all(re.search(r"\b%d\b" % n, tb) for n in (c["weighty"], c["definitions"], c["weighty"] + c["definitions"])), "the memo says how many sentences to check and how many are optional")
+        words = len(tb.split())
+        # One printed page holds about 600 words with three sentence pairs; the first version ran to 1,231.
+        check(words <= 600 and b.count("<h3") == 0 and b.count("<div class=\"card\">") == len(brief.EXAMPLES) <= 3, "the memo is short: %d words, %d example pairs" % (words, len(brief.EXAMPLES)),
+              "the memo has grown: %d words, %d cards" % (words, b.count("<div class=\"card\">")))
+        check(tb.index("May a website restate") < tb.index("No lawyer and no court staff"), "the memo asks its question before it says what has not been done")
+        check("court-text-kit-report" not in b + p and "technical report" not in (b + p).lower(), "neither page sends the court to the technical report")
+        check(p.count("<h3") == 0 and "Please check the first %d. The other %d are optional." % (c["weighty"], c["definitions"]) in p, "the packet opens by saying which sentences to check first, and repeats no heading on every card")
+        look = [m.start() for m in re.finditer("class=\"card look\"", p)]
+        plain_cards = [m.start() for m in re.finditer("class=\"card\"", p)]
+        duty_part = p.index("Optional:")
+        check(len([x for x in look if x < duty_part]) == c["look"] > 0, "the packet marks %d sentences to look at closely" % c["look"])
 
-        cards = p.count("<div class=\"card\">")
+        cards = p.count("<div class=\"card\">") + p.count("<div class=\"card look\">")
         check(cards == c["weighty"] + c["definitions"], "the packet has one card for each sentence it says it has: %d" % cards, "the packet has %d cards and says %d" % (cards, c["weighty"] + c["definitions"]))
         check(p.count("type=\"radio\"") == 3 * cards and p.count("<textarea") == cards, "every card in the packet has three choices and a place to write")
         names = re.findall(r"name=\"m-([^\"]+)\"", p)
@@ -108,10 +119,10 @@ def main():
             t = text_of(page).lower()
             hit = [w for w in NOT_FOR_COURT_STAFF if re.search(w, t)]
             check(not hit, "the %s uses no word that means something else to court staff, and none that only this project uses" % label, "the %s uses: %s" % (label, ", ".join(hit)))
-            check("no lawyer and no court staff have reviewed" in t and "ai model" in t, "the %s says nobody at the court or the bar has reviewed the wording, and that an AI model drafted it" % label)
+            check("no lawyer and no court staff have reviewed" in t and "ai model" in t, "the %s says no lawyer and no court staff have reviewed the wording, and that an AI model drafted it" % label)
 
         held = set(status["held"])
-        shown_as_plain = re.findall(r"<h3>The court's words</h3><p>(.*?)</p></div><div><h3>Plainer wording</h3>", b + p, flags=re.S)
+        shown_as_plain = re.findall(r"<span class=\"lab\">The court's words</span><p>(.*?)</p></div><div><span class=\"lab\">Plainer wording</span>", b + p, flags=re.S)
         check(not any(html.unescape(x) in {quotes[k] for k in held} for x in shown_as_plain), "no legal definition is presented as wording the public sees")
         site = set(load(ROOT, "src", "plain.json").get("_hold", []))
         check(site == held, "the site shows the court's words only for the same %d definitions the packet lists" % len(held),
@@ -119,8 +130,8 @@ def main():
 
         claims = {x["id"]: x["needles"][0] for x in load(ROOT, "explainer", "claims.json")["claims"]}
         check(all(html.escape(claims[g], quote=True) in b for g in brief.GUIDE_QUOTES), "the three phrases from Indiana's guide are the checked quotations, not typed")
-        check(all(os.path.exists(os.path.join(ROOT, "docs", f)) for f in (brief.BRIEF, brief.PACKET, brief.REPORT)) and ("href=\"%s\"" % brief.PACKET) in b and ("href=\"%s\"" % brief.BRIEF) in p,
-              "the brief and the packet link to each other and to the report, and all three files exist")
+        check(all(os.path.exists(os.path.join(ROOT, "docs", f)) for f in (brief.BRIEF, brief.PACKET)) and ("href=\"%s\"" % brief.PACKET) in b and ("href=\"%s\"" % brief.BRIEF) in p,
+              "the memo and the packet link to each other, and both files exist")
         check("Reply to the person who sent you this page." in b, "with no name set, the brief asks for a reply to whoever sent it")
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -131,11 +142,11 @@ def main():
 
     def to_held(rows):
         for e in rows:
-            if e["key"] == brief.EXAMPLES[0][0]:
+            if e["key"] == brief.EXAMPLES[0]:
                 e["status"] = "held"
 
     def lose_review(rows):
-        rows[:] = [e for e in rows if e["key"] != brief.EXAMPLES[1][0]]
+        rows[:] = [e for e in rows if e["key"] != brief.EXAMPLES[1]]
 
     for name, change in (("an example sentence stops being shown", to_held), ("a sentence leaves the pack", lose_review)):
         with tempfile.TemporaryDirectory() as tmp:
