@@ -106,9 +106,25 @@ for name in (os.path.join(ROOT, "vercel.json"), os.path.join(DEPLOY, "vercel.jso
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME)
+    blocked = []
+
+    def new_page(**kw):
+        """Every page this test opens has the database blocked: the site is opened here as a visitor
+        (no ?controls), and a visitor's page saves a usability run when it closes."""
+        page = b.new_page(**kw)
+
+        def stop(route):
+            blocked.append(route.request.url)
+            route.abort()
+
+        page.route("**/rest/v1/**", stop)
+        page.route("**/auth/v1/**", stop)
+        page.route("**/*.supabase.co/**", stop)
+        return page
+
     errors = []
     for w in (1440, 1024, 390):
-        pg = b.new_page(viewport={"width": w, "height": 900})
+        pg = new_page(viewport={"width": w, "height": 900})
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto("file:///" + SRC.replace("\\", "/"))
         wide = pg.evaluate("""() => { const d = document.documentElement, out = [];
@@ -120,7 +136,7 @@ with sync_playwright() as p:
             top = pg.evaluate("document.querySelector('.way.main .btn').getBoundingClientRect().bottom")
             check(top < 900, "the Start button is on the first screen (%d of 900)" % top, "the Start button is below the first screen (%d of 900)" % top)
         pg.close()
-        pg = b.new_page(viewport={"width": w, "height": 900})
+        pg = new_page(viewport={"width": w, "height": 900})
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto("file:///" + KIT.replace("\\", "/"))
         wide = pg.evaluate("""() => { const d = document.documentElement, out = [];
@@ -131,7 +147,7 @@ with sync_playwright() as p:
         pg.close()
 
     def opened(query):
-        pg = b.new_page(viewport={"width": 1280, "height": 900})
+        pg = new_page(viewport={"width": 1280, "height": 900})
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto(SITE + query)
         pg.wait_for_timeout(300)
@@ -146,7 +162,7 @@ with sync_playwright() as p:
     shown, title = opened("?go=clerk")
     check(shown == ["signin"] and title == "Court staff sign in", "the site at '?go=clerk' opens the court staff sign-in", "the site at '?go=clerk' shows %s titled %r" % (shown, title))
     for query, tab, who in (("?go=track", "track", "Signed in as demo petitioner"), ("?go=dash", "dash", "Signed in as demo clerk")):
-        pg = b.new_page(viewport={"width": 1280, "height": 900})
+        pg = new_page(viewport={"width": 1280, "height": 900})
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto(SITE + query)
         pg.wait_for_timeout(400)
@@ -155,12 +171,13 @@ with sync_playwright() as p:
         pg.close()
     used = set(re.findall(r'index\.html\?go=(\w+)', html))
     check(used == set(GO), "the page links to every page the site can open directly (%d)" % len(GO), "links and the site's list differ: %s" % sorted(used ^ set(GO)))
-    pg = b.new_page(viewport={"width": 1280, "height": 900})
+    pg = new_page(viewport={"width": 1280, "height": 900})
     pg.goto(SITE)
     back = pg.locator("footer .sf-links a[href='welcome.html']")
     check(back.count() == 1 and back.inner_text() == "About this prototype", "the site's footer links back to the page", "the site's footer has no link back to welcome.html")
     pg.close()
     check(not errors, "no script errors", "script errors: " + "; ".join(errors[:3]))
+    print("      database calls this test's pages tried to make, all blocked: %d %s" % (len(blocked), sorted(set(u.split("/v1/")[-1].split("?")[0][:40] for u in blocked))))
     b.close()
 
 print("%d fault(s)" % len(faults))
